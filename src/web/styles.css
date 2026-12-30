@@ -1,8 +1,29 @@
 :root {
-  color: #1c1917;
-  background: #f4f1ea;
+  color-scheme: light;
+  --page: #f4f1ea;
+  --surface: #fffdf8;
+  --ink: #1c1917;
+  --muted: #44403c;
+  --edge: #a8a29e;
+  --notice: #7f1d1d;
+  --focus: #1d4ed8;
+  color: var(--ink);
+  background: var(--page);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #181a16;
+    --surface: #242720;
+    --ink: #f4f1ea;
+    --muted: #c9c7bc;
+    --edge: #8e9385;
+    --notice: #ffc0b5;
+    --focus: #a6c6ff;
+  }
 }
 
 * {
@@ -32,7 +53,7 @@ body {
 .help {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
-  color: #44403c;
+  color: var(--muted);
 }
 
 .panel {
@@ -40,9 +61,9 @@ body {
   flex-direction: column;
   gap: 0.35rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #a8a29e;
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  background: #fffdf8;
+  background: var(--surface);
 }
 
 .score {
@@ -80,14 +101,14 @@ body {
 }
 
 .notice {
-  color: #7f1d1d;
+  color: var(--notice);
 }
 
 .restart,
 .lesson-action {
   align-self: flex-start;
   padding: 0.45rem 0.8rem;
-  border: 2px solid #1c1917;
+  border: 2px solid var(--ink);
   border-radius: 5px;
   font: inherit;
   font-weight: 600;
@@ -96,17 +117,17 @@ body {
 
 .restart {
   margin-top: 0.25rem;
-  background: #1c1917;
-  color: #fffdf8;
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .lesson-action {
-  background: #fffdf8;
-  color: #1c1917;
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .lesson-action:hover {
-  background: #f4f1ea;
+  background: var(--page);
 }
 
 .lesson-action[aria-disabled="true"] {
@@ -116,7 +137,7 @@ body {
 
 .restart:focus-visible,
 .lesson-action:focus-visible {
-  outline: 3px solid #1d4ed8;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -149,9 +170,9 @@ body {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #a8a29e;
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  background: #fffdf8;
+  background: var(--surface);
 }
 
 .lesson-step h3 {
@@ -163,7 +184,7 @@ body {
   margin: 0;
   max-width: 70ch;
   font-size: 0.88rem;
-  color: #44403c;
+  color: var(--muted);
 }
 
 .lesson-status {
@@ -191,7 +212,7 @@ body {
   text-align: center;
   font-family: ui-monospace, monospace;
   font-size: 0.78rem;
-  color: #44403c;
+  color: var(--muted);
 }
 
 .ranks {
@@ -204,7 +225,7 @@ body {
   text-align: center;
   font-family: ui-monospace, monospace;
   font-size: 0.78rem;
-  color: #44403c;
+  color: var(--muted);
 }
 
 .board {

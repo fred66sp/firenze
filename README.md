@@ -16,6 +16,8 @@ Alcance real: pantalla funcional de PoC con una modalidad y un nivel fijos. Incl
 
 La lección «Encerrar y voltear fichas» se abre desde el duelo con estado efímero y sin tocar su guardado. Incluye una demostración desde la posición inicial (negras juega `d3` y voltea `d4`) y un ejercicio tras la secuencia legal `d3`, `c5`, `c6` en el que las blancas deben voltear en dos direcciones; los intentos ilegales o insuficientes no alteran la posición del ejercicio. Límites: una única partida local por navegador, sin sincronización remota, historial, clasificación, lecciones adicionales ni revisión artística en claro y oscuro.
 
+La interfaz provisional sigue la preferencia de color del sistema. En claro y en oscuro conserva la misma composición; el acabado artístico definitivo queda fuera de esta prueba.
+
 Comandos mínimos:
 
 ```bash
