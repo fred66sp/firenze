@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 import { playHumanTurn } from '../duelo/duel.ts';
+import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
 import { initialPosition, legalMoves, score, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Score, Square } from '../motor/reversi.ts';
 
@@ -20,9 +21,22 @@ const PASS_TEXT: Record<Color, string> = {
   black: 'Las negras pasan: no tienen jugada legal. Las blancas vuelven a jugar.',
 };
 
-const position = ref<Position>(initialPosition());
+const storage = browserStorage();
+const restored = restoreDuel(storage);
+const saveEnabled = restored.status !== 'incompatible' && restored.status !== 'unavailable';
+
+const position = ref<Position>(
+  restored.status === 'restored' ? restored.position : initialPosition(),
+);
 const passes = ref<readonly Color[]>([]);
 const illegalNotice = ref<string | null>(null);
+const saveNotice = ref<string | null>(
+  restored.status === 'incompatible'
+    ? 'La partida guardada usa una versión no admitida; no se sobrescribirá ni se guardará esta.'
+    : restored.status === 'unavailable'
+      ? 'No se puede guardar la partida en este navegador.'
+      : null,
+);
 const focusIndex = ref(0);
 const boardRef = ref<HTMLElement | null>(null);
 
@@ -98,6 +112,16 @@ function playAt(index: number): void {
   position.value = result.position;
   passes.value = result.passes;
   illegalNotice.value = null;
+  persist(result.position);
+}
+
+function persist(next: Position): void {
+  if (!saveEnabled) return;
+  if (saveDuel(storage, next)) {
+    saveNotice.value = null;
+  } else {
+    saveNotice.value = 'No se pudo guardar la partida en este navegador.';
+  }
 }
 
 function focusCell(index: number): void {
@@ -143,6 +167,7 @@ async function restart(): Promise<void> {
   position.value = initialPosition();
   passes.value = [];
   illegalNotice.value = null;
+  persist(position.value);
   await nextTick();
   focusCell(0);
 }
@@ -167,6 +192,7 @@ async function restart(): Promise<void> {
           <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
         </ul>
         <p v-if="illegalNotice" class="notice">{{ illegalNotice }}</p>
+        <p v-if="saveNotice" class="notice">{{ saveNotice }}</p>
       </div>
       <button v-if="position.over" type="button" class="restart" @click="restart">
         Jugar de nuevo

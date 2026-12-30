@@ -12,7 +12,7 @@ El hito `asf-1` del framework es la fuente del alcance y de la aceptación de la
 
 Duelo de Reversi 8×8 local, sin cuenta ni servidor de juego. La persona juega negras contra el rival existente; una jugada humana resuelve la respuesta del rival al instante. El motor es la única fuente de legalidad, transición y resultado.
 
-Alcance real: pantalla funcional de PoC con una modalidad y un nivel fijos. Incluye tablero 8×8, marcador, estado, avisos de pase y resultado final, así como «Jugar de nuevo» sin historial. Fuera de alcance: guardado, reanudación, historial persistente, lección y revisión artística en claro y oscuro.
+Alcance real: pantalla funcional de PoC con una modalidad y un nivel fijos. Incluye tablero 8×8, marcador, estado, avisos de pase, resultado final, «Jugar de nuevo» y guardado local de una sola partida. Al recargar se recuperan el tablero y el turno para continuar; una partida terminada se puede reabrir sin duplicar su resultado. El formato del único slot es `firenze:duel` en `localStorage`, con JSON versionado `{"version":1,"board":[...],"turn":"black"|"white"}`; el final y el resultado siempre los deriva el motor y no se guarda historial. Solo se escribe tras una jugada humana estable o al pulsar «Jugar de nuevo», nunca al cargar, ante una jugada ilegal ni al reabrir una partida terminada. Datos corruptos o de una versión no admitida se ignoran sin impedir jugar ni tocar otras claves; una versión no admitida no se sobrescribe. Si el navegador niega o agota `localStorage`, se muestra un aviso breve y el duelo sigue jugable sin guardarse. Límites: una única partida local por navegador, sin sincronización remota, historial, clasificación, lecciones ni revisión artística en claro y oscuro.
 
 Comandos mínimos:
 
