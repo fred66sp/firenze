@@ -1,3 +1,7 @@
 /.tasks-ai/bin/
 /.tasks-ai/tasks.db
 /.tasks-ai/tasks.db-*
+
+node_modules/
+.agent-memory/
+.run/
