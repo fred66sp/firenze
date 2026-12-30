@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\" \"src/duelo/*.test.ts\"",
+    "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\" \"src/duelo/*.test.ts\" \"src/leccion/*.test.ts\"",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {

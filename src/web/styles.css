@@ -83,22 +83,93 @@ body {
   color: #7f1d1d;
 }
 
-.restart {
+.restart,
+.lesson-action {
   align-self: flex-start;
-  margin-top: 0.25rem;
   padding: 0.45rem 0.8rem;
   border: 2px solid #1c1917;
   border-radius: 5px;
-  background: #1c1917;
-  color: #fffdf8;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-.restart:focus-visible {
+.restart {
+  margin-top: 0.25rem;
+  background: #1c1917;
+  color: #fffdf8;
+}
+
+.lesson-action {
+  background: #fffdf8;
+  color: #1c1917;
+}
+
+.lesson-action:hover {
+  background: #f4f1ea;
+}
+
+.lesson-action[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.restart:focus-visible,
+.lesson-action:focus-visible {
   outline: 3px solid #1d4ed8;
   outline-offset: 2px;
+}
+
+.header .lesson-action {
+  margin-top: 0.5rem;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lesson-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lesson-title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.lesson-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #a8a29e;
+  border-radius: 6px;
+  background: #fffdf8;
+}
+
+.lesson-step h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.lesson-text {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 0.88rem;
+  color: #44403c;
+}
+
+.lesson-status {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .board-area {
@@ -172,8 +243,17 @@ body {
   outline-offset: 2px;
 }
 
+.cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
 .cell--legal {
   box-shadow: inset 0 0 0 2px #fde68a;
+}
+
+.cell--flipped {
+  box-shadow: inset 0 0 0 3px #fde68a;
 }
 
 .legal-mark {
