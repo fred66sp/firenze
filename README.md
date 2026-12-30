@@ -3,6 +3,7 @@
 Firenze es un juego de Reversi ambientado en el Renacimiento italiano. Es el primer piloto de [El arte de la estrategia](https://github.com/fred66sp/art-strategy-framework).
 
 - [Reglas de la PoC](docs/rules.md): posición inicial, turnos y casos reproducibles.
+- [Evidencia de aceptación de la PoC](docs/poc-acceptance.md): criterios comprobados y límites de las comprobaciones.
 - [Estándar de la colección](https://github.com/fred66sp/art-strategy-framework/blob/main/docs/game-standard.md): consulta vigente.
 - [Tablero local](.tasks-ai/AGENTS.md): la tarea `fz-1` sigue la revisión de las reglas.
 
