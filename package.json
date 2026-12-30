@@ -4,11 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\"",
-    "typecheck": "tsc --noEmit"
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\" \"src/duelo/*.test.ts\"",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "typescript": "5.9.3"
+    "@vitejs/plugin-vue": "6.1.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vue-tsc": "3.4.3"
   }
 }

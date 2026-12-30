@@ -3,5 +3,6 @@
 /.tasks-ai/tasks.db-*
 
 node_modules/
+dist/
 .agent-memory/
 .run/
