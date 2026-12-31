@@ -409,7 +409,9 @@ Alfredo. El orquestador prepara los prompts por lotes y registra los bloqueos o
 dependencias que impidan solicitarlos. Ningún lote con nombres de personalidades,
 adversarios, tratados o condecoraciones se solicita hasta que el PO apruebe sus
 nombres y perfiles. Las dimensiones son objetivos de integración y pueden
-ajustarse si ChatGPT entrega otra resolución o proporción, según §9.
+ajustarse si ChatGPT entrega otra resolución o proporción, según §9. El
+inventario servido y la trazabilidad de los lotes recibidos están en
+[`arte.md`](arte.md).
 
 ### Lote 1 — Identidad y cabecera
 

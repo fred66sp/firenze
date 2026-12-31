@@ -7,6 +7,20 @@ import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
 import { initialPosition, score, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Score } from '../motor/reversi.ts';
 
+const CABECERAS = [
+  'cabecera-01-arno.webp',
+  'cabecera-02-duomo.webp',
+  'cabecera-03-palazzo.webp',
+  'cabecera-04-jardin.webp',
+  'cabecera-05-colinas.webp',
+] as const;
+
+const rutaArte = (archivo: string): string => `${import.meta.env.BASE_URL}art/${archivo}`;
+const cabeceraUrl = rutaArte(
+  CABECERAS[Math.floor(Math.random() * CABECERAS.length)] ?? CABECERAS[0],
+);
+const emblemaUrl = rutaArte('emblema-firenze.webp');
+
 const PASS_TEXT: Record<Color, string> = {
   white: 'Las blancas pasan: no tienen jugada legal. Sigues jugando negras.',
   black: 'Las negras pasan: no tienen jugada legal. Las blancas vuelven a jugar.',
@@ -112,7 +126,15 @@ async function closeLesson(): Promise<void> {
   <main class="app">
     <template v-if="!lessonOpen">
       <header class="header">
-        <h1>Firenze · Reversi 8×8</h1>
+        <div class="header-art">
+          <img class="header-paisaje" :src="cabeceraUrl" alt="" aria-hidden="true" />
+          <img
+            class="header-emblema"
+            :src="emblemaUrl"
+            alt="Firenze. El arte de la estrategia"
+          />
+        </div>
+        <h1 class="visually-hidden">Firenze · Reversi 8×8</h1>
         <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
         <button
           ref="lessonButtonRef"
