@@ -1,0 +1,16 @@
+# firenze
+
+> Firenze: juego de Reversi ambientado en el Renacimiento italiano y primer piloto de El arte de la estrategia. Duelo web local 8×8 con una modalidad y un nivel fijos, guardado local de una partida y una lección de encierro y volteo. Cada fuente canónica vive en su fichero; este fichero solo enlaza y no duplica descripciones.
+
+## Documentación
+
+- [README del proyecto](README.md)
+- [Reglas de la PoC](docs/rules.md)
+- [Evidencia de aceptación de la PoC](docs/poc-acceptance.md)
+- [Estándar de la colección](https://github.com/fred66sp/art-strategy-framework/blob/main/docs/game-standard.md)
+- [Mapa del repositorio para agentes](AGENTS.md)
+
+## Tablero y memoria
+
+- [`.tasks-ai/AGENTS.md`](.tasks-ai/AGENTS.md) — trabajo del repositorio: crear, mover, bloquear y cerrar tareas
+- [`.tasks-ai/CONTRATO_ETIQUETAS.md`](.tasks-ai/CONTRATO_ETIQUETAS.md) — tipos y catálogo de etiquetas

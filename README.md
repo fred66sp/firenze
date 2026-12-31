@@ -6,6 +6,7 @@ Firenze es un juego de Reversi ambientado en el Renacimiento italiano. Es el pri
 - [Evidencia de aceptación de la PoC](docs/poc-acceptance.md): criterios comprobados y límites de las comprobaciones.
 - [Estándar de la colección](https://github.com/fred66sp/art-strategy-framework/blob/main/docs/game-standard.md): consulta vigente.
 - [Tablero local](.tasks-ai/AGENTS.md): la tarea `fz-1` sigue la revisión de las reglas.
+- [Catálogo enlazable para agentes](llms.txt).
 
 El hito `asf-1` del framework es la fuente del alcance y de la aceptación de la PoC. Las tareas y las evidencias del juego se mantienen en Firenze.
 
