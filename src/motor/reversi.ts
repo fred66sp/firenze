@@ -9,11 +9,34 @@ export interface Position {
   readonly over: boolean;
 }
 
+export type MoveFailureReason =
+  | 'invalid-move'
+  | 'occupied'
+  | 'not-legal'
+  | 'game-over';
+
 export type PlayOutcome =
   | { readonly ok: true; readonly position: Position }
   | {
       readonly ok: false;
-      readonly reason: 'invalid-move' | 'occupied' | 'not-legal' | 'game-over';
+      readonly reason: MoveFailureReason;
+      readonly position: Position;
+    };
+
+export interface AppliedMove {
+  readonly ok: true;
+  readonly position: Position;
+  readonly placed: Square;
+  readonly color: Color;
+  readonly flips: readonly Square[];
+  readonly passed: Color | null;
+}
+
+export type MoveOutcome =
+  | AppliedMove
+  | {
+      readonly ok: false;
+      readonly reason: MoveFailureReason;
       readonly position: Position;
     };
 
@@ -132,7 +155,7 @@ export function legalMoves(position: Position): Square[] {
   return legalMovesFor(position.board, position.turn);
 }
 
-export function play(position: Position, move: string): PlayOutcome {
+export function applyMove(position: Position, move: string): MoveOutcome {
   if (position.over) {
     return { ok: false, reason: 'game-over', position };
   }
@@ -148,22 +171,41 @@ export function play(position: Position, move: string): PlayOutcome {
     return { ok: false, reason: 'not-legal', position };
   }
 
+  const color = position.turn;
   const nextBoard = [...position.board];
-  nextBoard[index] = position.turn;
+  nextBoard[index] = color;
   for (const flip of flips) {
-    nextBoard[flip] = position.turn;
+    nextBoard[flip] = color;
   }
+  const flipNames = Object.freeze(
+    flips.map((flip) => squareName(flip)).filter((name): name is Square => name !== null),
+  );
 
-  const opponent = other(position.turn);
-  let nextTurn: Color;
+  const opponent = other(color);
+  let nextTurn: Color = color;
+  let passed: Color | null = null;
   if (legalMovesFor(nextBoard, opponent).length > 0) {
     nextTurn = opponent;
-  } else if (legalMovesFor(nextBoard, position.turn).length > 0) {
-    nextTurn = position.turn; // pase automático del rival
-  } else {
-    return { ok: true, position: freezePosition(nextBoard, position.turn) };
+  } else if (legalMovesFor(nextBoard, color).length > 0) {
+    passed = opponent; // pase automático del rival
   }
-  return { ok: true, position: freezePosition(nextBoard, nextTurn) };
+
+  return {
+    ok: true,
+    position: freezePosition(nextBoard, nextTurn),
+    placed: move,
+    color,
+    flips: flipNames,
+    passed,
+  };
+}
+
+export function play(position: Position, move: string): PlayOutcome {
+  const outcome = applyMove(position, move);
+  if (!outcome.ok) {
+    return { ok: false, reason: outcome.reason, position: outcome.position };
+  }
+  return { ok: true, position: outcome.position };
 }
 
 export function score(position: Position): Score {

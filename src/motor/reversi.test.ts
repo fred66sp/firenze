@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  applyMove,
   createPosition,
   initialPosition,
   legalMoves,
@@ -206,4 +207,153 @@ test('Entradas de jugada mal formadas se rechazan sin alterar tablero ni turno',
     assert.equal(result.reason, 'invalid-move', move);
     assert.deepEqual(snapshot(position), before, move);
   }
+});
+
+test('applyMove en la apertura: c4 coloca negra, voltea d4 y pasa a blancas sin pase', () => {
+  const start = initialPosition();
+  const before = snapshot(start);
+  const result = applyMove(start, 'c4');
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.placed, 'c4');
+  assert.equal(result.color, 'black');
+  assert.deepEqual(result.flips, ['d4']);
+  assert.equal(result.passed, null);
+  assert.equal(result.position.turn, 'white');
+  assert.equal(result.position.board[square('c4')], 'black');
+  assert.equal(result.position.board[square('d4')], 'black');
+  assert.equal(result.position.over, false);
+  assert.deepEqual(snapshot(start), before);
+  assert.equal(Object.isFrozen(result.position), true);
+  assert.equal(Object.isFrozen(result.position.board), true);
+  assert.notStrictEqual(result.position, start);
+  assert.equal(Object.isFrozen(result.flips), true);
+});
+
+test('applyMove devuelve los cuatro motivos de fallo con la misma posición sin mutar', () => {
+  const start = initialPosition();
+  const startBefore = snapshot(start);
+  const invalid = applyMove(start, 'z9');
+  assert.deepEqual(invalid, { ok: false, reason: 'invalid-move', position: start });
+  assert.strictEqual(invalid.position, start);
+
+  const occupied = applyMove(start, 'd4');
+  assert.deepEqual(occupied, { ok: false, reason: 'occupied', position: start });
+  assert.strictEqual(occupied.position, start);
+
+  const notLegal = applyMove(start, 'a1');
+  assert.deepEqual(notLegal, { ok: false, reason: 'not-legal', position: start });
+  assert.strictEqual(notLegal.position, start);
+  assert.deepEqual(snapshot(start), startBefore);
+
+  const board = emptyBoard();
+  board[square('c2')] = 'white';
+  for (let index = 0; index < 64; index += 1) {
+    if (board[index] === null && index !== parseSquare('a1')) {
+      board[index] = 'black';
+    }
+  }
+  const finished = createPosition(board, 'black');
+  const finishedBefore = snapshot(finished);
+  const gameOver = applyMove(finished, 'a1');
+  assert.deepEqual(gameOver, { ok: false, reason: 'game-over', position: finished });
+  assert.strictEqual(gameOver.position, finished);
+  assert.deepEqual(snapshot(finished), finishedBefore);
+});
+
+test('applyMove registra el pase forzado del rival y mantiene el turno', () => {
+  const board = emptyBoard();
+  board[square('b1')] = 'white';
+  board[square('b8')] = 'white';
+  for (let index = 0; index < 64; index += 1) {
+    if (board[index] === null && index !== parseSquare('a1') && index !== parseSquare('a8')) {
+      board[index] = 'black';
+    }
+  }
+  const position = createPosition(board, 'black');
+  const result = applyMove(position, 'a1');
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.color, 'black');
+  assert.equal(result.placed, 'a1');
+  assert.deepEqual(result.flips, ['b1']);
+  assert.equal(result.passed, 'white');
+  assert.equal(result.position.turn, 'black');
+  assert.equal(result.position.over, false);
+  assert.equal(result.position.board[square('b1')], 'black');
+
+  const whiteBoard: Cell[] = Array<Cell>(64).fill('white');
+  whiteBoard[square('a1')] = null;
+  whiteBoard[square('a8')] = null;
+  whiteBoard[square('b1')] = 'black';
+  whiteBoard[square('b8')] = 'black';
+  const whitePosition = createPosition(whiteBoard, 'white');
+  const whiteResult = applyMove(whitePosition, 'a1');
+  assert.equal(whiteResult.ok, true);
+  if (!whiteResult.ok) return;
+  assert.equal(whiteResult.color, 'white');
+  assert.deepEqual(whiteResult.flips, ['b1']);
+  assert.equal(whiteResult.passed, 'black');
+  assert.equal(whiteResult.position.turn, 'white');
+  assert.equal(whiteResult.position.over, false);
+});
+
+test('applyMove que termina la partida marca over, passed null y puntuación', () => {
+  const board = boardWith(
+    ['b2', 'd2', 'f2', 'b4', 'f4', 'b6', 'd6', 'f6'],
+    ['c3', 'd3', 'e3', 'c4', 'e4', 'c5', 'd5', 'e5'],
+  );
+  const position = createPosition(board, 'black');
+  const result = applyMove(position, 'd4');
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.placed, 'd4');
+  assert.equal(result.color, 'black');
+  assert.equal(result.flips.length, 8);
+  assert.equal(result.passed, null);
+  assert.equal(result.position.over, true);
+  assert.deepEqual(score(result.position), { black: 17, white: 0, winner: 'black' });
+});
+
+test('play conserva su forma exacta y coincide con applyMove en tablero y turno', () => {
+  const start = initialPosition();
+  const legal = play(start, 'c4');
+  assert.deepEqual(Object.keys(legal).sort(), ['ok', 'position']);
+  const detailed = applyMove(start, 'c4');
+  assert.equal(legal.ok, true);
+  assert.equal(detailed.ok, true);
+  if (!legal.ok || !detailed.ok) return;
+  assert.deepEqual(legal.position, detailed.position);
+  assert.equal(legal.position.turn, detailed.position.turn);
+
+  for (const move of legalMoves(start)) {
+    const plain = play(start, move);
+    const rich = applyMove(start, move);
+    assert.equal(plain.ok, true, move);
+    assert.equal(rich.ok, true, move);
+    if (!plain.ok || !rich.ok) continue;
+    assert.deepEqual(plain.position.board, rich.position.board, move);
+    assert.equal(plain.position.turn, rich.position.turn, move);
+    assert.equal(plain.position.over, rich.position.over, move);
+  }
+
+  const failed = play(start, 'a1');
+  assert.deepEqual(Object.keys(failed).sort(), ['ok', 'position', 'reason']);
+  assert.deepEqual(failed, { ok: false, reason: 'not-legal', position: start });
+});
+
+test('applyMove es determinista y no muta la posición de entrada', () => {
+  const start = initialPosition();
+  const before = snapshot(start);
+  const first = applyMove(start, 'c4');
+  const second = applyMove(start, 'c4');
+  assert.deepEqual(snapshot(start), before);
+  assert.deepEqual(first, second);
+  assert.equal(first.ok, true);
+  assert.equal(second.ok, true);
+  if (!first.ok || !second.ok) return;
+  assert.notStrictEqual(first.position, second.position);
+  assert.deepEqual(first.position, second.position);
+  assert.equal(Object.isFrozen(first.position.board), true);
+  assert.equal(Object.isFrozen(second.position.board), true);
 });
