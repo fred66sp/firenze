@@ -1,0 +1,555 @@
+# DESIGN — Sistema visual de FIRENZE — El arte de la estrategia
+
+Sistema visual de FIRENZE. Este documento fija el concepto, los roles de color,
+la tipografía, la forma, los componentes, el movimiento, el responsive y el
+inventario previsto de arte. Los valores concretos de tokens, tipografías y
+lotes son una **propuesta** hasta su aprobación e implementación. El boceto
+aprobado de referencia es `docs/Firenze_ Reversi en la Florencia renacentista.png`.
+Los requisitos de producto están en [`PRD.md`](PRD.md).
+
+## 1. Concepto y principios
+
+- **Pintura renacentista e ilustración editorial de alta calidad**: escenas de
+  la Florencia del siglo XV y de la Toscana con luz y composición pictórica,
+  pensadas para convivir con una interfaz legible. Sin fotografía ni render 3D.
+- **Materiales de identidad**: mármol, madera noble (nogal), cuero, manuscritos
+  iluminados y ornamentos dorados. La paleta nombrada y aprobada es burdeos
+  florentino, azul ultramar, oro envejecido, marfil y nogal.
+- **Luz contenida**: la luz guía la jerarquía y el foco; no compite con el
+  tablero, las fichas ni el estado de la partida.
+- **Movimiento al servicio del juego**: las transiciones explican cambios de
+  estado; no decoran por decorar. Todo movimiento decorativo se anula con
+  `prefers-reduced-motion`.
+- **Producto local**: interfaz monolingüe en castellano, sin recursos externos
+  en ejecución (ni CDN, ni fuentes remotas, ni imágenes externas, ni sonidos
+  descargados).
+- **Dos temas equivalentes**: claro y oscuro mantienen la misma jerarquía, los
+  mismos componentes, la misma composición de escenas y contraste equivalente.
+  El tema oscuro no es un filtro del claro.
+- **Lenguaje de interfaz**: la interfaz habla de casillas, fichas, jugadas
+  legales, volteo, pase, turno, modalidad, nivel, sugerencia, aviso, deshacer,
+  resultado, tratado y condecoración.
+- **Trazabilidad**: los cambios de contrato visual se documentan aquí y se
+  verifican en navegador; la aceptación visual es de Alfredo.
+
+### 1.1 Dirección no fijada como definitiva
+
+- La fuente única de tokens propuesta es `src/web/tema.css`. La PoC usa
+  `src/web/styles.css` con tokens provisionales que no constituyen el sistema de
+  diseño.
+- La tipografía definitiva, los hexadecimales concretos y las muestras de arte
+  requieren aprobación antes de considerarse cerrados.
+- El **estudio humanista** se reserva para una futura escena ambiental interior;
+  no se incluye en los lotes gráficos iniciales.
+- La **cartela ornamental** solo se mantiene si tiene una función visual
+  diferenciada y un consumidor real en la interfaz. Si no lo tiene, no se
+  encarga.
+
+## 2. Color y tokens
+
+Propuesta de tokens propios `--fz-*`, con variantes de tema claro («luz de
+jardín») y oscuro («noche de estudio»). Los contrastes indicados están
+calculados sobre los valores hexadecimales de los tokens, no medidos aún sobre
+el render final; la medición sobre píxeles del render es una verificación
+pendiente.
+
+### 2.1 Tema claro
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--fz-bg` | `#f4ead8` | Fondo general marfil cálido |
+| `--fz-bg-2` | `#eadcc3` | Fondo secundario y bandas |
+| `--fz-surface` | `#fbf4e6` | Superficie de paneles y tarjetas |
+| `--fz-surface-2` | `#efe1c9` | Superficie secundaria y controles |
+| `--fz-surface-3` | `#e4d3b6` | Tercera superficie de apoyo |
+| `--fz-text` | `#2a1d17` | Texto principal (nogal muy oscuro) |
+| `--fz-text-soft` | `#564235` | Texto secundario y metadatos |
+| `--fz-text-tenue` | `#6e5846` | Texto tenue |
+| `--fz-border` | `#b49a72` | Bordes decorativos y separadores |
+| `--fz-border-strong` | `#85673f` | Bordes reforzados y controles |
+| `--fz-accent` | `#7c2f2a` | Burdeos florentino: acción y acento principal |
+| `--fz-accent-2` | `#1f4a7a` | Azul ultramar: enlaces, foco secundario y gráficos |
+| `--fz-gold` | `#7a5216` | Oro envejecido para texto y filetes AA |
+| `--fz-focus` | `#1b4f7a` | Anillo de foco visible |
+| `--fz-victory` | `#286046` | Estado semántico de victoria |
+| `--fz-defeat` | `#8a2f2a` | Estado semántico de derrota |
+| `--fz-draw` | `#665335` | Estado semántico de empate |
+| `--fz-danger` | `#8a2f2a` | Error y acciones destructivas |
+
+### 2.2 Tema oscuro
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--fz-bg` | `#16110e` | Fondo general nogal profundo |
+| `--fz-bg-2` | `#1f1813` | Fondo secundario y bandas |
+| `--fz-surface` | `#241b15` | Superficie de paneles y tarjetas |
+| `--fz-surface-2` | `#2d221a` | Superficie secundaria y controles |
+| `--fz-surface-3` | `#392a20` | Tercera superficie de apoyo |
+| `--fz-text` | `#f3e8d4` | Texto principal marfil |
+| `--fz-text-soft` | `#cdb99a` | Texto secundario y metadatos |
+| `--fz-text-tenue` | `#b09b7e` | Texto tenue |
+| `--fz-border` | `#6f5942` | Bordes decorativos y separadores |
+| `--fz-border-strong` | `#9a7f5c` | Bordes reforzados y controles |
+| `--fz-accent` | `#d98a7a` | Burdeos florentino aclarado para texto y acento |
+| `--fz-accent-2` | `#8fb7de` | Azul ultramar aclarado |
+| `--fz-gold` | `#d9b26c` | Oro envejecido para texto y filetes |
+| `--fz-focus` | `#9fc4e8` | Anillo de foco visible |
+| `--fz-victory` | `#8fca9f` | Estado semántico de victoria |
+| `--fz-defeat` | `#e0958a` | Estado semántico de derrota |
+| `--fz-draw` | `#d9b26c` | Estado semántico de empate |
+| `--fz-danger` | `#e0958a` | Error y acciones destructivas |
+
+### 2.3 Contrastes AA calculados sobre tokens
+
+| Combinación | Claro | Oscuro | Mínimo exigido |
+|---|---:|---:|---:|
+| `--fz-text` sobre `--fz-surface` | 14,91:1 | 13,93:1 | 4,5:1 (AA texto) |
+| `--fz-text` sobre `--fz-bg` | 13,69:1 | 15,44:1 | 4,5:1 |
+| `--fz-text-soft` sobre `--fz-surface` | 8,62:1 | 8,85:1 | 4,5:1 |
+| `--fz-text-tenue` sobre `--fz-surface-3` | 4,54:1 | 5,13:1 | 4,5:1 |
+| `--fz-accent` sobre `--fz-surface` | 8,35:1 | 6,33:1 | 4,5:1 |
+| `--fz-accent-2` sobre `--fz-surface` | 8,27:1 | 8,04:1 | 4,5:1 |
+| `--fz-gold` sobre `--fz-bg` | 5,78:1 | 9,40:1 | 4,5:1 |
+| `--fz-focus` sobre `--fz-surface` | 7,84:1 | 9,28:1 | 3:1 (componente) |
+| `--fz-border-strong` sobre `--fz-bg` | 4,39:1 | 4,97:1 | 3:1 |
+| `--fz-victory` / `--fz-defeat` / `--fz-draw` sobre `--fz-surface` | 6,73 / 7,61 / 6,72:1 | 8,95 / 7,11 / 8,48:1 | 4,5:1 |
+
+`--fz-border` es un borde decorativo de bajo énfasis y no se usa como único
+indicador de control ni como texto. `--fz-border-strong` se reserva para
+controles y límites que necesitan 3:1.
+
+### 2.4 Tokens de materiales, tablero y forma
+
+El tablero y las fichas son un objeto físico que conserva sus materiales en
+ambos temas; la luz del tema lo baña sin cambiar su identidad.
+
+| Token | Valor propuesto | Uso |
+|---|---|---|
+| `--fz-marfil` | `#f3e7cf` | Superficie de mármol y papel |
+| `--fz-marfil-ficha` | `#f6efe0` | Ficha clara (blancas) |
+| `--fz-nogal` | `#5a3a22` | Madera de nogal, mesa y casillas oscuras |
+| `--fz-nogal-profundo` | `#3a2416` | Profundidad de madera y marcos |
+| `--fz-nogal-ficha` | `#2b1d16` | Ficha oscura (negras) |
+| `--fz-cuero` | `#4a2c22` | Cuero de encuadernaciones y paneles |
+| `--fz-oro-ornamento` | `#b08a45` | Ornamento dorado no textual |
+| `--fz-casilla-clara` | `#e8d8b8` | Casilla clara del tablero |
+| `--fz-casilla-oscura` | `#5a3a22` | Casilla oscura del tablero |
+| `--fz-texto-sobre-oscuro` | `#f6efe0` | Texto sobre madera o cuero |
+| `--fz-sombra-1` | `0 1px 2px rgb(20 12 8 / 0.18)` | Sombra contenida |
+| `--fz-sombra-2` | `0 10px 28px rgb(20 12 8 / 0.28)` | Sombra de panel elevado |
+| `--fz-radio-s` | `4px` | Controles y chips |
+| `--fz-radio-m` | `8px` | Tarjetas y paneles |
+| `--fz-radio-l` | `14px` | Diálogos y vitrina |
+| `--fz-foco-ancho` | `3px` | Anillo de foco con desplazamiento de 2 px |
+| `--fz-duracion-micro` | `140ms` | Hover, foco y pulsación |
+| `--fz-duracion-panel` | `340ms` | Entrada de contenido y paneles |
+| `--fz-curva` | `cubic-bezier(0.22, 1, 0.36, 1)` | Curva de movimiento |
+
+La ficha clara (marfil) y la oscura (nogal) se distinguen además por forma y
+marca interior: la clara lleva un aro interior grabado y la oscura un lirio
+estilizado; ambas tienen etiqueta textual accesible y símbolo en la
+representación accesible. El contraste de ficha clara sobre casilla oscura es
+8,89:1 y el de ficha oscura sobre casilla clara 11,59:1, calculados sobre los
+valores propuestos.
+
+### 2.5 Reglas de color
+
+- La fuente única de tokens es `src/web/tema.css` (propuesta hasta su
+  implementación). El bloque claro se declara por `prefers-color-scheme` y por
+  `data-theme="light"`, y debe permanecer idéntico en ambos lugares; las
+  pruebas del proyecto comprobarán que no divergen.
+- Los estados semánticos de victoria, derrota, empate y error se acompañan
+  siempre de texto, icono o forma además del color.
+- Los estados de las casillas (jugada legal, última jugada, volteo) y de las
+  fichas no dependen solo del color: usan marca, contorno, símbolo y texto
+  accesible.
+- Las sombras, velos y degradados con alfa usan canales RGB de tokens del mismo
+  bloque para conservar el valor exacto en ambos temas.
+- El tema oscuro no se obtiene con un filtro global; tiene sus propios valores,
+  escenas nocturnas y superficies.
+- Las barras de desplazamiento usan tokens del tema con contraste mínimo 3:1 y
+  sin animación.
+
+## 3. Tipografía
+
+Propuesta hasta confirmar con el PO. Todas las fuentes se servirán localmente,
+sin CDN, con `font-display: swap`, subconjuntos latinos y sus archivos de
+licencia junto a las fuentes en el directorio servido.
+
+- **Titulares y cartelas**: familia de inspiración renacentista con carcasa
+  editorial y mayúsculas de inscripción; candidatas con licencia libre bajo
+  OFL como Cormorant Garamond o Cinzel. La elección final está pendiente de
+  confirmar con el PO.
+- **Prosa e interfaz**: serif editorial legible para lectura sostenida, con
+  cuerpo base de 16 px e interlineado cómodo (1,5–1,6); candidatas OFL como
+  Alegreya o Source Serif 4. La elección final está pendiente de confirmar con
+  el PO.
+- **Números, coordenadas y notación**: familia monoespaciada o de cifras
+  tabulares, local y con licencia libre, para coordenadas `a`–`h` y `1`–`8`,
+  marcadores, contadores, estadísticas y duración. Candidatas OFL como
+  Inconsolata o IBM Plex Mono.
+
+Roles:
+
+- Titulares, nombres de secciones, nombres de personalidades y adversarios,
+  títulos de tratados y lema usan la familia de titulares.
+- Prosa, botones, navegación, formularios y textos de ayuda usan la familia de
+  prosa.
+- Coordenadas, cifras, contadores y notación usan la familia de números.
+- Los textos de interfaz son HTML; no se incrustan en las ilustraciones. El
+  emblema puede incluir la leyenda «El arte de la estrategia» como pieza
+  gráfica, pero la interfaz ofrece siempre el nombre accesible en texto.
+- Tamaños y jerarquía se definen por tamaño, peso y espaciado; se evita el
+  texto inferior a 13 px en contenido funcional. Los titulares mantienen
+  interlineado amplio para no recortar trazos descendentes.
+
+## 4. Forma, profundidad y ornamentos
+
+- **Mármol y manuscrito iluminado**: superficies de lectura claras y cálidas
+  con textura contenida, sin ruido que reduzca la legibilidad.
+- **Madera noble y cuero**: marcos, tablero, encuadernaciones y paneles de
+  profundidad; la veta y el grano son sutiles y no compiten con el contenido.
+- **Ornamentos dorados**: filetes, esquinas, separadores y remates finos que
+  marcan jerarquía; el dorado nunca es el único portador de un estado ni se usa
+  como texto de bajo contraste.
+- **Luz y sombra**: profundidad en dos niveles (sombra contenida y sombra de
+  panel), filo claro superior y esquinas de radio moderado. Se evita el exceso
+  de marcos y el ornamento por el ornamento.
+- **Filigranas y esquinas**: las piezas ornamentales se reservan a paneles
+  principales (portada, vitrina, diálogos y tablero); los paneles secundarios
+  conservan un filete fino.
+- **Cartela ornamental**: solo si tiene función visual diferenciada y un
+  consumidor real; no se añade como decoración sin uso.
+- **Iconografía**: estilo coherente de grabado y color contenido, con el mismo
+  lenguaje en navegación, acciones, modos y estados.
+- **Sin materiales ajenos**: nada de vidrio esmerilado, neón, plástico ni
+  estéticas de otras ambientaciones de la colección.
+
+## 5. Componentes
+
+Los componentes consumen los tokens de `src/web/tema.css` (propuesta) y los
+textos del diccionario único. Su implementación concreta corresponde al código;
+este apartado fija el comportamiento visual esperado.
+
+### 5.1 Cabecera y navegación
+
+- Cabecera con uno de los **cinco paisajes exteriores** de Florencia y la
+  Toscana (una sola ilustración por paisaje; el tema claro u oscuro aplica velo y tratamiento de luz, sin exigir una imagen distinta por tema). Se muestra el encuadre completo o recortado sin deformar la imagen. El paisaje puede rotar entre cargas o mantenerse estable durante la sesión, sin recargar ni repetir de forma molesta; el criterio exacto se decide en implementación.
+- **Emblema FIRENZE** con lirio y «El arte de la estrategia»; el acceso al
+  inicio no repite la navegación ni provoca saltos de composición.
+- **Navegación principal**: Inicio, Jugar/Duelo, Academia y
+  Progreso/Configuración, con estado activo visible y accesible (no solo color),
+  iconografía coherente y acciones globales de sonido y tema.
+- En anchos estrechos la navegación se reorganiza en filas sin recorte ni
+  desplazamiento horizontal; los destinos conservan nombre accesible y objetivo
+  táctil suficiente.
+
+### 5.2 Portada (Inicio)
+
+Sigue el orden definido en el PRD: cabecera; hero con escena día/noche de
+composición idéntica, antetítulo, título, descripción y acciones; bloque de
+modos con acceso a las cuatro modalidades y ayuda breve de cómo se juega;
+tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
+
+- El hero usa una columna de texto legible con velo localizado cuando hay
+  imagen de fondo; en ambos temas el texto mantiene el contraste AA.
+- Las tarjetas de modo muestran nombre, resumen breve y acceso; no inventan
+  reglas ni cambian las de Reversi.
+- El tablero de presentación es ilustrativo y determinista, derivado de una
+  secuencia legal; si se anima, se detiene al salir de la vista, con la pestaña
+  oculta o con movimiento reducido.
+- Los protagonistas se presentan en dos grupos (personalidades y adversarios)
+  con retrato, nombre y selección visible mediante distintivo y texto
+  accesible; abrir una ficha narrativa no cambia la selección hasta confirmarla.
+- La Academia muestra los ocho tratados con sus portadas y numeración; cada uno
+  abre su tratado.
+- La vitrina de honores reutiliza el mismo componente que el duelo, con
+  contador real y acceso al progreso.
+- El pie conserva la jerarquía de identidad, lema y ornamento.
+
+### 5.3 Configuración y preparación de partida
+
+- Elección de modalidad, nivel de rival, personalidad humana y color (negras,
+  blancas o aleatorio).
+- Resumen visual del duelo antes de empezar: rival asociado al nivel, color
+  asignado, modalidad y ayudas disponibles, con muestra de fichas derivada del
+  diseño real.
+- Botón principal «Comenzar el duelo»; acciones secundarias con jerarquía
+  menor.
+- Aviso claro de que el color no cambia las reglas y de que el deshacer solo
+  está disponible en entrenamiento.
+- En escritorio puede adoptar dos columnas con la preparación a un lado y la
+  previsualización al otro; en anchos menores se apila sin perder el orden de
+  lectura.
+
+### 5.4 Duelo
+
+- **Tablero 8×8**: cuadrícula de 64 casillas con coordenadas `a`–`h` y `1`–`8`
+  siempre legibles; las coordenadas pueden ubicarse en los bordes del tablero
+  sin reducir el área de juego.
+- **Fichas**: marfil (claras) y nogal oscuro (negras), con forma, marca y
+  etiqueta accesible. Nunca se identifican solo por color.
+- **Casillas legales**: marca visible (punto, contorno o símbolo) y nombre
+  accesible; las jugadas ilegales no alteran el tablero ni el turno.
+- **Última jugada**: resaltado diferenciado de las casillas legales.
+- **Volteo**: animación breve de transición de la ficha cuando el movimiento
+  reducido lo permite; el estado final es siempre inmediato y legible.
+- **Marcador y turno**: recuento real de fichas y turno actual con texto; el
+  pase se anuncia de forma visible y accesible.
+- **Resultado**: victoria, derrota o empate con texto, símbolo y color
+  semántico, sin depender del color; la presentación de desbloqueo de
+  condecoraciones se muestra en cola y el cierre repetido no duplica datos.
+- **Acciones**: nueva partida, abandonar o volver, ayuda de cómo se juega,
+  sugerencia, aviso y deshacer (solo entrenamiento), y acceso a la ficha del
+  rival; en partida de varias rondas se muestra la ronda y el marcador de serie.
+- **Vitrina de honores**: la misma pieza de la portada, adaptada al ancho del
+  panel, con estado real y sin tapar el tablero.
+- **Mesa y marco**: el tablero es el objeto central; el resto de paneles no
+  compite por atención. Las ayudas y avisos se muestran en un área propia que no
+  provoca saltos ni desplaza el tablero.
+
+### 5.5 Academia de Estrategia
+
+- Índice con los ocho tratados en orden fijo, con portada, número romano y
+  título.
+- Vista de tratado con cabecera editorial, miniatura de portada, contexto,
+  explicación, principio estratégico, demostración guiada paso a paso con
+  controles de anterior, siguiente y reinicio, e indicador de paso.
+- Ejercicio interactivo con tablero de la misma escala que el duelo, intentos
+  que no alteran la posición salvo jugadas legales, pista, comprobar, ver
+  solución y reinicio. Los aciertos y errores se anuncian en una región viva.
+- Los controles de demostración y práctica no se cortan en móvil ni generan
+  desbordamiento; el estado es efímero y no se persiste.
+- Portada de respaldo tipográfica con el número romano si faltara una imagen.
+
+### 5.6 Progreso y honores
+
+- Resumen de estadísticas reales: totales, resultados, porcentaje sin ceros
+  engañosos, rachas, duración media, grupos por nivel y modalidad y actividad
+  de 14 días.
+- Historial filtrable y paginado; un filtro sin coincidencias muestra un estado
+  vacío claro.
+- Selector de personalidad para consultar sus condecoraciones e historial.
+- Vitrina de las ocho condecoraciones con estado conseguido o bloqueado, avance
+  real y nombre accesible; el contador muestra la personalidad activa.
+- Gráficos y barras usan los colores semánticos con etiqueta y patrón, no solo
+  color.
+
+### 5.7 Fichas narrativas
+
+- Un único diálogo modal accesible para las diez figuras (cinco personalidades
+  y cinco adversarios), abierto desde portada, configuración y duelo.
+- Contiene retrato o ficha de cuerpo entero cargada bajo demanda, nombre, tipo,
+  historia, cita y, en adversarios, nivel y dificultad.
+- En portada y configuración permite confirmar la elección; en el duelo es
+  informativa.
+- Navegación circular dentro del mismo grupo con botones y flechas laterales sin
+  mezclar personalidades y adversarios; `Escape` y el cierre devuelven el foco
+  al origen.
+- La ilustración tiene alternativa textual; si falta una imagen se conserva el
+  retrato o un respaldo tipográfico.
+
+### 5.8 Pie
+
+- Banda ilustrada con identidad FIRENZE, lema «El arte de cambiar el destino» y
+  ornamento, integrada con el fondo del tema y legible en ambos.
+- En anchos estrechos la ilustración y la leyenda se apilan sin solaparse ni
+  generar desbordamiento horizontal.
+- El pie no tapa controles ni compite con el contenido; no incluye enlaces
+  externos ni recursos remotos.
+
+## 6. Movimiento y `prefers-reduced-motion`
+
+- Las transiciones de vista se limitan al contenido y evitan animar el tablero
+  o retrasar su interactividad; entrar o salir del duelo no espera animación.
+- Los fondos y escenas permanecen estáticos durante la carga y los cambios de
+  vista; el cambio de tema puede fundir la escena diurna y la nocturna con la
+  misma composición, sin movimiento.
+- El volteo de fichas y el resaltado de la última jugada explican el cambio de
+  estado con duración breve; las microinteracciones de botones y tarjetas usan
+  `--fz-duracion-micro`.
+- Los avisos de ayuda y los desbloqueos aparecen sin tapar el tablero ni
+  bloquear la lectura del resultado.
+- Con `prefers-reduced-motion: reduce` se anulan las animaciones decorativas, el
+  volteo animado, la escena animada, el fundido de tema y las transiciones de
+  vista; los cambios de color, opacidad y contorno breves que comunican estado
+  se conservan. Nada queda oculto esperando una animación.
+- El contenido nunca depende de JavaScript para ser visible: sin animación o
+  sin observador de intersección, todo se muestra desde el primer momento.
+
+## 7. Responsive y accesibilidad visual
+
+- Sin desbordamiento horizontal a **1440, 1024, 768, 390 y 320 px**, en ambos
+  temas.
+- El tablero es la pieza central en todos los anchos; las columnas se apilan sin
+  perder el orden de lectura ni la legibilidad de coordenadas.
+- A partir de 1024 px la portada puede usar dos columnas en protagonistas y
+  Academia; a 768 px se simplifican columnas y controles; a 390 y 320 px todo
+  se apila, la navegación se reorganiza y los botones de ancho completo
+  permanecen alcanzables.
+- Objetivo de contraste WCAG 2.2 AA para texto, componentes, foco y estados en
+  ambos temas; el objetivo táctil cumple el mínimo de 24 × 24 px CSS.
+- Foco visible con anillo de 3 px y desplazamiento de 2 px, con contraste AA
+  sobre el fondo del componente; sobre fondos oscuros se usa el token de oro o
+  foco claro del panel.
+- No se depende solo del color: piezas con forma, símbolo y etiqueta; casillas
+  legales, última jugada y volteo con marca; estados con texto o icono.
+- Los diálogos modales cumplen el contrato de foco: nombre y descripción,
+  foco inicial, trampa de foco, cierre con `Escape`, fondo inerte y devolución
+  del foco al origen.
+- `lang="es"` en el documento y textos alternativos en las imágenes relevantes;
+  las ilustraciones decorativas llevan `alt=""` y `aria-hidden="true"`.
+- Las regiones vivas anuncian turno, jugada, pase, resultado, desbloqueo y
+  errores de práctica.
+
+## 8. Inventario previsto de arte por lotes
+
+La producción de imágenes es responsabilidad de ChatGPT en coordinación con
+Alfredo. El orquestador prepara los prompts por lotes y registra los bloqueos o
+dependencias que impidan solicitarlos. Ningún lote con nombres de personalidades,
+adversarios, tratados o condecoraciones se solicita hasta que el PO apruebe sus
+nombres y perfiles. Las dimensiones son objetivos de integración y pueden
+ajustarse si ChatGPT entrega otra resolución o proporción, según §9.
+
+### Lote 1 — Identidad y cabecera
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Emblema FIRENZE con lirio y «El arte de la estrategia» | 1 | 1600 × 640 px (con alfa) | PNG | Cabecera, portada y pie |
+| Cartela ornamental independiente | 0 | — | — | No se solicita en el lote 1: el emblema asume su función; solo se valoraría si una vista futura necesita una cartela propia con consumidor real |
+| Favicon | 1 | 512 × 512 px | PNG | Pestaña e icono de la aplicación |
+| Cabeceras exteriores de Florencia y la Toscana | 5 | 1920 × 640 px | PNG opaco | Cabecera |
+
+### Lote 2 — Escenas interiores día/noche
+
+Cuatro parejas de escenas de **idéntica composición** por pareja, cambiando
+solo la luz (día y noche). El estudio humanista queda reservado para una futura
+escena ambiental interior y no se solicita en este lote.
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Escena de portada | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Hero de Inicio |
+| Escena de duelo | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Jugar/Duelo |
+| Escena de Academia | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Academia |
+| Escena de Honores/Configuración | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Progreso y Configuración |
+
+### Lote 3 — Tablero, fichas, marcos, barras, materiales y texturas
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Mesa o marco del tablero | 1 | 1600 × 1600 px | PNG con alfa | Marco del tablero 8×8 |
+| Ficha clara (marfil) y ficha oscura (nogal) | 2 | 512 × 512 px | PNG con alfa | Fichas y muestras de configuración |
+| Barra o cartela de turno y marcador | 1–2 | 1200 × 240 px | PNG con alfa | Cabecera del duelo |
+| Textura de nogal | 1 | 1024 × 1024 px | PNG sin alfa | Tablero, marcos y paneles |
+| Textura de mármol o papel | 1 | 1024 × 1024 px | PNG sin alfa | Superficies de lectura |
+| Textura de cuero | 1 | 512 × 512 px | PNG con alfa | Encuadernaciones y fichas |
+| Manuscrito iluminado base | 1 | 1200 × 1600 px | PNG | Fondo editorial de Academia |
+
+Las texturas se usan con baja densidad; no sustituyen el color de tokens ni
+reducen el contraste del texto.
+
+### Lote 4 — Elenco: personalidades y adversarios
+
+Bloqueado hasta que el PO apruebe nombres, perfiles, historias y citas.
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Retrato de personalidad y adversario | 10 (5 + 5) | 512 × 512 px | PNG | Portada, configuración y respaldo de ficha |
+| Medallón de duelo | 10 (5 + 5) | 512 × 512 px (con alfa) | PNG | Paneles del duelo |
+| Ficha de cuerpo entero | 10 (5 + 5) | 1024 × 1536 px (con alfa) | PNG | Diálogo de ficha narrativa |
+
+### Lote 5 — Iconografía
+
+Un solo estilo para navegación, modos, acciones y estados, con margen homogéneo
+y misma lectura en tema claro y oscuro.
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Iconos de navegación y acciones | 18–24 | 256 × 256 px (con alfa) | PNG | Inicio, jugar, academia, progreso/configuración, sonido, tema, continuar, cerrar, anterior, siguiente, confirmar, sugerencia, aviso, deshacer, abandonar, nueva partida |
+| Iconos de modalidad | 4 | 256 × 256 px (con alfa) | PNG | Clásica, rápida, mejor de tres, entrenamiento |
+| Iconos de estado | 3–5 | 256 × 256 px (con alfa) | PNG | Victoria, derrota, empate, bloqueado, candado |
+
+### Lote 6 — Academia
+
+Bloqueado hasta que el PO apruebe nombres y temario de los ocho tratados.
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Portada de tratado | 8 | 1200 × 1600 px (3:4, con alfa) | PNG | Índice, portada y cabecera del tratado |
+| Capitular ilustrada | 4–8 | 512 × 512 px (con alfa) | PNG | Inicial del primer párrafo; respaldo tipográfico si falta |
+
+### Lote 7 — Condecoraciones
+
+Ocho tipos de condecoración reutilizados por las cinco personalidades; no se
+producen cuarenta ilustraciones distintas.
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Condecoración conseguida | 8 | 800 × 960 px (con alfa) | PNG | Vitrina, progreso y desbloqueo |
+| Condecoración bloqueada | 8 | 800 × 960 px (con alfa) | PNG | Vitrina y progreso |
+
+### Lote 8 — Ornamentos y pie
+
+| Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
+|---|---:|---|---|---|
+| Separador ornamental | 1 | 1200 × 120 px (con alfa) | PNG | Entre secciones y filetes |
+| Esquina ornamental | 1 | 240 × 240 px (con alfa) | PNG | Paneles principales |
+| Filigrana central | 1 | 640 × 72 px (con alfa) | PNG | Paneles principales |
+| Banda ilustrada del pie | 1 | 1920 × 640 px (con alfa) | PNG | Pie común |
+
+Los ornamentos simples pueden vectorizarse después a SVG si se conserva la
+forma aprobada; el PNG original queda como fuente.
+
+## 9. Entrega de arte y trazabilidad
+
+- **Formato de entrega**: PNG original de máxima calidad, generado por ChatGPT,
+  con transparencia real cuando la pieza la requiera y sin texto, interfaz,
+  marcas de agua ni bordes de hoja salvo el emblema. Una imagen por encargo,
+  con referencia adjunta del mismo rol para conservar coherencia.
+- **Conservación**: los originales se guardan en un directorio documental fuera
+  del directorio servido; la optimización al formato servido (WebP, AVIF o PNG)
+  se hace después y conserva los originales.
+- **Resolución o proporción distinta**: si ChatGPT entrega mayor resolución o
+  una proporción ligeramente distinta, se conservan los originales y se
+  integra mediante recorte, encuadre o escala sin perder la composición
+  aprobada ni deformar la imagen. No se sustituye una imagen aprobada sin
+  autorización de Alfredo.
+- **Proceso por lotes**: el orquestador prepara los prompts por lote, adjunta
+  las referencias del mismo rol y registra los bloqueos cuando faltan nombres,
+  perfiles o decisiones del PO. La generación masiva no empieza hasta que el PO
+  apruebe muestras de estilo de cada familia.
+- **Trazabilidad**: el inventario final de recursos servidos identificará para
+  cada fichero su función, dimensiones, formato, peso, origen y estado de uso
+  visual. Este apartado es el inventario previsto, no el inventario servido.
+
+## 10. Criterios de calidad y verificación
+
+1. **Contraste medido sobre el render**: además del cálculo sobre tokens de §2,
+   se mide el contraste de píxeles del render final en ambos temas y en los
+   anchos soportados; ningún texto funcional queda por debajo de AA. Los tokens
+   no sustituyen la medición.
+2. **Teclado y foco**: los recorridos principales (inicio, configuración, duelo
+   completo, Academia, ejercicio, progreso, ficha narrativa, resultado y
+   desbloqueo) se completan con teclado; el foco es visible y sigue un orden
+   coherente; los diálogos atrapan y devuelven el foco.
+3. **Movimiento reducido**: con la preferencia activa no hay animación
+   decorativa, volteo animado, fundido de tema ni transición de vista; todo el
+   contenido es visible de inmediato.
+4. **Sin desbordamiento**: comprobación en navegador a 1440, 1024, 768, 390 y
+   320 px en ambos temas.
+5. **Comprobación en navegador headless**: capturas y comprobaciones en Chromium
+   sin ventana con emulación de ancho, tema y movimiento reducido. Se distingue
+   la emulación del dispositivo físico; otros navegadores, lectores de pantalla
+   y móviles físicos quedan como comprobaciones pendientes hasta que se hagan.
+6. **Recursos locales**: ninguna petición de red en ejecución; fuentes, arte y
+   sonido sintetizado son locales o generados; el inventario servido
+   corresponde a los ficheros referenciados.
+7. **Aceptación visual de Alfredo**: la dirección artística, la paleta
+   definitiva, la tipografía y las muestras de cada lote se aceptan antes de
+   producir el inventario completo. Ninguna comprobación automática sustituye
+   esa revisión.
+8. **Coherencia día/noche**: cada pareja de escenas conserva composición y
+   encuadre; el cambio de tema no desplaza ni sustituye elementos.
+9. **Sin verificación declarada**: lo que no se haya comprobado se declara como
+   pendiente; este documento no acredita resultados de pruebas ni aceptaciones
+   no realizadas.
