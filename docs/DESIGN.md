@@ -384,21 +384,36 @@ vitrina de honores; pie.
 
 ### 5.3 Configuración y preparación de partida
 
-- Elección de modalidad, nivel de rival, personalidad humana y color (negras,
-  blancas o aleatorio).
-- Paneles de personalidad y adversario con sus retratos; abrir una ficha y
-  confirmar la elección actualiza la personalidad o el nivel del rival, que se
-  conserva en `firenze.preferencias`.
-- Resumen visual del duelo antes de empezar: rival asociado al nivel, color
-  asignado, modalidad y ayudas disponibles, con muestra de fichas derivada del
-  diseño real.
-- Botón principal «Comenzar el duelo»; acciones secundarias con jerarquía
-  menor.
-- Aviso claro de que el color no cambia las reglas y de que el deshacer solo
-  está disponible en entrenamiento.
-- En escritorio puede adoptar dos columnas con la preparación a un lado y la
-  previsualización al otro; en anchos menores se apila sin perder el orden de
-  lectura.
+- La vista es la escena `escena-configuracion` con cabecera de sección (icono
+  `configuracion`, título «Prepara la partida» y descripción «Elige tu
+  personaje, adversario, modalidad y ayudas de juego.»), como Progreso y
+  Academia; comparte con Progreso el ritmo de la escena (hueco de 26 px a 1440)
+  y la escena interior limitada a `max-height: 100svh`
+  (`src/web/App.vue:2087-2120`).
+- Rejilla de dos columnas `.config-rejilla` (formulario a la izquierda y
+  `aside.config-previa` a la derecha) con grupos
+  `fieldset.grupo.panel.pergamino`:
+  - **Tu personaje**: cinco tarjetas con retrato, nombre y perfil; abren la
+    ficha y la elección se confirma allí (`aria-pressed` en la tarjeta elegida).
+  - **Rival**: cinco tarjetas con retrato, nombre de la figura, nombre del
+    nivel, cinco puntos de nivel y descripción del nivel; abren la ficha del
+    adversario.
+  - **Modo**: radios con icono y nombre, y debajo la descripción del modo
+    elegido.
+  - **Color de las fichas**: tres tarjetas con las imágenes de ficha (negras,
+    blancas, aleatorio) y nota de que el color no cambia las reglas ni la
+    dificultad.
+  - **Apariencia**: segmentado con `aria-pressed` (Automático, Claro, Oscuro).
+  - Ajustes con interruptores `role="switch"` (Sugerencias, Avisos y Sonido),
+    con su descripción y la nota de que deshacer solo está disponible en
+    entrenamiento.
+- Previa: personaje y adversario elegidos (retrato que abre la ficha, nombre y
+  descripción), tablero de muestra, resumen con Modalidad, Dificultad, Color y
+  Ayudas, y botón principal «Comenzar el duelo» con icono. Los cambios se
+  conservan en `firenze.preferencias`.
+- A ≤980 px la previa se apila bajo el formulario; a ≤760 px las tarjetas pasan
+  a rejilla adaptable y a ≤560 px los ajustes a una columna
+  (`src/web/PreparacionPartida.vue`).
 
 ### 5.4 Duelo
 

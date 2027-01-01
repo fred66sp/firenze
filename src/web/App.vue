@@ -7,7 +7,6 @@ import DialogoDesbloqueo from './DialogoDesbloqueo.vue';
 import DialogoResultado from './DialogoResultado.vue';
 import EsquinasPanel from './EsquinasPanel.vue';
 import FichaPersonaje from './FichaPersonaje.vue';
-import FiligranaCentral from './FiligranaCentral.vue';
 import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PanelElenco from './PanelElenco.vue';
@@ -2092,17 +2091,31 @@ async function closeLesson(): Promise<void> {
           :style="estiloEscena('configuracion')"
         >
           <div class="escena escena-configuracion">
-            <div class="panel pergamino vista-panel panel-ornamentado">
-              <EsquinasPanel />
-              <FiligranaCentral />
-              <h2 id="configuracion-title" class="vista-titulo">Configuración</h2>
-              <PreparacionPartida
-                :preferencias="preferenciasActuales"
-                @cambiar="cambiarPreferencias"
-                @empezar="empezarPartida"
-                @abrir-ficha="abrirFicha($event, true)"
+            <header class="cabecera-seccion">
+              <img
+                class="cabecera-seccion-icono"
+                :src="iconos.configuracion"
+                alt=""
+                aria-hidden="true"
+                width="256"
+                height="256"
               />
-            </div>
+              <div class="cabecera-seccion-texto">
+                <h1 id="configuracion-title" class="cabecera-seccion-titulo">
+                  Prepara la partida
+                </h1>
+                <p class="cabecera-seccion-descripcion">
+                  Elige tu personaje, adversario, modalidad y ayudas de juego.
+                </p>
+              </div>
+            </header>
+
+            <PreparacionPartida
+              :preferencias="preferenciasActuales"
+              @cambiar="cambiarPreferencias"
+              @empezar="empezarPartida"
+              @abrir-ficha="abrirFicha($event, true)"
+            />
           </div>
         </section>
       </template>

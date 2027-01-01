@@ -652,13 +652,15 @@ button {
   gap: clamp(20px, 3vw, 36px);
   padding-block: clamp(18px, 2.4vw, 32px) clamp(34px, 4.5vw, 56px);
 }
-/* Ritmo de la vista de Progreso, igual que Jade VI. */
-.escena-progreso {
+/* Ritmo de las vistas de Progreso y Configuración, igual que Jade VI. */
+.escena-progreso,
+.escena-configuracion {
   gap: clamp(1rem, 2.2vw, 1.6rem);
   padding-block: clamp(1rem, 2.4vw, 2rem) clamp(2rem, 4vw, 3rem);
 }
 
-.escena-progreso .cabecera-seccion {
+.escena-progreso .cabecera-seccion,
+.escena-configuracion .cabecera-seccion {
   margin-bottom: 0;
 }
 
@@ -674,8 +676,7 @@ button {
 }
 
 .escena-academia .vista-panel,
-.escena-progreso .vista-panel,
-.escena-configuracion .vista-panel {
+.escena-progreso .vista-panel {
   width: 100%;
 }
 
@@ -1295,23 +1296,6 @@ button {
       color-mix(in srgb, var(--fz-surface) 90%, transparent)
     ),
     var(--art-textura-nogal);
-  background-position: center;
-  background-size: auto, auto, auto, cover;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
-  background-blend-mode: soft-light, normal, normal, multiply;
-}
-
-.vista--configuracion .vista-panel {
-  background-color: var(--fz-surface);
-  background-image:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--fz-surface) 90%, transparent),
-      color-mix(in srgb, var(--fz-surface) 90%, transparent)
-    ),
-    var(--art-textura-cuero);
   background-position: center;
   background-size: auto, auto, auto, cover;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat;

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import Board from './Board.vue';
-import PanelElenco from './PanelElenco.vue';
 import { OPCIONES_APARIENCIA } from './apariencia.ts';
 import {
   MODALIDAD_PREDETERMINADA,
@@ -9,6 +8,7 @@ import {
 } from './modalidades.ts';
 import type { ModalidadVista } from './modalidades.ts';
 import {
+  PERSONALIDADES,
   adversarioParaNivel,
   esAdversario,
   figuraElenco,
@@ -21,7 +21,7 @@ import { recursosIconos } from './iconos.ts';
 import { recursosMateriales } from './materiales.ts';
 import type { RecursosMateriales } from './materiales.ts';
 import type { ColorElegido } from '../dominio/partida.ts';
-import { nivelIa } from '../ia/niveles.ts';
+import { NIVELES_IA, nivelIa } from '../ia/niveles.ts';
 import type { NivelIa } from '../ia/niveles.ts';
 import { initialPosition } from '../motor/reversi.ts';
 import type { Position } from '../motor/reversi.ts';
@@ -65,6 +65,26 @@ const NOMBRES_COLOR: Readonly<Record<ColorElegido, string>> = {
 };
 
 const POSICION_PREVIA: Position = initialPosition();
+
+const PERSONAJES_VISTA = PERSONALIDADES.map((id) => ({
+  id,
+  ...figuraElenco(id),
+  retrato: elenco.retrato[id],
+}));
+
+const RIVALES_VISTA = NIVELES_IA.map((nivel, indice) => {
+  const slug = adversarioParaNivel(nivel.id);
+  const figura = figuraElenco(slug);
+  return {
+    id: nivel.id,
+    slug,
+    nombre: figura.nombre,
+    retrato: elenco.retrato[slug],
+    nivel: nivel.nombre,
+    descripcion: nivel.descripcion,
+    puntos: indice + 1,
+  };
+});
 
 const personaElegida = computed(() =>
   figuraElenco(normalizarPersonalidad(props.preferencias.personaje)),
@@ -121,10 +141,6 @@ function alCambiarSonido(evento: Event): void {
   emitir({ sonido: origen?.checked === true });
 }
 
-function abrirDesdeElenco(ficha: FichaReferencia): void {
-  emit('abrir-ficha', ficha);
-}
-
 function abrirPreviaPersona(): void {
   abrirFichaPersonaje(normalizarPersonalidad(props.preferencias.personaje));
 }
@@ -139,18 +155,82 @@ function empezar(): void {
 </script>
 
 <template>
-  <div class="preparacion">
-    <div class="preparacion-opciones">
-      <fieldset class="seccion panel">
-        <legend class="etiqueta">Modalidad</legend>
-        <div class="modos">
-          <label
-            v-for="modo in MODALIDADES"
-            :key="modo.id"
-            class="tarjeta modo-tarjeta"
-            :class="{ seleccionada: preferencias.modo === modo.id }"
-            :data-modo="modo.id"
+  <div class="config-rejilla">
+    <div class="config-formulario">
+      <fieldset class="grupo panel pergamino">
+        <legend>Tu personaje</legend>
+        <div class="niveles">
+          <button
+            v-for="personaje in PERSONAJES_VISTA"
+            :key="personaje.id"
+            type="button"
+            class="tarjeta nivel"
+            :class="{ seleccionado: personaElegida.slug === personaje.id }"
+            :data-personaje="personaje.id"
+            :aria-pressed="personaElegida.slug === personaje.id"
+            aria-haspopup="dialog"
+            @click="abrirFichaPersonaje(personaje.id)"
           >
+            <img
+              class="nivel-retrato"
+              :src="personaje.retrato"
+              alt=""
+              width="512"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="nivel-cabecera">
+              <strong class="nivel-figura">{{ personaje.nombre }}</strong>
+            </span>
+            <span class="nivel-descripcion">{{ personaje.perfil }}</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo panel pergamino">
+        <legend>Rival</legend>
+        <div class="niveles">
+          <button
+            v-for="nivel in RIVALES_VISTA"
+            :key="nivel.id"
+            type="button"
+            class="tarjeta nivel"
+            :class="{ seleccionado: preferencias.nivel === nivel.id }"
+            :data-nivel="nivel.id"
+            :aria-pressed="preferencias.nivel === nivel.id"
+            aria-haspopup="dialog"
+            @click="abrirFichaAdversario(nivel.slug)"
+          >
+            <img
+              class="nivel-retrato"
+              :src="nivel.retrato"
+              alt=""
+              width="512"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="nivel-cabecera">
+              <strong class="nivel-figura">{{ nivel.nombre }}</strong>
+              <span class="nivel-nombre">{{ nivel.nivel }}</span>
+              <span class="nivel-puntos" aria-hidden="true">
+                <i
+                  v-for="punto in 5"
+                  :key="punto"
+                  :class="{ encendido: punto <= nivel.puntos }"
+                />
+              </span>
+            </span>
+            <span class="nivel-descripcion">{{ nivel.descripcion }}</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo panel pergamino">
+        <legend>Modo</legend>
+        <div class="modos-config">
+          <label v-for="modo in MODALIDADES" :key="modo.id" class="tarjeta modo-config">
             <input
               class="control"
               type="radio"
@@ -159,35 +239,33 @@ function empezar(): void {
               :checked="preferencias.modo === modo.id"
               @change="emitir({ modo: modo.id })"
             >
-            <span class="modo-cabecera">
-              <span class="modo-icono" aria-hidden="true">
-                <img
-                  :src="iconos[modo.icono]"
-                  alt=""
-                  width="256"
-                  height="256"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </span>
-              <span class="tarjeta-nombre">{{ modo.nombre }}</span>
-              <span v-if="preferencias.modo === modo.id" class="distintivo" aria-hidden="true">◆</span>
+            <span class="modo-config-etiqueta">
+              <img
+                class="modo-icono"
+                :src="iconos[modo.icono]"
+                alt=""
+                aria-hidden="true"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
+              >
+              <span>{{ modo.nombre }}</span>
             </span>
-            <span class="tarjeta-desc">{{ modo.descripcion }}</span>
-            <span v-if="preferencias.modo === modo.id" class="visually-hidden">Seleccionado</span>
           </label>
         </div>
+        <p class="nota">{{ modalidadElegida.descripcion }}</p>
       </fieldset>
 
-      <fieldset class="seccion panel">
-        <legend class="etiqueta">Color de las fichas</legend>
-        <div class="color-contenido">
+      <div class="config-ajustes">
+        <fieldset class="grupo panel pergamino">
+          <legend>Color de las fichas</legend>
           <div class="colores">
             <label
               v-for="color in COLORES_VISTA"
               :key="color.id"
               class="tarjeta color-tarjeta"
-              :class="{ seleccionada: preferencias.color === color.id }"
+              :class="{ seleccionado: preferencias.color === color.id }"
               :data-color="color.id"
             >
               <input
@@ -198,7 +276,9 @@ function empezar(): void {
                 :checked="preferencias.color === color.id"
                 @change="emitir({ color: color.id })"
               >
-              <span v-if="preferencias.color === color.id" class="distintivo" aria-hidden="true">◆</span>
+              <span v-if="preferencias.color === color.id" class="distintivo" aria-hidden="true"
+                >◆</span
+              >
               <span class="color-piezas" aria-hidden="true">
                 <img
                   v-for="(pieza, indice) in color.piezas"
@@ -222,184 +302,131 @@ function empezar(): void {
           <p class="nota">
             El color decide con qué fichas abres la partida; no cambia las reglas ni la dificultad.
           </p>
-        </div>
-      </fieldset>
+        </fieldset>
 
-      <fieldset class="seccion seccion--elenco">
-        <legend class="etiqueta">Personalidad</legend>
-        <PanelElenco
-          grupo="personalidades"
-          :seleccion="personaElegida.slug"
-          @abrir="abrirDesdeElenco"
-        />
-      </fieldset>
+        <fieldset class="grupo panel pergamino">
+          <legend>Apariencia</legend>
+          <div class="segmentado">
+            <button
+              v-for="opcion in OPCIONES_APARIENCIA"
+              :key="opcion.valor || 'auto'"
+              type="button"
+              :aria-pressed="preferencias.apariencia === opcion.valor"
+              @click="emitir({ apariencia: opcion.valor })"
+            >
+              {{ opcion.etiqueta }}
+            </button>
+          </div>
+        </fieldset>
+      </div>
 
-      <fieldset class="seccion seccion--elenco">
-        <legend class="etiqueta">Nivel del rival</legend>
-        <PanelElenco
-          grupo="adversarios"
-          :seleccion="adversarioElegido"
-          @abrir="abrirDesdeElenco"
-        />
-      </fieldset>
-
-      <fieldset class="seccion panel">
-        <legend class="etiqueta">Ayudas</legend>
-        <div class="ayudas-rejilla">
-          <label
-            class="interruptor"
-            :class="{ seleccionada: preferencias.ayudas.sugerencias }"
+      <div class="grupo ajustes panel pergamino">
+        <label class="interruptor">
+          <input
+            class="control"
+            type="checkbox"
+            role="switch"
+            name="sugerencias"
+            :aria-checked="preferencias.ayudas.sugerencias ? 'true' : 'false'"
+            :checked="preferencias.ayudas.sugerencias"
+            @change="alCambiarAyuda('sugerencias', $event)"
           >
-            <input
-              class="control"
-              type="checkbox"
-              role="switch"
-              name="sugerencias"
-              :aria-checked="preferencias.ayudas.sugerencias ? 'true' : 'false'"
-              :checked="preferencias.ayudas.sugerencias"
-              @change="alCambiarAyuda('sugerencias', $event)"
-            >
-            <span class="interruptor-texto">
-              <span class="opcion-nombre">Sugerencias</span>
-              <span class="opcion-desc">Propone una jugada legal cuando la pides.</span>
-            </span>
-            <span class="interruptor-control">
-              <span class="interruptor-pista" aria-hidden="true">
-                <span class="interruptor-bola" />
-              </span>
-            </span>
-          </label>
+          <span class="interruptor-pista" aria-hidden="true"></span>
+          <span class="interruptor-texto">
+            <span>Sugerencias</span>
+            <small>Propone una jugada legal cuando la pides.</small>
+          </span>
+        </label>
 
-          <label class="interruptor" :class="{ seleccionada: preferencias.ayudas.avisos }">
-            <input
-              class="control"
-              type="checkbox"
-              role="switch"
-              name="avisos"
-              :aria-checked="preferencias.ayudas.avisos ? 'true' : 'false'"
-              :checked="preferencias.ayudas.avisos"
-              @change="alCambiarAyuda('avisos', $event)"
-            >
-            <span class="interruptor-texto">
-              <span class="opcion-nombre">Avisos</span>
-              <span class="opcion-desc">Informa de la posición: pase del rival, remontada, final próximo y jugadas legales.</span>
-            </span>
-            <span class="interruptor-control">
-              <span class="interruptor-pista" aria-hidden="true">
-                <span class="interruptor-bola" />
-              </span>
-            </span>
-          </label>
-        </div>
+        <label class="interruptor">
+          <input
+            class="control"
+            type="checkbox"
+            role="switch"
+            name="avisos"
+            :aria-checked="preferencias.ayudas.avisos ? 'true' : 'false'"
+            :checked="preferencias.ayudas.avisos"
+            @change="alCambiarAyuda('avisos', $event)"
+          >
+          <span class="interruptor-pista" aria-hidden="true"></span>
+          <span class="interruptor-texto">
+            <span>Avisos</span>
+            <small>Informa de la posición: pase del rival, remontada, final próximo y jugadas legales.</small>
+          </span>
+        </label>
+
+        <label class="interruptor">
+          <input
+            class="control"
+            type="checkbox"
+            role="switch"
+            name="sonido"
+            :aria-checked="preferencias.sonido ? 'true' : 'false'"
+            :checked="preferencias.sonido"
+            @change="alCambiarSonido"
+          >
+          <span class="interruptor-pista" aria-hidden="true"></span>
+          <span class="interruptor-texto">
+            <span>Sonido</span>
+            <small>Efectos sintetizados al jugar, sin descargas.</small>
+          </span>
+        </label>
+
         <p class="nota">
           Deshacer una jugada solo está disponible en la modalidad de entrenamiento.
         </p>
-      </fieldset>
-
-      <fieldset class="seccion panel">
-        <legend class="etiqueta">Ajustes</legend>
-        <div class="ajustes-rejilla">
-          <label class="interruptor" :class="{ seleccionada: preferencias.sonido }">
-            <input
-              class="control"
-              type="checkbox"
-              role="switch"
-              name="sonido"
-              :aria-checked="preferencias.sonido ? 'true' : 'false'"
-              :checked="preferencias.sonido"
-              @change="alCambiarSonido"
-            >
-            <span class="interruptor-texto">
-              <span class="opcion-nombre">Sonido</span>
-              <span class="opcion-desc">Efectos sintetizados al jugar, sin descargas.</span>
-            </span>
-            <span class="interruptor-control">
-              <span class="interruptor-pista" aria-hidden="true">
-                <span class="interruptor-bola" />
-              </span>
-            </span>
-          </label>
-
-          <fieldset class="ajuste-apariencia">
-            <legend class="opcion-nombre">Apariencia</legend>
-            <div class="segmentado">
-              <label
-                v-for="opcion in OPCIONES_APARIENCIA"
-                :key="opcion.valor || 'auto'"
-                class="segmento"
-                :class="{ seleccionada: preferencias.apariencia === opcion.valor }"
-              >
-                <input
-                  class="control"
-                  type="radio"
-                  name="apariencia"
-                  :value="opcion.valor"
-                  :checked="preferencias.apariencia === opcion.valor"
-                  @change="emitir({ apariencia: opcion.valor })"
-                >
-                <span>{{ opcion.etiqueta }}</span>
-              </label>
-            </div>
-          </fieldset>
-        </div>
-      </fieldset>
+      </div>
     </div>
 
-    <fieldset class="seccion panel resumen">
-      <legend class="etiqueta">El duelo</legend>
-
-      <div class="previa-personajes">
-        <figure class="previa-personaje previa-humano">
+    <aside class="config-previa panel pergamino" aria-label="Previa del duelo">
+      <div class="previa-duelo">
+        <div class="previa-personaje">
+          <p class="etiqueta">Personaje elegido</p>
           <button
             type="button"
-            class="previa-retrato-boton"
+            class="previa-ficha"
             :aria-label="`Abrir la ficha de ${personaElegida.nombre}`"
             aria-haspopup="dialog"
             @click="abrirPreviaPersona"
           >
             <img
               class="previa-retrato"
-              :src="elenco.medallon[personaElegida.slug]"
-              :alt="`Medallón de ${personaElegida.nombre}`"
+              :src="elenco.retrato[personaElegida.slug]"
+              :alt="`Retrato de ${personaElegida.nombre}`"
               width="512"
               height="512"
               decoding="async"
             >
           </button>
-          <figcaption class="previa-texto">
-            <span class="previa-rol">Tu personalidad</span>
-            <strong class="previa-nombre">{{ personaElegida.nombre }}</strong>
-            <span class="previa-desc">{{ personaElegida.perfil }}</span>
-          </figcaption>
-        </figure>
+          <h2 class="previa-nombre">{{ personaElegida.nombre }}</h2>
+          <p class="previa-desc">{{ personaElegida.perfil }}</p>
+        </div>
 
-        <figure class="previa-personaje previa-rival">
+        <div class="previa-rival">
+          <p class="etiqueta">Adversario elegido</p>
           <button
             type="button"
-            class="previa-retrato-boton"
+            class="previa-ficha"
             :aria-label="`Abrir la ficha de ${rivalElegido.nombre}`"
             aria-haspopup="dialog"
             @click="abrirPreviaRival"
           >
             <img
               class="previa-retrato"
-              :src="elenco.medallon[rivalElegido.slug]"
-              :alt="`Medallón de ${rivalElegido.nombre}`"
+              :src="elenco.retrato[rivalElegido.slug]"
+              :alt="`Retrato de ${rivalElegido.nombre}`"
               width="512"
               height="512"
               decoding="async"
             >
           </button>
-          <figcaption class="previa-texto">
-            <span class="previa-rol">Rival</span>
-            <strong class="previa-nombre">{{ rivalElegido.nombre }}</strong>
-            <span class="previa-nivel">{{ nivelIa(nivelElegido).nombre }}</span>
-            <span class="previa-desc">{{ nivelIa(nivelElegido).descripcion }}</span>
-          </figcaption>
-        </figure>
+          <h2 class="previa-nombre">{{ rivalElegido.nombre }}</h2>
+          <span class="previa-nivel">{{ nivelIa(nivelElegido).nombre }}</span>
+          <p class="previa-desc">{{ nivelIa(nivelElegido).descripcion }}</p>
+        </div>
       </div>
 
-      <figure class="previa-tablero">
+      <figure class="tablero-previa">
         <Board
           :position="POSICION_PREVIA"
           :recursos="recursos"
@@ -418,208 +445,290 @@ function empezar(): void {
       </dl>
 
       <button type="button" class="boton primario resumen-empezar" @click="empezar">
-        <img class="boton-icono" :src="iconos.jugar" alt="" aria-hidden="true" width="256" height="256">
+        <img
+          class="boton-icono"
+          :src="iconos.jugar"
+          alt=""
+          aria-hidden="true"
+          width="256"
+          height="256"
+        >
         <span>Comenzar el duelo</span>
       </button>
-    </fieldset>
+    </aside>
   </div>
 </template>
 
 <style scoped>
-.preparacion {
-  --prep-panel-1: var(--fz-surface);
-  --prep-panel-2: var(--fz-surface-2);
-  --prep-panel-3: var(--fz-surface-3);
-  --prep-texto: var(--fz-text);
-  --prep-texto-suave: var(--fz-text-soft);
-  --prep-oro: var(--fz-gold);
-  --prep-oro-ornamento: var(--fz-oro-ornamento);
-  --prep-foco: var(--fz-focus);
-  --prep-radio-s: var(--fz-radio-s);
-  --prep-radio-m: var(--fz-radio-m);
-  --prep-radio-l: var(--fz-radio-l);
-  --prep-dur-micro: var(--fz-duracion-micro);
-  --prep-curva: var(--fz-curva);
-  --prep-sombra-suave: var(--fz-sombra-1);
-  --prep-sombra: var(--fz-sombra-2);
+/* --- Configuración (Connect IV App.vue 4129-4568) con la paleta de Firenze --- */
+.config-rejilla {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.72fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);
+  gap: clamp(1rem, 1.8vw, 1.625rem);
   align-items: start;
-  gap: 0.9rem;
-  padding-block: 0.15rem 0.5rem;
-  min-width: 0;
-  color: var(--prep-texto);
 }
 
-.preparacion-opciones {
+.config-formulario {
   display: grid;
-  gap: 0.7rem;
+  gap: clamp(1rem, 1.8vw, 1.625rem);
   min-width: 0;
 }
 
-.preparacion *,
-.preparacion *::before,
-.preparacion *::after {
+.grupo {
+  display: grid;
+  align-content: start;
+  gap: 10px;
   min-width: 0;
-}
-
-.seccion {
+  min-inline-size: 0;
   margin: 0;
-  padding: 0.85rem 0.85rem 0.9rem;
-  min-width: 0;
-  border-color: color-mix(in srgb, var(--prep-oro-ornamento) 72%, var(--fz-border-strong));
-  border-radius: var(--prep-radio-l);
+  padding: 0;
 }
 
-.seccion > legend {
-  margin: 0 0 0 0.15rem;
-  padding: 0.14rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 70%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--prep-panel-2) 86%, var(--prep-panel-3));
-  color: var(--prep-oro);
+.grupo.panel {
+  padding: clamp(1rem, 1.4vw, 1.25rem) clamp(0.9rem, 1.3vw, 1.3rem) clamp(0.9rem, 1.1vw, 1.1rem);
+  border-radius: var(--fz-radio-l);
+}
+
+.grupo legend {
+  margin-left: clamp(2rem, 2.2vw, 2.4rem);
+  padding: 3px 12px;
+  color: var(--fz-text);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ui-papel-brillo) 67%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--fz-surface-2) 0%, var(--fz-surface-3) 100%);
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 65%, transparent),
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
   font-family: var(--fz-fuente-titulo);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: 0.12em;
-  line-height: 1.4;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
-.seccion--elenco {
+.niveles {
   display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.seccion--elenco > legend {
-  justify-self: start;
-}
-
-.seccion--elenco :deep(.elenco-panel) {
-  width: 100%;
-}
-
-.nota {
-  margin: 0.5rem 0 0;
-}
-
-.tarjeta,
-.interruptor {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 48%, transparent);
-  border-radius: var(--prep-radio-m);
-  background: color-mix(in srgb, var(--prep-panel-1) 78%, var(--prep-panel-2));
-  box-shadow: none;
-  color: var(--prep-texto);
-  cursor: pointer;
-  transition:
-    border-color var(--prep-dur-micro) var(--prep-curva),
-    background-color var(--prep-dur-micro) var(--prep-curva),
-    box-shadow var(--prep-dur-micro) var(--prep-curva),
-    transform var(--prep-dur-micro) var(--prep-curva);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .tarjeta {
+  position: relative;
+  color: var(--fz-text);
+  background: linear-gradient(
+    170deg,
+    var(--fz-surface),
+    color-mix(in srgb, var(--fz-surface-2) 70%, var(--fz-surface))
+  );
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-s);
+  box-shadow: var(--fz-sombra-1);
+}
+
+.tarjeta .control {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.35rem;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tarjeta.nivel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  gap: 6px;
+  padding: 10px;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.nivel-retrato {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-s);
+  background: var(--fz-surface-2);
+}
+
+.tarjeta.nivel:hover {
+  border-color: color-mix(in srgb, var(--fz-accent) 65%, var(--ui-borde-oro));
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+    var(--fz-sombra-1);
+}
+
+.tarjeta.nivel.seleccionado {
+  border-color: var(--fz-accent);
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--fz-accent) 12%, var(--fz-surface)),
+    var(--fz-surface)
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--fz-accent),
+    inset 0 0 18px color-mix(in srgb, var(--fz-accent) 10%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+    var(--fz-sombra-1);
+}
+
+.tarjeta.nivel:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 26%, transparent),
+    var(--fz-sombra-1);
+}
+
+.tarjeta.nivel:focus-visible,
+.tarjeta:has(.control:focus-visible),
+.modo-config:has(.control:focus-visible) {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 3px;
+}
+
+.nivel-cabecera {
+  display: flex;
   flex-direction: column;
-  min-height: 100%;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
 }
 
-.tarjeta-nombre {
-  color: var(--prep-oro);
-  font-family: var(--fz-fuente);
-  font-size: 0.95rem;
+.nivel-figura {
+  font-size: 0.92rem;
   font-weight: 700;
-  line-height: 1.35;
-  overflow-wrap: break-word;
+  line-height: 1.3;
 }
 
-.tarjeta-desc,
-.opcion-desc,
-.nota {
-  color: var(--prep-texto-suave);
-  font-size: 0.875rem;
+.nivel-nombre {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.nivel-puntos {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.nivel-puntos i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fz-border);
+}
+
+.nivel-puntos i.encendido {
+  background: var(--fz-accent);
+}
+
+.nivel-descripcion {
+  color: var(--fz-text-soft);
+  font-size: 0.82rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-.modos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 0.45rem;
+.nota {
+  margin: 2px 0 0;
+  color: var(--fz-text-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
-.modo-tarjeta {
-  gap: 0.25rem;
-  padding: 0.5rem 0.55rem;
-  text-align: left;
-}
-
-.modo-cabecera {
+.modos-config {
   display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tarjeta.modo-config {
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-width: 0;
+  min-height: 52px;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva),
+    color var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.modo-config-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .modo-icono {
-  display: grid;
-  place-items: center;
-  flex: none;
+  display: block;
   width: 28px;
   height: 28px;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 70%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--prep-panel-2) 70%, transparent);
-  color: var(--prep-oro);
-}
-
-.modo-icono img {
-  display: block;
-  width: 18px;
-  height: 18px;
   object-fit: contain;
 }
 
-.modo-cabecera .tarjeta-nombre {
-  flex: 1;
-  min-width: 0;
+.tarjeta.modo-config:hover {
+  border-color: color-mix(in srgb, var(--fz-accent) 65%, var(--ui-borde-oro));
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+    var(--fz-sombra-1);
 }
 
-.distintivo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--prep-oro-ornamento);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 25%,
-    var(--fz-accent),
-    color-mix(in srgb, var(--fz-accent) 58%, var(--fz-nogal-profundo)) 70%
-  );
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent);
+.tarjeta.modo-config:has(.control:checked) {
+  border-color: var(--fz-accent);
   color: var(--fz-texto-sobre-oscuro);
-  font-size: 0.56rem;
-  line-height: 1;
+  background:
+    radial-gradient(
+      120% 85% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-accent) 78%, var(--fz-marfil)) 0%,
+      var(--fz-accent) 48%,
+      color-mix(in srgb, var(--fz-accent) 64%, var(--fz-nogal-profundo)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 72%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--fz-marfil) 16%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
 }
 
-.color-contenido {
+.tarjeta.modo-config:has(.control):active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent),
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
+}
+
+.config-ajustes {
   display: grid;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.color-contenido .nota {
-  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.625rem);
 }
 
 .colores {
@@ -629,13 +738,35 @@ function empezar(): void {
   gap: 0.45rem;
 }
 
-.color-tarjeta {
+.tarjeta.color-tarjeta {
   position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: 100%;
   gap: 0.25rem;
   padding: 0.5rem 0.25rem 0.45rem;
   text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.tarjeta.color-tarjeta.seleccionado {
+  border-color: var(--fz-accent);
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--fz-accent) 12%, var(--fz-surface)),
+    var(--fz-surface)
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--fz-accent),
+    inset 0 0 18px color-mix(in srgb, var(--fz-accent) 10%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+    var(--fz-sombra-1);
 }
 
 .color-piezas {
@@ -658,234 +789,312 @@ function empezar(): void {
   margin-inline: -0.2rem;
 }
 
-.color-tarjeta .distintivo {
+.tarjeta-nombre {
+  color: var(--fz-text);
+  font-family: var(--fz-fuente);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.distintivo {
   position: absolute;
   top: 0.28rem;
   right: 0.28rem;
-}
-
-.ayudas-rejilla,
-.ajustes-rejilla {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.interruptor {
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.5rem 0.6rem;
-  text-align: left;
-}
-
-.interruptor-texto {
-  display: grid;
-  gap: 0.08rem;
-  min-width: 0;
-}
-
-.opcion-nombre {
-  color: var(--prep-oro);
-  font-family: var(--fz-fuente);
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.interruptor-control {
-  display: grid;
-  justify-items: center;
+  place-items: center;
   flex: none;
-  gap: 0.16rem;
-}
-
-.interruptor-pista {
-  position: relative;
-  display: block;
-  width: 44px;
-  height: 24px;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 72%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--prep-panel-3) 80%, var(--fz-nogal-profundo));
-  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
-  transition:
-    background-color var(--prep-dur-micro) ease,
-    border-color var(--prep-dur-micro) ease;
-}
-
-.interruptor-bola {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--fz-oro-ornamento);
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 25%,
-    var(--fz-marfil),
-    var(--prep-oro-ornamento) 82%
+    var(--fz-accent),
+    color-mix(in srgb, var(--fz-accent) 58%, var(--fz-nogal-profundo)) 70%
   );
-  box-shadow: 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
-  transition: transform var(--prep-dur-micro) var(--prep-curva);
-}
-
-.interruptor input:checked ~ .interruptor-control .interruptor-pista {
-  border-color: var(--prep-oro-ornamento);
-  background: color-mix(in srgb, var(--fz-accent) 62%, var(--fz-nogal-profundo));
-}
-
-.interruptor input:checked ~ .interruptor-control .interruptor-bola {
-  transform: translateX(20px);
-}
-
-.ajuste-apariencia {
-  display: grid;
-  gap: 0.3rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0.45rem 0.55rem 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 48%, transparent);
-  border-radius: var(--prep-radio-m);
-  background: color-mix(in srgb, var(--prep-panel-2) 60%, transparent);
-}
-
-.ajuste-apariencia > legend {
-  padding: 0 0.35rem;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent);
+  color: var(--fz-texto-sobre-oscuro);
+  font-size: 0.56rem;
+  line-height: 1;
 }
 
 .segmentado {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.22rem;
-  padding: 0.2rem;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 55%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--prep-panel-3) 70%, transparent);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-nogal-profundo) 14%, transparent),
+      color-mix(in srgb, var(--fz-marfil) 22%, transparent)
+    ),
+    color-mix(in srgb, var(--fz-surface-2) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-border-strong));
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 3px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent),
+    0 1px 0 color-mix(in srgb, var(--fz-marfil) 45%, transparent);
 }
 
-.segmento {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: 34px;
-  padding: 0.25rem 0.35rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--prep-texto-suave);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  transition:
-    border-color var(--prep-dur-micro) ease,
-    background-color var(--prep-dur-micro) ease,
-    color var(--prep-dur-micro) ease;
-}
-
-.segmento:hover:not(.seleccionada) {
-  border-color: color-mix(in srgb, var(--prep-oro-ornamento) 72%, transparent);
-  color: var(--prep-texto);
-}
-
-.segmento.seleccionada {
-  border-color: var(--prep-oro-ornamento);
+.segmentado button {
+  min-height: 44px;
+  padding: 8px 14px;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--fz-accent) 45%, var(--fz-nogal-profundo)),
-    color-mix(in srgb, var(--fz-accent) 22%, var(--fz-nogal-profundo))
+    color-mix(in srgb, var(--ui-papel-brillo) 67%, transparent),
+    color-mix(in srgb, var(--fz-border) 12%, transparent)
   );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 22%, transparent),
-    0 4px 10px -8px color-mix(in srgb, var(--fz-nogal-profundo) 75%, transparent);
-  color: var(--fz-texto-sobre-oscuro);
+  border: 1px solid color-mix(in srgb, var(--fz-border-strong) 45%, transparent);
+  border-radius: 4px;
+  color: var(--fz-text-soft);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-papel-brillo) 43%, transparent);
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
 }
 
-.control {
+.segmentado button:hover {
+  color: var(--fz-text);
+  border-color: var(--fz-border-strong);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fz-surface) 85%, transparent),
+    color-mix(in srgb, var(--fz-border) 18%, transparent)
+  );
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 55%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 22%, transparent);
+}
+
+.segmentado button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 25%, transparent);
+}
+
+.segmentado button[aria-pressed="true"] {
+  color: var(--fz-surface);
+  background:
+    radial-gradient(
+      120% 85% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-accent) 78%, var(--fz-marfil)) 0%,
+      var(--fz-accent) 46%,
+      color-mix(in srgb, var(--fz-accent) 64%, var(--fz-nogal-profundo)) 100%
+    );
+  border-color: var(--fz-oro-ornamento);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    0 2px 3px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+}
+
+.segmentado button[aria-pressed="true"]:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 45%, transparent);
+}
+
+.segmentado button:focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 2px;
+}
+
+.ajustes {
+  gap: 12px;
+}
+
+.interruptor {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.interruptor .control {
   position: absolute;
-  top: 0.35rem;
-  left: 0.35rem;
   width: 1px;
   height: 1px;
   margin: 0;
   padding: 0;
   border: 0;
   opacity: 0;
+  pointer-events: none;
 }
 
-.resumen {
+.interruptor-pista {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 28px;
+  margin-top: 1px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 50%, transparent), transparent 48%),
+    linear-gradient(180deg, var(--fz-surface-3), color-mix(in srgb, var(--fz-border-strong) 52%, var(--fz-surface-2)));
+  border: 1px solid var(--fz-border-strong);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 48%, transparent),
+    0 1px 0 color-mix(in srgb, var(--fz-marfil) 55%, transparent);
+  transition:
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.interruptor-pista::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--fz-nogal-profundo) 32%, transparent);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--fz-nogal-profundo) 22%, transparent) 5px 6px
+  );
+  pointer-events: none;
+}
+
+.interruptor-pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--fz-marfil) 70%, transparent), transparent 48%),
+    linear-gradient(
+      135deg,
+      var(--fz-marfil),
+      color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-marfil)) 55%,
+      color-mix(in srgb, var(--fz-gold) 70%, var(--fz-nogal))
+    );
+  border: 1px solid color-mix(in srgb, var(--fz-nogal) 75%, var(--fz-border-strong));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 70%, transparent),
+    0 2px 3px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.interruptor:hover .interruptor-pista {
+  border-color: var(--fz-border-strong);
+}
+
+.interruptor .control:checked + .interruptor-pista {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 18%, transparent), transparent 48%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-accent) 78%, var(--fz-marfil)) 0%,
+      var(--fz-accent) 55%,
+      color-mix(in srgb, var(--fz-accent) 64%, var(--fz-nogal-profundo)) 100%
+    );
+  border-color: var(--fz-oro-ornamento);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 58%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 35%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--fz-marfil) 16%, transparent),
+    0 1px 0 color-mix(in srgb, var(--fz-marfil) 40%, transparent);
+}
+
+.interruptor .control:checked + .interruptor-pista::after {
+  transform: translateX(22px);
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--fz-marfil) 75%, transparent), transparent 48%),
+    linear-gradient(
+      135deg,
+      var(--fz-marfil),
+      color-mix(in srgb, var(--fz-oro-ornamento) 80%, var(--fz-marfil)) 55%,
+      color-mix(in srgb, var(--fz-gold) 75%, var(--fz-nogal))
+    );
+}
+
+.interruptor .control:focus-visible + .interruptor-pista {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 3px;
+}
+
+.interruptor-texto {
   display: grid;
-  gap: 0.85rem;
-  align-content: start;
-  padding: 0.85rem 0.85rem 0.95rem;
-  border-color: color-mix(in srgb, var(--prep-oro-ornamento) 82%, var(--fz-border-strong));
+  gap: 3px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.previa-personajes {
+.interruptor-texto small {
+  color: var(--fz-text-soft);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.config-previa {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: clamp(0.75rem, 1vw, 0.9rem);
+  padding: clamp(1.8rem, 2.2vw, 2.2rem) clamp(0.9rem, 1.1vw, 1.15rem) clamp(0.9rem, 1vw, 1.05rem);
+  border-radius: var(--fz-radio-l);
+}
+
+.previa-duelo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 0.5rem;
+  gap: 12px;
+  align-items: start;
 }
 
+.previa-rival,
 .previa-personaje {
-  --prep-previa-claro: var(--fz-grupo-personalidad-claro);
-  --prep-previa-fondo: var(--fz-grupo-personalidad-fondo);
-  --prep-previa-fondo-2: var(--fz-grupo-personalidad-fondo-2);
   display: grid;
   justify-items: center;
-  align-content: start;
-  gap: 0.5rem;
+  gap: 6px;
   min-width: 0;
-  margin: 0;
-  padding: 0.6rem 0.4rem 0.65rem;
-  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 82%, var(--fz-border-strong));
-  border-radius: var(--prep-radio-m);
-  color: var(--fz-texto-sobre-oscuro);
-  background-color: var(--prep-previa-fondo);
-  background-image:
-    var(--art-cuero-tenido),
-    var(--fz-grupo-cuero-luz),
-    linear-gradient(
-      165deg,
-      var(--prep-previa-claro) 0%,
-      var(--prep-previa-fondo) 52%,
-      var(--prep-previa-fondo-2) 100%
-    );
-  background-position: center;
-  background-size: var(--fz-grupo-cuero-tamano), auto, auto;
-  background-repeat: repeat, no-repeat, no-repeat;
-  background-blend-mode: multiply, normal, normal;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 40%, transparent),
-    inset 0 0 0 4px color-mix(in srgb, var(--prep-previa-fondo-2) 82%, transparent),
-    inset 0 0 0 5px color-mix(in srgb, var(--fz-grupo-oro) 34%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent),
-    var(--prep-sombra-suave);
   text-align: center;
 }
 
-.previa-rival {
-  --prep-previa-claro: var(--fz-grupo-adversario-claro);
-  --prep-previa-fondo: var(--fz-grupo-adversario-fondo);
-  --prep-previa-fondo-2: var(--fz-grupo-adversario-fondo-2);
+.config-previa .etiqueta {
+  margin: 0;
+  font-size: 0.8rem;
 }
 
-.previa-retrato-boton {
+.previa-ficha {
   display: block;
-  width: min(100%, 112px);
+  width: min(200px, 100%);
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--fz-radio-m);
   background: none;
   line-height: 0;
 }
 
-.previa-retrato-boton:focus-visible {
+.previa-ficha:focus-visible {
   outline: var(--fz-foco-ancho) solid var(--fz-focus);
   outline-offset: 3px;
 }
@@ -895,89 +1104,56 @@ function empezar(): void {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  object-fit: contain;
-  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 72%, transparent);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 35%,
-    color-mix(in srgb, var(--fz-grupo-oro) 22%, transparent),
-    color-mix(in srgb, var(--prep-previa-fondo) 78%, transparent) 70%
-  );
-  box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--fz-nogal-profundo) 75%, transparent);
-}
-
-.previa-texto {
-  display: grid;
-  justify-items: center;
-  gap: 0.18rem;
-  min-width: 0;
-}
-
-.previa-rol {
-  color: var(--fz-grupo-oro);
-  font-family: var(--fz-fuente-titulo);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.35;
-  text-transform: uppercase;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-surface-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fz-surface) 72%, transparent);
 }
 
 .previa-nombre {
-  color: var(--fz-grupo-oro);
-  font-family: var(--fz-fuente-titulo);
-  font-size: 0.95rem;
+  margin: 0;
+  color: var(--fz-text);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 .previa-nivel {
-  padding: 0.04rem 0.38rem;
-  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 62%, transparent);
+  padding: 0.08rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 60%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--prep-previa-fondo-2) 55%, transparent);
-  color: var(--fz-grupo-oro);
-  font-size: 0.7rem;
+  background: color-mix(in srgb, var(--fz-surface-2) 60%, transparent);
+  color: var(--fz-gold);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   line-height: 1.35;
+  text-transform: uppercase;
 }
 
 .previa-desc {
-  color: var(--fz-grupo-texto-suave);
-  font-size: 0.82rem;
-  line-height: 1.4;
+  margin: 0;
+  color: var(--fz-text-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-.previa-tablero {
-  display: block;
+.config-previa .tablero-previa {
   width: 100%;
   max-width: 360px;
   margin-inline: auto;
   padding: clamp(0.4rem, 0.9vw, 0.55rem);
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 68%, transparent);
-  border-radius: var(--prep-radio-l);
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-m);
   background:
-    var(--ui-grano),
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--prep-panel-1) 82%, transparent),
-      color-mix(in srgb, var(--prep-panel-2) 78%, transparent)
-    );
-  background-blend-mode: soft-light, normal;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 35%, transparent),
-    var(--prep-sombra-suave);
-}
-
-.previa-tablero :deep(.board-area) {
-  width: 100%;
-  max-width: 340px;
-  margin-inline: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 30%, transparent), transparent 55%),
+    color-mix(in srgb, var(--fz-surface-2) 64%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 50%, transparent);
 }
 
 .resumen-datos {
@@ -986,9 +1162,9 @@ function empezar(): void {
   gap: 0.35rem 1rem;
   margin: 0;
   padding: 0.55rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--prep-oro-ornamento) 48%, transparent);
-  border-radius: var(--prep-radio-m);
-  background: color-mix(in srgb, var(--prep-panel-2) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 48%, transparent);
+  border-radius: var(--fz-radio-m);
+  background: color-mix(in srgb, var(--fz-surface-2) 55%, transparent);
 }
 
 .resumen-dato {
@@ -998,9 +1174,9 @@ function empezar(): void {
 }
 
 .resumen-dato dt {
-  color: var(--prep-texto-suave);
+  color: var(--fz-text-soft);
   font-family: var(--fz-fuente);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.25;
@@ -1009,9 +1185,9 @@ function empezar(): void {
 
 .resumen-dato dd {
   margin: 0;
-  color: var(--prep-oro);
+  color: var(--fz-gold);
   font-family: var(--fz-fuente);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -1025,110 +1201,52 @@ function empezar(): void {
   font-size: 1rem;
 }
 
-.seccion .tarjeta:hover,
-.seccion .interruptor:hover,
-.seccion .segmento:hover {
-  border-color: color-mix(in srgb, var(--prep-oro-ornamento) 88%, transparent);
-}
-
-.tarjeta:hover:not(.seleccionada),
-.interruptor:hover:not(.seleccionada) {
-  background: color-mix(in srgb, var(--prep-panel-2) 78%, transparent);
-  transform: translateY(-1px);
-}
-
-.tarjeta:active:not(.seleccionada),
-.interruptor:active:not(.seleccionada) {
-  transform: translateY(0);
-}
-
-.seccion .tarjeta:focus-within,
-.seccion .interruptor:focus-within,
-.seccion .segmento:focus-within {
-  outline: var(--fz-foco-ancho) solid var(--prep-foco);
-  outline-offset: 2px;
-  z-index: 2;
-}
-
-.tarjeta.seleccionada,
-.interruptor.seleccionada {
-  border-color: var(--prep-oro-ornamento);
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      color-mix(in srgb, var(--fz-gold) 18%, transparent),
-      transparent 58%
-    ),
-    color-mix(in srgb, var(--prep-panel-1) 86%, var(--fz-gold) 14%);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--prep-oro-ornamento) 62%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--fz-gold) 10%, transparent),
-    0 8px 16px -12px color-mix(in srgb, var(--fz-nogal-profundo) 75%, transparent);
-}
-
-@media (min-width: 981px) and (min-height: 860px) {
-  .resumen {
-    position: sticky;
-    top: 0.75rem;
-  }
-}
-
 @media (max-width: 980px) {
-  .preparacion {
+  .config-rejilla {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .resumen {
+  .config-previa {
     position: static;
   }
 }
 
-@media (max-width: 640px) {
-  .preparacion {
-    gap: 0.75rem;
-    padding-block: 0.1rem 1rem;
-  }
-
-  .seccion {
-    padding: 0.75rem 0.7rem 0.8rem;
-  }
-
-  .seccion--elenco {
-    padding: 0;
-  }
-
-  .ayudas-rejilla,
-  .ajustes-rejilla {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .previa-retrato-boton {
-    width: min(100%, 88px);
+@media (max-width: 760px) {
+  .niveles {
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
   }
 }
 
-@media (max-width: 460px) {
-  .modos {
+@media (max-width: 560px) {
+  .config-ajustes {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .previa-personajes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
+  .previa-duelo {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .grupo.panel {
+    padding: 0.9rem 0.85rem 0.85rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tarjeta,
-  .interruptor,
+  .tarjeta.nivel,
+  .tarjeta.modo-config,
+  .tarjeta.color-tarjeta,
+  .segmentado button,
   .interruptor-pista,
-  .interruptor-bola,
-  .segmento {
+  .interruptor-pista::after {
     transition: none;
   }
 
-  .tarjeta:hover:not(.seleccionada),
-  .interruptor:hover:not(.seleccionada) {
+  .tarjeta.nivel:hover,
+  .tarjeta.modo-config:hover,
+  .segmentado button:hover {
     transform: none;
   }
 }
