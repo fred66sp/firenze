@@ -27,7 +27,7 @@ import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
 import type { Vista } from './escenas.ts';
 import { aplicarApariencia, siguienteApariencia } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
-import { recursosMateriales } from './materiales.ts';
+import { baseDocumento, cssUrl, recursosMateriales } from './materiales.ts';
 import { recursosOrnamentos } from './ornamentos.ts';
 import { crearReproductorSonido } from './sonido.ts';
 import type { EventoSonido } from './sonido.ts';
@@ -126,22 +126,22 @@ const condecoraciones = recursosCondecoraciones(import.meta.env.BASE_URL);
 const elenco = recursosElenco(import.meta.env.BASE_URL);
 const ornamentos = recursosOrnamentos(import.meta.env.BASE_URL);
 const estiloRecursos: Record<string, string> = {
-  '--art-barra-turno': `url("${recursos.barraTurno}")`,
-  '--art-barra-marcador': `url("${recursos.barraMarcador}")`,
-  '--art-textura-nogal': `url("${recursos.texturaNogal}")`,
-  '--art-textura-marmol': `url("${recursos.texturaMarmol}")`,
-  '--art-textura-cuero': `url("${recursos.texturaCuero}")`,
-  '--art-cuero-tenido': `url("${recursos.texturaCueroTenido}")`,
-  '--art-manuscrito': `url("${recursos.manuscritoBase}")`,
-  '--art-esquina': `url("${ornamentos.esquina}")`,
-  '--art-filigrana': `url("${ornamentos.filigrana}")`,
+  '--art-barra-turno': cssUrl(recursos.barraTurno, baseDocumento()),
+  '--art-barra-marcador': cssUrl(recursos.barraMarcador, baseDocumento()),
+  '--art-textura-nogal': cssUrl(recursos.texturaNogal, baseDocumento()),
+  '--art-textura-marmol': cssUrl(recursos.texturaMarmol, baseDocumento()),
+  '--art-textura-cuero': cssUrl(recursos.texturaCuero, baseDocumento()),
+  '--art-cuero-tenido': cssUrl(recursos.texturaCueroTenido, baseDocumento()),
+  '--art-manuscrito': cssUrl(recursos.manuscritoBase, baseDocumento()),
+  '--art-esquina': cssUrl(ornamentos.esquina, baseDocumento()),
+  '--art-filigrana': cssUrl(ornamentos.filigrana, baseDocumento()),
 };
 
 function estiloEscena(vista: Vista): Record<string, string> {
   const escena = ESCENAS[VISTA_ESCENA[vista]];
   return {
-    '--escena-dia': `url("${rutaArte(escena.dia)}")`,
-    '--escena-noche': `url("${rutaArte(escena.noche)}")`,
+    '--escena-dia': cssUrl(rutaArte(escena.dia), baseDocumento()),
+    '--escena-noche': cssUrl(rutaArte(escena.noche), baseDocumento()),
   };
 }
 

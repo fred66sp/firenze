@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { legalMoves, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Square } from '../motor/reversi.ts';
-import { HUECO_TABLERO, MARGEN_HUECO_TABLERO } from './materiales.ts';
+import { baseDocumento, cssUrl, HUECO_TABLERO, MARGEN_HUECO_TABLERO } from './materiales.ts';
 import type { RecursosMateriales } from './materiales.ts';
 
 const props = withDefaults(
@@ -31,12 +31,13 @@ const props = withDefaults(
 const estiloTablero = computed<Record<string, string>>(() => {
   const recursos = props.recursos;
   if (recursos === undefined) return {};
+  const base = baseDocumento();
   return {
-    '--marco-tablero': `url("${recursos.marcoTablero}")`,
-    '--ficha-clara': `url("${recursos.fichaClara}")`,
-    '--ficha-oscura': `url("${recursos.fichaOscura}")`,
-    '--textura-marmol': `url("${recursos.texturaMarmol}")`,
-    '--textura-nogal': `url("${recursos.texturaNogal}")`,
+    '--marco-tablero': cssUrl(recursos.marcoTablero, base),
+    '--ficha-clara': cssUrl(recursos.fichaClara, base),
+    '--ficha-oscura': cssUrl(recursos.fichaOscura, base),
+    '--textura-marmol': cssUrl(recursos.texturaMarmol, base),
+    '--textura-nogal': cssUrl(recursos.texturaNogal, base),
   };
 });
 

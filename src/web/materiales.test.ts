@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
+  cssUrl,
   HUECO_TABLERO,
   MARGEN_HUECO_TABLERO,
   MATERIALES,
@@ -42,4 +43,23 @@ test('la geometría del hueco del tablero es coherente', () => {
   assert.equal(MARGEN_HUECO_TABLERO, 11.25);
   assert.equal(HUECO_TABLERO, 77.5);
   assert.equal(MARGEN_HUECO_TABLERO * 2 + HUECO_TABLERO, 100);
+});
+
+test('cssUrl resuelve la ruta relativa contra la base del documento', () => {
+  assert.equal(
+    cssUrl('./art/tablero/ficha-clara.webp', 'http://localhost:4197/'),
+    'url("http://localhost:4197/art/tablero/ficha-clara.webp")',
+  );
+  assert.equal(
+    cssUrl('./art/escenas/portada-dia.webp', 'https://firenze.test/firenze/'),
+    'url("https://firenze.test/firenze/art/escenas/portada-dia.webp")',
+  );
+});
+
+test('App.vue y Board.vue no dejan URL relativas en propiedades CSS personalizadas', () => {
+  for (const archivo of ['src/web/App.vue', 'src/web/Board.vue']) {
+    const fuente = readFileSync(resolve(process.cwd(), archivo), 'utf8');
+    assert.doesNotMatch(fuente, /url\("\$\{/, `${archivo} construye url() con una ruta relativa`);
+    assert.match(fuente, /cssUrl\(/, `${archivo} no usa cssUrl`);
+  }
 });
