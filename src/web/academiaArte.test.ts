@@ -84,6 +84,10 @@ test('cada tratado usa el acento de la familia de color de su portada en Academi
   };
   const app = readFileSync(resolve(process.cwd(), 'src/web/vistas/VistaInicio.vue'), 'utf8');
   const academia = readFileSync(resolve(process.cwd(), 'src/web/Academia.vue'), 'utf8');
+  const indiceAcademia = readFileSync(
+    resolve(process.cwd(), 'src/web/componentes/AcademiaIndice.vue'),
+    'utf8',
+  );
   const estilosInicio = readFileSync(resolve(process.cwd(), 'src/web/estilos/21-home.css'), 'utf8');
   const mapaInicio = /const ACENTOS_TRATADO[^=]*=\s*\{([\s\S]*?)\};/.exec(app)?.[1] ?? '';
   const acentoInicio: Record<string, string> = {};
@@ -103,15 +107,19 @@ test('cada tratado usa el acento de la familia de color de su portada en Academi
     );
     const token =
       acento === 'amenazas-superpuestas' ? 'superpuestas' : acento;
-    const bloque = new RegExp(
-      `\\.libro-${tratado.id},\\s*\\.academia-tratado-${tratado.id}\\s*\\{([^}]*)\\}`,
+    const bloqueTratado = new RegExp(
+      `\\.academia-tratado-${tratado.id}\\s*\\{([^}]*)\\}`,
     ).exec(academia);
-    assert.ok(bloque, `${tratado.id}: bloque de acento en Academia.vue`);
-    assert.match(
-      bloque?.[1] ?? '',
-      new RegExp(`--academia-acento:\\s*var\\(--fz-academia-${token}\\)`),
-      `${tratado.id}: token CSS ${token}`,
-    );
+    const bloqueLibro = new RegExp(`\\.libro-${tratado.id}\\s*\\{([^}]*)\\}`).exec(indiceAcademia);
+    assert.ok(bloqueTratado, `${tratado.id}: bloque de acento del tratado en Academia.vue`);
+    assert.ok(bloqueLibro, `${tratado.id}: bloque de acento del libro en AcademiaIndice.vue`);
+    for (const bloque of [bloqueTratado, bloqueLibro]) {
+      assert.match(
+        bloque?.[1] ?? '',
+        new RegExp(`--academia-acento:\\s*var\\(--fz-academia-${token}\\)`),
+        `${tratado.id}: token CSS ${token}`,
+      );
+    }
     assert.ok(
       estilosInicio.includes(`.inicio-tratado-${acento} {`),
       `${tratado.id}: clase de acento en Inicio`,
