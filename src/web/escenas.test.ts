@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
 
 const NOMBRES = ['portada', 'duelo', 'academia', 'honores'] as const;
-const VISTAS = ['inicio', 'duelo', 'academia', 'progreso'] as const;
+const VISTAS = ['inicio', 'jugar', 'academia', 'progreso', 'configuracion'] as const;
 
 test('las cuatro parejas definen ocho rutas únicas con los nombres esperados', () => {
   assert.deepEqual(Object.keys(ESCENAS).sort(), [...NOMBRES].sort());
@@ -32,9 +32,9 @@ test('cada escena existe en public/art/', () => {
   }
 });
 
-test('VISTA_ESCENA asigna las cuatro vistas a cuatro escenas distintas', () => {
+test('VISTA_ESCENA asigna las cinco vistas a las cuatro escenas', () => {
   assert.deepEqual(Object.keys(VISTA_ESCENA).sort(), [...VISTAS].sort());
   const asignadas = VISTAS.map((vista) => VISTA_ESCENA[vista]);
-  assert.deepEqual(asignadas, ['portada', 'duelo', 'academia', 'honores']);
+  assert.deepEqual(asignadas, ['portada', 'duelo', 'academia', 'honores', 'honores']);
   assert.equal(new Set(asignadas).size, 4);
 });

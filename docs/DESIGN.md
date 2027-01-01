@@ -237,9 +237,13 @@ este apartado fija el comportamiento visual esperado.
   Toscana (una sola ilustración por paisaje; el tema claro u oscuro aplica velo y tratamiento de luz, sin exigir una imagen distinta por tema). Se muestra el encuadre completo o recortado sin deformar la imagen. El paisaje puede rotar entre cargas o mantenerse estable durante la sesión, sin recargar ni repetir de forma molesta; el criterio exacto se decide en implementación.
 - **Emblema FIRENZE** con lirio y «El arte de la estrategia»; el acceso al
   inicio no repite la navegación ni provoca saltos de composición.
-- **Navegación principal**: Inicio, Jugar/Duelo, Academia y
-  Progreso/Configuración, con estado activo visible y accesible (no solo color),
-  iconografía coherente y acciones globales de sonido y tema.
+- **Navegación principal**: Inicio, Jugar, Academia, Progreso y Configuración
+  como secciones independientes, con estado activo visible y accesible (no solo
+  color), iconografía coherente y acciones globales de sonido y tema.
+- **Apariencia**: selector con tres modos —claro, oscuro y automático (sigue
+  `prefers-color-scheme`)—. La elección se guarda en la preferencia
+  `apariencia` de `firenze.preferencias` y se aplica con `data-apariencia` en el
+  elemento raíz; el modo automático no fija atributo y sigue al sistema.
 - En anchos estrechos la navegación se reorganiza en filas sin recorte ni
   desplazamiento horizontal; los destinos conservan nombre accesible y objetivo
   táctil suficiente.
@@ -433,9 +437,9 @@ portada se producirán posteriormente como recursos independientes.
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
 | Escena de portada | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Hero de Inicio |
-| Escena de duelo | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Jugar/Duelo |
+| Escena de duelo | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Jugar |
 | Escena de Academia | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Academia |
-| Escena de Honores/Configuración | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Progreso y Configuración |
+| Escena de Honores/Configuración | 1 pareja (2) | 1920 × 1080 px | PNG opaco | Fondo de Progreso y de Configuración (secciones independientes) |
 
 ### Lote 3 — Tablero, fichas, marcos, barras, materiales y texturas
 

@@ -72,7 +72,7 @@ tampoco de una forma amena de entender por qué una jugada es buena.
 - Academia de Estrategia de ocho tratados.
 - Catálogo de cinco personalidades humanas y cinco adversarios, con ficha
   narrativa accesible.
-- Vistas Inicio, Jugar/Duelo, Academia y Progreso/Configuración.
+- Vistas Inicio, Jugar, Academia, Progreso y Configuración como secciones independientes.
 - Sistema de diseño y arte local, con inventario en [`DESIGN.md`](DESIGN.md).
 - Accesibilidad WCAG 2.2 AA, idioma castellano único y sonido sintetizado
   opcional.
@@ -357,8 +357,8 @@ todos los anchos soportados.
 
 ## 16. Portada y vistas
 
-Vistas principales: **Inicio**, **Jugar/Duelo**, **Academia** y
-**Progreso/Configuración**.
+Vistas principales: **Inicio**, **Jugar**, **Academia**, **Progreso** y
+**Configuración** como secciones independientes.
 
 La portada (Inicio) sigue este orden y contenido:
 
@@ -414,7 +414,7 @@ documento para el producto.
 | RF-24 | La personalidad no altera reglas ni dificultad y acumula sus propios logros e historial | Producto |
 | RF-25 | Academia de Estrategia con ocho tratados: portada, explicación editorial, principio, demostración guiada y ejercicio validado por el motor | Producto |
 | RF-26 | Estado de la Academia efímero y sin progreso persistido; independiente del guardado del duelo | Producto |
-| RF-27 | Vistas Inicio, Jugar/Duelo, Academia y Progreso/Configuración, con la portada en el orden definido | Producto |
+| RF-27 | Vistas Inicio, Jugar, Academia, Progreso y Configuración como secciones independientes, con la portada en el orden definido | Producto |
 | RF-28 | Diccionario único de textos en castellano con claves tipadas | Producto |
 | RF-29 | Sonido sintetizado con Web Audio, opcional, creación perezosa y sin ficheros externos | Producto |
 | RF-30 | Identidad FIRENZE con dos temas equivalentes, escenas día/noche de idéntica composición y arte local | Producto |

@@ -13,8 +13,19 @@
   line-height: 1.4;
 }
 
+:root[data-apariencia="oscuro"] {
+  color-scheme: dark;
+  --page: #181a16;
+  --surface: #242720;
+  --ink: #f4f1ea;
+  --muted: #c9c7bc;
+  --edge: #8e9385;
+  --notice: #ffc0b5;
+  --focus: #a6c6ff;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-apariencia="claro"]) {
     color-scheme: dark;
     --page: #181a16;
     --surface: #242720;
@@ -392,9 +403,44 @@ body {
   text-underline-offset: 0.2em;
 }
 
-.nav-boton:focus-visible {
+.nav-boton:focus-visible,
+.apariencia-campo select:focus-visible,
+.config-apariencia select:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+.apariencia-campo,
+.config-apariencia {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.apariencia-campo {
+  margin-top: 0.35rem;
+}
+
+.apariencia-campo select,
+.config-apariencia select {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.config-apariencia {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--page);
 }
 
 .vista {
@@ -414,9 +460,13 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  .vista {
+  :root:not([data-apariencia="claro"]) .vista {
     background-image: var(--escena-noche);
   }
+}
+
+:root[data-apariencia="oscuro"] .vista {
+  background-image: var(--escena-noche);
 }
 
 .vista-cabecera,

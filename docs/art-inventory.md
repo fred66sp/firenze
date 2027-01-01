@@ -42,7 +42,7 @@ _2 recursos; 2 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `art/emblema-firenze.webp` | Emblema principal FIRENZE con lirio y «El arte de la estrategia»; se superpone centrado sobre el paisaje de cabecera. | 1280 × 640 px | WebP con alfa (4 bandas) | 362 960 | 354,5 | `docs/art/originals/lote-01/logo-firenze.png` | Sí | `src/web/App.vue:32` (`emblemaUrl = rutaArte('emblema-firenze.webp')`) y `src/web/App.vue:157-164` (`<img class="header-emblema" :src="emblemaUrl">`) dentro de `.header-art` (`src/web/styles.css:46-77`) |
+| `art/emblema-firenze.webp` | Emblema principal FIRENZE con lirio y «El arte de la estrategia»; se superpone centrado sobre el paisaje de cabecera. | 1280 × 640 px | WebP con alfa (4 bandas) | 362 960 | 354,5 | `docs/art/originals/lote-01/logo-firenze.png` | Sí | `src/web/App.vue:40` (`emblemaUrl = rutaArte('emblema-firenze.webp')`) y `src/web/App.vue:173-180` (`<img class="header-emblema" :src="emblemaUrl">`) dentro de `.header-art` (`src/web/styles.css:46-77`) |
 | `art/favicon-firenze.png` | Favicon de la pestaña e icono de aplicación (`icon` y `apple-touch-icon`). | 512 × 512 px | PNG con alfa (4 bandas) | 140 552 | 137,3 | `docs/art/originals/lote-01/favicon-firenze.png` | Sí | `index.html:10-11` (`<link rel="icon" type="image/png" ...>` y `<link rel="apple-touch-icon" ...>` hacia `./art/favicon-firenze.png`) |
 
 ### 2.2 Cabeceras exteriores
@@ -55,7 +55,7 @@ _5 recursos; 5 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `art/cabecera-01-arno.webp` | Cabecera rotativa: Florencia vista desde el Arno al amanecer, con Ponte Vecchio y la cúpula al fondo. | 1920 × 640 px | WebP sin alfa (3 bandas) | 412 546 | 402,9 | `docs/art/originals/lote-01/cabecera-01-arno.png` | Sí | `src/web/App.vue:13-19` (`CABECERAS`), `src/web/App.vue:29-31` (selección aleatoria) y `src/web/App.vue:157-164` (`<img class="header-paisaje" :src="cabeceraUrl">`); composición en `src/web/styles.css:46-77` |
+| `art/cabecera-01-arno.webp` | Cabecera rotativa: Florencia vista desde el Arno al amanecer, con Ponte Vecchio y la cúpula al fondo. | 1920 × 640 px | WebP sin alfa (3 bandas) | 412 546 | 402,9 | `docs/art/originals/lote-01/cabecera-01-arno.png` | Sí | `src/web/App.vue:20-26` (`CABECERAS`), `src/web/App.vue:37-39` (selección aleatoria) y `src/web/App.vue:173-180` (`<img class="header-paisaje" :src="cabeceraUrl">`); composición en `src/web/styles.css:46-77` |
 | `art/cabecera-02-duomo.webp` | Cabecera rotativa: la cúpula de Santa María del Fiore y los tejados de terracota a mediodía. | 1920 × 640 px | WebP sin alfa (3 bandas) | 403 880 | 394,4 | `docs/art/originals/lote-01/cabecera-02-duomo.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
 | `art/cabecera-03-palazzo.webp` | Cabecera rotativa: Palazzo della Signoria y la plaza florentina al atardecer. | 1920 × 640 px | WebP sin alfa (3 bandas) | 386 098 | 377,0 | `docs/art/originals/lote-01/cabecera-03-palazzo.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
 | `art/cabecera-04-jardin.webp` | Cabecera rotativa: jardines y villa toscana entre cipreses y olivos, con luz dorada. | 1920 × 640 px | WebP sin alfa (3 bandas) | 463 006 | 452,2 | `docs/art/originals/lote-01/cabecera-04-jardin.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
@@ -76,18 +76,23 @@ la variante diurna o nocturna con `prefers-color-scheme`. La solicitud 02 pedía
 resolución original de 1672 × 941 px. Los protagonistas de la portada no forman
 parte de este lote y se producirán posteriormente como recursos independientes.
 
+El cambio día/noche respeta el selector de apariencia (claro, oscuro o automático),
+persistido en `firenze.preferencias` y aplicado con `data-apariencia` en el elemento raíz
+(`src/web/apariencia.ts:10-37`, `src/web/App.vue:59-65`, `src/web/styles.css:16-35,462-470`);
+el modo automático no fija atributo y sigue `prefers-color-scheme`.
+
 _8 recursos; 8 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `escenas/portada-dia.webp` | Escena de portada (día): loggia o balcón florentino con la cúpula al fondo y mesa con tablero de Reversi; hero de Inicio. | 1672 × 941 px | WebP sin alfa (3 bandas) | 282 178 | 275,6 | `docs/art/originals/lote-02/portada-dia.png` | Sí | `src/web/escenas.ts:2` (`ESCENAS.portada.dia`), `src/web/escenas.ts:12` (`VISTA_ESCENA.inicio`), `src/web/App.vue:34-40` (`estiloEscena`) y `src/web/App.vue:180-201` (`:style="estiloEscena('inicio')"` en 184); fondo en `src/web/styles.css:400-420` |
-| `escenas/portada-noche.webp` | Escena de portada (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 900 | 294,8 | `docs/art/originals/lote-02/portada-noche.png` | Sí | Igual que portada-dia con `ESCENAS.portada.noche` y la variante `--escena-noche` de `src/web/styles.css:416-420` (`@media (prefers-color-scheme: dark)`) |
-| `escenas/duelo-dia.webp` | Escena de duelo (día): sala renacentista con mesa de nogal y tablero de Reversi 8×8; fondo de Jugar/Duelo. | 1672 × 941 px | WebP sin alfa (3 bandas) | 279 326 | 272,8 | `docs/art/originals/lote-02/duelo-dia.png` | Sí | `src/web/escenas.ts:3` (`ESCENAS.duelo.dia`), `src/web/escenas.ts:13` (`VISTA_ESCENA.duelo`), `src/web/App.vue:34-40` (`estiloEscena`) y `src/web/App.vue:203-252` (`:style="estiloEscena('duelo')"` en 207); fondo en `src/web/styles.css:400-420` |
-| `escenas/duelo-noche.webp` | Escena de duelo (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 243 276 | 237,6 | `docs/art/originals/lote-02/duelo-noche.png` | Sí | Igual que duelo-dia con `ESCENAS.duelo.noche` y la variante `--escena-noche` de `src/web/styles.css:416-420` |
-| `escenas/academia-dia.webp` | Escena de Academia (día): sala de manuscritos iluminados y atriles; fondo de Academia. | 1672 × 941 px | WebP sin alfa (3 bandas) | 342 184 | 334,2 | `docs/art/originals/lote-02/academia-dia.png` | Sí | `src/web/escenas.ts:4` (`ESCENAS.academia.dia`), `src/web/escenas.ts:14` (`VISTA_ESCENA.academia`), `src/web/App.vue:34-40` (`estiloEscena`) y `src/web/App.vue:254-279` (`:style="estiloEscena('academia')"` en 258); fondo en `src/web/styles.css:400-420` |
-| `escenas/academia-noche.webp` | Escena de Academia (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 264 | 294,2 | `docs/art/originals/lote-02/academia-noche.png` | Sí | Igual que academia-dia con `ESCENAS.academia.noche` y la variante `--escena-noche` de `src/web/styles.css:416-420` |
-| `escenas/honores-dia.webp` | Escena de honores (día): galería de palazzo con medallones heráldicos; fondo de Progreso y Configuración. | 1672 × 941 px | WebP sin alfa (3 bandas) | 332 062 | 324,3 | `docs/art/originals/lote-02/honores-dia.png` | Sí | `src/web/escenas.ts:5` (`ESCENAS.honores.dia`), `src/web/escenas.ts:15` (`VISTA_ESCENA.progreso`), `src/web/App.vue:34-40` (`estiloEscena`) y `src/web/App.vue:281-300` (`:style="estiloEscena('progreso')"` en 285); fondo en `src/web/styles.css:400-420` |
-| `escenas/honores-noche.webp` | Escena de honores (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 354 506 | 346,2 | `docs/art/originals/lote-02/honores-noche.png` | Sí | Igual que honores-dia con `ESCENAS.honores.noche` y la variante `--escena-noche` de `src/web/styles.css:416-420` |
+| `escenas/portada-dia.webp` | Escena de portada (día): loggia o balcón florentino con la cúpula al fondo y mesa con tablero de Reversi; hero de Inicio. | 1672 × 941 px | WebP sin alfa (3 bandas) | 282 178 | 275,6 | `docs/art/originals/lote-02/portada-dia.png` | Sí | `src/web/escenas.ts:2` (`ESCENAS.portada.dia`), `src/web/escenas.ts:12` (`VISTA_ESCENA.inicio`), `src/web/App.vue:42-48` (`estiloEscena`) y `src/web/App.vue:204-225` (`:style="estiloEscena('inicio')"` en 208); fondo en `src/web/styles.css:446-470` |
+| `escenas/portada-noche.webp` | Escena de portada (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 900 | 294,8 | `docs/art/originals/lote-02/portada-noche.png` | Sí | Igual que portada-dia con `ESCENAS.portada.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` (`@media (prefers-color-scheme: dark)` y `data-apariencia="oscuro"`) |
+| `escenas/duelo-dia.webp` | Escena de duelo (día): sala renacentista con mesa de nogal y tablero de Reversi 8×8; fondo de Jugar. | 1672 × 941 px | WebP sin alfa (3 bandas) | 279 326 | 272,8 | `docs/art/originals/lote-02/duelo-dia.png` | Sí | `src/web/escenas.ts:3` (`ESCENAS.duelo.dia`), `src/web/escenas.ts:13` (`VISTA_ESCENA.duelo`), `src/web/App.vue:42-48` (`estiloEscena`) y `src/web/App.vue:227-276` (`:style="estiloEscena('jugar')"` en 231); fondo en `src/web/styles.css:446-470` |
+| `escenas/duelo-noche.webp` | Escena de duelo (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 243 276 | 237,6 | `docs/art/originals/lote-02/duelo-noche.png` | Sí | Igual que duelo-dia con `ESCENAS.duelo.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` |
+| `escenas/academia-dia.webp` | Escena de Academia (día): sala de manuscritos iluminados y atriles; fondo de Academia. | 1672 × 941 px | WebP sin alfa (3 bandas) | 342 184 | 334,2 | `docs/art/originals/lote-02/academia-dia.png` | Sí | `src/web/escenas.ts:4` (`ESCENAS.academia.dia`), `src/web/escenas.ts:14` (`VISTA_ESCENA.academia`), `src/web/App.vue:42-48` (`estiloEscena`) y `src/web/App.vue:278-303` (`:style="estiloEscena('academia')"` en 282); fondo en `src/web/styles.css:446-470` |
+| `escenas/academia-noche.webp` | Escena de Academia (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 264 | 294,2 | `docs/art/originals/lote-02/academia-noche.png` | Sí | Igual que academia-dia con `ESCENAS.academia.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` |
+| `escenas/honores-dia.webp` | Escena de honores (día): galería de palazzo con medallones heráldicos; fondo de Progreso y de Configuración (secciones independientes). | 1672 × 941 px | WebP sin alfa (3 bandas) | 332 062 | 324,3 | `docs/art/originals/lote-02/honores-dia.png` | Sí | `src/web/escenas.ts:5` (`ESCENAS.honores.dia`), `src/web/escenas.ts:15-16` (`VISTA_ESCENA.progreso` y `VISTA_ESCENA.configuracion`), `src/web/App.vue:42-48` (`estiloEscena`), `src/web/App.vue:305-324` (`:style="estiloEscena('progreso')"` en 309) y `src/web/App.vue:326-352` (`:style="estiloEscena('configuracion')"` en 330); fondo en `src/web/styles.css:446-470` |
+| `escenas/honores-noche.webp` | Escena de honores (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 354 506 | 346,2 | `docs/art/originals/lote-02/honores-noche.png` | Sí | Igual que honores-dia con `ESCENAS.honores.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` |
 
 Suma de las 8 escenas: 2 436 696 bytes (2 379,6 KiB). Las reglas de las cuatro
 parejas, las ocho rutas únicas y las cuatro asignaciones de vista están cubiertas
@@ -271,8 +276,9 @@ recursos independientes posteriores. Al recibirlo, aplicar este procedimiento.
   Se integran con `background-size: cover` sin deformar, por lo que en pantallas
   de proporción distinta se recorta parte del encuadre.
 - La verificación del consumo en este inventario es **estática** (referencias
-  en `index.html`, `src/web/App.vue` y `src/web/styles.css`); no mide la
-  descarga real en ejecución ni las peticiones de red.
+  en `index.html`, `src/web/App.vue`, `src/web/escenas.ts`,
+  `src/web/apariencia.ts` y `src/web/styles.css`); no mide la descarga real en
+  ejecución ni las peticiones de red.
 - **No existe precache PWA**: los recursos se sirven desde `public/art/` sin
   service worker ni caché offline, por lo que la comprobación de carga local en
   ejecución queda pendiente de revisión en navegador.
@@ -318,18 +324,18 @@ recursos independientes posteriores. Al recibirlo, aplicar este procedimiento.
   21 919 399 bytes.
 - `sha256sum public/art/escenas/*.webp` → hashes de §5.
 - `ls dist/art/escenas | wc -l` → 8.
-- `npm test` → 105 tests, 105 pass, 0 fail.
+- `npm test` → 109 tests, 109 pass, 0 fail.
 - `npm run typecheck` → salida 0.
 - `npm run build` → salida 0 (sitio estático generado en `dist/`).
 - `node .explanations/art-catalog/build.mjs` → 2 pasadas de `pdflatex` OK,
   `Overfull: 0; Underfull: 0`, PDF regenerado (salida 0).
 - `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` → título
-  «Catálogo de arte servido de Firenze», 9 páginas, 1 473 572 bytes, PDF 1.7.
+  «Catálogo de arte servido de Firenze», 9 páginas, 1 474 071 bytes, PDF 1.7.
 - `pdftotext ... | grep -c -E 'portada-(dia|noche)|duelo-(dia|noche)|academia-(dia|noche)|honores-(dia|noche)'`
   → 32 coincidencias en el PDF.
 - `sha256sum .explanations/art-catalog/firenze-asset-catalog.tex` antes y
   después de reejecutar `build.mjs` →
-  `f0cb21a37f4cd0be988d2447f6b76540788c93af9b69491e631a5f461afd7336`
+  `370b4c40919066d7dfb2398fcd19f49b4288a77ebaf1ee1e31193668ef7ef6e8`
   (idempotente).
 - `python3 /home/alfredo/PROJECTS/SKILLS-AGP/src/explain-html/scripts/check-artifact.py
   .explanations/lote-01-identidad.html` → OK, artefacto autocontenido, bien

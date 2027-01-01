@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import Board from './Board.vue';
 import Lesson from './Lesson.vue';
 import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
 import type { Vista } from './escenas.ts';
+import {
+  OPCIONES_APARIENCIA,
+  aplicarApariencia,
+  cargarApariencia,
+  guardarApariencia,
+} from './apariencia.ts';
+import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { playHumanTurn } from '../duelo/duel.ts';
 import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
 import { initialPosition, score, squareName } from '../motor/reversi.ts';
@@ -20,9 +27,10 @@ const CABECERAS = [
 
 const VISTAS: readonly { id: Vista; etiqueta: string }[] = [
   { id: 'inicio', etiqueta: 'Inicio' },
-  { id: 'duelo', etiqueta: 'Jugar/Duelo' },
+  { id: 'jugar', etiqueta: 'Jugar' },
   { id: 'academia', etiqueta: 'Academia' },
-  { id: 'progreso', etiqueta: 'Progreso/Configuración' },
+  { id: 'progreso', etiqueta: 'Progreso' },
+  { id: 'configuracion', etiqueta: 'Configuración' },
 ];
 
 const rutaArte = (archivo: string): string => `${import.meta.env.BASE_URL}art/${archivo}`;
@@ -48,6 +56,14 @@ const storage = browserStorage();
 const restored = restoreDuel(storage);
 const saveEnabled = restored.status !== 'incompatible' && restored.status !== 'unavailable';
 
+const almacen = crearAlmacenNavegador();
+const apariencia = ref(cargarApariencia(almacen));
+aplicarApariencia(apariencia.value, typeof document !== 'undefined' ? document.documentElement : null);
+watch(apariencia, (valor) => {
+  aplicarApariencia(valor, typeof document !== 'undefined' ? document.documentElement : null);
+  guardarApariencia(almacen, valor);
+});
+
 const vista = ref<Vista>('inicio');
 const position = ref<Position>(
   restored.status === 'restored' ? restored.position : initialPosition(),
@@ -62,9 +78,9 @@ const saveNotice = ref<string | null>(
       : null,
 );
 const lessonOpen = ref(false);
-const lessonOrigin = ref<'duelo' | 'academia'>('duelo');
+const lessonOrigin = ref<'jugar' | 'academia'>('jugar');
 const boardRef = ref<InstanceType<typeof Board> | null>(null);
-const lessonButtonRef = ref<HTMLButtonElement | null>(null);
+const jugarLessonButtonRef = ref<HTMLButtonElement | null>(null);
 const academiaLessonButtonRef = ref<HTMLButtonElement | null>(null);
 
 const finalScore = computed(() => score(position.value));
@@ -136,7 +152,7 @@ async function restart(): Promise<void> {
   boardRef.value?.focusCell(0);
 }
 
-function openLesson(origin: 'duelo' | 'academia'): void {
+function openLesson(origin: 'jugar' | 'academia'): void {
   lessonOrigin.value = origin;
   lessonOpen.value = true;
 }
@@ -145,7 +161,7 @@ async function closeLesson(): Promise<void> {
   lessonOpen.value = false;
   await nextTick();
   const target =
-    lessonOrigin.value === 'academia' ? academiaLessonButtonRef.value : lessonButtonRef.value;
+    lessonOrigin.value === 'academia' ? academiaLessonButtonRef.value : jugarLessonButtonRef.value;
   target?.focus();
 }
 </script>
@@ -175,6 +191,14 @@ async function closeLesson(): Promise<void> {
             {{ item.etiqueta }}
           </button>
         </nav>
+        <label class="apariencia-campo">
+          <span>Apariencia</span>
+          <select v-model="apariencia">
+            <option v-for="opcion in OPCIONES_APARIENCIA" :key="opcion.valor" :value="opcion.valor">
+              {{ opcion.etiqueta }}
+            </option>
+          </select>
+        </label>
       </header>
 
       <section
@@ -191,7 +215,7 @@ async function closeLesson(): Promise<void> {
             ni servidor.
           </p>
           <div class="hero-acciones">
-            <button type="button" class="restart" @click="irA('duelo')">Jugar ahora</button>
+            <button type="button" class="restart" @click="irA('jugar')">Jugar ahora</button>
             <button type="button" class="lesson-action" @click="irA('academia')">
               Academia de estrategia
             </button>
@@ -201,19 +225,19 @@ async function closeLesson(): Promise<void> {
       </section>
 
       <section
-        v-if="vista === 'duelo'"
-        class="vista vista--duelo"
-        aria-labelledby="duelo-title"
-        :style="estiloEscena('duelo')"
+        v-if="vista === 'jugar'"
+        class="vista vista--jugar"
+        aria-labelledby="jugar-title"
+        :style="estiloEscena('jugar')"
       >
         <div class="panel vista-cabecera">
-          <h2 id="duelo-title" class="vista-titulo">Jugar / Duelo</h2>
+          <h2 id="jugar-title" class="vista-titulo">Jugar</h2>
           <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
           <button
-            ref="lessonButtonRef"
+            ref="jugarLessonButtonRef"
             type="button"
             class="lesson-action"
-            @click="openLesson('duelo')"
+            @click="openLesson('jugar')"
           >
             Abrir lección: encerrar y voltear fichas
           </button>
@@ -285,7 +309,7 @@ async function closeLesson(): Promise<void> {
         :style="estiloEscena('progreso')"
       >
         <div class="panel vista-panel">
-          <h2 id="progreso-title" class="vista-titulo">Progreso y configuración</h2>
+          <h2 id="progreso-title" class="vista-titulo">Progreso</h2>
           <h3 class="vitrina-titulo">Honores</h3>
           <p class="lesson-text">
             Ocho tipos de condecoración del catálogo, compartidos por las personalidades.
@@ -298,11 +322,39 @@ async function closeLesson(): Promise<void> {
           </ul>
         </div>
       </section>
+
+      <section
+        v-if="vista === 'configuracion'"
+        class="vista vista--configuracion"
+        aria-labelledby="configuracion-title"
+        :style="estiloEscena('configuracion')"
+      >
+        <div class="panel vista-panel">
+          <h2 id="configuracion-title" class="vista-titulo">Configuración</h2>
+          <h3 class="vitrina-titulo">Apariencia</h3>
+          <p class="lesson-text">
+            Elige cómo se muestra Firenze. «Automático» sigue la preferencia del sistema; la
+            elección se guarda en este navegador.
+          </p>
+          <label class="config-apariencia">
+            <span>Modo de apariencia</span>
+            <select v-model="apariencia">
+              <option
+                v-for="opcion in OPCIONES_APARIENCIA"
+                :key="opcion.valor"
+                :value="opcion.valor"
+              >
+                {{ opcion.etiqueta }}
+              </option>
+            </select>
+          </label>
+        </div>
+      </section>
     </template>
 
     <Lesson
       v-else
-      :volver-label="lessonOrigin === 'academia' ? 'Volver a la Academia' : 'Volver al duelo'"
+      :volver-label="lessonOrigin === 'academia' ? 'Volver a la Academia' : 'Volver a Jugar'"
       @close="closeLesson"
     />
   </main>

@@ -6,11 +6,12 @@ export const ESCENAS = {
 } as const;
 
 export type ClaveEscena = keyof typeof ESCENAS;
-export type Vista = 'inicio' | 'duelo' | 'academia' | 'progreso';
+export type Vista = 'inicio' | 'jugar' | 'academia' | 'progreso' | 'configuracion';
 
 export const VISTA_ESCENA: Readonly<Record<Vista, ClaveEscena>> = {
   inicio: 'portada',
-  duelo: 'duelo',
+  jugar: 'duelo',
   academia: 'academia',
   progreso: 'honores',
+  configuracion: 'honores',
 };
