@@ -7,6 +7,7 @@ import FichaPersonaje from './FichaPersonaje.vue';
 import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PieFirenze from './PieFirenze.vue';
+import DueloCabecera from './vistas/DueloCabecera.vue';
 import DueloAcciones from './vistas/DueloAcciones.vue';
 import DueloMesa from './vistas/DueloMesa.vue';
 import DueloMensajes from './vistas/DueloMensajes.vue';
@@ -334,12 +335,6 @@ const avisoDisponible = computed(
   () => puedeJugar.value && preferenciasActuales.value.ayudas.avisos,
 );
 const serieAbierta = computed(() => serie.value !== null && !serieTerminada(serie.value));
-const rondaSerieMostrada = computed(() => {
-  const actual = serie.value;
-  if (actual === null) return 1;
-  const jugadasSerie = actual.victorias + actual.derrotas + actual.empates;
-  return Math.min(3, jugadasSerie + (serieTerminada(actual) ? 0 : 1));
-});
 function textoResultadoSerie(actual: Serie): string {
   const resultado = resultadoSerie(actual);
   if (resultado === null) return '';
@@ -1075,36 +1070,12 @@ async function closeLesson(): Promise<void> {
         >
           <div class="escena escena-jugar">
             <div class="arena" :inert="modalAbierto ? true : undefined">
-              <header class="juego-cabecera">
-                <div class="juego-titulo-bloque">
-                  <h2 id="jugar-title" class="juego-titulo">El duelo</h2>
-                </div>
-                <div class="juego-datos">
-                  <span class="chip">{{ NOMBRES_MODO[partida.modo] }}</span>
-                  <span class="chip nivel-chip">{{ nivelIa(partida.nivel).nombre }}</span>
-                  <span class="chip">Juegas {{ nombreColorHumano }}</span>
-                  <span v-if="serie" class="chip serie">
-                    Ronda {{ rondaSerieMostrada }} de 3 · Tú {{ serie.victorias }} ·
-                    {{ serie.derrotas }} Rival
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  class="boton-icono destructivo cabecera-salir"
-                  aria-label="Salir al inicio"
-                  title="Salir al inicio"
-                  @click="abandonarPartida"
-                >
-                  <img
-                    class="boton-icono"
-                    :src="iconos.cerrar"
-                    alt=""
-                    aria-hidden="true"
-                    width="24"
-                    height="24"
-                  />
-                </button>
-              </header>
+              <DueloCabecera
+                :partida="partida"
+                :serie="serie"
+                :nombre-color-humano="nombreColorHumano"
+                @abandonar="abandonarPartida"
+              />
 
               <div class="arena-disposicion">
                 <PanelDuelo
@@ -1294,103 +1265,6 @@ async function closeLesson(): Promise<void> {
   position: relative;
 }
 
-/* Cabecera de la arena copiada de Connect IV. */
-.juego-cabecera {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  margin-bottom: 6px;
-  padding: 0 4px;
-}
-
-.juego-titulo-bloque {
-  display: grid;
-  min-width: 0;
-}
-
-.juego-titulo {
-  margin: 0;
-  color: var(--fz-texto-sobre-oscuro);
-  font-family: var(--fz-fuente-titulo);
-  font-size: clamp(20px, 2.4vw, 28px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.25;
-  text-shadow:
-    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 85%, transparent),
-    0 0 14px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent);
-}
-
-.juego-datos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-left: auto;
-}
-
-.chip.nivel-chip {
-  color: var(--fz-accent);
-}
-
-.chip.serie {
-  color: var(--fz-text-soft);
-}
-
-.cabecera-salir {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 62%, var(--fz-border-strong));
-  border-radius: var(--fz-radio-m);
-  color: var(--fz-texto-sobre-oscuro);
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      color-mix(in srgb, var(--fz-marfil) 22%, transparent),
-      transparent 56%
-    ),
-    linear-gradient(
-      180deg,
-      var(--fz-grupo-adversario-claro) 0%,
-      var(--fz-grupo-adversario-fondo) 32%,
-      var(--fz-grupo-adversario-fondo-2) 100%
-    );
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 24%, transparent),
-    0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent);
-  cursor: pointer;
-  transition:
-    transform var(--fz-duracion-micro) var(--fz-curva),
-    filter var(--fz-duracion-micro) var(--fz-curva),
-    border-color var(--fz-duracion-micro) var(--fz-curva);
-}
-
-.cabecera-salir .boton-icono {
-  width: 24px;
-  height: 24px;
-}
-
-.cabecera-salir:hover {
-  border-color: var(--fz-grupo-oro);
-  filter: brightness(1.13);
-}
-
-.cabecera-salir:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 35%, transparent);
-}
-
-.cabecera-salir:focus-visible {
-  outline: var(--fz-foco-ancho) solid var(--fz-focus);
-  outline-offset: 3px;
-}
-
 .arena-disposicion {
   display: grid;
   /* Misma rejilla que la arena de Connect IV: paneles a los lados, mesa en el centro y vitrina debajo. */
@@ -1447,17 +1321,6 @@ async function closeLesson(): Promise<void> {
       "vitrina"
       "humano"
       "rival";
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cabecera-salir {
-    transition: none;
-  }
-
-  .cabecera-salir:hover,
-  .cabecera-salir:active {
-    transform: none;
   }
 }
 </style>
