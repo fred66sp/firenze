@@ -78,50 +78,113 @@ actividad incluye solo fechas dentro de la ventana de 14 días UTC.
 
 `src/progresion/logros.ts` exporta:
 
-- `IdLogro` y `LogroDefinicion` (`id`, `nombre`, `descripcion`, `criterio`).
+- `IdLogro`, `LogroDefinicion` (`id`, `nombre`, `descripcion`, `criterio`) y
+  `AvanceLogro` (`actual`, `meta`, `texto`).
 - `LOGROS`: catálogo congelado de exactamente ocho tipos compartidos por las
   cinco personalidades. Son cuarenta evaluaciones posibles (8 × 5) con ocho
   tipos de arte reutilizados; no se generan cuarenta recursos gráficos.
 - `LogrosPersonaje`: mapa `personaje → lista de ids`.
 - `evaluarLogros(personaje, registros)`: evalúa los ocho tipos solo contra las
   partidas reales de esa personalidad.
+- `avanceLogro(id, registros)`: calcula el avance real de un tipo a partir de los
+  registros de la personalidad, con `actual`, `meta` y un texto breve en
+  castellano (por ejemplo «2 de 3 victorias seguidas», «7 de 10 partidas» o
+  «Mejor victoria: normal»). Para las de meta 1 indica el estado real de forma
+  clara. No inventa cifras.
 - `cargarLogros(almacen)` y `guardarLogros(almacen, logros)`: leen y escriben
   `CLAVES.logros` validando ids del catálogo, personajes no vacíos y ausencia de
   duplicados.
 - `evaluarYGuardarLogros(almacen, personaje, registros)`: evalúa, une sin
   duplicar con lo guardado, persiste solo si cambia y devuelve `{ logros,
   desbloqueados }`. `desbloqueados` son los ids nuevos de esa evaluación;
-  repetirla es idempotente.
+  repetirla es idempotente. Si la escritura falla no declara desbloqueos nuevos
+  no persistidos.
 - `vistaLogros(logros, personaje)`: devuelve las ocho entradas del catálogo con
   `id`, `nombre`, `descripcion` y `conseguido`.
 
-### Propuesta de los ocho tipos (pendiente de validación del PO)
+### Nombres y descripciones aprobados (1 de enero de 2027)
 
-Los nombres, descripciones y criterios siguientes son una propuesta técnica
-provisional. Quedan explícitamente pendientes de concretar y validar con el PO,
-igualmente que los nombres de las personalidades y los recursos gráficos.
+El PO aprobó los nombres y descripciones siguientes manteniendo los
+identificadores y criterios de `docs/condecoraciones.md`:
 
-| Id | Nombre propuesto | Criterio objetivo |
+| Id | Nombre | Descripción |
 | --- | --- | --- |
-| `primera_victoria` | Primera victoria | Al menos una victoria en el historial de la personalidad |
-| `racha_tres` | Racha de tres | Tres victorias consecutivas ordenadas por fecha |
-| `victoria_facil` | Victoria fácil | Victoria en nivel fácil, normal, difícil o experto |
-| `victoria_dificil` | Victoria difícil | Victoria en nivel difícil o experto |
-| `victoria_experto` | Victoria experta | Victoria en nivel experto |
-| `victoria_sin_ayudas` | Sin ayudas | Victoria con sugerencias, avisos y deshaceres a cero |
-| `diez_partidas` | Diez partidas | Diez partidas terminadas en el historial de la personalidad |
-| `serie_ganada` | Serie ganada | Alguna partida con `resultadoSerie: 'ganada'` |
+| `primera_victoria` | Primer lauro | Gana una partida terminada. |
+| `racha_tres` | Tres lauros seguidos | Encadena tres victorias consecutivas. |
+| `victoria_facil` | Rival domado | Gana en nivel fácil o superior. |
+| `victoria_dificil` | Cabeza fría | Gana en nivel difícil o superior. |
+| `victoria_experto` | Corona del Magnífico | Gana en nivel experto. |
+| `victoria_sin_ayudas` | A pulso | Gana sin sugerencias, avisos ni deshaceres. |
+| `diez_partidas` | Veterano del tablero | Termina diez partidas. |
+| `serie_ganada` | Serie ganada | Gana una serie al mejor de tres. |
+
+## Integración con la interfaz (`src/web/progreso.ts`)
+
+`src/web/progreso.ts` es pura, sin Vue ni DOM, y se prueba en Node. Expone:
+
+- `registrarFinDePartida(almacen, partida, opciones?)`: llama a
+  `registrarPartida` y, solo si la partida se registra por primera vez, a
+  `evaluarYGuardarLogros` con el historial resultante. Devuelve `estado`
+  (`registrada`, `duplicada`, `no-guardada` o `no-terminada`), `registro` y los
+  `desbloqueos` nuevos. Repetir el cierre de la misma partida devuelve
+  `duplicada` sin duplicar el historial ni los logros y sin volver a presentar
+  desbloqueos.
+- `registrarInicioPartida(partida, ahoraMs?)` y
+  `duracionPartida(inicio, partida, ahoraMs?)`: guardan el instante de inicio en
+  memoria al crear, adoptar o reiniciar una partida y al empezar la primera. Una
+  partida reanudada desde una instantánea guardada no tiene inicio en sesión y
+  registra `duracionMs: 0` para no inventar datos. Una duración negativa se
+  acota a cero y un identificador distinto devuelve cero.
+- `estadisticasDePersonaje(registros, personaje, hoy?)`: filtra por personalidad
+  y delega en `calcularEstadisticas`.
+- `filtrarHistorial(registros, filtro)`: filtra por personalidad y, de forma
+  opcional, por resultado, ordenando de más reciente a más antigua.
+- `paginarHistorial(registros, pagina?, tamano?)` y
+  `historialPaginado(registros, filtro, pagina?, tamano?)`: paginan el historial
+  y acotan la página al rango válido; sin registros devuelven una página vacía
+  (`total: 0`, `registros: []`) para que la interfaz muestre su estado vacío.
+- `vitrinaLogros(logros, personaje, registros)`: devuelve las ocho
+  condecoraciones con su estado persistido y el avance real de la personalidad.
+- `formatearPorcentajeVictorias(valor)` y `formatearDuracionMs(ms)`: formato de
+  apoyo para la vista; un porcentaje `null` se presenta como «Sin partidas», no
+  como «0 %».
+
+En `src/web/App.vue`:
+
+- Al pasar una partida a resultado no nulo se llama una sola vez por
+  identificador a `registrarFinDePartida`, con la duración de sesión calculada
+  por `duracionPartida`. Si hay desbloqueos nuevos se encolan y refrescan las
+  vistas desde el almacén.
+- Los desbloqueos se presentan en cola con `src/web/DialogoDesbloqueo.vue`,
+  diálogo modal accesible con `role="dialog"`, nombre y descripción asociados,
+  foco inicial, trampa de foco, cierre con `Escape` y botón, y devolución del
+  foco al cerrar. Cerrar no escribe datos ni modifica el almacén.
+- Progreso permite elegir entre las cinco personalidades del catálogo (por
+  defecto la activa) y muestra estadísticas reales de esa personalidad,
+  actividad de 14 días con texto accesible, historial filtrable por resultado y
+  paginado con estado vacío, y la vitrina de las ocho condecoraciones con estado
+  y avance distinguidos por texto además de por color. La duración media solo se
+  muestra cuando existen partidas cronometradas y los grupos por nivel y
+  modalidad solo incluyen combinaciones presentes.
 
 ## Pruebas
 
-Las pruebas viven en `src/progresion/progresion.test.ts` y usan `node:test` y
-`node:assert/strict`, sin navegador. Cubren creación de registros solo con
-partidas terminadas, validación de forma, idempotencia de `registrarPartida`,
+Las pruebas viven en `src/progresion/progresion.test.ts` y
+`src/web/progreso.test.ts`, y usan `node:test` y `node:assert/strict`, sin
+navegador. Las de progresión cubren creación de registros solo con partidas
+terminadas, validación de forma, idempotencia de `registrarPartida`,
 estadísticas vacías y con datos (porcentajes `null`, rachas, duración media solo
 positiva, grupos presentes y actividad de 14 días UTC), los ocho logros con
 casos positivos y negativos, aislamiento por personalidad, persistencia,
 idempotencia, descarte aislado de datos corruptos y conservación de versiones no
 admitidas.
+
+Las de `src/web/progreso.test.ts` cubren el registro único de una partida
+terminada, la repetición sin duplicar ni re-desbloquear, el aislamiento entre
+personalidades, el desbloqueo nuevo solo la primera vez, la duración cronometrada
+frente a la partida reanudada, el almacén que rechaza escrituras, las
+estadísticas vacías y con datos, el filtro y la paginación con estado vacío, la
+vitrina con estado y avance reales y los nombres aprobados de `LOGROS`.
 
 Desde la raíz del proyecto:
 
@@ -131,4 +194,4 @@ npm run typecheck
 npm run build
 ```
 
-`npm test` incluye la cadena `src/progresion/*.test.ts`.
+`npm test` incluye las cadenas `src/progresion/*.test.ts` y `src/web/*.test.ts`.

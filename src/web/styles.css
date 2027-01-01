@@ -1581,7 +1581,8 @@ button {
   box-shadow: var(--fz-sombra-1);
 }
 
-.honor h3 {
+.honor h3,
+.honor h4 {
   margin: 0;
   font-size: 1rem;
   line-height: 1.3;
@@ -1593,6 +1594,338 @@ button {
   line-height: 1.5;
   color: var(--fz-text-soft);
   overflow-wrap: anywhere;
+}
+
+/* --- Progreso --- */
+
+.progreso-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  min-width: 0;
+}
+
+.progreso-campo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: min(100%, 15rem);
+  color: var(--fz-text);
+  font-size: 0.95rem;
+}
+
+.progreso-campo select {
+  width: 100%;
+  min-height: 2.5rem;
+  font-size: 1rem;
+}
+
+.progreso-selector .help {
+  flex: 1 1 20rem;
+  max-width: 55ch;
+}
+
+.progreso-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--fz-border) 70%, transparent);
+}
+
+.estado-vacio {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--fz-border-strong);
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-surface-2);
+  color: var(--fz-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.estadistica {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-surface-2);
+  box-shadow: var(--fz-sombra-1);
+}
+
+.estadistica dt {
+  color: var(--fz-text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.estadistica dd {
+  margin: 0;
+  color: var(--fz-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.progreso-grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+
+.progreso-grupo {
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radio-m);
+  background: color-mix(in srgb, var(--fz-surface) 88%, var(--fz-surface-2));
+}
+
+.progreso-grupo h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.lista-grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-grupos li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  color: var(--fz-text-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.lista-grupos strong {
+  color: var(--fz-text);
+}
+
+.actividad-grafico {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 0.3rem;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actividad-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  color: var(--fz-text-soft);
+  font-size: 0.8125rem;
+}
+
+.actividad-barra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 4.5rem;
+  overflow: hidden;
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radio-s);
+  background: color-mix(in srgb, var(--fz-surface-2) 85%, transparent);
+}
+
+.actividad-relleno {
+  display: block;
+  width: 100%;
+  background-color: var(--fz-accent-2);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--fz-marfil) 28%, transparent) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+.actividad-numero {
+  color: var(--fz-text);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.actividad-fecha {
+  line-height: 1.1;
+}
+
+.historial-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.historial-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historial-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-surface-2);
+  box-shadow: var(--fz-sombra-1);
+}
+
+.historial-item-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.historial-item-cabecera strong {
+  font-weight: 700;
+}
+
+.historial-resultado--victoria {
+  color: var(--fz-victory);
+}
+
+.historial-resultado--derrota {
+  color: var(--fz-defeat);
+}
+
+.historial-resultado--empate {
+  color: var(--fz-draw);
+}
+
+.historial-meta,
+.historial-datos {
+  margin: 0;
+  color: var(--fz-text-soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.historial-meta {
+  color: var(--fz-text);
+}
+
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.paginacion p {
+  margin: 0;
+}
+
+.honor-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--fz-text-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.honor-imagen {
+  display: block;
+  align-self: center;
+  width: min(100%, 9rem);
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 28%, transparent));
+}
+
+.honor--bloqueado {
+  border-style: dashed;
+}
+
+.honor--bloqueado .honor-cabecera {
+  color: var(--fz-text-tenue);
+}
+
+.honor--conseguido {
+  border-color: color-mix(in srgb, var(--fz-victory) 55%, var(--fz-border-strong));
+}
+
+.honor--conseguido .honor-cabecera {
+  color: var(--fz-victory);
+}
+
+.honor-avance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: auto;
+}
+
+.honor-barra {
+  height: 0.55rem;
+  overflow: hidden;
+  border: 1px solid var(--fz-border);
+  border-radius: 999px;
+  background: var(--fz-surface-3);
+}
+
+.honor-barra-relleno {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--fz-victory);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--fz-marfil) 35%, transparent) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+.honor--bloqueado .honor-barra-relleno {
+  background-color: var(--fz-accent-2);
+}
+
+.honor p.honor-texto-avance {
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .config-apariencia {
@@ -1895,6 +2228,10 @@ button {
   .nav-boton {
     font-size: 0.64rem;
     padding-inline: 0.1rem;
+  }
+  .actividad-grafico {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 }
 

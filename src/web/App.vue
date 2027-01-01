@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import Board from './Board.vue';
+import DialogoDesbloqueo from './DialogoDesbloqueo.vue';
 import EsquinasPanel from './EsquinasPanel.vue';
 import FichaPersonaje from './FichaPersonaje.vue';
 import FiligranaCentral from './FiligranaCentral.vue';
@@ -20,11 +21,29 @@ import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { recursosMateriales } from './materiales.ts';
 import { ICONO_APARIENCIA, recursosIconos } from './iconos.ts';
 import type { ClaveIcono } from './iconos.ts';
-import { adversarioParaNivel, figuraElenco, normalizarPersonalidad } from './elenco.ts';
+import { recursosCondecoraciones } from './condecoraciones.ts';
+import {
+  PERSONALIDADES,
+  adversarioParaNivel,
+  esPersonalidad,
+  figuraElenco,
+  normalizarPersonalidad,
+} from './elenco.ts';
 import type { Personalidad } from './elenco.ts';
 import { fichaDeNivel, fichaDePersonalidad } from './fichas.ts';
 import type { FichaReferencia } from './fichas.ts';
 import { avanzarMaquina, crearPartidaNueva } from './dueloSesion.ts';
+import {
+  duracionPartida,
+  estadisticasDePersonaje,
+  formatearDuracionMs,
+  formatearPorcentajeVictorias,
+  historialPaginado,
+  registrarFinDePartida,
+  registrarInicioPartida,
+  vitrinaLogros,
+} from './progreso.ts';
+import type { InicioPartidaSesion } from './progreso.ts';
 import {
   aplicarJugadaHumana,
   partidaTerminada,
@@ -48,7 +67,11 @@ import {
   guardarInstantanea,
 } from '../persistencia/instantanea.ts';
 import { migrarLegado } from '../persistencia/legado.ts';
-import { LOGROS } from '../progresion/logros.ts';
+import { cargarHistorial } from '../progresion/historial.ts';
+import type { RegistroPartida } from '../progresion/historial.ts';
+import { LOGROS, cargarLogros } from '../progresion/logros.ts';
+import type { IdLogro, LogrosPersonaje } from '../progresion/logros.ts';
+import type { DiaActividad } from '../progresion/estadisticas.ts';
 
 const CABECERAS = [
   'cabecera-01-arno.webp',
@@ -73,6 +96,7 @@ const cabeceraUrl = rutaArte(
 const emblemaUrl = rutaArte('emblema-firenze.webp');
 const recursos = recursosMateriales(import.meta.env.BASE_URL);
 const iconos = recursosIconos(import.meta.env.BASE_URL);
+const condecoraciones = recursosCondecoraciones(import.meta.env.BASE_URL);
 const estiloRecursos: Record<string, string> = {
   '--art-barra-turno': `url("${recursos.barraTurno}")`,
   '--art-barra-marcador': `url("${recursos.barraMarcador}")`,
@@ -149,6 +173,8 @@ watch(apariencia, (valor) => {
 });
 
 migrarLegado(almacen);
+const historial = ref<readonly RegistroPartida[]>(cargarHistorial(almacen));
+const logros = ref<LogrosPersonaje>(cargarLogros(almacen));
 const preferenciasIniciales = cargarPreferencias(almacen);
 const personaje = ref<Personalidad>(normalizarPersonalidad(preferenciasIniciales.personaje));
 const nivel = ref<NivelIa>(preferenciasIniciales.nivel);
@@ -161,10 +187,15 @@ function nuevoIdPartida(): string {
 const instantaneaInicial = cargarInstantanea(almacen);
 const noSobrescribir = instantaneaInicial.estado === 'incompatible';
 const almacenNoDisponible = instantaneaInicial.estado === 'no-disponible';
-const partidaInicial =
+const partidaReanudada =
   instantaneaInicial.estado === 'restaurada' && !partidaTerminada(instantaneaInicial.partida)
     ? instantaneaInicial.partida
-    : crearPartidaNueva(preferenciasIniciales, nuevoIdPartida());
+    : null;
+const partidaInicial =
+  partidaReanudada ?? crearPartidaNueva(preferenciasIniciales, nuevoIdPartida());
+const inicioSesion = ref<InicioPartidaSesion | null>(
+  partidaReanudada === null ? registrarInicioPartida(partidaInicial) : null,
+);
 
 const vista = ref<Vista>('inicio');
 const partida = ref<Partida>(partidaInicial);
@@ -184,6 +215,7 @@ watch([personaje, nivel], () => {
     // para que su respuesta no sustituya a la nueva.
     cerrarGestor();
     partida.value = crearPartidaNueva(actualizadas, nuevoIdPartida());
+    inicioSesion.value = registrarInicioPartida(partida.value);
     persistirPartida(partida.value);
   }
 });
@@ -199,6 +231,19 @@ const saveNotice = ref<string | null>(
 );
 const fichaAbierta = ref<FichaReferencia | null>(null);
 const fichaPuedeElegir = ref(false);
+const colaDesbloqueos = ref<readonly IdLogro[]>([]);
+const desbloqueoActual = computed(() => {
+  const id = colaDesbloqueos.value[0];
+  if (id === undefined) return null;
+  return LOGROS.find((logro) => logro.id === id) ?? null;
+});
+const restantesDesbloqueos = computed(() => Math.max(0, colaDesbloqueos.value.length - 1));
+const modalAbierto = computed(
+  () => fichaAbierta.value !== null || desbloqueoActual.value !== null,
+);
+const personajeProgreso = ref<Personalidad>(personaje.value);
+const filtroResultadoHistorial = ref<Resultado | 'todos'>('todos');
+const paginaHistorial = ref(1);
 const lessonOpen = ref(false);
 const lessonOrigin = ref<'jugar' | 'academia'>('jugar');
 const boardRef = ref<InstanceType<typeof Board> | null>(null);
@@ -235,6 +280,32 @@ const fichaPersonalidadPartida = computed(() =>
   fichaDePersonalidad(normalizarPersonalidad(partida.value.personaje)),
 );
 const fichaAdversarioPartida = computed(() => fichaDeNivel(partida.value.nivel));
+
+const estadisticasProgreso = computed(() =>
+  estadisticasDePersonaje(historial.value, personajeProgreso.value, new Date()),
+);
+const paginaHistorialProgreso = computed(() =>
+  historialPaginado(
+    historial.value,
+    filtroResultadoHistorial.value === 'todos'
+      ? { personaje: personajeProgreso.value }
+      : { personaje: personajeProgreso.value, resultado: filtroResultadoHistorial.value },
+    paginaHistorial.value,
+  ),
+);
+const vitrinaProgreso = computed(() =>
+  vitrinaLogros(logros.value, personajeProgreso.value, historial.value),
+);
+const honoresConseguidos = computed(
+  () => vitrinaProgreso.value.filter((logro) => logro.conseguido).length,
+);
+const maxActividad = computed(() => {
+  let maximo = 0;
+  for (const dia of estadisticasProgreso.value.actividad) {
+    if (dia.total > maximo) maximo = dia.total;
+  }
+  return maximo;
+});
 
 const iconoApariencia = computed<string>(() => iconos[ICONO_APARIENCIA[apariencia.value]]);
 
@@ -278,6 +349,64 @@ const statusText = computed<string>(() => {
   if (turnoHumano(partida.value)) return `Tu turno: juegas ${nombreColorHumano.value}.`;
   return `Turno de las ${nombreColorMaquina.value}.`;
 });
+
+const formateadorFechaHora = new Intl.DateTimeFormat('es-ES', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});
+
+function nombrePersonalidad(slug: string): string {
+  return esPersonalidad(slug) ? figuraElenco(slug).nombre : slug;
+}
+
+function fechaHistorial(iso: string): string {
+  return formateadorFechaHora.format(new Date(iso));
+}
+
+function etiquetaResultado(resultado: Resultado): string {
+  switch (resultado) {
+    case 'victoria':
+      return 'Victoria';
+    case 'derrota':
+      return 'Derrota';
+    case 'empate':
+      return 'Empate';
+    default: {
+      const exhaustive: never = resultado;
+      return exhaustive;
+    }
+  }
+}
+
+function etiquetaResultadoSerie(valor: 'ganada' | 'perdida' | 'empate'): string {
+  switch (valor) {
+    case 'ganada':
+      return 'Ganada';
+    case 'perdida':
+      return 'Perdida';
+    case 'empate':
+      return 'Empate';
+    default: {
+      const exhaustive: never = valor;
+      return exhaustive;
+    }
+  }
+}
+
+function etiquetaActividad(dia: DiaActividad): string {
+  return `${dia.fecha}: ${dia.total} partidas, ${dia.victorias} victorias, ${dia.derrotas} derrotas, ${dia.empates} empates.`;
+}
+
+function alturaActividad(total: number): string {
+  if (maxActividad.value === 0 || total === 0) return '0%';
+  return `${Math.max(8, Math.round((total / maxActividad.value) * 100))}%`;
+}
+
+function anchoAvance(avance: { readonly actual: number; readonly meta: number }): string {
+  if (avance.meta <= 0) return '0%';
+  const porcentaje = Math.min(100, Math.max(0, (avance.actual / avance.meta) * 100));
+  return `${porcentaje}%`;
+}
 
 function irA(destino: Vista): void {
   vista.value = destino;
@@ -402,14 +531,57 @@ async function restart(): Promise<void> {
   };
   const nueva = crearPartidaNueva(preferenciasActuales, nuevoIdPartida());
   partida.value = nueva;
+  inicioSesion.value = registrarInicioPartida(nueva);
   persistirPartida(nueva);
   await nextTick();
   boardRef.value?.focusCell(0);
   iniciarTurnoMaquina();
 }
 
+const partidasCerradas = new Set<string>();
+
+function cerrarPartidaTerminada(actual: Partida): void {
+  if (!partidaTerminada(actual)) return;
+  if (partidasCerradas.has(actual.id)) return;
+  partidasCerradas.add(actual.id);
+  const cierre = registrarFinDePartida(almacen, actual, {
+    duracionMs: duracionPartida(inicioSesion.value, actual),
+  });
+  if (cierre.estado === 'registrada' || cierre.estado === 'duplicada') {
+    historial.value = cargarHistorial(almacen);
+    logros.value = cargarLogros(almacen);
+  }
+  if (cierre.estado === 'registrada' && cierre.desbloqueos.length > 0) {
+    colaDesbloqueos.value = Object.freeze([...colaDesbloqueos.value, ...cierre.desbloqueos]);
+  }
+}
+
+function cerrarDesbloqueo(): void {
+  if (colaDesbloqueos.value.length === 0) return;
+  colaDesbloqueos.value = Object.freeze(colaDesbloqueos.value.slice(1));
+}
+
+watch(
+  resultadoHumano,
+  (resultado) => {
+    if (resultado !== null) cerrarPartidaTerminada(partida.value);
+  },
+  { immediate: true },
+);
+
 watch(vista, (nueva) => {
   if (nueva === 'jugar') iniciarTurnoMaquina();
+  if (nueva === 'progreso') {
+    personajeProgreso.value = personaje.value;
+    filtroResultadoHistorial.value = 'todos';
+    paginaHistorial.value = 1;
+    historial.value = cargarHistorial(almacen);
+    logros.value = cargarLogros(almacen);
+  }
+});
+
+watch([personajeProgreso, filtroResultadoHistorial], () => {
+  paginaHistorial.value = 1;
 });
 
 onBeforeUnmount(() => {
@@ -437,14 +609,14 @@ async function closeLesson(): Promise<void> {
     <a
       class="salto-contenido"
       href="#contenido"
-      :inert="fichaAbierta !== null ? true : undefined"
+      :inert="modalAbierto ? true : undefined"
       >Saltar al contenido</a
     >
 
     <header
       v-if="!lessonOpen"
       class="cabecera"
-      :inert="fichaAbierta !== null ? true : undefined"
+      :inert="modalAbierto ? true : undefined"
     >
       <button
         type="button"
@@ -517,7 +689,7 @@ async function closeLesson(): Promise<void> {
     <main
       id="contenido"
       class="contenido"
-      :inert="fichaAbierta !== null ? true : undefined"
+      :inert="modalAbierto ? true : undefined"
     >
       <template v-if="!lessonOpen">
         <section
@@ -762,16 +934,274 @@ async function closeLesson(): Promise<void> {
               <EsquinasPanel />
               <FiligranaCentral />
               <h2 id="progreso-title" class="vista-titulo">Progreso</h2>
-              <h3 class="vitrina-titulo">Honores</h3>
-              <p class="lesson-text">
-                Ocho tipos de condecoración del catálogo, compartidos por las personalidades.
-              </p>
-              <ul class="vitrina" aria-label="Tipos de condecoración">
-                <li v-for="logro in LOGROS" :key="logro.id" class="honor">
-                  <h3>{{ logro.nombre }}</h3>
-                  <p>{{ logro.descripcion }}</p>
-                </li>
-              </ul>
+
+              <div class="progreso-selector">
+                <label class="progreso-campo">
+                  <span class="apariencia-etiqueta">Personalidad</span>
+                  <select v-model="personajeProgreso">
+                    <option v-for="id in PERSONALIDADES" :key="id" :value="id">
+                      {{ figuraElenco(id).nombre }}
+                    </option>
+                  </select>
+                </label>
+                <p class="help">
+                  Cada personalidad acumula su propio historial y condecoraciones. La elección aquí
+                  solo cambia la vista.
+                </p>
+              </div>
+
+              <section class="progreso-seccion" aria-labelledby="progreso-estadisticas-title">
+                <h3 id="progreso-estadisticas-title" class="vitrina-titulo">
+                  Estadísticas de {{ nombrePersonalidad(personajeProgreso) }}
+                </h3>
+                <p v-if="estadisticasProgreso.totales === 0" class="estado-vacio">
+                  Todavía no hay partidas terminadas para esta personalidad.
+                </p>
+                <dl class="estadisticas">
+                  <div class="estadistica">
+                    <dt>Partidas terminadas</dt>
+                    <dd class="number">{{ estadisticasProgreso.totales }}</dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Victorias</dt>
+                    <dd class="number">{{ estadisticasProgreso.victorias }}</dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Derrotas</dt>
+                    <dd class="number">{{ estadisticasProgreso.derrotas }}</dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Empates</dt>
+                    <dd class="number">{{ estadisticasProgreso.empates }}</dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Porcentaje de victorias</dt>
+                    <dd class="number">
+                      {{ formatearPorcentajeVictorias(estadisticasProgreso.porcentajeVictorias) }}
+                    </dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Racha actual</dt>
+                    <dd class="number">{{ estadisticasProgreso.rachaActual }}</dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Mejor racha</dt>
+                    <dd class="number">{{ estadisticasProgreso.mejorRacha }}</dd>
+                  </div>
+                  <div class="estadistica">
+                    <dt>Duración media</dt>
+                    <dd class="number">
+                      {{
+                        estadisticasProgreso.duracionMediaMs === null
+                          ? 'Sin partidas cronometradas'
+                          : formatearDuracionMs(estadisticasProgreso.duracionMediaMs)
+                      }}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div
+                  v-if="
+                    estadisticasProgreso.porNivel.length > 0 ||
+                    estadisticasProgreso.porModo.length > 0
+                  "
+                  class="progreso-grupos"
+                >
+                  <div v-if="estadisticasProgreso.porNivel.length > 0" class="progreso-grupo">
+                    <h4>Por nivel</h4>
+                    <ul class="lista-grupos">
+                      <li v-for="grupo in estadisticasProgreso.porNivel" :key="grupo.nivel">
+                        <strong>{{ nivelIa(grupo.nivel).nombre }}</strong>
+                        <span>
+                          {{ grupo.total }} partidas · {{ grupo.victorias }} victorias ·
+                          {{ grupo.derrotas }} derrotas · {{ grupo.empates }} empates
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div v-if="estadisticasProgreso.porModo.length > 0" class="progreso-grupo">
+                    <h4>Por modalidad</h4>
+                    <ul class="lista-grupos">
+                      <li v-for="grupo in estadisticasProgreso.porModo" :key="grupo.modo">
+                        <strong>{{ NOMBRES_MODO[grupo.modo] }}</strong>
+                        <span>
+                          {{ grupo.total }} partidas · {{ grupo.victorias }} victorias ·
+                          {{ grupo.derrotas }} derrotas · {{ grupo.empates }} empates
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <section class="progreso-seccion" aria-labelledby="progreso-actividad-title">
+                <h3 id="progreso-actividad-title" class="vitrina-titulo">
+                  Actividad de los últimos 14 días
+                </h3>
+                <ol
+                  class="actividad-grafico"
+                  aria-label="Partidas terminadas por día en los últimos 14 días"
+                >
+                  <li
+                    v-for="dia in estadisticasProgreso.actividad"
+                    :key="dia.fecha"
+                    class="actividad-dia"
+                  >
+                    <span class="actividad-barra" aria-hidden="true">
+                      <span
+                        class="actividad-relleno"
+                        :style="{ height: alturaActividad(dia.total) }"
+                      ></span>
+                    </span>
+                    <span class="actividad-numero number" aria-hidden="true">{{ dia.total }}</span>
+                    <span class="actividad-fecha number" aria-hidden="true"
+                      >{{ dia.fecha.slice(8, 10) }}/{{ dia.fecha.slice(5, 7) }}</span
+                    >
+                    <span class="visually-hidden">{{ etiquetaActividad(dia) }}</span>
+                  </li>
+                </ol>
+              </section>
+
+              <section class="progreso-seccion" aria-labelledby="progreso-historial-title">
+                <div class="historial-cabecera">
+                  <h3 id="progreso-historial-title" class="vitrina-titulo">Historial</h3>
+                  <label class="progreso-campo">
+                    <span class="apariencia-etiqueta">Resultado</span>
+                    <select v-model="filtroResultadoHistorial">
+                      <option value="todos">Todos</option>
+                      <option value="victoria">Victorias</option>
+                      <option value="derrota">Derrotas</option>
+                      <option value="empate">Empates</option>
+                    </select>
+                  </label>
+                </div>
+                <p v-if="paginaHistorialProgreso.total === 0" class="estado-vacio">
+                  {{
+                    estadisticasProgreso.totales === 0
+                      ? 'Todavía no hay partidas terminadas para esta personalidad.'
+                      : 'No hay partidas que coincidan con el filtro seleccionado.'
+                  }}
+                </p>
+                <template v-else>
+                  <ol class="historial-lista">
+                    <li
+                      v-for="item in paginaHistorialProgreso.registros"
+                      :key="item.id"
+                      class="historial-item"
+                    >
+                      <div class="historial-item-cabecera">
+                        <strong :class="`historial-resultado--${item.resultado}`">
+                          {{ etiquetaResultado(item.resultado) }}
+                        </strong>
+                        <span class="number">{{ fechaHistorial(item.fecha) }}</span>
+                      </div>
+                      <p class="historial-meta">
+                        {{ NOMBRES_MODO[item.modo] }} · Nivel {{ nivelIa(item.nivel).nombre }} ·
+                        {{ nombrePersonalidad(item.personaje) }}
+                      </p>
+                      <p class="historial-datos">
+                        Duración:
+                        {{
+                          item.duracionMs > 0 ? formatearDuracionMs(item.duracionMs) : 'Sin cronometrar'
+                        }}
+                        · Jugadas: {{ item.movimientos }} · Fichas: negras {{ item.fichasNegras }},
+                        blancas {{ item.fichasBlancas }}
+                      </p>
+                      <p class="historial-datos">
+                        Ayudas: {{ item.ayudas.sugerencias }} sugerencias,
+                        {{ item.ayudas.avisos }} avisos, {{ item.ayudas.deshaceres }} deshaceres
+                      </p>
+                      <p v-if="item.resultadoSerie" class="historial-datos">
+                        Serie: {{ etiquetaResultadoSerie(item.resultadoSerie) }}
+                      </p>
+                    </li>
+                  </ol>
+                  <nav
+                    v-if="paginaHistorialProgreso.totalPaginas > 1"
+                    class="paginacion"
+                    aria-label="Páginas del historial"
+                  >
+                    <button
+                      type="button"
+                      class="boton secundario"
+                      :disabled="paginaHistorialProgreso.pagina <= 1"
+                      @click="paginaHistorial = paginaHistorialProgreso.pagina - 1"
+                    >
+                      Anterior
+                    </button>
+                    <p class="number" aria-live="polite">
+                      Página {{ paginaHistorialProgreso.pagina }} de
+                      {{ paginaHistorialProgreso.totalPaginas }}
+                    </p>
+                    <button
+                      type="button"
+                      class="boton secundario"
+                      :disabled="paginaHistorialProgreso.pagina >= paginaHistorialProgreso.totalPaginas"
+                      @click="paginaHistorial = paginaHistorialProgreso.pagina + 1"
+                    >
+                      Siguiente
+                    </button>
+                  </nav>
+                </template>
+              </section>
+
+              <section class="progreso-seccion" aria-labelledby="progreso-honores-title">
+                <h3 id="progreso-honores-title" class="vitrina-titulo">
+                  Honores de {{ nombrePersonalidad(personajeProgreso) }} · {{ honoresConseguidos }} de
+                  8
+                </h3>
+                <p class="lesson-text">
+                  Ocho tipos de condecoración compartidos por las personalidades. Cada uno se
+                  desbloquea una vez por personalidad.
+                </p>
+                <ul class="vitrina" aria-label="Condecoraciones de la personalidad">
+                  <li
+                    v-for="logro in vitrinaProgreso"
+                    :key="logro.id"
+                    class="honor"
+                    :class="
+                      logro.conseguido ? 'honor--conseguido' : 'honor--bloqueado'
+                    "
+                  >
+                    <img
+                      class="honor-imagen"
+                      :src="
+                        condecoraciones[logro.conseguido ? 'conseguida' : 'bloqueada'][logro.id]
+                      "
+                      alt=""
+                      aria-hidden="true"
+                      width="800"
+                      height="960"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div class="honor-cabecera">
+                      <span class="honor-estado">
+                        {{ logro.conseguido ? 'Conseguido' : 'Bloqueado' }}
+                      </span>
+                    </div>
+                    <h4>{{ logro.nombre }}</h4>
+                    <p>{{ logro.descripcion }}</p>
+                    <div class="honor-avance">
+                      <div
+                        class="honor-barra"
+                        role="progressbar"
+                        :aria-label="`Avance de ${logro.nombre}`"
+                        aria-valuemin="0"
+                        :aria-valuemax="logro.avance.meta"
+                        :aria-valuenow="logro.avance.actual"
+                        :aria-valuetext="logro.avance.texto"
+                      >
+                        <span
+                          class="honor-barra-relleno"
+                          :style="{ width: anchoAvance(logro.avance) }"
+                        ></span>
+                      </div>
+                      <p class="honor-texto-avance">{{ logro.avance.texto }}</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
             </div>
           </div>
         </section>
@@ -842,7 +1272,7 @@ async function closeLesson(): Promise<void> {
       </div>
     </main>
 
-    <div v-if="!lessonOpen" :inert="fichaAbierta !== null ? true : undefined">
+    <div v-if="!lessonOpen" :inert="modalAbierto ? true : undefined">
       <PieFirenze />
     </div>
 
@@ -853,6 +1283,14 @@ async function closeLesson(): Promise<void> {
       @cerrar="cerrarFicha"
       @navegar="navegarFicha"
       @elegir="elegirFicha"
+    />
+
+    <DialogoDesbloqueo
+      v-if="desbloqueoActual"
+      :logro="desbloqueoActual"
+      :imagen="condecoraciones.conseguida[desbloqueoActual.id]"
+      :restantes="restantesDesbloqueos"
+      @cerrar="cerrarDesbloqueo"
     />
   </div>
 </template>

@@ -30,6 +30,12 @@ export interface LogroVista {
   readonly conseguido: boolean;
 }
 
+export interface AvanceLogro {
+  readonly actual: number;
+  readonly meta: number;
+  readonly texto: string;
+}
+
 export interface ResultadoEvaluacionLogros {
   readonly logros: LogrosPersonaje;
   readonly desbloqueados: readonly IdLogro[];
@@ -51,20 +57,25 @@ function ordenarPorFecha(registros: readonly RegistroPartida[]): readonly Regist
   return [...registros].sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
 
-function tieneRachaDeVictorias(
-  registros: readonly RegistroPartida[],
-  minimo: number,
-): boolean {
+function rachaMaximaVictorias(registros: readonly RegistroPartida[]): number {
   let racha = 0;
+  let maxima = 0;
   for (const registro of ordenarPorFecha(registros)) {
     if (registro.resultado === 'victoria') {
       racha += 1;
-      if (racha >= minimo) return true;
+      if (racha > maxima) maxima = racha;
     } else {
       racha = 0;
     }
   }
-  return false;
+  return maxima;
+}
+
+function tieneRachaDeVictorias(
+  registros: readonly RegistroPartida[],
+  minimo: number,
+): boolean {
+  return rachaMaximaVictorias(registros) >= minimo;
 }
 
 function hayVictoria(
@@ -78,47 +89,46 @@ function hayVictoria(
 
 /**
  * Ocho tipos compartidos por las cinco personalidades.
- *
- * Propuesta provisional: nombres y criterios pendientes de validación del PO.
+ * Nombres y descripciones aprobados por el PO el 1 de enero de 2027.
  */
 export const LOGROS: readonly LogroDefinicion[] = Object.freeze([
   Object.freeze({
     id: 'primera_victoria',
-    nombre: 'Primera victoria',
-    descripcion: 'Gana al menos una partida terminada.',
+    nombre: 'Primer lauro',
+    descripcion: 'Gana una partida terminada.',
     criterio: (registros: readonly RegistroPartida[]) =>
       registros.some((registro) => registro.resultado === 'victoria'),
   }),
   Object.freeze({
     id: 'racha_tres',
-    nombre: 'Racha de tres',
+    nombre: 'Tres lauros seguidos',
     descripcion: 'Encadena tres victorias consecutivas.',
     criterio: (registros: readonly RegistroPartida[]) => tieneRachaDeVictorias(registros, 3),
   }),
   Object.freeze({
     id: 'victoria_facil',
-    nombre: 'Victoria fácil',
+    nombre: 'Rival domado',
     descripcion: 'Gana en nivel fácil o superior.',
     criterio: (registros: readonly RegistroPartida[]) =>
       hayVictoria(registros, (registro) => nivelAlMenos(registro.nivel, 'facil')),
   }),
   Object.freeze({
     id: 'victoria_dificil',
-    nombre: 'Victoria difícil',
+    nombre: 'Cabeza fría',
     descripcion: 'Gana en nivel difícil o superior.',
     criterio: (registros: readonly RegistroPartida[]) =>
       hayVictoria(registros, (registro) => nivelAlMenos(registro.nivel, 'dificil')),
   }),
   Object.freeze({
     id: 'victoria_experto',
-    nombre: 'Victoria experta',
+    nombre: 'Corona del Magnífico',
     descripcion: 'Gana en nivel experto.',
     criterio: (registros: readonly RegistroPartida[]) =>
       hayVictoria(registros, (registro) => registro.nivel === 'experto'),
   }),
   Object.freeze({
     id: 'victoria_sin_ayudas',
-    nombre: 'Sin ayudas',
+    nombre: 'A pulso',
     descripcion: 'Gana sin sugerencias, avisos ni deshaceres.',
     criterio: (registros: readonly RegistroPartida[]) =>
       hayVictoria(
@@ -131,7 +141,7 @@ export const LOGROS: readonly LogroDefinicion[] = Object.freeze([
   }),
   Object.freeze({
     id: 'diez_partidas',
-    nombre: 'Diez partidas',
+    nombre: 'Veterano del tablero',
     descripcion: 'Termina diez partidas.',
     criterio: (registros: readonly RegistroPartida[]) => registros.length >= 10,
   }),
@@ -143,6 +153,114 @@ export const LOGROS: readonly LogroDefinicion[] = Object.freeze([
       registros.some((registro) => registro.resultadoSerie === 'ganada'),
   }),
 ]);
+
+const NOMBRE_NIVEL: Readonly<Record<NivelIa, string>> = Object.freeze({
+  principiante: 'principiante',
+  facil: 'fácil',
+  normal: 'normal',
+  dificil: 'difícil',
+  experto: 'experto',
+});
+
+function mejorNivelVictoria(registros: readonly RegistroPartida[]): NivelIa | null {
+  let mejor: NivelIa | null = null;
+  let mejorIndice = -1;
+  for (const registro of registros) {
+    if (registro.resultado !== 'victoria') continue;
+    const indice = ORDEN_NIVEL.indexOf(registro.nivel);
+    if (indice > mejorIndice) {
+      mejorIndice = indice;
+      mejor = registro.nivel;
+    }
+  }
+  return mejor;
+}
+
+/** Avance real hacia un logro a partir de los registros de una personalidad. */
+export function avanceLogro(
+  id: IdLogro,
+  registros: readonly RegistroPartida[],
+): AvanceLogro {
+  switch (id) {
+    case 'primera_victoria': {
+      const conseguida = registros.some((registro) => registro.resultado === 'victoria');
+      return Object.freeze({
+        actual: conseguida ? 1 : 0,
+        meta: 1,
+        texto: conseguida ? 'Victoria lograda' : 'Sin victorias todavía',
+      });
+    }
+    case 'racha_tres': {
+      const racha = Math.min(3, rachaMaximaVictorias(registros));
+      return Object.freeze({
+        actual: racha,
+        meta: 3,
+        texto: `${racha} de 3 victorias seguidas`,
+      });
+    }
+    case 'victoria_facil': {
+      const mejor = mejorNivelVictoria(registros);
+      const conseguida = mejor !== null && nivelAlMenos(mejor, 'facil');
+      return Object.freeze({
+        actual: conseguida ? 1 : 0,
+        meta: 1,
+        texto: mejor === null ? 'Sin victorias todavía' : `Mejor victoria: ${NOMBRE_NIVEL[mejor]}`,
+      });
+    }
+    case 'victoria_dificil': {
+      const mejor = mejorNivelVictoria(registros);
+      const conseguida = mejor !== null && nivelAlMenos(mejor, 'dificil');
+      return Object.freeze({
+        actual: conseguida ? 1 : 0,
+        meta: 1,
+        texto: mejor === null ? 'Sin victorias todavía' : `Mejor victoria: ${NOMBRE_NIVEL[mejor]}`,
+      });
+    }
+    case 'victoria_experto': {
+      const mejor = mejorNivelVictoria(registros);
+      const conseguida = mejor === 'experto';
+      return Object.freeze({
+        actual: conseguida ? 1 : 0,
+        meta: 1,
+        texto: mejor === null ? 'Sin victorias todavía' : `Mejor victoria: ${NOMBRE_NIVEL[mejor]}`,
+      });
+    }
+    case 'victoria_sin_ayudas': {
+      const conseguida = hayVictoria(
+        registros,
+        (registro) =>
+          registro.ayudas.sugerencias === 0 &&
+          registro.ayudas.avisos === 0 &&
+          registro.ayudas.deshaceres === 0,
+      );
+      return Object.freeze({
+        actual: conseguida ? 1 : 0,
+        meta: 1,
+        texto: conseguida ? 'Victoria sin ayudas lograda' : 'Sin victoria sin ayudas',
+      });
+    }
+    case 'diez_partidas': {
+      const actual = Math.min(10, registros.length);
+      return Object.freeze({
+        actual,
+        meta: 10,
+        texto: `${actual} de 10 partidas`,
+      });
+    }
+    case 'serie_ganada': {
+      const conseguida = registros.some((registro) => registro.resultadoSerie === 'ganada');
+      return Object.freeze({
+        actual: conseguida ? 1 : 0,
+        meta: 1,
+        texto: conseguida ? 'Serie ganada' : 'Sin serie ganada',
+      });
+    }
+    default: {
+      const exhaustive: never = id;
+      return exhaustive;
+    }
+  }
+}
 
 const IDS_LOGRO: ReadonlySet<IdLogro> = new Set(LOGROS.map((logro) => logro.id));
 const SIN_LOGROS: LogrosPersonaje = Object.freeze({});
@@ -217,7 +335,9 @@ export function evaluarYGuardarLogros(
     ...cargados,
     [personaje]: Object.freeze(lista),
   });
-  guardarLogros(almacen, actualizados);
+  if (!guardarLogros(almacen, actualizados)) {
+    return { logros: cargados, desbloqueados: [] };
+  }
   return { logros: actualizados, desbloqueados: Object.freeze(desbloqueados) };
 }
 
