@@ -2,10 +2,13 @@
 import { computed, nextTick, ref } from 'vue';
 import Board from './Board.vue';
 import Lesson from './Lesson.vue';
+import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
+import type { Vista } from './escenas.ts';
 import { playHumanTurn } from '../duelo/duel.ts';
 import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
 import { initialPosition, score, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Score } from '../motor/reversi.ts';
+import { LOGROS } from '../progresion/logros.ts';
 
 const CABECERAS = [
   'cabecera-01-arno.webp',
@@ -15,11 +18,26 @@ const CABECERAS = [
   'cabecera-05-colinas.webp',
 ] as const;
 
+const VISTAS: readonly { id: Vista; etiqueta: string }[] = [
+  { id: 'inicio', etiqueta: 'Inicio' },
+  { id: 'duelo', etiqueta: 'Jugar/Duelo' },
+  { id: 'academia', etiqueta: 'Academia' },
+  { id: 'progreso', etiqueta: 'Progreso/Configuración' },
+];
+
 const rutaArte = (archivo: string): string => `${import.meta.env.BASE_URL}art/${archivo}`;
 const cabeceraUrl = rutaArte(
   CABECERAS[Math.floor(Math.random() * CABECERAS.length)] ?? CABECERAS[0],
 );
 const emblemaUrl = rutaArte('emblema-firenze.webp');
+
+function estiloEscena(vista: Vista): Record<string, string> {
+  const escena = ESCENAS[VISTA_ESCENA[vista]];
+  return {
+    '--escena-dia': `url("${rutaArte(escena.dia)}")`,
+    '--escena-noche': `url("${rutaArte(escena.noche)}")`,
+  };
+}
 
 const PASS_TEXT: Record<Color, string> = {
   white: 'Las blancas pasan: no tienen jugada legal. Sigues jugando negras.',
@@ -30,6 +48,7 @@ const storage = browserStorage();
 const restored = restoreDuel(storage);
 const saveEnabled = restored.status !== 'incompatible' && restored.status !== 'unavailable';
 
+const vista = ref<Vista>('inicio');
 const position = ref<Position>(
   restored.status === 'restored' ? restored.position : initialPosition(),
 );
@@ -43,11 +62,17 @@ const saveNotice = ref<string | null>(
       : null,
 );
 const lessonOpen = ref(false);
+const lessonOrigin = ref<'duelo' | 'academia'>('duelo');
 const boardRef = ref<InstanceType<typeof Board> | null>(null);
 const lessonButtonRef = ref<HTMLButtonElement | null>(null);
+const academiaLessonButtonRef = ref<HTMLButtonElement | null>(null);
 
 const finalScore = computed(() => score(position.value));
 const passMessages = computed(() => passes.value.map((color) => PASS_TEXT[color]));
+
+function irA(destino: Vista): void {
+  vista.value = destino;
+}
 
 function outcomeText(winner: Score['winner']): string {
   switch (winner) {
@@ -111,14 +136,17 @@ async function restart(): Promise<void> {
   boardRef.value?.focusCell(0);
 }
 
-function openLesson(): void {
+function openLesson(origin: 'duelo' | 'academia'): void {
+  lessonOrigin.value = origin;
   lessonOpen.value = true;
 }
 
 async function closeLesson(): Promise<void> {
   lessonOpen.value = false;
   await nextTick();
-  lessonButtonRef.value?.focus();
+  const target =
+    lessonOrigin.value === 'academia' ? academiaLessonButtonRef.value : lessonButtonRef.value;
+  target?.focus();
 }
 </script>
 
@@ -134,50 +162,148 @@ async function closeLesson(): Promise<void> {
             alt="Firenze. El arte de la estrategia"
           />
         </div>
-        <h1 class="visually-hidden">Firenze · Reversi 8×8</h1>
-        <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
-        <button
-          ref="lessonButtonRef"
-          type="button"
-          class="lesson-action"
-          @click="openLesson"
-        >
-          Abrir lección: encerrar y voltear fichas
-        </button>
+        <h1 class="visually-hidden">Firenze · El arte de la estrategia</h1>
+        <nav class="nav" aria-label="Navegación principal">
+          <button
+            v-for="item in VISTAS"
+            :key="item.id"
+            type="button"
+            class="nav-boton"
+            :aria-current="vista === item.id ? 'page' : undefined"
+            @click="irA(item.id)"
+          >
+            {{ item.etiqueta }}
+          </button>
+        </nav>
       </header>
 
-      <section class="panel" aria-label="Marcador y estado">
-        <p class="score">
-          <span>Negras <strong class="number">{{ finalScore.black }}</strong></span>
-          <span aria-hidden="true">·</span>
-          <span>Blancas <strong class="number">{{ finalScore.white }}</strong></span>
-        </p>
-        <div class="status" role="status" aria-live="polite" aria-atomic="true">
-          <p class="turn">{{ statusText }}</p>
-          <ul v-if="passMessages.length > 0" class="passes">
-            <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
-          </ul>
-          <p v-if="illegalNotice" class="notice">{{ illegalNotice }}</p>
-          <p v-if="saveNotice" class="notice">{{ saveNotice }}</p>
+      <section
+        v-if="vista === 'inicio'"
+        class="vista vista--inicio"
+        aria-labelledby="inicio-title"
+        :style="estiloEscena('inicio')"
+      >
+        <div class="hero">
+          <p class="hero-antetitulo">FIRENZE · El arte de la estrategia</p>
+          <h2 id="inicio-title" class="hero-titulo">El arte de cambiar el destino</h2>
+          <p class="hero-texto">
+            Reversi 8×8 en la Florencia del Renacimiento. Juega partidas locales sin cuentas
+            ni servidor.
+          </p>
+          <div class="hero-acciones">
+            <button type="button" class="restart" @click="irA('duelo')">Jugar ahora</button>
+            <button type="button" class="lesson-action" @click="irA('academia')">
+              Academia de estrategia
+            </button>
+          </div>
+          <!-- Los protagonistas de la portada se producirán como recursos independientes. -->
         </div>
-        <button v-if="position.over" type="button" class="restart" @click="restart">
-          Jugar de nuevo
-        </button>
       </section>
 
-      <Board
-        ref="boardRef"
-        :position="position"
-        label="Tablero de Reversi, juegas negras"
-        @select="playAt"
-      />
+      <section
+        v-if="vista === 'duelo'"
+        class="vista vista--duelo"
+        aria-labelledby="duelo-title"
+        :style="estiloEscena('duelo')"
+      >
+        <div class="panel vista-cabecera">
+          <h2 id="duelo-title" class="vista-titulo">Jugar / Duelo</h2>
+          <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
+          <button
+            ref="lessonButtonRef"
+            type="button"
+            class="lesson-action"
+            @click="openLesson('duelo')"
+          >
+            Abrir lección: encerrar y voltear fichas
+          </button>
+        </div>
 
-      <p class="help">
-        Coloca una ficha en las casillas marcadas. Con teclado: flechas para moverte por el
-        tablero e Intro para jugar. Las blancas responden al instante.
-      </p>
+        <section class="panel" aria-label="Marcador y estado">
+          <p class="score">
+            <span>Negras <strong class="number">{{ finalScore.black }}</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Blancas <strong class="number">{{ finalScore.white }}</strong></span>
+          </p>
+          <div class="status" role="status" aria-live="polite" aria-atomic="true">
+            <p class="turn">{{ statusText }}</p>
+            <ul v-if="passMessages.length > 0" class="passes">
+              <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
+            </ul>
+            <p v-if="illegalNotice" class="notice">{{ illegalNotice }}</p>
+            <p v-if="saveNotice" class="notice">{{ saveNotice }}</p>
+          </div>
+          <button v-if="position.over" type="button" class="restart" @click="restart">
+            Jugar de nuevo
+          </button>
+        </section>
+
+        <Board
+          ref="boardRef"
+          :position="position"
+          label="Tablero de Reversi, juegas negras"
+          @select="playAt"
+        />
+
+        <p class="help">
+          Coloca una ficha en las casillas marcadas. Con teclado: flechas para moverte por el
+          tablero e Intro para jugar. Las blancas responden al instante.
+        </p>
+      </section>
+
+      <section
+        v-if="vista === 'academia'"
+        class="vista vista--academia"
+        aria-labelledby="academia-title"
+        :style="estiloEscena('academia')"
+      >
+        <div class="panel vista-panel">
+          <h2 id="academia-title" class="vista-titulo">Academia de estrategia</h2>
+          <p class="lesson-text">Primer tratado disponible.</p>
+          <article class="tratado" aria-labelledby="tratado-titulo">
+            <h3 id="tratado-titulo">Encerrar y voltear fichas</h3>
+            <p class="lesson-text">
+              Demostración guiada y ejercicio interactivo sobre cómo una ficha rival encerrada
+              entre dos propias cambia de color.
+            </p>
+            <button
+              ref="academiaLessonButtonRef"
+              type="button"
+              class="lesson-action"
+              @click="openLesson('academia')"
+            >
+              Abrir lección: encerrar y voltear fichas
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section
+        v-if="vista === 'progreso'"
+        class="vista vista--progreso"
+        aria-labelledby="progreso-title"
+        :style="estiloEscena('progreso')"
+      >
+        <div class="panel vista-panel">
+          <h2 id="progreso-title" class="vista-titulo">Progreso y configuración</h2>
+          <h3 class="vitrina-titulo">Honores</h3>
+          <p class="lesson-text">
+            Ocho tipos de condecoración del catálogo, compartidos por las personalidades.
+          </p>
+          <ul class="vitrina" aria-label="Tipos de condecoración">
+            <li v-for="logro in LOGROS" :key="logro.id" class="honor">
+              <h3>{{ logro.nombre }}</h3>
+              <p>{{ logro.descripcion }}</p>
+            </li>
+          </ul>
+        </div>
+      </section>
     </template>
 
-    <Lesson v-else @close="closeLesson" />
+    <Lesson
+      v-else
+      :volver-label="lessonOrigin === 'academia' ? 'Volver a la Academia' : 'Volver al duelo'"
+      @close="closeLesson"
+    />
   </main>
 </template>

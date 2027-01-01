@@ -11,6 +11,15 @@ import type { ExerciseResult, SequenceStep } from '../leccion/lesson.ts';
 import { squareName } from '../motor/reversi.ts';
 import type { Position, Square } from '../motor/reversi.ts';
 
+const props = withDefaults(
+  defineProps<{
+    volverLabel?: string;
+  }>(),
+  {
+    volverLabel: 'Volver al duelo',
+  },
+);
+
 const emit = defineEmits<{
   (event: 'close'): void;
 }>();
@@ -86,7 +95,9 @@ onMounted(() => {
       <h2 id="lesson-title" ref="titleRef" class="lesson-title" tabindex="-1">
         Lección: encerrar y voltear fichas
       </h2>
-      <button type="button" class="lesson-action" @click="emit('close')">Volver al duelo</button>
+      <button type="button" class="lesson-action" @click="emit('close')">
+        {{ props.volverLabel }}
+      </button>
     </header>
 
     <p class="lesson-text">

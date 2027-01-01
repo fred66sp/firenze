@@ -62,10 +62,10 @@
 \vfill
 \begin{tcolorbox}[width=0.86\linewidth,colback=fzbg,colframe=fzgold,arc=2mm,boxrule=0.6pt]
 \centering
-{\large\textbf{7 recursos servidos}}\\[2pt]
-{\color{fzok}\textbf{7 en uso visual} \quad\textcolor{fzmuted}{/}\quad \textcolor{fzwarn}{\textbf{0 sin consumo visual}}}\\[4pt]
-{\small\textbf{8 originales conservados} \quad\textcolor{fzmuted}{/}\quad \textcolor{fzwarn}{\textbf{1 recurso sin consumidor}}}\\[6pt]
-{\small Repositorio \texttt{firenze} \textperiodcentered{} 31 de diciembre de 2026}
+{\large\textbf{15 recursos servidos}}\\[2pt]
+{\color{fzok}\textbf{15 en uso visual} \quad\textcolor{fzmuted}{/}\quad \textcolor{fzwarn}{\textbf{0 sin consumo visual}}}\\[4pt]
+{\small\textbf{16 originales conservados} \quad\textcolor{fzmuted}{/}\quad \textcolor{fzwarn}{\textbf{1 recurso sin consumidor}}}\\[6pt]
+{\small Repositorio \texttt{firenze} \textperiodcentered{} 1 de enero de 2027}
 \end{tcolorbox}
 \vfill
 {\small\color{fzmuted} Generado a partir de \texttt{docs/art-inventory.md}, \texttt{public/art/}, \texttt{src/} e \texttt{index.html}.\par}
@@ -76,12 +76,12 @@
 \clearpage
 
 \section{Resumen y método de verificación}
-Este catálogo inventaría los recursos gráficos servidos por Firenze: los siete ficheros de \texttt{public/art/}. Para cada uno se incluye vista, ruta, origen, uso previsto, dimensiones, formato, peso y evidencia de consumo en el código. Las fuentes y originales que no se sirven se recogen aparte, incluida la cartela ornamental sin consumidor. La estructura, la metodología y la presentación toman como referencias permanentes los catálogos de Jade VI y Connect IV.
+Este catálogo inventaría los recursos gráficos servidos por Firenze: los quince ficheros de \texttt{public/art/} (siete de identidad y cabeceras y ocho escenas ambientales). Para cada uno se incluye vista, ruta, origen, uso previsto, dimensiones, formato, peso y evidencia de consumo en el código. Las fuentes y originales que no se sirven se recogen aparte, incluida la cartela ornamental sin consumidor. La estructura, la metodología y la presentación toman como referencias permanentes los catálogos de Jade VI y Connect IV.
 
 \subsection*{Método}
 \begin{itemize}
 \item \textbf{Metadatos:} dimensiones y número de bandas leídos con \texttt{vipsheader}; el peso real en disco se mide con \texttt{stat}. Los bytes se expresan con separador de miles y los KiB con coma decimal (1 KiB = 1024 bytes).
-\item \textbf{Consumo visual:} se busca la ruta o ruta relativa en \texttt{src/} e \texttt{index.html}, excluyendo los ficheros de prueba, y se comprueba que la ruta resuelta en la plantilla corresponda al fichero servido.
+\item \textbf{Consumo visual:} se busca la ruta o ruta relativa en \texttt{src/} e \texttt{index.html}, excluyendo los ficheros de prueba, y se comprueba que la ruta resuelta en la plantilla o en \texttt{escenas.ts} corresponda al fichero servido.
 \item \textbf{Evidencia:} las referencias \texttt{archivo:línea} corresponden al árbol actual y excluyen las pruebas automáticas. \texttt{build.mjs} verifica automáticamente que los ficheros y agujas de evidencia existen en el código antes de compilar; si faltan, aborta.
 \end{itemize}
 
@@ -93,8 +93,9 @@ Este catálogo inventaría los recursos gráficos servidos por Firenze: los siet
 \midrule
 Identidad y favicon & 2 & 2 & 0 \\
 Cabeceras exteriores & 5 & 5 & 0 \\
+Escenas ambientales día/noche & 8 & 8 & 0 \\
 \midrule
-\textbf{Total} & \textbf{7} & \textbf{7} & \textbf{0} \\
+\textbf{Total} & \textbf{15} & \textbf{15} & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -102,13 +103,14 @@ Cabeceras exteriores & 5 & 5 & 0 \\
 \subsection*{Hallazgos principales}
 \begin{tcolorbox}[colback=fzbg,colframe=fzgold,boxrule=0.5pt,arc=1.5mm,left=8pt,right=8pt,top=6pt,bottom=6pt]
 \begin{itemize}
-\item \textbf{7 de 7 recursos servidos} tienen consumo visual confirmado; \textbf{0} servidos carecen de uso.
-\item Se conservan \textbf{8 originales PNG} en \texttt{docs/art/originals/\allowbreak{}lote-01/} (7 son fuente de los recursos servidos y 1 es la cartela).
+\item \textbf{15 de 15 recursos servidos} tienen consumo visual confirmado; \textbf{0} servidos carecen de uso.
+\item Se conservan \textbf{16 originales PNG} en \texttt{docs/art/originals/} (8 del lote 1 y 8 del lote 2): 15 son fuente de los recursos servidos y 1 es la cartela.
 \item Existe \textbf{1 recurso sin consumidor}: la cartela ornamental \texttt{cartela-firenze.png}, conservada como original y no servida en \texttt{public/art/}; el emblema asume su función (DESIGN \S1.1 y \S8).
 \item El emblema servido mide \textbf{1280 $\times$ 640 px} (proporción 2:1) con canal alfa y se superpone centrado sobre la cabecera.
 \item Las cinco cabeceras exteriores de 1920 $\times$ 640 px se eligen al azar al cargar la aplicación y se recortan con \texttt{object-fit: cover} en una cabecera de proporción 3:1.
+\item Las \textbf{8 escenas ambientales} del lote 2 se sirven a \textbf{1672 $\times$ 941 px} en su resolución original (frente a los 1920 $\times$ 1080 px solicitados), sin reescalar, y se usan como fondo de Inicio, Jugar/Duelo, Academia y Progreso/Configuración, eligiendo variante día o noche según \texttt{prefers-color-scheme}. Los protagonistas de la portada se producirán después como recursos independientes.
 \item La aceptación visual está pendiente de revisión en el navegador de Alfredo.
-\item El lote 2 (escenas interiores día/noche) está solicitado en \texttt{docs/art-requests/\allowbreak{}02-escenas-\allowbreak{}interiores.md}.
+\item El lote 3 (tablero, fichas y materiales) está solicitado en \texttt{docs/art-requests/\allowbreak{}03-tablero-\allowbreak{}fichas-y-\allowbreak{}materiales.md}.
 \end{itemize}
 \end{tcolorbox}
 
@@ -134,7 +136,7 @@ Dos recursos de identidad: el emblema principal FIRENZE superpuesto sobre la cab
 \endfoot
 \bottomrule
 \endlastfoot
-\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/01-emblema-firenze-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}emblema-firenze.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}logo-firenze.png (1774 × 887 px, PNG con alfa)\newline Consumo: Emblema principal FIRENZE (lirio florentino y «El arte de la estrategia»), superpuesto y centrado sobre la cabecera.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:22,129-135; src/\allowbreak{}web/\allowbreak{}styles.css:69-77\par} & $ 1280 \times 640 $ px\newline WebP con alfa\newline 362\,960 B\newline 354,5 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/01-emblema-firenze-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}emblema-firenze.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}logo-firenze.png (1774 × 887 px, PNG con alfa)\newline Consumo: Emblema principal FIRENZE (lirio florentino y «El arte de la estrategia»), superpuesto y centrado sobre la cabecera.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:32,157-164; src/\allowbreak{}web/\allowbreak{}styles.css:69-77\par} & $ 1280 \times 640 $ px\newline WebP con alfa\newline 362\,960 B\newline 354,5 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \hline
 \vspace{0pt}\includegraphics[width=3.15cm]{thumbs/02-favicon-firenze-png.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}favicon-firenze.png}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}favicon-firenze.png (1254 × 1254 px, PNG con alfa)\newline Consumo: Favicon de la pestaña e icono de aplicación (escudo con lirio).\newline Evidencia: index.html:10-11\par} & $ 512 \times 512 $ px\newline PNG con alfa\newline 140\,552 B\newline 137,3 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \end{longtable}
@@ -158,23 +160,59 @@ Cinco paisajes de Florencia y la Toscana de 1920 $\times$ 640 px, sin canal alfa
 \endfoot
 \bottomrule
 \endlastfoot
-\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/03-cabecera-01-arno-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-01-arno.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-01-arno.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: Florencia desde el río Arno al amanecer, con Ponte Vecchio y la cúpula de Santa María del Fiore al fondo.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:11,19-21,129-135; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 412\,546 B\newline 402,9 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/03-cabecera-01-arno-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-01-arno.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-01-arno.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: Florencia desde el río Arno al amanecer, con Ponte Vecchio y la cúpula de Santa María del Fiore al fondo.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:14,29-31,157-164; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 412\,546 B\newline 402,9 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \hline
-\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/04-cabecera-02-duomo-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-02-duomo.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-02-duomo.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: cúpula de Brunelleschi y tejados de terracota a mediodía.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:12,19-21,129-135; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 403\,880 B\newline 394,4 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/04-cabecera-02-duomo-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-02-duomo.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-02-duomo.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: cúpula de Brunelleschi y tejados de terracota a mediodía.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:15,29-31,157-164; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 403\,880 B\newline 394,4 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \hline
-\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/05-cabecera-03-palazzo-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-03-palazzo.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-03-palazzo.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: Palazzo della Signoria y plaza florentina al atardecer.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:13,19-21,129-135; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 386\,098 B\newline 377,0 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/05-cabecera-03-palazzo-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-03-palazzo.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-03-palazzo.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: Palazzo della Signoria y plaza florentina al atardecer.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:16,29-31,157-164; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 386\,098 B\newline 377,0 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \hline
-\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/06-cabecera-04-jardin-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-04-jardin.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-04-jardin.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: jardines y villa toscana entre cipreses y olivos con luz dorada.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:14,19-21,129-135; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 463\,006 B\newline 452,2 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/06-cabecera-04-jardin-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-04-jardin.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-04-jardin.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: jardines y villa toscana entre cipreses y olivos con luz dorada.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:17,29-31,157-164; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 463\,006 B\newline 452,2 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \hline
-\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/07-cabecera-05-colinas-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-05-colinas.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-05-colinas.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: vista panorámica de Florencia desde las colinas de Fiesole con luz de mañana; sustituye al estudio humanista conforme a lo acordado.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:15,19-21,129-135; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 364\,824 B\newline 356,3 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/07-cabecera-05-colinas-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}cabecera-05-colinas.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-05-colinas.png (2172 × 724 px, PNG sin alfa)\newline Consumo: Cabecera exterior: vista panorámica de Florencia desde las colinas de Fiesole con luz de mañana; sustituye al estudio humanista conforme a lo acordado.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}App.vue:18,29-31,157-164; src/\allowbreak{}web/\allowbreak{}styles.css:46-77\par} & $ 1920 \times 640 $ px\newline WebP sin alfa\newline 364\,824 B\newline 356,3 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\end{longtable}
+
+\subsection{Escenas ambientales día/noche}
+Ocho escenas interiores de 1672 $\times$ 941 px, sin canal alfa, que sirven de fondo a Inicio, Jugar/Duelo, Academia y Progreso/Configuración en variante diurna y nocturna; la aplicación elige la versión según \texttt{prefers-color-scheme} y la recorta con \texttt{background-size: cover}. Se conserva la resolución original de 1672 $\times$ 941 px entregada por el proveedor frente a los 1920 $\times$ 1080 px solicitados, sin reescalar. \textit{(8 recursos; 8 en uso, 0 sin uso visual.)}
+
+\arrayrulecolor{fzline}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{3.2cm}>{\RaggedRight\arraybackslash}p{8.5cm}>{\RaggedRight\arraybackslash}p{3.0cm}>{\Centering\arraybackslash}p{1.6cm}@{}}
+\toprule
+\rowcolor{fzbg}\textbf{Vista} & \textbf{Fichero, origen y consumo} & \textbf{Datos} & \textbf{Uso} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l@{}}{\small\color{fzmuted}Continuación --- Escenas ambientales día/noche}\\[2pt]
+\toprule
+\rowcolor{fzbg}\textbf{Vista} & \textbf{Fichero, origen y consumo} & \textbf{Datos} & \textbf{Uso} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\small\color{fzmuted}Continúa en la página siguiente} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/09-escenas-portada-dia-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}portada-dia.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}portada-dia.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Inicio (portada) en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover. Los protagonistas de la portada se producirán como recursos independientes.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:2,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,182-184; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 282\,178 B\newline 275,6 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/10-escenas-portada-noche-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}portada-noche.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}portada-noche.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Inicio (portada) en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover. Los protagonistas de la portada se producirán como recursos independientes.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:2,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,182-184; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 301\,900 B\newline 294,8 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/11-escenas-duelo-dia-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}duelo-dia.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}duelo-dia.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Jugar/Duelo en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:3,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,205-207; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 279\,326 B\newline 272,8 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/12-escenas-duelo-noche-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}duelo-noche.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}duelo-noche.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Jugar/Duelo en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:3,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,205-207; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 243\,276 B\newline 237,6 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/13-escenas-academia-dia-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}academia-dia.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}academia-dia.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Academia en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:4,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,256-258; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 342\,184 B\newline 334,2 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/14-escenas-academia-noche-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}academia-noche.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}academia-noche.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Academia en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:4,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,256-258; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 301\,264 B\newline 294,2 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/15-escenas-honores-dia-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}honores-dia.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}honores-dia.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Progreso/Configuración (honores) en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:5,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,283-285; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 332\,062 B\newline 324,3 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
+\hline
+\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/16-escenas-honores-noche-webp.png} & \vspace{0pt}\texttt{\footnotesize art/\allowbreak{}escenas/\allowbreak{}honores-noche.webp}\newline {\scriptsize\color{fzmuted} Origen: docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}honores-noche.png (1672 × 941 px, PNG sin alfa)\newline Consumo: Escena de fondo de la vista Progreso/Configuración (honores) en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.\newline Evidencia: src/\allowbreak{}web/\allowbreak{}escenas.ts:5,11-16; src/\allowbreak{}web/\allowbreak{}App.vue:34-40,283-285; src/\allowbreak{}web/\allowbreak{}styles.css:400-420\par} & $ 1672 \times 941 $ px\newline WebP sin alfa\newline 354\,506 B\newline 346,2 KiB & \colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}} \\
 \end{longtable}
 
 \clearpage
 \section{Fuentes y originales no servidos}
-Los originales PNG y el paquete ZIP se conservan en \texttt{docs/art/originals/} para trazabilidad, pero no se sirven desde \texttt{public/} ni los consume la interfaz. La tabla siguiente resume los ocho PNG originales del lote 1.
+Los originales PNG y los paquetes ZIP se conservan en \texttt{docs/art/originals/} para trazabilidad, pero no se sirven desde \texttt{public/} ni los consume la interfaz. La tabla siguiente resume los dieciséis PNG originales de los lotes 1 y 2.
 
 \arrayrulecolor{fzline}
-\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{5.1cm}>{\RaggedRight\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}p{2.5cm}>{\RaggedRight\arraybackslash}p{4.5cm}@{}}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{5.1cm}>{\RaggedRight\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}p{1.9cm}>{\RaggedRight\arraybackslash}p{2.5cm}>{\RaggedRight\arraybackslash\setlength{\rightskip}{0pt plus 1fil}}p{4.5cm}@{}}
 \toprule
 \rowcolor{fzbg}\textbf{Ruta original} & \textbf{Dimen\-siones} & \textbf{Formato} & \textbf{Peso} & \textbf{Destino / estado} \\
 \midrule
@@ -204,9 +242,27 @@ Los originales PNG y el paquete ZIP se conservan en \texttt{docs/art/originals/}
 \texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-04-jardin.png} & $ 2172 \times 724 $ px & PNG sin alfa & 3\,654\,609 B\newline 3569,0 KiB & Origen de public/\allowbreak{}art/\allowbreak{}cabecera-04-jardin.webp (1920 × 640 px) \\
 \hline
 \texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-01/\allowbreak{}cabecera-05-colinas.png} & $ 2172 \times 724 $ px & PNG sin alfa & 3\,252\,942 B\newline 3176,7 KiB & Origen de public/\allowbreak{}art/\allowbreak{}cabecera-05-colinas.webp (1920 × 640 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}portada-dia.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,707\,872 B\newline 2644,4 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}portada-dia.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}portada-noche.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,613\,363 B\newline 2552,1 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}portada-noche.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}duelo-dia.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,719\,010 B\newline 2655,3 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}duelo-dia.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}duelo-noche.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,409\,985 B\newline 2353,5 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}duelo-noche.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}academia-dia.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,996\,262 B\newline 2926,0 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}academia-dia.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}academia-noche.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,696\,221 B\newline 2633,0 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}academia-noche.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}honores-dia.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,915\,517 B\newline 2847,2 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}honores-dia.webp (1672 × 941 px) \\
+\hline
+\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}lote-02/\allowbreak{}honores-noche.png} & $ 1672 \times 941 $ px & PNG sin alfa & 2\,861\,169 B\newline 2794,1 KiB & Origen de public/\allowbreak{}art/\allowbreak{}escenas/\allowbreak{}honores-noche.webp (1672 × 941 px) \\
 \end{longtable}
 
 El paquete de entrega \texttt{docs/art/originals/\allowbreak{}firenze-arte-lote-01-\allowbreak{}identidad.zip} se conserva íntegro en disco: 24\,155\,207 B (23589,1 KiB), con SHA-256 \texttt{1b0c947ee79979057db4fb27dc3a277b480207bc5f22344fbfd67c5879f2072c}. Los ocho PNG de \texttt{lote-01/} suman 24\,153\,835 B y reproducen el contenido de identidad del lote 1.
+
+El paquete de entrega \texttt{docs/art/originals/\allowbreak{}firenze-arte-lote-02-\allowbreak{}escenas.zip} se conserva íntegro en disco: 21\,920\,697 B (21406,9 KiB), con SHA-256 \texttt{f3015322550a5f312b678cf963e057d7e611622baf43a78654eb6ccc431358b0}. Los ocho PNG de \texttt{lote-02/} suman 21\,919\,399 B y reproducen el contenido del lote 2; sus ocho hashes SHA-256 coinciden con las entradas del ZIP.
 
 \subsection{Recursos sin consumidor}
 \begin{center}
@@ -217,12 +273,12 @@ La cartela ornamental \texttt{docs/art/originals/\allowbreak{}lote-01/\allowbrea
 
 \clearpage
 \section{Resultado de la verificación}
-La comprobación es estática sobre el árbol de fuentes actual: \texttt{public/art/}, \texttt{src/} (sin ficheros de prueba) e \texttt{index.html}. Se consideran consumo visual la referencia literal a la ruta o al nombre de fichero en las plantillas y la resolución mediante las variables \texttt{cabeceraUrl} y \texttt{emblemaUrl} de \texttt{App.vue}. \texttt{build.mjs} exige además que los ficheros y las agujas de evidencia existan en el código.
+La comprobación es estática sobre el árbol de fuentes actual: \texttt{public/art/}, \texttt{src/} (sin ficheros de prueba) e \texttt{index.html}. Se consideran consumo visual la referencia literal a la ruta o al nombre de fichero en las plantillas y la resolución mediante las variables \texttt{cabeceraUrl} y \texttt{emblemaUrl} de \texttt{App.vue} y mediante \texttt{ESCENAS}, \texttt{VISTA\_ESCENA} y \texttt{estiloEscena} en \texttt{escenas.ts} y \texttt{App.vue}. \texttt{build.mjs} exige además que los ficheros y las agujas de evidencia existan en el código.
 
 \subsection*{Recursos sin consumo visual}
-No hay recursos servidos sin uso: los \textbf{7} ficheros de \texttt{public/art/} tienen consumo visual confirmado. Existe \textbf{1 recurso sin consumidor} fuera de \texttt{public/art/}: \texttt{cartela-firenze.png}, conservado como original y descrito en la sección anterior.
+No hay recursos servidos sin uso: los \textbf{15} ficheros de \texttt{public/art/} tienen consumo visual confirmado. Existe \textbf{1 recurso sin consumidor} fuera de \texttt{public/art/}: \texttt{cartela-firenze.png}, conservado como original y descrito en la sección anterior.
 
 \subsection*{Conclusión y límites}
-El catálogo confirma que \textbf{7} de los \textbf{7} recursos servidos se usan visualmente, que \textbf{0} servidos carecen de uso, que se conservan \textbf{8} originales PNG y que hay \textbf{1} recurso sin consumidor (la cartela). Esta verificación es estática y de trazabilidad de código; no sustituye una prueba de render en navegador ni la aceptación visual de Alfredo, que queda pendiente. Tampoco existe todavía precache PWA.
+El catálogo confirma que \textbf{15} de los \textbf{15} recursos servidos se usan visualmente, que \textbf{0} servidos carecen de uso, que se conservan \textbf{16} originales PNG y que hay \textbf{1} recurso sin consumidor (la cartela). Esta verificación es estática y de trazabilidad de código; no sustituye una prueba de render en navegador ni la aceptación visual de Alfredo, que queda pendiente. Tampoco existe todavía precache PWA.
 
 \end{document}

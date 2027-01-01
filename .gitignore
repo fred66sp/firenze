@@ -6,3 +6,5 @@ node_modules/
 dist/
 .agent-memory/
 .run/
+.explanations/*
+!.explanations/art-catalog/

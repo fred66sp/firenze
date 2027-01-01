@@ -38,7 +38,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/logo-firenze.png (1774 × 887 px, PNG con alfa)",
     consumo:
       "Emblema principal FIRENZE (lirio florentino y «El arte de la estrategia»), superpuesto y centrado sobre la cabecera.",
-    evid: "src/web/App.vue:22,129-135; src/web/styles.css:69-77",
+    evid: "src/web/App.vue:32,157-164; src/web/styles.css:69-77",
     w: 1280,
     h: 640,
     alpha: true,
@@ -59,7 +59,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/cabecera-01-arno.png (2172 × 724 px, PNG sin alfa)",
     consumo:
       "Cabecera exterior: Florencia desde el río Arno al amanecer, con Ponte Vecchio y la cúpula de Santa María del Fiore al fondo.",
-    evid: "src/web/App.vue:11,19-21,129-135; src/web/styles.css:46-77",
+    evid: "src/web/App.vue:14,29-31,157-164; src/web/styles.css:46-77",
     w: 1920,
     h: 640,
     alpha: false,
@@ -69,7 +69,7 @@ const ITEMS = [
     rel: "cabecera-02-duomo.webp",
     origen: "docs/art/originals/lote-01/cabecera-02-duomo.png (2172 × 724 px, PNG sin alfa)",
     consumo: "Cabecera exterior: cúpula de Brunelleschi y tejados de terracota a mediodía.",
-    evid: "src/web/App.vue:12,19-21,129-135; src/web/styles.css:46-77",
+    evid: "src/web/App.vue:15,29-31,157-164; src/web/styles.css:46-77",
     w: 1920,
     h: 640,
     alpha: false,
@@ -79,7 +79,7 @@ const ITEMS = [
     rel: "cabecera-03-palazzo.webp",
     origen: "docs/art/originals/lote-01/cabecera-03-palazzo.png (2172 × 724 px, PNG sin alfa)",
     consumo: "Cabecera exterior: Palazzo della Signoria y plaza florentina al atardecer.",
-    evid: "src/web/App.vue:13,19-21,129-135; src/web/styles.css:46-77",
+    evid: "src/web/App.vue:16,29-31,157-164; src/web/styles.css:46-77",
     w: 1920,
     h: 640,
     alpha: false,
@@ -90,7 +90,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/cabecera-04-jardin.png (2172 × 724 px, PNG sin alfa)",
     consumo:
       "Cabecera exterior: jardines y villa toscana entre cipreses y olivos con luz dorada.",
-    evid: "src/web/App.vue:14,19-21,129-135; src/web/styles.css:46-77",
+    evid: "src/web/App.vue:17,29-31,157-164; src/web/styles.css:46-77",
     w: 1920,
     h: 640,
     alpha: false,
@@ -101,16 +101,105 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/cabecera-05-colinas.png (2172 × 724 px, PNG sin alfa)",
     consumo:
       "Cabecera exterior: vista panorámica de Florencia desde las colinas de Fiesole con luz de mañana; sustituye al estudio humanista conforme a lo acordado.",
-    evid: "src/web/App.vue:15,19-21,129-135; src/web/styles.css:46-77",
+    evid: "src/web/App.vue:18,29-31,157-164; src/web/styles.css:46-77",
     w: 1920,
     h: 640,
     alpha: false,
   },
+  {
+    thumb: "09-escenas-portada-dia-webp.png",
+    rel: "escenas/portada-dia.webp",
+    origen: "docs/art/originals/lote-02/portada-dia.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Inicio (portada) en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover. Los protagonistas de la portada se producirán como recursos independientes.",
+    evid: "src/web/escenas.ts:2,11-16; src/web/App.vue:34-40,182-184; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "10-escenas-portada-noche-webp.png",
+    rel: "escenas/portada-noche.webp",
+    origen: "docs/art/originals/lote-02/portada-noche.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Inicio (portada) en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover. Los protagonistas de la portada se producirán como recursos independientes.",
+    evid: "src/web/escenas.ts:2,11-16; src/web/App.vue:34-40,182-184; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "11-escenas-duelo-dia-webp.png",
+    rel: "escenas/duelo-dia.webp",
+    origen: "docs/art/originals/lote-02/duelo-dia.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Jugar/Duelo en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.",
+    evid: "src/web/escenas.ts:3,11-16; src/web/App.vue:34-40,205-207; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "12-escenas-duelo-noche-webp.png",
+    rel: "escenas/duelo-noche.webp",
+    origen: "docs/art/originals/lote-02/duelo-noche.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Jugar/Duelo en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.",
+    evid: "src/web/escenas.ts:3,11-16; src/web/App.vue:34-40,205-207; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "13-escenas-academia-dia-webp.png",
+    rel: "escenas/academia-dia.webp",
+    origen: "docs/art/originals/lote-02/academia-dia.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Academia en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.",
+    evid: "src/web/escenas.ts:4,11-16; src/web/App.vue:34-40,256-258; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "14-escenas-academia-noche-webp.png",
+    rel: "escenas/academia-noche.webp",
+    origen: "docs/art/originals/lote-02/academia-noche.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Academia en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.",
+    evid: "src/web/escenas.ts:4,11-16; src/web/App.vue:34-40,256-258; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "15-escenas-honores-dia-webp.png",
+    rel: "escenas/honores-dia.webp",
+    origen: "docs/art/originals/lote-02/honores-dia.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Progreso/Configuración (honores) en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.",
+    evid: "src/web/escenas.ts:5,11-16; src/web/App.vue:34-40,283-285; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
+  {
+    thumb: "16-escenas-honores-noche-webp.png",
+    rel: "escenas/honores-noche.webp",
+    origen: "docs/art/originals/lote-02/honores-noche.png (1672 × 941 px, PNG sin alfa)",
+    consumo:
+      "Escena de fondo de la vista Progreso/Configuración (honores) en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.",
+    evid: "src/web/escenas.ts:5,11-16; src/web/App.vue:34-40,283-285; src/web/styles.css:400-420",
+    w: 1672,
+    h: 941,
+    alpha: false,
+  },
 ];
 
-// Originales PNG conservados en docs/art/originals/lote-01/ (no servidos).
+// Originales PNG conservados en docs/art/originals/ (lotes 01 y 02; no servidos).
 const ORIGINALS = [
   {
+    lote: "lote-01",
     name: "logo-firenze.png",
     w: 1774,
     h: 887,
@@ -118,6 +207,7 @@ const ORIGINALS = [
     estado: "Origen de public/art/emblema-firenze.webp (1280 × 640 px)",
   },
   {
+    lote: "lote-01",
     name: "favicon-firenze.png",
     w: 1254,
     h: 1254,
@@ -125,6 +215,7 @@ const ORIGINALS = [
     estado: "Origen de public/art/favicon-firenze.png (512 × 512 px)",
   },
   {
+    lote: "lote-01",
     name: "cartela-firenze.png",
     w: 1774,
     h: 887,
@@ -132,6 +223,7 @@ const ORIGINALS = [
     estado: "Sin consumidor; no servido en public/art/ (se conserva el original; integración futura solo con consumidor real y aprobación de Alfredo)",
   },
   {
+    lote: "lote-01",
     name: "cabecera-01-arno.png",
     w: 2172,
     h: 724,
@@ -139,6 +231,7 @@ const ORIGINALS = [
     estado: "Origen de public/art/cabecera-01-arno.webp (1920 × 640 px)",
   },
   {
+    lote: "lote-01",
     name: "cabecera-02-duomo.png",
     w: 2172,
     h: 724,
@@ -146,6 +239,7 @@ const ORIGINALS = [
     estado: "Origen de public/art/cabecera-02-duomo.webp (1920 × 640 px)",
   },
   {
+    lote: "lote-01",
     name: "cabecera-03-palazzo.png",
     w: 2172,
     h: 724,
@@ -153,6 +247,7 @@ const ORIGINALS = [
     estado: "Origen de public/art/cabecera-03-palazzo.webp (1920 × 640 px)",
   },
   {
+    lote: "lote-01",
     name: "cabecera-04-jardin.png",
     w: 2172,
     h: 724,
@@ -160,11 +255,76 @@ const ORIGINALS = [
     estado: "Origen de public/art/cabecera-04-jardin.webp (1920 × 640 px)",
   },
   {
+    lote: "lote-01",
     name: "cabecera-05-colinas.png",
     w: 2172,
     h: 724,
     alpha: false,
     estado: "Origen de public/art/cabecera-05-colinas.webp (1920 × 640 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "portada-dia.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/portada-dia.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "portada-noche.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/portada-noche.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "duelo-dia.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/duelo-dia.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "duelo-noche.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/duelo-noche.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "academia-dia.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/academia-dia.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "academia-noche.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/academia-noche.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "honores-dia.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/honores-dia.webp (1672 × 941 px)",
+  },
+  {
+    lote: "lote-02",
+    name: "honores-noche.png",
+    w: 1672,
+    h: 941,
+    alpha: false,
+    estado: "Origen de public/art/escenas/honores-noche.webp (1672 × 941 px)",
   },
 ];
 
@@ -191,6 +351,25 @@ const CHECKS = [
       "cabeceraUrl",
       "emblemaUrl",
       "header-art",
+      "estiloEscena('inicio')",
+      "estiloEscena('duelo')",
+      "estiloEscena('academia')",
+      "estiloEscena('progreso')",
+      "LOGROS",
+    ],
+  },
+  {
+    file: "src/web/escenas.ts",
+    needles: [
+      "'escenas/portada-dia.webp'",
+      "'escenas/portada-noche.webp'",
+      "'escenas/duelo-dia.webp'",
+      "'escenas/duelo-noche.webp'",
+      "'escenas/academia-dia.webp'",
+      "'escenas/academia-noche.webp'",
+      "'escenas/honores-dia.webp'",
+      "'escenas/honores-noche.webp'",
+      "VISTA_ESCENA",
     ],
   },
   {
@@ -215,9 +394,18 @@ for (const check of CHECKS) {
   }
 }
 
-// 1. Comprobar que public/art/ coincide exactamente con ITEMS.
+// 1. Comprobar recursivamente que public/art/ coincide exactamente con ITEMS.
 const publicArtDir = path.join(ROOT, "public/art");
-const realFiles = fs.readdirSync(publicArtDir).sort();
+const realFiles = [];
+function walkPublicArt(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkPublicArt(full);
+    else realFiles.push(path.relative(publicArtDir, full).split(path.sep).join("/"));
+  }
+}
+walkPublicArt(publicArtDir);
+realFiles.sort();
 const declared = ITEMS.map((it) => it.rel).sort();
 const missing = declared.filter((f) => !realFiles.includes(f));
 const extra = realFiles.filter((f) => !declared.includes(f));
@@ -322,7 +510,7 @@ for (const it of ITEMS) {
 }
 
 for (const o of ORIGINALS) {
-  const rel = `docs/art/originals/lote-01/${o.name}`;
+  const rel = `docs/art/originals/${o.lote}/${o.name}`;
   const fpath = path.join(ROOT, rel);
   const meta = checkMeta(fpath, o, rel);
   const bytes = fs.statSync(fpath).size;

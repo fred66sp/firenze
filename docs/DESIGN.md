@@ -411,7 +411,8 @@ adversarios, tratados o condecoraciones se solicita hasta que el PO apruebe sus
 nombres y perfiles. Las dimensiones son objetivos de integración y pueden
 ajustarse si ChatGPT entrega otra resolución o proporción, según §9. El
 inventario servido y la trazabilidad de los lotes recibidos están en
-[`art-inventory.md`](art-inventory.md).
+[`art-inventory.md`](art-inventory.md) y el catálogo visual en
+`.explanations/art-catalog/firenze-asset-catalog.pdf`.
 
 ### Lote 1 — Identidad y cabecera
 
@@ -426,7 +427,8 @@ inventario servido y la trazabilidad de los lotes recibidos están en
 
 Cuatro parejas de escenas de **idéntica composición** por pareja, cambiando
 solo la luz (día y noche). El estudio humanista queda reservado para una futura
-escena ambiental interior y no se solicita en este lote.
+escena ambiental interior y no se solicita en este lote. Los protagonistas de la
+portada se producirán posteriormente como recursos independientes.
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
