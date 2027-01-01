@@ -154,6 +154,7 @@ ambos temas; la luz del tema lo baña sin cambiar su identidad.
 | `--fz-duracion-micro` | `140ms` | Hover, foco y pulsación |
 | `--fz-duracion-panel` | `340ms` | Entrada de contenido y paneles |
 | `--fz-curva` | `cubic-bezier(0.22, 1, 0.36, 1)` | Curva de movimiento |
+| `--fz-cielo-filtro` | `sepia(0.3) saturate(0.85)` en claro; `sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08)` en oscuro | Velo del paisaje de cabecera, como en Connect IV y Jade VI |
 
 La ficha clara (marfil) y la oscura (nogal) se distinguen además por forma y
 marca interior: la clara lleva un aro interior grabado y la oscura un lirio
@@ -259,19 +260,36 @@ este apartado fija el comportamiento visual esperado.
   exteriores** de Florencia y la Toscana (una sola ilustración por paisaje; el
   tema claro u oscuro aplica velo y tratamiento de luz, sin exigir una imagen
   distinta por tema), con el emblema centrado y una banda de navegación de cuero
-  y oro debajo. Se muestra el encuadre completo o recortado sin deformar la imagen. El paisaje puede rotar entre cargas o mantenerse estable durante la sesión, sin recargar ni repetir de forma molesta; el criterio exacto se decide en implementación.
+  y oro debajo. Se muestra el encuadre completo o recortado sin deformar la imagen.
+  El paisaje rota al pulsar la cabecera y vuelve a Inicio, como en Connect IV y
+  Jade VI, sin recargar ni repetir de forma molesta. La imagen del paisaje dice
+  velo con `filter: var(--fz-cielo-filtro)` (`sepia(0.3) saturate(0.85)` en
+  claro; `sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08)` en
+  oscuro), de modo que el cambio de tema la trata como en los proyectos
+  hermanos, con transición de filtro que se anula con movimiento reducido.
 - **Emblema FIRENZE** con lirio y «El arte de la estrategia»; el acceso al
   inicio no repite la navegación ni provoca saltos de composición.
 - **Navegación principal**: Inicio, Jugar, Academia, Progreso y Configuración
   como secciones independientes, con estado activo visible y accesible (no solo
   color), iconografía coherente (un icono de la familia de `src/web/iconos.ts`
-  junto a la etiqueta de cada sección) y acciones globales de sonido y tema.
+  junto a la etiqueta de cada sección) y acciones globales de sonido y tema como
+  dos botones de icono de 44 × 44 px con icono de 24 px (`.accion-cabecera`):
+  sonido con `sonidoActivo`/`sonidoSilenciado`, `aria-pressed` y preferencia
+  `sonido`; apariencia que cicla automático → oscuro → claro con
+  `ICONO_APARIENCIA`. En Configuración se conserva el selector de los tres modos.
 - **Apariencia**: selector con tres modos —claro, oscuro y automático (sigue
   `prefers-color-scheme`)—. La elección se guarda en la preferencia
   `apariencia` de `firenze.preferencias` y se aplica con `data-apariencia` en el
-  elemento raíz; el modo automático no fija atributo y sigue al sistema. El icono
-  del modo actual (`ICONO_APARIENCIA`) acompaña a la etiqueta en la cabecera y en
-  Configuración, siempre con su nombre en texto.
+  elemento raíz; el modo automático no fija atributo y sigue al sistema. El botón
+  de apariencia de la cabecera muestra el icono del modo actual
+  (`ICONO_APARIENCIA`) y cicla en orden automático → oscuro → claro; los botones
+  de icono llevan nombre accesible en `aria-label` y el selector de Configuración
+  mantiene la etiqueta visible.
+- **Geometría**: las medidas de la cabecera y la barra coinciden con Connect IV y
+  Jade VI: `.marca-cartela` con `width: min(430px, 70vw, 36vh)` y proporción
+  `442/236` (`.header-emblema` con la misma proporción y `scale(1.06)`), interior
+  de la barra de navegación de `54px` con `padding-block: 5px`, botones de
+  navegación de `44px` e iconos de `24px`, y breakpoints 761-960, 760 y 640.
 - En anchos estrechos la navegación se reorganiza en filas sin recorte ni
   desplazamiento horizontal; los destinos conservan nombre accesible y objetivo
   táctil suficiente.
