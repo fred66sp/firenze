@@ -222,6 +222,9 @@ Roles:
   consumidor real; no se añade como decoración sin uso.
 - **Iconografía**: estilo coherente de grabado y color contenido, con el mismo
   lenguaje en navegación, acciones, modos y estados.
+- **Botones con icono**: base común `.boton` (alto mínimo de 2,5 rem, borde de
+  2 px y radio de 6 px) e icono `.boton-icono` de 1.25em, que acompaña siempre a
+  la etiqueta en texto y nunca la sustituye (`src/web/styles.css`).
 - **Sin materiales ajenos**: nada de vidrio esmerilado, neón, plástico ni
   estéticas de otras ambientaciones de la colección.
 
@@ -239,11 +242,14 @@ este apartado fija el comportamiento visual esperado.
   inicio no repite la navegación ni provoca saltos de composición.
 - **Navegación principal**: Inicio, Jugar, Academia, Progreso y Configuración
   como secciones independientes, con estado activo visible y accesible (no solo
-  color), iconografía coherente y acciones globales de sonido y tema.
+  color), iconografía coherente (un icono de la familia de `src/web/iconos.ts`
+  junto a la etiqueta de cada sección) y acciones globales de sonido y tema.
 - **Apariencia**: selector con tres modos —claro, oscuro y automático (sigue
   `prefers-color-scheme`)—. La elección se guarda en la preferencia
   `apariencia` de `firenze.preferencias` y se aplica con `data-apariencia` en el
-  elemento raíz; el modo automático no fija atributo y sigue al sistema.
+  elemento raíz; el modo automático no fija atributo y sigue al sistema. El icono
+  del modo actual (`ICONO_APARIENCIA`) acompaña a la etiqueta en la cabecera y en
+  Configuración, siempre con su nombre en texto.
 - En anchos estrechos la navegación se reorganiza en filas sin recorte ni
   desplazamiento horizontal; los destinos conservan nombre accesible y objetivo
   táctil suficiente.
@@ -468,6 +474,11 @@ Bloqueado hasta que el PO apruebe nombres, perfiles, historias y citas.
 
 ### Lote 5 — Iconografía
 
+**Recibido** como lote artístico 04 el 1 de enero de 2027: 33 iconos de
+256 × 256 px con transparencia, servidos en WebP con alfa; 16 tienen consumo
+actual y 17 quedan reservados para vistas y controles pendientes
+(`docs/art-requests/04-iconografia.md`, `docs/art-inventory.md` §2.6).
+
 Un solo estilo para navegación, modos, acciones y estados, con margen homogéneo
 y misma lectura en tema claro y oscuro.
 
@@ -497,6 +508,9 @@ producen cuarenta ilustraciones distintas.
 | Condecoración bloqueada | 8 | 800 × 960 px (con alfa) | PNG | Vitrina y progreso |
 
 ### Lote 8 — Ornamentos y pie
+
+**Solicitado** el 1 de enero de 2027 en
+`docs/art-requests/05-ornamentos-y-pie.md`.
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|

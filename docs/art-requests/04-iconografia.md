@@ -96,9 +96,9 @@ Ayudas y control de partida (9):
 19. icono-abandonar.png
 20. icono-nueva-partida.png
 21. icono-como-jugar.png
-   22. icono-reiniciar.png
-   23. icono-comprobar.png
-   24. icono-ver-solucion.png
+22. icono-reiniciar.png
+23. icono-comprobar.png
+24. icono-ver-solucion.png
 
 Modalidades (4):
 25. icono-modalidad-clasica.png

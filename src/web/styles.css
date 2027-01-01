@@ -183,6 +183,12 @@ body {
 
 .turn {
   margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   font-weight: 600;
 }
 
@@ -197,18 +203,42 @@ body {
 }
 
 .notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
   color: var(--notice);
+}
+
+.notice .boton-icono {
+  margin-top: 0.1em;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+}
+
+.boton-icono {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  object-fit: contain;
 }
 
 .restart,
 .lesson-action {
   align-self: flex-start;
-  padding: 0.45rem 0.8rem;
-  border: 2px solid var(--ink);
-  border-radius: 5px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .restart {
@@ -231,8 +261,7 @@ body {
   cursor: default;
 }
 
-.restart:focus-visible,
-.lesson-action:focus-visible {
+.boton:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
@@ -432,16 +461,12 @@ body {
 .nav-boton {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 2.5rem;
   padding: 0.4rem 0.6rem;
-  border: 2px solid var(--edge);
+  border-color: var(--edge);
   border-bottom-width: 4px;
-  border-radius: 6px;
   background: var(--surface);
   color: var(--ink);
-  font: inherit;
   font-size: 0.9rem;
-  cursor: pointer;
 }
 
 .nav-boton:hover {
@@ -457,7 +482,6 @@ body {
   text-underline-offset: 0.2em;
 }
 
-.nav-boton:focus-visible,
 .apariencia-campo select:focus-visible,
 .config-apariencia select:focus-visible {
   outline: 3px solid var(--focus);
@@ -475,6 +499,12 @@ body {
 
 .apariencia-campo {
   margin-top: 0.35rem;
+}
+
+.apariencia-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .apariencia-campo select,

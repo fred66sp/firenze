@@ -1,6 +1,6 @@
 /*
  * Firenze — service worker. Offline tras la primera carga: en `install` se
- * precargan el shell, el manifiesto, los 24 recursos de arte y los assets
+ * precargan el shell, el manifiesto, los recursos de arte de `ARTE` y los assets
  * construidos que referencia el index.html del build. Las navegaciones van
  * primero a la red (un build nuevo llega sin esperar al SW) y caen al índice
  * cacheado sin red; los assets con hash son inmutables y se sirven cache-first.
@@ -23,6 +23,39 @@ const ARTE = [
   "art/escenas/portada-dia.webp",
   "art/escenas/portada-noche.webp",
   "art/favicon-firenze.png",
+  "art/iconos/icono-abandonar.webp",
+  "art/iconos/icono-academia.webp",
+  "art/iconos/icono-anterior.webp",
+  "art/iconos/icono-aviso.webp",
+  "art/iconos/icono-candado.webp",
+  "art/iconos/icono-cerrar.webp",
+  "art/iconos/icono-como-jugar.webp",
+  "art/iconos/icono-comprobar.webp",
+  "art/iconos/icono-configuracion.webp",
+  "art/iconos/icono-confirmar.webp",
+  "art/iconos/icono-continuar.webp",
+  "art/iconos/icono-deshacer.webp",
+  "art/iconos/icono-estado-bloqueado.webp",
+  "art/iconos/icono-estado-derrota.webp",
+  "art/iconos/icono-estado-empate.webp",
+  "art/iconos/icono-estado-victoria.webp",
+  "art/iconos/icono-inicio.webp",
+  "art/iconos/icono-jugar.webp",
+  "art/iconos/icono-modalidad-clasica.webp",
+  "art/iconos/icono-modalidad-entrenamiento.webp",
+  "art/iconos/icono-modalidad-mejor-de-tres.webp",
+  "art/iconos/icono-modalidad-rapida.webp",
+  "art/iconos/icono-nueva-partida.webp",
+  "art/iconos/icono-progreso.webp",
+  "art/iconos/icono-reiniciar.webp",
+  "art/iconos/icono-siguiente.webp",
+  "art/iconos/icono-sonido-activo.webp",
+  "art/iconos/icono-sonido-silenciado.webp",
+  "art/iconos/icono-sugerencia.webp",
+  "art/iconos/icono-tema-automatico.webp",
+  "art/iconos/icono-tema-claro.webp",
+  "art/iconos/icono-tema-oscuro.webp",
+  "art/iconos/icono-ver-solucion.webp",
   "art/materiales/manuscrito-base.webp",
   "art/materiales/textura-cuero.webp",
   "art/materiales/textura-marmol.webp",

@@ -11,6 +11,7 @@ import type { ExerciseResult, SequenceStep } from '../leccion/lesson.ts';
 import { squareName } from '../motor/reversi.ts';
 import type { Position, Square } from '../motor/reversi.ts';
 import { recursosMateriales } from './materiales.ts';
+import { recursosIconos } from './iconos.ts';
 
 const props = withDefaults(
   defineProps<{
@@ -26,6 +27,7 @@ const emit = defineEmits<{
 }>();
 
 const recursos = recursosMateriales(import.meta.env.BASE_URL);
+const iconos = recursosIconos(import.meta.env.BASE_URL);
 const titleRef = ref<HTMLElement | null>(null);
 const demoIndex = ref(-1);
 const attempt = ref<ExerciseResult | null>(null);
@@ -97,8 +99,9 @@ onMounted(() => {
       <h2 id="lesson-title" ref="titleRef" class="lesson-title" tabindex="-1">
         Lección: encerrar y voltear fichas
       </h2>
-      <button type="button" class="lesson-action" @click="emit('close')">
-        {{ props.volverLabel }}
+      <button type="button" class="boton lesson-action" @click="emit('close')">
+        <img class="boton-icono" :src="iconos.anterior" alt="" aria-hidden="true" />
+        <span>{{ props.volverLabel }}</span>
       </button>
     </header>
 
@@ -123,11 +126,12 @@ onMounted(() => {
       </p>
       <button
         type="button"
-        class="lesson-action"
+        class="boton lesson-action"
         :aria-disabled="demoDone ? 'true' : undefined"
         @click="runDemo"
       >
-        {{ demoDone ? 'Demostración ejecutada' : 'Ejecutar demostración' }}
+        <img class="boton-icono" :src="iconos.siguiente" alt="" aria-hidden="true" />
+        <span>{{ demoDone ? 'Demostración ejecutada' : 'Ejecutar demostración' }}</span>
       </button>
     </section>
 

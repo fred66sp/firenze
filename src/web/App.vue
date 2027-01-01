@@ -12,6 +12,8 @@ import {
 } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { recursosMateriales } from './materiales.ts';
+import { ICONO_APARIENCIA, recursosIconos } from './iconos.ts';
+import type { ClaveIcono } from './iconos.ts';
 import { playHumanTurn } from '../duelo/duel.ts';
 import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
 import { initialPosition, score, squareName } from '../motor/reversi.ts';
@@ -26,12 +28,12 @@ const CABECERAS = [
   'cabecera-05-colinas.webp',
 ] as const;
 
-const VISTAS: readonly { id: Vista; etiqueta: string }[] = [
-  { id: 'inicio', etiqueta: 'Inicio' },
-  { id: 'jugar', etiqueta: 'Jugar' },
-  { id: 'academia', etiqueta: 'Academia' },
-  { id: 'progreso', etiqueta: 'Progreso' },
-  { id: 'configuracion', etiqueta: 'Configuración' },
+const VISTAS: readonly { id: Vista; etiqueta: string; icono: ClaveIcono }[] = [
+  { id: 'inicio', etiqueta: 'Inicio', icono: 'inicio' },
+  { id: 'jugar', etiqueta: 'Jugar', icono: 'jugar' },
+  { id: 'academia', etiqueta: 'Academia', icono: 'academia' },
+  { id: 'progreso', etiqueta: 'Progreso', icono: 'progreso' },
+  { id: 'configuracion', etiqueta: 'Configuración', icono: 'configuracion' },
 ];
 
 const rutaArte = (archivo: string): string => `${import.meta.env.BASE_URL}art/${archivo}`;
@@ -40,6 +42,7 @@ const cabeceraUrl = rutaArte(
 );
 const emblemaUrl = rutaArte('emblema-firenze.webp');
 const recursos = recursosMateriales(import.meta.env.BASE_URL);
+const iconos = recursosIconos(import.meta.env.BASE_URL);
 const estiloRecursos: Record<string, string> = {
   '--art-barra-turno': `url("${recursos.barraTurno}")`,
   '--art-barra-marcador': `url("${recursos.barraMarcador}")`,
@@ -114,6 +117,24 @@ function outcomeText(winner: Score['winner']): string {
     }
   }
 }
+
+const iconoApariencia = computed<string>(() => iconos[ICONO_APARIENCIA[apariencia.value]]);
+
+const iconoResultado = computed<ClaveIcono | null>(() => {
+  if (!position.value.over) return null;
+  switch (finalScore.value.winner) {
+    case 'black':
+      return 'estadoVictoria';
+    case 'white':
+      return 'estadoDerrota';
+    case 'draw':
+      return 'estadoEmpate';
+    default: {
+      const exhaustive: never = finalScore.value.winner;
+      return exhaustive;
+    }
+  }
+});
 
 const statusText = computed<string>(() => {
   const current = position.value;
@@ -194,15 +215,19 @@ async function closeLesson(): Promise<void> {
             v-for="item in VISTAS"
             :key="item.id"
             type="button"
-            class="nav-boton"
+            class="boton nav-boton"
             :aria-current="vista === item.id ? 'page' : undefined"
             @click="irA(item.id)"
           >
-            {{ item.etiqueta }}
+            <img class="boton-icono" :src="iconos[item.icono]" alt="" aria-hidden="true" />
+            <span>{{ item.etiqueta }}</span>
           </button>
         </nav>
         <label class="apariencia-campo">
-          <span>Apariencia</span>
+          <span class="apariencia-etiqueta">
+            <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
+            <span>Apariencia</span>
+          </span>
           <select v-model="apariencia">
             <option v-for="opcion in OPCIONES_APARIENCIA" :key="opcion.valor" :value="opcion.valor">
               {{ opcion.etiqueta }}
@@ -225,9 +250,13 @@ async function closeLesson(): Promise<void> {
             ni servidor.
           </p>
           <div class="hero-acciones">
-            <button type="button" class="restart" @click="irA('jugar')">Jugar ahora</button>
-            <button type="button" class="lesson-action" @click="irA('academia')">
-              Academia de estrategia
+            <button type="button" class="boton restart" @click="irA('jugar')">
+              <img class="boton-icono" :src="iconos.jugar" alt="" aria-hidden="true" />
+              <span>Jugar ahora</span>
+            </button>
+            <button type="button" class="boton lesson-action" @click="irA('academia')">
+              <img class="boton-icono" :src="iconos.academia" alt="" aria-hidden="true" />
+              <span>Academia de estrategia</span>
             </button>
           </div>
           <!-- Los protagonistas de la portada se producirán como recursos independientes. -->
@@ -246,10 +275,11 @@ async function closeLesson(): Promise<void> {
           <button
             ref="jugarLessonButtonRef"
             type="button"
-            class="lesson-action"
+            class="boton lesson-action"
             @click="openLesson('jugar')"
           >
-            Abrir lección: encerrar y voltear fichas
+            <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
+            <span>Abrir lección: encerrar y voltear fichas</span>
           </button>
         </div>
 
@@ -263,16 +293,37 @@ async function closeLesson(): Promise<void> {
           </div>
           <div class="status" role="status" aria-live="polite" aria-atomic="true">
             <div class="barra barra--turno">
-              <p class="turn">{{ statusText }}</p>
+              <p class="turn">
+                <img
+                  v-if="iconoResultado"
+                  class="boton-icono"
+                  :src="iconos[iconoResultado]"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>{{ statusText }}</span>
+              </p>
             </div>
             <ul v-if="passMessages.length > 0" class="passes">
               <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
             </ul>
-            <p v-if="illegalNotice" class="notice">{{ illegalNotice }}</p>
-            <p v-if="saveNotice" class="notice">{{ saveNotice }}</p>
+            <p v-if="illegalNotice" class="notice">
+              <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+              <span>{{ illegalNotice }}</span>
+            </p>
+            <p v-if="saveNotice" class="notice">
+              <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+              <span>{{ saveNotice }}</span>
+            </p>
           </div>
-          <button v-if="position.over" type="button" class="restart" @click="restart">
-            Jugar de nuevo
+          <button
+            v-if="position.over"
+            type="button"
+            class="boton restart"
+            @click="restart"
+          >
+            <img class="boton-icono" :src="iconos.nuevaPartida" alt="" aria-hidden="true" />
+            <span>Jugar de nuevo</span>
           </button>
         </section>
 
@@ -308,10 +359,11 @@ async function closeLesson(): Promise<void> {
             <button
               ref="academiaLessonButtonRef"
               type="button"
-              class="lesson-action"
+              class="boton lesson-action"
               @click="openLesson('academia')"
             >
-              Abrir lección: encerrar y voltear fichas
+              <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
+              <span>Abrir lección: encerrar y voltear fichas</span>
             </button>
           </article>
         </div>
@@ -352,7 +404,10 @@ async function closeLesson(): Promise<void> {
             elección se guarda en este navegador.
           </p>
           <label class="config-apariencia">
-            <span>Modo de apariencia</span>
+            <span class="apariencia-etiqueta">
+              <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
+              <span>Modo de apariencia</span>
+            </span>
             <select v-model="apariencia">
               <option
                 v-for="opcion in OPCIONES_APARIENCIA"

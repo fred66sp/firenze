@@ -185,9 +185,9 @@ test('el manifiesto es JSON válido con icono any y los campos requeridos', () =
   assert.ok(existsSync(resolve(raiz, 'public', 'art', 'favicon-firenze.png')));
 });
 
-test('ARTE coincide exactamente con los 24 recursos de public/art/', () => {
+test('ARTE coincide exactamente con los 57 recursos de public/art/', () => {
   const arte = listarArte(resolve(raiz, 'public', 'art'));
-  assert.equal(arte.length, 24);
+  assert.equal(arte.length, 57);
   const declarados = arteDeSw(serviceWorker);
   assert.equal(new Set(declarados).size, declarados.length);
   assert.deepEqual([...declarados].sort(), arte);

@@ -23,9 +23,9 @@ commit ni a otra tarea:
    `firenze-asset-catalog.tex`), incluidas las miniaturas `thumbs/` de los recursos cuyo
    dibujo haya cambiado.
 3. `docs/DESIGN.md` cuando describa los recursos o la revisión visual
-   afectada. Si en el futuro existiera precache PWA (`public/sw.js`), actualizar su
-   versión de caché y la prueba correspondiente cuando cambie el contenido de ficheros
-   precargados aunque conserven su ruta.
+   afectada. El precache PWA existe en `public/sw.js`: su array `ARTE` debe coincidir
+   exactamente con los recursos de `public/art/` y la prueba `src/web/pwa.test.ts` lo
+   exige; el nombre de caché se deriva de esa lista, sin versión escrita a mano.
 
 ## Ficheros de este directorio
 
@@ -33,7 +33,7 @@ commit ni a otra tarea:
 |---|---|
 | `firenze-asset-catalog.pdf` | PDF compilado. No se edita directamente. |
 | `firenze-asset-catalog.tex` | Fuente LaTeX: portada, método, resumen por familia, una `longtable` por familia (una línea por recurso), tabla de originales no servidos, cartela sin consumidor y resultado de verificación. |
-| `thumbs/` | Miniaturas PNG RGB (`3 bands`, sin alfa) de **440 × 280 px** sobre fondo blanco `#FFFFFF`, con la imagen escalada uniformemente (sin deformar) a un lado mayor de **232 px** y centrada. Nombres: `01-emblema-firenze-webp.png`, `02-favicon-firenze-png.png`, `03-cabecera-01-arno-webp.png`, `04-cabecera-02-duomo-webp.png`, `05-cabecera-03-palazzo-webp.png`, `06-cabecera-04-jardin-webp.png`, `07-cabecera-05-colinas-webp.png`, `08-cartela-firenze-original-png.png`, `09-escenas-portada-dia-webp.png`, `10-escenas-portada-noche-webp.png`, `11-escenas-duelo-dia-webp.png`, `12-escenas-duelo-noche-webp.png`, `13-escenas-academia-dia-webp.png`, `14-escenas-academia-noche-webp.png`, `15-escenas-honores-dia-webp.png`, `16-escenas-honores-noche-webp.png`, `17-marco-tablero-webp.png`, `18-ficha-clara-webp.png`, `19-ficha-oscura-webp.png`, `20-barra-turno-webp.png`, `21-barra-marcador-webp.png`, `22-textura-nogal-webp.png`, `23-textura-marmol-webp.png`, `24-textura-cuero-webp.png` y `25-manuscrito-base-webp.png`. |
+| `thumbs/` | Miniaturas PNG RGB (`3 bands`, sin alfa) de **440 × 280 px** sobre fondo blanco `#FFFFFF`, con la imagen escalada uniformemente (sin deformar) a un lado mayor de **232 px** y centrada. Nombres: `01-emblema-firenze-webp.png`, `02-favicon-firenze-png.png`, `03-cabecera-01-arno-webp.png`, `04-cabecera-02-duomo-webp.png`, `05-cabecera-03-palazzo-webp.png`, `06-cabecera-04-jardin-webp.png`, `07-cabecera-05-colinas-webp.png`, `08-cartela-firenze-original-png.png`, `09-escenas-portada-dia-webp.png`, `10-escenas-portada-noche-webp.png`, `11-escenas-duelo-dia-webp.png`, `12-escenas-duelo-noche-webp.png`, `13-escenas-academia-dia-webp.png`, `14-escenas-academia-noche-webp.png`, `15-escenas-honores-dia-webp.png`, `16-escenas-honores-noche-webp.png`, `17-marco-tablero-webp.png`, `18-ficha-clara-webp.png`, `19-ficha-oscura-webp.png`, `20-barra-turno-webp.png`, `21-barra-marcador-webp.png`, `22-textura-nogal-webp.png`, `23-textura-marmol-webp.png`, `24-textura-cuero-webp.png`, `25-manuscrito-base-webp.png` y las del lote 04 `26-icono-inicio-webp.png`, `27-icono-jugar-webp.png`, `28-icono-academia-webp.png`, `29-icono-progreso-webp.png`, `30-icono-configuracion-webp.png`, `31-icono-sonido-activo-webp.png`, `32-icono-sonido-silenciado-webp.png`, `33-icono-tema-automatico-webp.png`, `34-icono-tema-claro-webp.png`, `35-icono-tema-oscuro-webp.png`, `36-icono-continuar-webp.png`, `37-icono-cerrar-webp.png`, `38-icono-anterior-webp.png`, `39-icono-siguiente-webp.png`, `40-icono-confirmar-webp.png`, `41-icono-sugerencia-webp.png`, `42-icono-aviso-webp.png`, `43-icono-deshacer-webp.png`, `44-icono-abandonar-webp.png`, `45-icono-nueva-partida-webp.png`, `46-icono-como-jugar-webp.png`, `47-icono-reiniciar-webp.png`, `48-icono-comprobar-webp.png`, `49-icono-ver-solucion-webp.png`, `50-icono-modalidad-clasica-webp.png`, `51-icono-modalidad-rapida-webp.png`, `52-icono-modalidad-mejor-de-tres-webp.png`, `53-icono-modalidad-entrenamiento-webp.png`, `54-icono-estado-victoria-webp.png`, `55-icono-estado-derrota-webp.png`, `56-icono-estado-empate-webp.png`, `57-icono-estado-bloqueado-webp.png` y `58-icono-candado-webp.png`. |
 | `build.mjs` | Script Node.js sin dependencias npm: usa `node:fs`, `node:child_process`, `node:path`, el CLI `vips` y `pdflatex`. |
 
 ## Requisitos
@@ -51,8 +51,9 @@ commit ni a otra tarea:
 
 ## Qué automatiza `build.mjs` y qué exige edición manual
 
-`build.mjs` automatiza los objetos de los arrays `ITEMS` (los veinticuatro recursos
-servidos) y `ORIGINALS` (los veinticinco PNG originales), más la miniatura de la cartela:
+`build.mjs` automatiza los objetos de los arrays `ITEMS` (los cincuenta y siete recursos
+servidos, 24 de los lotes 01–03 y 33 iconos del lote 04) y `ORIGINALS` (los cincuenta y
+ocho PNG originales), más la miniatura de la cartela:
 
 - Comprueba recursivamente que el conjunto de ficheros de `public/art/` coincide
   exactamente con las rutas declaradas en `ITEMS`; falla si sobra un fichero no declarado
@@ -69,18 +70,23 @@ servidos) y `ORIGINALS` (los veinticinco PNG originales), más la miniatura de l
   materiales y `MARGEN_HUECO_TABLERO`; `src/web/Board.vue` contiene `board-marco`,
   `--marco-tablero`, `--ficha-clara`, `--ficha-oscura` y
   `recursos?: RecursosMateriales`; `src/web/escenas.ts` contiene las ocho rutas de
-  escena y `VISTA_ESCENA`; `index.html` contiene `./art/favicon-firenze.png`;
-  `src/web/styles.css` contiene `.header-art`, `.header-paisaje` y `.header-emblema`).
-  Falla si falta cualquier fichero o aguja.
-- Regenera las veinticinco miniaturas 440 × 280 px RGB sobre blanco y verifica sus bandas.
+  escena y `VISTA_ESCENA`; `src/web/iconos.ts` contiene `'iconos/icono-inicio.webp'`,
+  `'iconos/icono-candado.webp'` y `ICONO_APARIENCIA`; `src/web/Lesson.vue` contiene
+  `recursosIconos`, `boton-icono`, `iconos.anterior` e `iconos.siguiente`;
+  `src/web/App.vue` contiene `recursosIconos` y `boton-icono`;
+  `index.html` contiene `./art/favicon-firenze.png`;
+  `src/web/styles.css` contiene `.header-art`, `.header-paisaje`, `.header-emblema`,
+  `.boton` y `.boton-icono`). Falla si falta cualquier fichero o aguja.
+- Regenera las cincuenta y ocho miniaturas 440 × 280 px RGB sobre blanco y verifica sus bandas.
 - Reescribe de forma idempotente cada fila servida anclada en
   `\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/<thumb>}` y cada fila de original
   anclada en `\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}<lote>/\allowbreak{}<fichero>}`
-  con `<lote>` `lote-01`, `lote-02` o `lote-03`. Cada ancla debe existir exactamente una
-  vez; falla si aparece 0 o más de 1 vez.
+  con `<lote>` `lote-01`, `lote-02`, `lote-03` o `lote-04`. Cada ancla debe existir
+  exactamente una vez; falla si aparece 0 o más de 1 vez.
 - Escribe ruta servida, `Origen`, `Consumo`, `Evidencia`, dimensiones, formato
-  (`WebP con alfa` / `WebP sin alfa` / `PNG con alfa`), bytes con `\,` y KiB con coma
-  decimal; el estado servido es siempre «En uso» con caja verde.
+  (`WebP con alfa` / `WebP sin alfa` / `PNG con alfa`), bytes con `\,`, KiB con coma
+  decimal y el estado generado desde `estado` de cada objeto de `ITEMS`: «En uso» con
+  caja verde o «Reservado» con caja ámbar y el añadido «Sin consumo todavía».
 - Ejecuta dos pasadas de `pdflatex -interaction=nonstopmode -halt-on-error
   firenze-asset-catalog.tex` en este directorio, muestra el recuento de `Overfull` y las
   líneas `Overfull`, y borra `.aux`, `.log`, `.out` y `.toc`.
@@ -94,8 +100,10 @@ servidos) y `ORIGINALS` (los veinticinco PNG originales), más la miniatura de l
   originales ni de «Resultado de la verificación».
 - No actualiza `docs/art-inventory.md`, `docs/DESIGN.md` ni `docs/art-requests/`.
 - No modifica la prosa de la sección de la cartela sin consumidor.
-- No introduce en `ITEMS` un recurso que no tenga consumo visual: las filas de `ITEMS`
-  se escriben siempre como «En uso».
+- No adivina el estado de uso: los recursos servidos sin consumo visual se declaran en
+  `ITEMS` con `estado: "reservado"` (el resto usa «En uso»); las familias actuales son
+  identidad y cabeceras, cabeceras exteriores, tablero/fichas/barras, materiales y
+  manuscrito, escenas ambientales y los 33 iconos del lote 04.
 
 ## Procedimiento A: sustituir o modificar recursos (sin cambiar el número de recursos)
 
@@ -127,8 +135,8 @@ Hacer primero todos los pasos del Procedimiento A que apliquen y, además:
    - Insertar su fila completa en la `longtable` de su familia en
      `firenze-asset-catalog.tex` (cada fila ocupa una sola línea y termina en `\\`
      seguido de `\hline`, como las vecinas). Si va a gestionarlo `build.mjs`, añadir su
-     objeto a `ITEMS` con el mismo nombre en `thumb`; recuerda que solo se admiten
-     recursos con consumo visual.
+     objeto a `ITEMS` con el mismo nombre en `thumb` y su `estado` (`"en-uso"` o
+     `"reservado"` si todavía no tiene consumo visual).
    - Si es un recurso servido, insertar también su original en `ORIGINALS` y su fila en la
      tabla de originales; si no tiene original conservado, dejarlo fuera de `ORIGINALS`.
 2. **Para cada recurso retirado**:
