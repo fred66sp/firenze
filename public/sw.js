@@ -1,0 +1,185 @@
+/*
+ * Firenze — service worker. Offline tras la primera carga: en `install` se
+ * precargan el shell, el manifiesto, los 24 recursos de arte y los assets
+ * construidos que referencia el index.html del build. Las navegaciones van
+ * primero a la red (un build nuevo llega sin esperar al SW) y caen al índice
+ * cacheado sin red; los assets con hash son inmutables y se sirven cache-first.
+ * Las búsquedas ignoran `Vary` para que el offline no quede en blanco. Sin
+ * backend ni servicios externos.
+ */
+const ARTE = [
+  "art/cabecera-01-arno.webp",
+  "art/cabecera-02-duomo.webp",
+  "art/cabecera-03-palazzo.webp",
+  "art/cabecera-04-jardin.webp",
+  "art/cabecera-05-colinas.webp",
+  "art/emblema-firenze.webp",
+  "art/escenas/academia-dia.webp",
+  "art/escenas/academia-noche.webp",
+  "art/escenas/duelo-dia.webp",
+  "art/escenas/duelo-noche.webp",
+  "art/escenas/honores-dia.webp",
+  "art/escenas/honores-noche.webp",
+  "art/escenas/portada-dia.webp",
+  "art/escenas/portada-noche.webp",
+  "art/favicon-firenze.png",
+  "art/materiales/manuscrito-base.webp",
+  "art/materiales/textura-cuero.webp",
+  "art/materiales/textura-marmol.webp",
+  "art/materiales/textura-nogal.webp",
+  "art/tablero/barra-marcador.webp",
+  "art/tablero/barra-turno.webp",
+  "art/tablero/ficha-clara.webp",
+  "art/tablero/ficha-oscura.webp",
+  "art/tablero/marco-tablero.webp",
+];
+
+// Hash corto y determinista (FNV-1a 32 bits): un lote de arte nuevo invalida
+// la caché anterior sin tocar una versión a mano.
+function huella(texto) {
+  let hash = 2166136261;
+  for (let i = 0; i < texto.length; i += 1) {
+    hash ^= texto.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+const CACHE = "firenze-" + huella(ARTE.join("|"));
+const PREFIJO_CACHE = "firenze-";
+// Base pública desde la URL del propio SW ("/" en la raíz, "/firenze/" en subruta).
+const BASE = new URL("./", self.location.href).pathname;
+const enBase = (ruta) => `${BASE}${ruta.replace(/^\/+/, "")}`;
+const RUTA_INDICE = enBase("/index.html");
+const PREFIJO_ASSETS = enBase("/assets/");
+const FIJOS = ["/manifest.webmanifest", ...ARTE.map((ruta) => `/${ruta}`)];
+const OBLIGATORIOS = ["/", "/index.html"];
+
+function resolverRuta(ruta) {
+  try {
+    return new URL(ruta, self.location.href).pathname;
+  } catch {
+    return "";
+  }
+}
+
+// Los assets llevan hash: se descubren leyendo el index.html construido y
+// recorriendo las importaciones de los chunks JS.
+async function descubrirAssets(html) {
+  const assets = new Set();
+  const anotar = (ruta) => {
+    const pathname = resolverRuta(ruta);
+    if (!pathname.startsWith(PREFIJO_ASSETS)) return;
+    if (!/\.(?:js|css)$/.test(pathname)) return;
+    assets.add(pathname);
+  };
+  const patronAbsoluto = new RegExp(`${PREFIJO_ASSETS}[^"'()\\s]+`, "g");
+  const patronRelativo = /(?:\.\/|\/)?assets\/[^"'()\s]+/g;
+  for (const coincidencia of html.match(patronAbsoluto) ?? []) anotar(coincidencia);
+  for (const coincidencia of html.match(patronRelativo) ?? []) anotar(coincidencia);
+
+  const pendientes = [...assets].filter((url) => url.endsWith(".js"));
+  for (let i = 0; i < pendientes.length && assets.size < 64; i += 1) {
+    const url = pendientes[i];
+    if (!url) continue;
+    try {
+      const texto = await (await fetch(url)).text();
+      for (const coincidencia of texto.matchAll(/(?:\.\/|assets\/)([A-Za-z0-9._-]+\.(?:js|css))/g)) {
+        const ruta = `${PREFIJO_ASSETS}${coincidencia[1]}`;
+        if (assets.has(ruta)) continue;
+        assets.add(ruta);
+        if (ruta.endsWith(".js")) pendientes.push(ruta);
+      }
+    } catch {
+      // Si un chunk no se puede leer, se cacheará bajo demanda.
+    }
+  }
+  return assets;
+}
+
+async function podarAssets(cache, vigentes) {
+  const peticiones = await cache.keys();
+  await Promise.all(
+    peticiones
+      .filter((peticion) => {
+        const ruta = new URL(peticion.url).pathname;
+        return ruta.startsWith(PREFIJO_ASSETS) && !vigentes.has(ruta);
+      })
+      .map((peticion) => cache.delete(peticion)),
+  );
+}
+
+async function actualizarIndice(cache, respuesta) {
+  const html = await respuesta.clone().text();
+  const anterior = await cache.match(RUTA_INDICE, { ignoreVary: true });
+  const htmlAnterior = anterior ? await anterior.text() : "";
+  await cache.put(RUTA_INDICE, respuesta.clone());
+  if (html !== htmlAnterior) {
+    await podarAssets(cache, await descubrirAssets(html));
+  }
+}
+
+self.addEventListener("install", (evento) => {
+  evento.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      const obligatorios = OBLIGATORIOS.map(enBase);
+      await Promise.all(obligatorios.map((url) => cache.add(url)));
+      const opcionales = FIJOS.map(enBase).filter((url) => !obligatorios.includes(url));
+      await Promise.all(opcionales.map((url) => cache.add(url).catch(() => undefined)));
+      let html = "";
+      try {
+        html = await (await fetch(RUTA_INDICE)).text();
+      } catch {
+        // Sin red no se descubren assets; se cachearán bajo demanda.
+      }
+      const assets = await descubrirAssets(html);
+      await Promise.all([...assets].map((url) => cache.add(url).catch(() => undefined)));
+      await self.skipWaiting();
+    })(),
+  );
+});
+
+self.addEventListener("activate", (evento) => {
+  evento.waitUntil(
+    (async () => {
+      const claves = await caches.keys();
+      await Promise.all(
+        claves
+          .filter((clave) => clave.startsWith(PREFIJO_CACHE) && clave !== CACHE)
+          .map((clave) => caches.delete(clave)),
+      );
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener("fetch", (evento) => {
+  const { request } = evento;
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  evento.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // Navegación primero por red: un build nuevo llega sin esperar al SW; sin
+      // red se sirve el índice precargado. Los assets con hash son inmutables.
+      if (request.mode === "navigate") {
+        try {
+          const respuesta = await fetch(request);
+          if (respuesta.ok) await actualizarIndice(cache, respuesta);
+          return respuesta;
+        } catch {
+          return (await cache.match(RUTA_INDICE, { ignoreVary: true })) ?? Response.error();
+        }
+      }
+      const guardada = await cache.match(request, { ignoreVary: true });
+      if (guardada) return guardada;
+      try {
+        const respuesta = await fetch(request);
+        if (respuesta.ok) await cache.put(request, respuesta.clone());
+        return respuesta;
+      } catch {
+        return Response.error();
+      }
+    })(),
+  );
+});

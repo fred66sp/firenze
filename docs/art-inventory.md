@@ -411,9 +411,12 @@ recibirlo, aplicar este procedimiento.
   `src/web/escenas.ts`, `src/web/materiales.ts`, `src/web/apariencia.ts` y
   `src/web/styles.css`); no mide la descarga real en ejecución ni las peticiones
   de red.
-- **No existe precache PWA**: los recursos se sirven desde `public/art/` sin
-  service worker ni caché offline, por lo que la comprobación de carga local en
-  ejecución queda pendiente de revisión en navegador.
+- **Precache PWA**: el service worker precachea los 24 recursos servidos desde
+  `public/art/` y los assets del build (descubiertos del `index.html`
+  construido y de las importaciones de sus chunks); el array `ARTE` de
+  `public/sw.js` se contrasta con `public/art/` mediante prueba, por lo que un
+  recurso nuevo o retirado obliga a actualizarlo. La comprobación de carga
+  offline en navegador sigue pendiente de revisión.
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node .explanations/art-catalog/build.mjs` y refleja este
   inventario: los 24 recursos servidos, los 25 originales conservados y la
