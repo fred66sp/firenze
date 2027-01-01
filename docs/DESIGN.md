@@ -135,6 +135,16 @@ ambos temas; la luz del tema lo baña sin cambiar su identidad.
 | `--fz-casilla-clara` | `#e8d8b8` | Casilla clara del tablero |
 | `--fz-casilla-oscura` | `#5a3a22` | Casilla oscura del tablero |
 | `--fz-texto-sobre-oscuro` | `#f6efe0` | Texto sobre madera o cuero |
+| `--fz-grupo-personalidad-claro` | `#235a4f` | Verde inglés claro de las personalidades |
+| `--fz-grupo-personalidad-fondo` | `#1b443c` | Verde inglés de fondo de las personalidades |
+| `--fz-grupo-personalidad-fondo-2` | `#0f2823` | Verde inglés profundo de las personalidades |
+| `--fz-grupo-adversario-claro` | `#7c2d28` | Burdeos claro de los adversarios |
+| `--fz-grupo-adversario-fondo` | `#6a2521` | Burdeos de fondo de los adversarios |
+| `--fz-grupo-adversario-fondo-2` | `#3f1311` | Burdeos profundo de los adversarios |
+| `--fz-grupo-oro` | `#e2c183` | Oro de filetes, títulos y foco de los grupos del elenco |
+| `--fz-grupo-texto-suave` | `#dcc9a8` | Texto secundario sobre los fondos de grupo |
+| `--fz-grupo-cuero-tamano` | `300px` | Mosaico del cuero teñido en paneles y ficha |
+| `--fz-grupo-cuero-luz` | `radial-gradient(ellipse 85% 100% at 50% 0%, rgb(255 240 214 / 0.05), rgb(255 240 214 / 0) 72%)` | Luz cenital sobre el cuero teñido |
 | `--fz-sombra-1` | `0 1px 2px rgb(20 12 8 / 0.18)` | Sombra contenida |
 | `--fz-sombra-2` | `0 10px 28px rgb(20 12 8 / 0.28)` | Sombra de panel elevado |
 | `--fz-radio-s` | `4px` | Controles y chips |
@@ -152,6 +162,12 @@ representación accesible. El contraste de ficha clara sobre casilla oscura es
 8,89:1 y el de ficha oscura sobre casilla clara 11,59:1, calculados sobre los
 valores propuestos.
 
+El cuero teñido compartido con Connect IV (`public/art/materiales/textura-cuero-tenido.webp`,
+300 × 300 px con alfa, original de colección) se aplica como mosaico repetido
+a `--fz-grupo-cuero-tamano` en los paneles de grupo y en la columna de
+ilustración de la ficha narrativa, bajo la luz cenital de `--fz-grupo-cuero-luz`
+y con fusión `multiply`.
+
 ### 2.5 Reglas de color
 
 - La fuente única de tokens es `src/web/tema.css`. El bloque oscuro se declara
@@ -161,6 +177,9 @@ valores propuestos.
   con §2.
 - Los estados semánticos de victoria, derrota, empate y error se acompañan
   siempre de texto, icono o forma además del color.
+- Los colores de grupo (verde inglés para personalidades y burdeos para
+  adversarios) identifican el grupo y nunca comunican estado ni resultado; se
+  acompañan siempre de nombre, icono de grupo y texto.
 - Los estados de las casillas (jugada legal, última jugada, volteo) y de las
   fichas no dependen solo del color: usan marca, contorno, símbolo y texto
   accesible.
@@ -271,9 +290,12 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 - El tablero de presentación es ilustrativo y determinista, derivado de una
   secuencia legal; si se anima, se detiene al salir de la vista, con la pestaña
   oculta o con movimiento reducido.
-- Los protagonistas se presentan en dos grupos (personalidades y adversarios)
-  con retrato, nombre y selección visible mediante distintivo y texto
-  accesible; abrir una ficha narrativa no cambia la selección hasta confirmarla.
+- Los protagonistas se presentan en dos paneles (personalidades y adversarios)
+  con retrato, nombre, icono de grupo (`icono-personaje` / `icono-adversario`)
+  y selección visible mediante distintivo y texto accesible; cada panel usa su
+  código de color —verde inglés para personalidades y burdeos para
+  adversarios— con el mosaico de cuero teñido; abrir una ficha narrativa no
+  cambia la selección hasta confirmarla.
 - La Academia muestra los ocho tratados con sus portadas y numeración; cada uno
   abre su tratado.
 - La vitrina de honores reutiliza el mismo componente que el duelo, con
@@ -284,6 +306,9 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 
 - Elección de modalidad, nivel de rival, personalidad humana y color (negras,
   blancas o aleatorio).
+- Paneles de personalidad y adversario con sus retratos; abrir una ficha y
+  confirmar la elección actualiza la personalidad o el nivel del rival, que se
+  conserva en `firenze.preferencias`.
 - Resumen visual del duelo antes de empezar: rival asociado al nivel, color
   asignado, modalidad y ayudas disponibles, con muestra de fichas derivada del
   diseño real.
@@ -312,6 +337,11 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 - **Resultado**: victoria, derrota o empate con texto, símbolo y color
   semántico, sin depender del color; la presentación de desbloqueo de
   condecoraciones se muestra en cola y el cierre repetido no duplica datos.
+- **Paneles de duelo**: cada jugador muestra el medallón de su figura —la
+  personalidad humana y el adversario asociado al nivel— con su nombre y, en el
+  rival, el nivel; el panel usa el código de color de su grupo (verde inglés o
+  burdeos) y el mosaico de cuero teñido, y pulsar el medallón abre su ficha
+  narrativa.
 - **Acciones**: nueva partida, abandonar o volver, ayuda de cómo se juega,
   sugerencia, aviso y deshacer (solo entrenamiento), y acceso a la ficha del
   rival; en partida de varias rondas se muestra la ronda y el marcador de serie.
@@ -351,16 +381,23 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 ### 5.7 Fichas narrativas
 
 - Un único diálogo modal accesible para las diez figuras (cinco personalidades
-  y cinco adversarios), abierto desde portada, configuración y duelo.
-- Contiene retrato o ficha de cuerpo entero cargada bajo demanda, nombre, tipo,
-  historia, cita y, en adversarios, nivel y dificultad.
+  y cinco adversarios), abierto desde portada, configuración y duelo, de hasta
+  1040 × 820 px con dos mitades; la ilustración llega hasta 760 px de alto
+  (86dvh) y los controles se superponen en los bordes con 46 px: cierre arriba
+  centrado y flechas laterales de anterior y siguiente.
+- La columna de la ilustración usa el color del grupo (verde inglés o burdeos)
+  con el mosaico de cuero teñido; los botones conservan icono y etiqueta
+  textual.
+- Contiene ficha de cuerpo entero cargada bajo demanda, nombre, tipo, perfil,
+  indumentaria, ambientación, cita y, en adversarios, nivel y dificultad.
 - En portada y configuración permite confirmar la elección; en el duelo es
   informativa.
 - Navegación circular dentro del mismo grupo con botones y flechas laterales sin
   mezclar personalidades y adversarios; `Escape` y el cierre devuelven el foco
   al origen.
-- La ilustración tiene alternativa textual; si falta una imagen se conserva el
-  retrato o un respaldo tipográfico.
+- La ilustración tiene alternativa textual; si falla la carga del cuerpo entero
+  se muestra el retrato de la figura como respaldo, y si tampoco hay retrato se
+  conserva un respaldo tipográfico.
 
 ### 5.8 Pie
 
@@ -465,6 +502,7 @@ portada se producirán posteriormente como recursos independientes.
 | Textura de nogal | 1 | 1024 × 1024 px | PNG sin alfa | Tablero, marcos y paneles |
 | Textura de mármol o papel | 1 | 1024 × 1024 px | PNG sin alfa | Superficies de lectura |
 | Textura de cuero | 1 | 512 × 512 px | PNG con alfa | Encuadernaciones y fichas |
+| Textura de cuero teñido (colección Connect IV) | 1 | 300 × 300 px | PNG con alfa | Mosaico de paneles de grupo y ficha narrativa |
 | Manuscrito iluminado base | 1 | 1200 × 1600 px | PNG | Fondo editorial de Academia |
 
 Las texturas se usan con baja densidad; no sustituyen el color de tokens ni
@@ -472,11 +510,13 @@ reducen el contraste del texto.
 
 ### Lote 4 — Elenco: personalidades y adversarios
 
-**Solicitado** como lote artístico 06 el 1 de enero de 2027
-(`docs/art-requests/06-elenco.md`). El elenco está aprobado por Alfredo: cinco
-personalidades humanas (El Estratega, La Ingeniosa, El Profesor, La Humanista y
-El Capitán), que no alteran reglas ni dificultad y acumulan su propio historial
-y condecoraciones, y cinco adversarios, uno por nivel del rival (El Aprendiz en
+**Recibido e integrado** como lote artístico 06 el 1 de enero de 2027
+(`docs/art-requests/06-elenco.md`): 30 piezas servidas en `public/art/elenco/`,
+originales en `docs/art/originals/lote-06/` y catálogo tipado en
+`src/web/elenco.ts`. El elenco está aprobado por Alfredo: cinco personalidades
+humanas (El Estratega, La Ingeniosa, El Profesor, La Humanista y El Capitán),
+que no alteran reglas ni dificultad y acumulan su propio historial y
+condecoraciones, y cinco adversarios, uno por nivel del rival (El Aprendiz en
 principiante, El Rival en fácil, La Mecenas en normal, El Consejero en difícil y
 El Magnífico en experto), con sus perfiles, indumentarias, ambientaciones y
 citas. Ninguna figura es histórica real.
@@ -490,9 +530,13 @@ citas. Ninguna figura es histórica real.
 ### Lote 5 — Iconografía
 
 **Recibido** como lote artístico 04 el 1 de enero de 2027: 33 iconos de
-256 × 256 px con transparencia, servidos en WebP con alfa; 16 tienen consumo
-actual y 17 quedan reservados para vistas y controles pendientes
-(`docs/art-requests/04-iconografia.md`, `docs/art-inventory.md` §2.6).
+256 × 256 px con transparencia, servidos en WebP con alfa. **Recibido** también
+el lote artístico 07 el 1 de enero de 2027: 2 iconos de 256 × 256 px con alfa
+(el busto para personalidades y las espadas cruzadas para adversarios),
+servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`, que pasa
+a 35 claves. En total, 20 iconos tienen consumo actual y 15 quedan reservados
+para vistas y controles pendientes (`docs/art-requests/04-iconografia.md`,
+`docs/art-requests/07-iconos-elenco.md`, `docs/art-inventory.md` §2.6).
 
 Un solo estilo para navegación, modos, acciones y estados, con margen homogéneo
 y misma lectura en tema claro y oscuro.
@@ -502,6 +546,7 @@ y misma lectura en tema claro y oscuro.
 | Iconos de navegación y acciones | 18–24 | 256 × 256 px (con alfa) | PNG | Inicio, jugar, academia, progreso/configuración, sonido, tema, continuar, cerrar, anterior, siguiente, confirmar, sugerencia, aviso, deshacer, abandonar, nueva partida |
 | Iconos de modalidad | 4 | 256 × 256 px (con alfa) | PNG | Clásica, rápida, mejor de tres, entrenamiento |
 | Iconos de estado | 3–5 | 256 × 256 px (con alfa) | PNG | Victoria, derrota, empate, bloqueado, candado |
+| Iconos del elenco (lote 07) | 2 | 256 × 256 px (con alfa) | PNG | Cabecera de paneles de grupo y botones de elegir personalidad o adversario |
 
 ### Lote 6 — Academia
 

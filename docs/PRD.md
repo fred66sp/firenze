@@ -346,10 +346,14 @@ todos los anchos soportados.
 - **Cinco personalidades humanas** y **cinco adversarios**, uno por nivel de
   dificultad, declarados en un catálogo tipado.
 - Cada figura dispone de una ficha narrativa accesible desde la portada, la
-  configuración y el duelo, con retrato, historia y cita. En la portada y la
-  configuración la ficha permite conocer y elegir; en el duelo es informativa.
+  configuración y el duelo, con retrato, perfil, indumentaria, ambientación y
+  cita. En la portada y la configuración la ficha permite conocer y elegir; en
+  el duelo es informativa.
 - La personalidad no altera reglas ni dificultad; el adversario asociado al
-  nivel sí define el comportamiento del rival.
+  nivel sí define el comportamiento del rival. La interfaz distingue ambos
+  grupos con verde inglés para personalidades y burdeos para adversarios, su
+  icono propio y el mosaico de cuero teñido compartido con Connect IV, siempre
+  acompañados de texto.
 - Cada personalidad acumula sus propias condecoraciones e historial.
 - El elenco está aprobado por Alfredo y su solicitud gráfica consta en
   `docs/art-requests/06-elenco.md`: personalidades humanas El Estratega, La
@@ -484,8 +488,8 @@ Antes de implementar o solicitar los lotes gráficos correspondientes:
 
 | Decisión | Estado | Dependencia |
 |---|---|---|
-| Nombres, perfiles, historias y citas de las cinco personalidades humanas | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
-| Nombres, perfiles, historias y citas de los cinco adversarios, uno por nivel | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
+| Nombres, perfiles, indumentarias, ambientaciones y citas de las cinco personalidades humanas | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
+| Nombres, perfiles, indumentarias, ambientaciones y citas de los cinco adversarios, uno por nivel | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
 | Nombres, temario y orden definitivos de los ocho tratados | Por concretar con el PO | Bloquea portadas y capitulares de la Academia |
 | Nombres, descripciones y criterios de los ocho tipos de condecoración | Por concretar con el PO | Bloquea las dieciséis ilustraciones (conseguida y bloqueada) |
 | Diferencia concreta de la modalidad rápida respecto de la clásica | Por concretar con el PO | No cambia las reglas de Reversi |
