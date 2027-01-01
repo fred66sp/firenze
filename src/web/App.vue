@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
-import Academia from './Academia.vue';
 import Board from './Board.vue';
 import DialogoConfirmacion from './DialogoConfirmacion.vue';
 import DialogoDesbloqueo from './DialogoDesbloqueo.vue';
@@ -17,6 +16,7 @@ import ProgresoBarras from './ProgresoBarras.vue';
 import ProgresoDonut from './ProgresoDonut.vue';
 import ProgresoLinea from './ProgresoLinea.vue';
 import SeparadorOrnamental from './SeparadorOrnamental.vue';
+import VistaAcademia from './vistas/VistaAcademia.vue';
 import VitrinaHonores from './VitrinaHonores.vue';
 import { MODALIDADES, NOMBRES_MODO } from './modalidades.ts';
 import { avisoDePosicion } from './ayudas.ts';
@@ -1778,7 +1778,7 @@ async function closeLesson(): Promise<void> {
           </div>
         </section>
 
-        <Academia
+        <VistaAcademia
           v-if="vista === 'academia'"
           :leccion-inicial="academiaTratado"
           :style="estiloEscena('academia')"
