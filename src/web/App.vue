@@ -17,6 +17,7 @@ import VistaInicio from './vistas/VistaInicio.vue';
 import VistaProgreso from './vistas/VistaProgreso.vue';
 import VitrinaHonores from './VitrinaHonores.vue';
 import { NOMBRES_MODO } from './modalidades.ts';
+import { useCelebracionVictoria } from './composables/useCelebracionVictoria.ts';
 import { useReloj } from './composables/useReloj.ts';
 import { avisoDePosicion } from './ayudas.ts';
 import type { IdTratado } from './academiaArte.ts';
@@ -236,27 +237,7 @@ const fichaPuedeElegir = ref(false);
 const colaDesbloqueos = ref<readonly IdLogro[]>([]);
 // Mismo resplandor de honores recién conseguidos que Connect IV y Jade VI.
 const DURACION_RESPLANDOR_MS = 1100;
-// Misma celebración de victoria que Connect IV y Jade VI.
-const DURACION_CELEBRACION_MS = 2400;
-const celebracionVictoria = ref(false);
-let temporizadorCelebracion: number | null = null;
-
-function terminarCelebracion(): void {
-  if (temporizadorCelebracion !== null) {
-    window.clearTimeout(temporizadorCelebracion);
-    temporizadorCelebracion = null;
-  }
-  celebracionVictoria.value = false;
-}
-
-function celebrarVictoria(): void {
-  terminarCelebracion();
-  celebracionVictoria.value = true;
-  temporizadorCelebracion = window.setTimeout(() => {
-    temporizadorCelebracion = null;
-    celebracionVictoria.value = false;
-  }, DURACION_CELEBRACION_MS);
-}
+const { celebracionVictoria, celebrarVictoria, terminarCelebracion } = useCelebracionVictoria();
 
 const logrosResaltados = ref<readonly IdLogro[]>([]);
 let resplandorPendiente: readonly IdLogro[] = [];
