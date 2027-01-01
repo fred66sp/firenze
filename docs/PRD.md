@@ -221,8 +221,10 @@ inventan cifras ni se premia actividad que no consta.
   compartida entre la portada y el duelo, muestra el estado real y el avance
   hacia las bloqueadas, y el desbloqueo se presenta al terminar una partida
   real. Cerrar la presentación o el resultado es idempotente: repetir el cierre
-  no duplica el historial ni las condecoraciones. Los nombres y criterios
-  concretos de los ocho tipos quedan pendientes de concretar con el PO.
+  no duplica el historial ni las condecoraciones. Los nombres y criterios de
+  los ocho tipos están aprobados por el PO en
+  [`condecoraciones.md`](condecoraciones.md) (1 de enero de 2027), manteniendo
+  los identificadores de la capa de progresión.
 
 La personalidad elegida no cambia reglas ni dificultad; cada personalidad
 acumula su propio historial y sus propias condecoraciones.
@@ -322,7 +324,9 @@ todos los anchos soportados.
   Alfredo. El orquestador prepara los prompts por lotes y registra los bloqueos
   o dependencias que impidan solicitarlos. La planeación y el inventario están
   en [`DESIGN.md`](DESIGN.md). Los nombres definitivos del elenco, los tratados
-  y las condecoraciones deben aprobarse antes de solicitar sus lotes gráficos.
+  y las condecoraciones deben aprobarse antes de solicitar sus lotes gráficos;
+  las propuestas de tratados y condecoraciones y sus solicitudes 08 y 09 están
+  aprobadas por el PO (1 de enero de 2027).
 
 ## 14. Academia de Estrategia
 
@@ -332,8 +336,8 @@ todos los anchos soportados.
 - La demostración y la solución del ejercicio respetan las reglas de
   [`rules.md`](rules.md): el motor comprueba las secuencias y los intentos
   ilegales o insuficientes no alteran la posición del ejercicio.
-- Los nombres, temario y orden de los ocho tratados se definirán conjuntamente
-  con el PO.
+- Los nombres, temario y orden de los ocho tratados están aprobados por el PO
+  (1 de enero de 2027) en [`academia.md`](academia.md).
 - El estado de la Academia (tratado abierto, fase, paso de demostración e
   intentos del ejercicio) es local y efímero, independiente del guardado del
   duelo. No se persiste progreso académico salvo decisión posterior del PO.
@@ -490,8 +494,8 @@ Antes de implementar o solicitar los lotes gráficos correspondientes:
 |---|---|---|
 | Nombres, perfiles, indumentarias, ambientaciones y citas de las cinco personalidades humanas | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
 | Nombres, perfiles, indumentarias, ambientaciones y citas de los cinco adversarios, uno por nivel | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
-| Nombres, temario y orden definitivos de los ocho tratados | Por concretar con el PO | Bloquea portadas y capitulares de la Academia |
-| Nombres, descripciones y criterios de los ocho tipos de condecoración | Por concretar con el PO | Bloquea las dieciséis ilustraciones (conseguida y bloqueada) |
+| Nombres, temario y orden definitivos de los ocho tratados | Aprobado por el PO (`docs/academia.md`) | Solicitud aprobada en `docs/art-requests/08-academia.md`; pendiente de recepción de portadas y capitulares |
+| Nombres, descripciones y criterios de los ocho tipos de condecoración | Aprobado por el PO (`docs/condecoraciones.md`) | Solicitud aprobada en `docs/art-requests/09-condecoraciones.md`; pendientes las dieciséis ilustraciones |
 | Diferencia concreta de la modalidad rápida respecto de la clásica | Por concretar con el PO | No cambia las reglas de Reversi |
 | Valores hexadecimales de la paleta y tokens propuestos en `DESIGN.md` | Propuesta pendiente de aprobación | No cambia la paleta nombrada ya aprobada |
 | Fuentes definitivas con licencia libre servidas localmente | Propuesta pendiente de confirmar | Bloquea el paquete tipográfico |

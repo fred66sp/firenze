@@ -550,7 +550,8 @@ y misma lectura en tema claro y oscuro.
 
 ### Lote 6 — Academia
 
-Bloqueado hasta que el PO apruebe nombres y temario de los ocho tratados.
+Aprobado por el PO el 1 de enero de 2027: propuesta en [`academia.md`](academia.md)
+y solicitud en [`art-requests/08-academia.md`](art-requests/08-academia.md).
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
@@ -560,7 +561,9 @@ Bloqueado hasta que el PO apruebe nombres y temario de los ocho tratados.
 ### Lote 7 — Condecoraciones
 
 Ocho tipos de condecoración reutilizados por las cinco personalidades; no se
-producen cuarenta ilustraciones distintas.
+producen cuarenta ilustraciones distintas. Aprobado por el PO el 1 de enero de
+2027: propuesta en [`condecoraciones.md`](condecoraciones.md) y solicitud en
+[`art-requests/09-condecoraciones.md`](art-requests/09-condecoraciones.md).
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|

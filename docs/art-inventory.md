@@ -5,8 +5,9 @@ FIRENZE: los recursos servidos desde `public/art/`, los originales conservados
 fuera del directorio servido en `docs/art/originals/`, su procedencia,
 transformaciones y el circuito de actualización con cada lote nuevo. El catálogo
 visual hermano se publica en `.explanations/art-catalog/firenze-asset-catalog.pdf`
-y se regenera con `node .explanations/art-catalog/build.mjs`, siguiendo
-`.explanations/art-catalog/AGENTS.md`.
+y se regenera con `node tools/art-catalog/build.mjs`, siguiendo
+`tools/art-catalog/AGENTS.md`; el generador y la fuente LaTeX están versionados en
+`tools/art-catalog/`.
 
 Cifras vigentes: **94 recursos servidos**, **79 en uso visual**, **15 servidos
 reservados** para vistas pendientes sin consumo visual todavía, **95 originales
@@ -880,11 +881,16 @@ Procedimiento obligatorio al recibir un lote nuevo:
 3. **Actualizar `docs/art-inventory.md`**: cifras de cabecera, familia en §1,
    filas de §2 con la evidencia real de consumo, originales de §3, sin
    consumidor de §4, procedencia de §5 y §8 con los comandos ejecutados.
-4. **Actualizar y regenerar el catálogo visual** en `.explanations/art-catalog/`
-   con `node .explanations/art-catalog/build.mjs`, siguiendo
-   `.explanations/art-catalog/AGENTS.md`, y verificar que el PDF
+4. **Actualizar y regenerar el catálogo visual** con
+   `node tools/art-catalog/build.mjs` desde la raíz, siguiendo
+   `tools/art-catalog/AGENTS.md` (el generador y la fuente LaTeX están
+   versionados en `tools/art-catalog/`; la salida —PDF, miniaturas y caché— vive
+   en `.explanations/art-catalog/`, ignorada por Git), y verificar que el PDF
    `.explanations/art-catalog/firenze-asset-catalog.pdf` se genera y refleja
-   los recursos del inventario.
+   los recursos del inventario. Un clon limpio regenera el catálogo completo con
+   ese mismo comando: crea la salida en `.explanations/art-catalog/` desde
+   `tools/art-catalog/firenze-asset-catalog.tex`, `public/art/` y
+   `docs/art/originals/`.
 5. **Actualizar `docs/DESIGN.md`** si el lote cambia el inventario previsto, los
    usos o las decisiones visuales.
 6. **No declarar aceptación visual sin revisión en navegador**: la revisión
@@ -907,8 +913,14 @@ pertenecen al elenco. El lote 07 (iconos del elenco, «Lote 5 — Iconografía»
 de cuero teñido compartida con Connect IV procede del original de colección
 `docs/art/originals/coleccion/leather-original.png` y se sirve en
 `public/art/materiales/textura-cuero-tenido.webp`. Los lotes 6 (Academia) y 7
-(condecoraciones) siguen **bloqueados** hasta que el PO apruebe nombres, temario
-y tipos. Al recibir el siguiente lote, aplicar este procedimiento.
+(condecoraciones) tienen aprobados nombres, temario y tipos por el PO el 1 de
+enero de 2027: la propuesta de los ocho tratados está en `docs/academia.md` con
+su solicitud en `docs/art-requests/08-academia.md`, y la de las ocho
+condecoraciones en `docs/condecoraciones.md` con la suya en
+`docs/art-requests/09-condecoraciones.md`; ambas solicitudes están aprobadas
+(la portada del tratado VI se corrigió a un tablero casi lleno, con pocas
+casillas libres) y los recursos quedan pendientes de generación y recepción. Al
+recibir el siguiente lote, aplicar este procedimiento.
 
 ## 7. Límites y estado
 
@@ -984,10 +996,12 @@ y tipos. Al recibir el siguiente lote, aplicar este procedimiento.
     worker y con prueba) y de los futuros recursos sonoros, que hoy no existen;
   - (c) instalación y funcionamiento reales de la PWA en navegador.
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
-  regenera con `node .explanations/art-catalog/build.mjs` y debe reflejar este
+  regenera con `node tools/art-catalog/build.mjs` y debe reflejar este
   inventario: los 94 recursos servidos, los 95 originales conservados y la
   cartela sin consumidor. Las instrucciones de actualización están en
-  `.explanations/art-catalog/AGENTS.md` y el procedimiento en §6. Con el lote 07,
+  `tools/art-catalog/AGENTS.md` (versionado, junto con el generador y la fuente
+  LaTeX) y el procedimiento en §6; `.explanations/art-catalog/` es salida local
+  ignorada por Git, reproducible desde un clon limpio. Con el lote 07,
   el cuero teñido y los cambios de la ficha narrativa se regeneró el 1 de enero
   de 2027: 25 páginas, 7 390 216 bytes, 95 miniaturas, `Overfull: 0`
   (`Underfull: 17`) y `.tex` idempotente
@@ -1001,6 +1015,12 @@ y tipos. Al recibir el siguiente lote, aplicar este procedimiento.
   (portada, ficha narrativa, Configuración y Jugar en ambos temas).
 
 ## 8. Comandos de comprobación ejecutados
+
+Los comandos de esta sección son el registro de cada comprobación en su fecha. Los
+ejecutados antes del 1 de enero de 2027 invocaron `node .explanations/art-catalog/build.mjs`
+porque el generador vivía allí; desde su versionado en `tools/art-catalog/` el comando
+equivalente es `node tools/art-catalog/build.mjs` y la salida sigue en
+`.explanations/art-catalog/`.
 
 - `for f in public/art/*.webp public/art/*.png; do vipsheader "$f"; done` →
   1280 × 640 RGBA (`emblema-firenze.webp`), 512 × 512 RGBA
