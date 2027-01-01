@@ -394,35 +394,70 @@ vitrina de honores; pie.
 
 ### 5.4 Duelo
 
-- **Tablero 8×8**: cuadrícula de 64 casillas con coordenadas `a`–`h` y `1`–`8`
-  siempre legibles; las coordenadas pueden ubicarse en los bordes del tablero
-  sin reducir el área de juego.
-- **Fichas**: marfil (claras) y nogal oscuro (negras), con forma, marca y
-  etiqueta accesible. Nunca se identifican solo por color.
+- **Composición**: la misma rejilla que la arena de Connect IV: cabecera en fila
+  con el título «El duelo» a la izquierda, chips de modalidad, nivel, color y
+  serie a la derecha y botón de salir al inicio sobre burdeos oscuro
+  (`.cabecera-salir`, 44 × 44 px con icono de cerrar); debajo, rejilla de tres
+  columnas `1fr minmax(410px, min(58%, 112svh - 276px)) 1fr` con áreas
+  `humano tablero rival` / `. mensajes .` / `. vitrina .`; a ≤1120 px pasa a dos
+  columnas y a ≤640 px a una.
+- **Escena**: la escena de Jugar se muestra entera, a todo el ancho y a su
+  proporción original 1672:941 (`.escena-jugar::before`, `aspect-ratio`), sin
+  desenfoque ni velo propios, y se desvanece al pie tras la arena; el tablero
+  ilustrado queda bajo el tablero interactivo, que lo tapa.
+- **Tablero 8×8**: cuadrícula de 64 casillas con texturas de mármol en las
+  claras y nogal en las oscuras, relieve y surco entre casillas; el marco
+  ornamental se atenúa con un velo (`.board-marco::before`). Coordenadas
+  `a`–`h` y `1`–`8` siempre legibles, en medallones circulares dentro del marco
+  alineados con las 64 casillas (`.files` y `.ranks`), sin reducir el área de
+  juego.
+- **Fichas**: marfil (claras) y nogal oscuro (negras), al 89 % de la casilla,
+  con aro, sombra y brillo que les dan volumen; forma, marca y etiqueta
+  accesible. Nunca se identifican solo por color.
 - **Casillas legales**: marca visible (punto, contorno o símbolo) y nombre
   accesible; las jugadas ilegales no alteran el tablero ni el turno.
-- **Última jugada**: resaltado diferenciado de las casillas legales.
-- **Volteo**: animación breve de transición de la ficha cuando el movimiento
-  reducido lo permite; el estado final es siempre inmediato y legible.
-- **Marcador y turno**: recuento real de fichas y turno actual con texto; el
-  pase se anuncia de forma visible y accesible.
+- **Última jugada**: resaltado discontinuo diferenciado de las casillas legales;
+  la sugerencia usa un rombo distinto del punto de casilla legal.
+- **Volteo**: animación breve de transición de la ficha (`fz-volteo-ficha`,
+  340 ms) cuando el movimiento reducido lo permite; se anula con
+  `prefers-reduced-motion` y el estado final es siempre inmediato y legible.
+- **Barra de estado, marcador y turno**: barra de tres zonas —Negras, estado
+  central y Blancas— con la ficha y el recuento real de cada bando y el marcador
+  dentro; el `border-image` usa `barra-marcador` (azul) para tu turno, victoria
+  y empate, y `barra-turno` (burdeos) para turno rival y derrota. El centro
+  muestra el turno con texto, el icono de resultado cuando lo hay y el chip
+  «Pensando…» mientras responde el rival; el pase se anuncia de forma visible y
+  accesible.
+- **Avisos**: solo aparecen cuando tienen contenido, en el contenedor
+  `.mesa-mensajes` con `role="status"` y `aria-live="polite"`, que se colapsa
+  cuando está vacío (`:empty`) sin desplazar el tablero; usan `.aviso` o
+  `.aviso-amenaza` con icono, y los errores o bloqueos llevan `role="alert"`.
 - **Resultado**: victoria, derrota o empate con texto, símbolo y color
-  semántico, sin depender del color; la presentación de desbloqueo de
+  semántico, sin depender del color; el diálogo de resultado muestra el
+  marcador final, el motivo, el resultado de serie cuando la hay y la acción
+  «Siguiente ronda» o «Jugar de nuevo». La presentación de desbloqueo de
   condecoraciones se muestra en cola, con la ilustración de la condecoración
   conseguida junto al texto, y el cierre repetido no duplica datos.
-- **Paneles de duelo**: cada jugador muestra el medallón de su figura —la
-  personalidad humana y el adversario asociado al nivel— con su nombre y, en el
-  rival, el nivel; el panel usa el código de color de su grupo (verde inglés o
-  burdeos) y el mosaico de cuero teñido, y pulsar el medallón abre su ficha
-  narrativa.
-- **Acciones**: nueva partida, abandonar o volver, ayuda de cómo se juega,
-  sugerencia, aviso y deshacer (solo entrenamiento), y acceso a la ficha del
-  rival; en partida de varias rondas se muestra la ronda y el marcador de serie.
-- **Vitrina de honores**: en el lateral del duelo se muestra la misma pieza
-  compacta de Connect IV (`VitrinaHonores.vue`, clase `vitrina-arena`): título
-  «La vitrina de honores.», medallones de las ocho condecoraciones con su estado
-  real y **tooltip en hover y foco**, sin tapar el tablero ni generar
-  desbordamiento. Las ocho portadas del lote 08 están en uso en la portada;
+- **Paneles de duelo**: copiados de Connect IV, alineados por arriba con la mesa
+  (`align-self: start`), sin estirarse ni centrarse: etiqueta («El desafiante»
+  o el nombre del rival), medallón de la figura, nombre (en el rival, el nivel),
+  descripción, muestra de ficha con su color (marfil o nogal), separador y, en
+  el desafiante, tiempo, movimientos y mejor racha; el panel usa el código de
+  color de su grupo (verde inglés o burdeos) y el mosaico de cuero teñido, y
+  pulsar el medallón abre su ficha narrativa.
+- **Acciones**: dentro del panel del rival, tras el separador, con el título
+  «Acciones». Los botones de ayuda van en pergamino (lección «Encerrar y voltear
+  fichas», «Sugerir jugada», «Aviso» y «Deshacer» en entrenamiento) y los de
+  gestión van separados por `.acciones-divisor` en esmalte primario («Siguiente
+  ronda» o «Jugar de nuevo» al terminar), madera oscura («Nueva partida») o
+  destructivo burdeos («Salir al inicio»); sugerencia y aviso aparecen según las
+  preferencias. El resultado de serie se muestra como chip de la cabecera.
+- **Vitrina de honores**: bajo el tablero, en la columna central del duelo, se
+  muestra la misma pieza compacta de Connect IV (`VitrinaHonores.vue`, clase
+  `vitrina-arena`): título «La vitrina de honores.» y medallones de las ocho
+  condecoraciones con su estado real y **tooltip en hover y foco**, con
+  resplandor en las recién conseguidas al cerrar el resultado; sin tapar el
+  tablero ni generar desbordamiento. Las ocho portadas del lote 08 están en uso en la portada;
   solo las capitulares siguen reservadas hasta la interfaz de la Academia
   (`fz-16`).
 - **Mesa y marco**: el tablero es el objeto central; el resto de paneles no
@@ -457,7 +492,7 @@ vitrina de honores; pie.
 - Vitrina de las ocho condecoraciones con estado conseguido o bloqueado, avance
   real y nombre accesible; el contador muestra la personalidad activa. Progreso
   conserva la lista detallada con la ilustración (conseguida o bloqueada) junto
-  al texto; la portada y el lateral del duelo usan el componente compartido
+  al texto; la portada y la columna central del duelo usan el componente compartido
   `VitrinaHonores.vue` con medallones y tooltips. El diálogo de desbloqueo
   muestra la versión conseguida. Las portadas del lote 08 están en uso en la
   portada; las capitulares siguen reservadas hasta `fz-16`.
@@ -584,7 +619,7 @@ portada se producirán posteriormente como recursos independientes.
 |---|---:|---|---|---|
 | Mesa o marco del tablero | 1 | 1600 × 1600 px | PNG con alfa | Marco del tablero 8×8 |
 | Ficha clara (marfil) y ficha oscura (nogal) | 2 | 512 × 512 px | PNG con alfa | Fichas y muestras de configuración |
-| Barra o cartela de turno y marcador | 1–2 | 1200 × 240 px | PNG con alfa | Cabecera del duelo |
+| Barra de estado del duelo (marcador y turno) | 1–2 | 1200 × 240 px | PNG con alfa | Barra de estado del duelo |
 | Textura de nogal | 1 | 1024 × 1024 px | PNG sin alfa | Tablero, marcos y paneles |
 | Textura de mármol o papel | 1 | 1024 × 1024 px | PNG sin alfa | Superficies de lectura |
 | Textura de cuero | 1 | 512 × 512 px | PNG con alfa | Encuadernaciones y fichas |
@@ -668,7 +703,7 @@ transparencia real de 800 × 960 px servidos como WebP con alfa sin reescalar en
 originales en `docs/art/originals/lote-09/` y el ZIP
 `firenze-arte-lote-09-condecoraciones.zip`. La vitrina de honores compartida
 (`VitrinaHonores.vue`) muestra la versión conseguida o bloqueada en la portada y
-en el lateral del duelo, y Progreso conserva su vitrina detallada; el diálogo
+en la columna central del duelo, y Progreso conserva su vitrina detallada; el diálogo
 de desbloqueo muestra las conseguidas (`docs/art-requests/09-condecoraciones.md`,
 `docs/art-inventory.md` §2.10). Alfredo registró la aceptación visual del lote
 09 el 1 de enero de 2027 («ya está todo revisado y ok»).

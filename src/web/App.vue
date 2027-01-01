@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import Board from './Board.vue';
+import DialogoConfirmacion from './DialogoConfirmacion.vue';
 import DialogoDesbloqueo from './DialogoDesbloqueo.vue';
+import DialogoResultado from './DialogoResultado.vue';
 import EsquinasPanel from './EsquinasPanel.vue';
 import FichaPersonaje from './FichaPersonaje.vue';
 import FiligranaCentral from './FiligranaCentral.vue';
@@ -9,20 +11,17 @@ import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PanelElenco from './PanelElenco.vue';
 import PieFirenze from './PieFirenze.vue';
+import PreparacionPartida from './PreparacionPartida.vue';
 import SeparadorOrnamental from './SeparadorOrnamental.vue';
 import VitrinaHonores from './VitrinaHonores.vue';
+import { MODALIDADES, NOMBRES_MODO } from './modalidades.ts';
+import { avisoDePosicion } from './ayudas.ts';
 import { portadasTratados } from './academiaArte.ts';
 import type { IdTratado } from './academiaArte.ts';
 import { TRATADOS } from '../academia/tratados.ts';
 import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
 import type { Vista } from './escenas.ts';
-import {
-  OPCIONES_APARIENCIA,
-  aplicarApariencia,
-  cargarApariencia,
-  guardarApariencia,
-  siguienteApariencia,
-} from './apariencia.ts';
+import { aplicarApariencia, siguienteApariencia } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { recursosMateriales } from './materiales.ts';
 import { recursosOrnamentos } from './ornamentos.ts';
@@ -43,7 +42,13 @@ import {
 import type { Personalidad } from './elenco.ts';
 import { fichaDeNivel, fichaDePersonalidad } from './fichas.ts';
 import type { FichaReferencia } from './fichas.ts';
-import { avanzarMaquina, crearPartidaNueva } from './dueloSesion.ts';
+import {
+  partidaInicialDeSerie,
+  resolverInicioSesion,
+  avanzarMaquina,
+  crearPartidaDeRonda,
+  crearPartidaNueva,
+} from './dueloSesion.ts';
 import {
   duracionPartida,
   estadisticasDePersonaje,
@@ -58,21 +63,27 @@ import type { InicioPartidaSesion } from './progreso.ts';
 import {
   MODOS_JUEGO,
   aplicarJugadaHumana,
+  deshacerJugada,
   partidaTerminada,
+  puedeDeshacer,
   puntuacion,
+  registrarAviso,
+  registrarSugerencia,
   resultadoParaHumano,
   turnoHumano,
   turnoMaquina,
 } from '../dominio/partida.ts';
-import type { ModoJuego, Partida, Resultado } from '../dominio/partida.ts';
+import type { ColorElegido, ModoJuego, Partida, Resultado } from '../dominio/partida.ts';
+import { resultadoSerie, serieTerminada } from '../dominio/serie.ts';
+import type { Serie } from '../dominio/serie.ts';
 import { nivelIa } from '../ia/niveles.ts';
 import type { NivelIa } from '../ia/niveles.ts';
 import { crearGestorIa } from '../ia/gestor.ts';
 import type { GestorIa } from '../ia/gestor.ts';
 import { applyMove, initialPosition, squareName } from '../motor/reversi.ts';
-import type { Color, Position } from '../motor/reversi.ts';
+import type { Color, Position, Square } from '../motor/reversi.ts';
 import { cargarPreferencias, guardarPreferencias } from '../persistencia/preferencias.ts';
-import type { Preferencias } from '../persistencia/preferencias.ts';
+import type { Apariencia, AyudasPreferencias, Preferencias } from '../persistencia/preferencias.ts';
 import {
   cargarInstantanea,
   crearInstantanea,
@@ -129,42 +140,7 @@ function estiloEscena(vista: Vista): Record<string, string> {
   };
 }
 
-const NOMBRES_MODO: Readonly<Record<ModoJuego, string>> = {
-  clasica: 'Clásica',
-  rapida: 'Rápida',
-  mejor_de_tres: 'Mejor de tres',
-  entrenamiento: 'Entrenamiento',
-};
-
-const MODOS_PORTADA: readonly {
-  readonly id: ModoJuego;
-  readonly icono: ClaveIcono;
-  readonly descripcion: string;
-}[] = [
-  {
-    id: 'clasica',
-    icono: 'modalidadClasica',
-    descripcion:
-      'Partida única con las reglas de Reversi, el nivel de rival y la configuración elegidos.',
-  },
-  {
-    id: 'rapida',
-    icono: 'modalidadRapida',
-    descripcion: 'Partida única pensada para una sesión breve; las reglas no cambian.',
-  },
-  {
-    id: 'mejor_de_tres',
-    icono: 'modalidadMejorDeTres',
-    descripcion:
-      'Serie de hasta tres rondas; dos victorias o dos derrotas cierran la serie antes del límite. El empate cuenta como ronda jugada y no suma victoria.',
-  },
-  {
-    id: 'entrenamiento',
-    icono: 'modalidadEntrenamiento',
-    descripcion:
-      'Permite deshacer la última jugada humana y todo lo posterior, incluida la respuesta de la máquina, y contabiliza cada deshacer.',
-  },
-];
+const MODOS_PORTADA = MODALIDADES;
 
 const INDICADORES_PORTADA = [
   { clave: 'personalidades', valor: PERSONALIDADES.length, etiqueta: 'Personalidades' },
@@ -230,27 +206,31 @@ const posicionPresentacion: Position = SECUENCIA_PRESENTACION.reduce<Position>(
 );
 
 const almacen = crearAlmacenNavegador();
-const apariencia = ref(cargarApariencia(almacen));
-aplicarApariencia(apariencia.value, typeof document !== 'undefined' ? document.documentElement : null);
-watch(apariencia, (valor) => {
-  aplicarApariencia(valor, typeof document !== 'undefined' ? document.documentElement : null);
-  guardarApariencia(almacen, valor);
-});
-
 migrarLegado(almacen);
 const historial = ref<readonly RegistroPartida[]>(cargarHistorial(almacen));
 const logros = ref<LogrosPersonaje>(cargarLogros(almacen));
 const preferenciasIniciales = cargarPreferencias(almacen);
+const apariencia = ref<Apariencia>(preferenciasIniciales.apariencia);
 const sonido = ref(preferenciasIniciales.sonido);
-watch(sonido, (valor) => {
-  guardarPreferencias(almacen, { ...cargarPreferencias(almacen), sonido: valor });
-});
+const personaje = ref<Personalidad>(normalizarPersonalidad(preferenciasIniciales.personaje));
+const nivel = ref<NivelIa>(preferenciasIniciales.nivel);
+const modo = ref<ModoJuego>(preferenciasIniciales.modo);
+const color = ref<ColorElegido>(preferenciasIniciales.color);
+const ayudas = ref<AyudasPreferencias>(preferenciasIniciales.ayudas);
+aplicarApariencia(apariencia.value, typeof document !== 'undefined' ? document.documentElement : null);
+const preferenciasActuales = computed<Preferencias>(() => ({
+  apariencia: apariencia.value,
+  sonido: sonido.value,
+  nivel: nivel.value,
+  modo: modo.value,
+  color: color.value,
+  ayudas: ayudas.value,
+  personaje: personaje.value,
+}));
 const reproductor = crearReproductorSonido({ activo: () => sonido.value });
 function reproducir(evento: EventoSonido): void {
   reproductor.reproducir(evento);
 }
-const personaje = ref<Personalidad>(normalizarPersonalidad(preferenciasIniciales.personaje));
-const nivel = ref<NivelIa>(preferenciasIniciales.nivel);
 let secuenciaId = 0;
 function nuevoIdPartida(): string {
   secuenciaId += 1;
@@ -260,25 +240,34 @@ function nuevoIdPartida(): string {
 const instantaneaInicial = cargarInstantanea(almacen);
 const noSobrescribir = instantaneaInicial.estado === 'incompatible';
 const almacenNoDisponible = instantaneaInicial.estado === 'no-disponible';
-const partidaReanudada =
-  instantaneaInicial.estado === 'restaurada' && !partidaTerminada(instantaneaInicial.partida)
-    ? instantaneaInicial.partida
+const restaurada =
+  instantaneaInicial.estado === 'restaurada'
+    ? { partida: instantaneaInicial.partida, serie: instantaneaInicial.serie }
     : null;
-const partidaInicial =
-  partidaReanudada ?? crearPartidaNueva(preferenciasIniciales, nuevoIdPartida());
+const decisionInicial = resolverInicioSesion(
+  restaurada,
+  preferenciasIniciales,
+  nuevoIdPartida,
+);
+const partidaInicial = decisionInicial.partida;
+const serie = ref<Serie | null>(decisionInicial.serie);
 const inicioSesion = ref<InicioPartidaSesion | null>(
-  partidaReanudada === null ? registrarInicioPartida(partidaInicial) : null,
+  decisionInicial.reanudada ? null : registrarInicioPartida(partidaInicial),
 );
 
 const vista = ref<Vista>('inicio');
 const partida = ref<Partida>(partidaInicial);
-watch([personaje, nivel], () => {
-  const actualizadas: Preferencias = {
-    ...cargarPreferencias(almacen),
-    personaje: personaje.value,
-    nivel: nivel.value,
-  };
+watch(preferenciasActuales, (actualizadas, anteriores) => {
+  aplicarApariencia(actualizadas.apariencia, typeof document !== 'undefined' ? document.documentElement : null);
   guardarPreferencias(almacen, actualizadas);
+  const cambioJuego =
+    actualizadas.personaje !== anteriores.personaje ||
+    actualizadas.nivel !== anteriores.nivel ||
+    actualizadas.modo !== anteriores.modo ||
+    actualizadas.color !== anteriores.color ||
+    actualizadas.ayudas.sugerencias !== anteriores.ayudas.sugerencias ||
+    actualizadas.ayudas.avisos !== anteriores.ayudas.avisos;
+  if (!cambioJuego) return;
   // Una partida sin jugadas aún no está empezada: adopta la selección nueva.
   const sinEmpezar =
     partida.value.historial.length === 0 &&
@@ -287,14 +276,22 @@ watch([personaje, nivel], () => {
     // El turno de la máquina en curso pertenece a la partida anterior: se cancela
     // para que su respuesta no sustituya a la nueva.
     cerrarGestor();
-    partida.value = crearPartidaNueva(actualizadas, nuevoIdPartida());
-    inicioSesion.value = registrarInicioPartida(partida.value);
-    persistirPartida(partida.value);
+    const nueva = partidaInicialDeSerie(actualizadas, nuevoIdPartida());
+    partida.value = nueva.partida;
+    serie.value = nueva.serie;
+    inicioSesion.value = registrarInicioPartida(nueva.partida);
+    persistirPartida(nueva.partida);
   }
 });
 const illegalNotice = ref<string | null>(null);
 const avisoMaquina = ref<string | null>(null);
 const pensando = ref(false);
+const mensajeAyuda = ref<string | null>(null);
+const sugerenciaCasilla = ref<Square | null>(null);
+const sugerenciaPensando = ref(false);
+let tokenSugerencia = 0;
+const confirmacionNueva = ref(false);
+const resultadoPendiente = ref(false);
 const saveNotice = ref<string | null>(
   instantaneaInicial.estado === 'incompatible'
     ? 'La partida guardada usa una versión no admitida; no se sobrescribirá ni se guardará esta.'
@@ -305,14 +302,84 @@ const saveNotice = ref<string | null>(
 const fichaAbierta = ref<FichaReferencia | null>(null);
 const fichaPuedeElegir = ref(false);
 const colaDesbloqueos = ref<readonly IdLogro[]>([]);
+// Mismo resplandor de honores recién conseguidos que Connect IV y Jade VI.
+const DURACION_RESPLANDOR_MS = 1100;
+// Misma celebración de victoria que Connect IV y Jade VI.
+const DURACION_CELEBRACION_MS = 2400;
+const celebracionVictoria = ref(false);
+let temporizadorCelebracion: number | null = null;
+
+function terminarCelebracion(): void {
+  if (temporizadorCelebracion !== null) {
+    window.clearTimeout(temporizadorCelebracion);
+    temporizadorCelebracion = null;
+  }
+  celebracionVictoria.value = false;
+}
+
+function celebrarVictoria(): void {
+  terminarCelebracion();
+  celebracionVictoria.value = true;
+  temporizadorCelebracion = window.setTimeout(() => {
+    temporizadorCelebracion = null;
+    celebracionVictoria.value = false;
+  }, DURACION_CELEBRACION_MS);
+}
+
+const particulasVictoria = computed<readonly Record<string, string>[]>(() =>
+  Array.from({ length: 14 }, (_, indice) => ({
+    '--p-x': `${6 + ((indice * 37 + 11) % 88)}%`,
+    '--p-y': `${18 + ((indice * 29 + 7) % 72)}%`,
+    '--p-tam': `${2 + (indice % 4)}px`,
+    '--p-dx': `${((indice * 17) % 17) - 8}px`,
+    '--p-dy': `${-(46 + ((indice * 23) % 42))}px`,
+    '--p-retardo': `${(indice * 71) % 360}ms`,
+    '--p-dur': `${1400 + ((indice * 137) % 401)}ms`,
+  })),
+);
+const logrosResaltados = ref<readonly IdLogro[]>([]);
+let resplandorPendiente: readonly IdLogro[] = [];
+let temporizadorResplandor: number | null = null;
+
+function cancelarResplandor(): void {
+  if (temporizadorResplandor !== null) {
+    window.clearTimeout(temporizadorResplandor);
+    temporizadorResplandor = null;
+  }
+  logrosResaltados.value = Object.freeze([]);
+  resplandorPendiente = Object.freeze([]);
+}
+
+function dispararResplandor(): void {
+  if (vista.value !== 'jugar' || modalAbierto.value || resplandorPendiente.length === 0) return;
+  logrosResaltados.value = resplandorPendiente;
+  resplandorPendiente = Object.freeze([]);
+  if (temporizadorResplandor !== null) window.clearTimeout(temporizadorResplandor);
+  temporizadorResplandor = window.setTimeout(() => {
+    temporizadorResplandor = null;
+    logrosResaltados.value = Object.freeze([]);
+  }, DURACION_RESPLANDOR_MS);
+}
 const desbloqueoActual = computed(() => {
   const id = colaDesbloqueos.value[0];
   if (id === undefined) return null;
   return LOGROS.find((logro) => logro.id === id) ?? null;
 });
 const restantesDesbloqueos = computed(() => Math.max(0, colaDesbloqueos.value.length - 1));
+const resultadoAbierto = computed(
+  () =>
+    resultadoPendiente.value &&
+    resultadoHumano.value !== null &&
+    desbloqueoActual.value === null &&
+    !confirmacionNueva.value &&
+    fichaAbierta.value === null,
+);
 const modalAbierto = computed(
-  () => fichaAbierta.value !== null || desbloqueoActual.value !== null,
+  () =>
+    fichaAbierta.value !== null ||
+    desbloqueoActual.value !== null ||
+    confirmacionNueva.value ||
+    resultadoAbierto.value,
 );
 const personajeProgreso = ref<Personalidad>(personaje.value);
 const filtroResultadoHistorial = ref<Resultado | 'todos'>('todos');
@@ -343,18 +410,130 @@ const passMessages = computed(() =>
 );
 const puedeJugar = computed(() => !pensando.value && turnoHumano(partida.value));
 const labelTablero = computed(() => `Tablero de Reversi, juegas ${nombreColorHumano.value}`);
+const ultimaJugada = computed(() => partida.value.historial.at(-1) ?? null);
+const casillaUltima = computed<Square | null>(() => ultimaJugada.value?.casilla ?? null);
+const casillasVolteadas = computed<readonly Square[]>(() => ultimaJugada.value?.flips ?? []);
+const puedeDeshacerVista = computed(() => puedeDeshacer(partida.value));
+const hayPartidaEnCurso = computed(
+  () => partida.value.historial.length > 0 && !partidaTerminada(partida.value),
+);
+const sugerirDisponible = computed(
+  () => puedeJugar.value && !sugerenciaPensando.value && preferenciasActuales.value.ayudas.sugerencias,
+);
+const avisoDisponible = computed(
+  () => puedeJugar.value && preferenciasActuales.value.ayudas.avisos,
+);
+const serieAbierta = computed(() => serie.value !== null && !serieTerminada(serie.value));
+const rondaSerieMostrada = computed(() => {
+  const actual = serie.value;
+  if (actual === null) return 1;
+  const jugadasSerie = actual.victorias + actual.derrotas + actual.empates;
+  return Math.min(3, jugadasSerie + (serieTerminada(actual) ? 0 : 1));
+});
+function textoResultadoSerie(actual: Serie): string {
+  const resultado = resultadoSerie(actual);
+  if (resultado === null) return '';
+  const titulo =
+    resultado === 'ganada'
+      ? 'Serie ganada'
+      : resultado === 'perdida'
+        ? 'Serie perdida'
+        : 'Serie empatada';
+  return `${titulo}: ${actual.victorias} ${actual.victorias === 1 ? 'victoria' : 'victorias'}, ${actual.derrotas} ${actual.derrotas === 1 ? 'derrota' : 'derrotas'}, ${actual.empates} ${actual.empates === 1 ? 'empate' : 'empates'}.`;
+}
+const textoSerieTerminadaVista = computed(() => {
+  const actual = serie.value;
+  if (actual === null || !serieTerminada(actual)) return '';
+  return textoResultadoSerie(actual);
+});
+const textoAreaAyuda = computed(() => {
+  if (sugerenciaPensando.value) return 'Calculando jugada…';
+  return mensajeAyuda.value ?? '';
+});
+const motivoResultado = computed(() =>
+  partida.value.posicion.board.every((celda) => celda !== null)
+    ? 'Tablero completo.'
+    : 'Ninguno de los bandos tiene jugada legal.',
+);
+const clasesEstadoTurno = computed<Record<string, boolean>>(() => ({
+  'turno-adversario': resultadoHumano.value === null && !turnoHumano(partida.value),
+  'resultado-victoria': resultadoHumano.value === 'victoria',
+  'resultado-derrota': resultadoHumano.value === 'derrota',
+  'resultado-empate': resultadoHumano.value === 'empate',
+}));
 const metaDuelo = computed(() => {
   const nivelActual = nivelIa(partida.value.nivel);
   const adversario = figuraElenco(adversarioParaNivel(partida.value.nivel)).nombre;
   return `Modalidad: ${NOMBRES_MODO[partida.value.modo]} · Rival: ${nivelActual.nombre} · ${adversario} · Juegas ${nombreColorHumano.value}`;
 });
-const etiquetaAdversario = computed(() => `Adversario · ${nivelIa(partida.value.nivel).nombre}`);
+const etiquetaAdversario = computed(
+  () => figuraElenco(adversarioParaNivel(partida.value.nivel)).nombre,
+);
+const tituloAdversario = computed(() => nivelIa(partida.value.nivel).nombre);
+const descripcionAdversario = computed(() => nivelIa(partida.value.nivel).descripcion);
+const personaDePartida = computed(() =>
+  figuraElenco(normalizarPersonalidad(partida.value.personaje)),
+);
+const descripcionPersona = computed(() => personaDePartida.value.perfil);
+// Reloj de la partida como en Connect IV: m:ss desde que empezó en esta sesión.
+const reloj = ref(Date.now());
+let intervaloReloj: number | null = null;
+
+function iniciarReloj(): void {
+  detenerReloj();
+  reloj.value = Date.now();
+  intervaloReloj = window.setInterval(() => {
+    reloj.value = Date.now();
+  }, 1000);
+}
+
+function detenerReloj(): void {
+  if (intervaloReloj !== null) {
+    window.clearInterval(intervaloReloj);
+    intervaloReloj = null;
+  }
+}
+
+function formatearReloj(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const minutos = Math.floor(total / 60);
+  const segundos = total % 60;
+  return `${minutos}:${String(segundos).padStart(2, '0')}`;
+}
+
+const tiempoJugador = computed(() =>
+  formatearReloj(duracionPartida(inicioSesion.value, partida.value, reloj.value)),
+);
+const movimientosJugador = computed(() => partida.value.historial.length);
+const mejorRachaJugador = computed(
+  () =>
+    estadisticasDePersonaje(
+      historial.value,
+      normalizarPersonalidad(partida.value.personaje),
+      new Date(),
+    ).mejorRacha,
+);
+const datosJugador = computed<readonly { readonly etiqueta: string; readonly valor: string | number }[]>(
+  () => [
+    { etiqueta: 'Tiempo', valor: tiempoJugador.value },
+    { etiqueta: 'Movimientos', valor: movimientosJugador.value },
+    { etiqueta: 'Mejor racha', valor: mejorRachaJugador.value },
+  ],
+);
+const textoPiezasHumano = computed(() =>
+  colorHumano.value === 'black' ? 'Fichas de nogal' : 'Fichas de marfil',
+);
+const textoPiezasMaquina = computed(() =>
+  colorMaquina.value === 'black' ? 'Fichas de nogal' : 'Fichas de marfil',
+);
 const adversarioActivo = computed(() => adversarioParaNivel(nivel.value));
 const medallonPersonajeActivo = computed(() => elenco.medallon[personaje.value]);
 const medallonAdversarioActivo = computed(() => elenco.medallon[adversarioActivo.value]);
 const nombreAdversarioActivo = computed(() => figuraElenco(adversarioActivo.value).nombre);
 const puedeContinuarPartida = computed(
-  () => partida.value.historial.length > 0 && !partidaTerminada(partida.value),
+  () =>
+    !partidaTerminada(partida.value) &&
+    (partida.value.historial.length > 0 || (serie.value !== null && serie.value.ronda > 1)),
 );
 const fichaPersonalidadPartida = computed(() =>
   fichaDePersonalidad(normalizarPersonalidad(partida.value.personaje)),
@@ -430,9 +609,8 @@ function textoResultado(resultado: Resultado): string {
 
 const statusText = computed<string>(() => {
   const resultado = resultadoHumano.value;
-  if (resultado !== null) return textoResultado(resultado);
-  if (pensando.value) return `Las ${nombreColorMaquina.value} piensan…`;
-  if (turnoHumano(partida.value)) return `Tu turno: juegas ${nombreColorHumano.value}.`;
+  if (resultado !== null) return `${etiquetaResultado(resultado)}.`;
+  if (turnoHumano(partida.value)) return `Juegas ${nombreColorHumano.value}.`;
   return `Turno de las ${nombreColorMaquina.value}.`;
 });
 
@@ -540,13 +718,26 @@ function elegirFicha(ficha: FichaReferencia): void {
   cerrarFicha();
 }
 
-function persistirPartida(actual: Partida): void {
+function persistirPartida(actual: Partida, serieActual: Serie | null = serie.value): void {
   if (noSobrescribir || almacenNoDisponible) return;
-  if (guardarInstantanea(almacen, actual)) {
+  if (guardarInstantanea(almacen, actual, serieActual)) {
     saveNotice.value = null;
   } else {
     saveNotice.value = 'No se pudo guardar la partida en este navegador.';
   }
+}
+
+function invalidarSugerencia(): void {
+  tokenSugerencia += 1;
+  sugerenciaPensando.value = false;
+}
+
+function limpiarMensajesDuelo(): void {
+  invalidarSugerencia();
+  illegalNotice.value = null;
+  avisoMaquina.value = null;
+  mensajeAyuda.value = null;
+  sugerenciaCasilla.value = null;
 }
 
 function obtenerGestor(): GestorIa {
@@ -556,6 +747,7 @@ function obtenerGestor(): GestorIa {
 
 function cerrarGestor(): void {
   tokenTurno += 1;
+  invalidarSugerencia();
   const gestor = gestorIa;
   gestorIa = null;
   if (gestor !== null) {
@@ -604,7 +796,7 @@ function playAt(index: number): void {
   const square = squareName(index);
   if (square === null) return;
   if (partidaTerminada(partida.value)) {
-    illegalNotice.value = 'La partida ha terminado. Pulsa «Jugar de nuevo» para repetir.';
+    illegalNotice.value = `La partida ha terminado. Pulsa «${serieAbierta.value ? 'Siguiente ronda' : 'Jugar de nuevo'}» para continuar.`;
     return;
   }
   if (!puedeJugar.value) return;
@@ -613,9 +805,12 @@ function playAt(index: number): void {
     illegalNotice.value = `Jugada no legal en ${square}.`;
     return;
   }
+  invalidarSugerencia();
   partida.value = resultado.partida;
   illegalNotice.value = null;
   avisoMaquina.value = null;
+  mensajeAyuda.value = null;
+  sugerenciaCasilla.value = null;
   reproducir('jugada');
   persistirPartida(resultado.partida);
   if (turnoMaquina(resultado.partida) && !partidaTerminada(resultado.partida)) {
@@ -625,20 +820,152 @@ function playAt(index: number): void {
 
 async function restart(): Promise<void> {
   cerrarGestor();
-  illegalNotice.value = null;
-  avisoMaquina.value = null;
-  const preferenciasActuales: Preferencias = {
-    ...cargarPreferencias(almacen),
-    personaje: personaje.value,
-    nivel: nivel.value,
-  };
-  const nueva = crearPartidaNueva(preferenciasActuales, nuevoIdPartida());
-  partida.value = nueva;
-  inicioSesion.value = registrarInicioPartida(nueva);
-  persistirPartida(nueva);
+  limpiarMensajesDuelo();
+  cancelarResplandor();
+  terminarCelebracion();
+  resultadoPendiente.value = false;
+  confirmacionNueva.value = false;
+  const nueva = partidaInicialDeSerie(preferenciasActuales.value, nuevoIdPartida());
+  partida.value = nueva.partida;
+  serie.value = nueva.serie;
+  inicioSesion.value = registrarInicioPartida(nueva.partida);
+  persistirPartida(nueva.partida, nueva.serie);
   await nextTick();
   boardRef.value?.focusCell(0);
+  iniciarReloj();
   iniciarTurnoMaquina();
+}
+
+async function siguienteRonda(): Promise<void> {
+  const serieActual = serie.value;
+  if (serieActual === null || serieTerminada(serieActual)) {
+    await restart();
+    return;
+  }
+  cerrarGestor();
+  limpiarMensajesDuelo();
+  resultadoPendiente.value = false;
+  confirmacionNueva.value = false;
+  const nueva = crearPartidaDeRonda(partida.value, serieActual.ronda);
+  partida.value = nueva;
+  inicioSesion.value = registrarInicioPartida(nueva);
+  persistirPartida(nueva, serieActual);
+  await nextTick();
+  boardRef.value?.focusCell(0);
+  iniciarReloj();
+  iniciarTurnoMaquina();
+}
+
+function solicitarNuevaPartida(): void {
+  if (hayPartidaEnCurso.value) {
+    confirmacionNueva.value = true;
+    return;
+  }
+  void restart();
+}
+
+async function confirmarNuevaPartida(): Promise<void> {
+  confirmacionNueva.value = false;
+  irA('jugar');
+  await restart();
+}
+
+function cancelarNuevaPartida(): void {
+  confirmacionNueva.value = false;
+}
+
+async function empezarPartida(): Promise<void> {
+  if (hayPartidaEnCurso.value) {
+    confirmacionNueva.value = true;
+    return;
+  }
+  irA('jugar');
+  await restart();
+}
+
+async function pedirSugerencia(): Promise<void> {
+  if (!sugerirDisponible.value) return;
+  const actual = partida.value;
+  const token = ++tokenSugerencia;
+  sugerenciaPensando.value = true;
+  sugerenciaCasilla.value = null;
+  mensajeAyuda.value = null;
+  const respuesta = await obtenerGestor().solicitarJugada(actual.posicion, actual.nivel);
+  if (token !== tokenSugerencia || partida.value !== actual) return;
+  sugerenciaPensando.value = false;
+  if (respuesta === null) {
+    mensajeAyuda.value = 'No se pudo calcular una sugerencia.';
+    return;
+  }
+  partida.value = registrarSugerencia(actual);
+  sugerenciaCasilla.value = respuesta.jugada;
+  mensajeAyuda.value = `Jugada sugerida: ${respuesta.jugada}.`;
+  reproducir('sugerencia');
+}
+
+function pedirAviso(): void {
+  if (!avisoDisponible.value) return;
+  const actual = partida.value;
+  const aviso = avisoDePosicion(actual);
+  invalidarSugerencia();
+  sugerenciaCasilla.value = null;
+  if (aviso === null) {
+    mensajeAyuda.value = 'No hay avisos para esta posición.';
+    return;
+  }
+  partida.value = registrarAviso(actual);
+  mensajeAyuda.value = aviso.mensaje;
+  reproducir('aviso');
+}
+
+async function deshacerJugadaHumana(): Promise<void> {
+  if (partida.value.modo !== 'entrenamiento' || !puedeDeshacerVista.value) return;
+  cerrarGestor();
+  const revertida = deshacerJugada(partida.value);
+  if (revertida === null) return;
+  limpiarMensajesDuelo();
+  resultadoPendiente.value = false;
+  partida.value = revertida;
+  reproducir('deshacer');
+  persistirPartida(revertida);
+  await nextTick();
+  boardRef.value?.focusCell(0);
+}
+
+function abandonarPartida(): void {
+  cerrarGestor();
+  limpiarMensajesDuelo();
+  cancelarResplandor();
+  terminarCelebracion();
+  detenerReloj();
+  resultadoPendiente.value = false;
+  confirmacionNueva.value = false;
+  irA('inicio');
+}
+
+function cerrarResultado(): void {
+  resultadoPendiente.value = false;
+}
+
+async function accionResultado(): Promise<void> {
+  resultadoPendiente.value = false;
+  if (serieAbierta.value) {
+    await siguienteRonda();
+    return;
+  }
+  await restart();
+}
+
+function cambiarPreferencias(cambio: Partial<Preferencias>): void {
+  if (cambio.apariencia !== undefined) apariencia.value = cambio.apariencia;
+  if (cambio.sonido !== undefined) sonido.value = cambio.sonido;
+  if (cambio.nivel !== undefined) nivel.value = cambio.nivel;
+  if (cambio.modo !== undefined) modo.value = cambio.modo;
+  if (cambio.color !== undefined) color.value = cambio.color;
+  if (cambio.ayudas !== undefined) ayudas.value = cambio.ayudas;
+  if (cambio.personaje !== undefined) {
+    personaje.value = normalizarPersonalidad(cambio.personaje);
+  }
 }
 
 const partidasCerradas = new Set<string>();
@@ -649,13 +976,19 @@ function cerrarPartidaTerminada(actual: Partida): void {
   partidasCerradas.add(actual.id);
   const cierre = registrarFinDePartida(almacen, actual, {
     duracionMs: duracionPartida(inicioSesion.value, actual),
+    serie: serie.value,
   });
   if (cierre.estado === 'registrada' || cierre.estado === 'duplicada') {
+    serie.value = cierre.serie;
     historial.value = cargarHistorial(almacen);
     logros.value = cargarLogros(almacen);
+    persistirPartida(actual, cierre.serie);
+  } else if (cierre.estado === 'no-guardada') {
+    serie.value = cierre.serie;
   }
   if (cierre.estado === 'registrada' && cierre.desbloqueos.length > 0) {
     colaDesbloqueos.value = Object.freeze([...colaDesbloqueos.value, ...cierre.desbloqueos]);
+    resplandorPendiente = Object.freeze([...cierre.desbloqueos]);
   }
 }
 
@@ -667,22 +1000,41 @@ function cerrarDesbloqueo(): void {
 watch(
   resultadoHumano,
   (resultado) => {
-    if (resultado !== null) cerrarPartidaTerminada(partida.value);
+    if (resultado !== null) {
+      cerrarPartidaTerminada(partida.value);
+      resultadoPendiente.value = true;
+    } else {
+      resultadoPendiente.value = false;
+    }
   },
   { immediate: true },
 );
 
 watch(resultadoHumano, (resultado) => {
-  if (resultado === null) return;
+  if (resultado === null) {
+    terminarCelebracion();
+    return;
+  }
   reproducir(resultado);
+  if (resultado === 'victoria') celebrarVictoria();
+  else terminarCelebracion();
 });
 
 watch(desbloqueoActual, (logro) => {
   if (logro !== null) reproducir('desbloqueo');
 });
 
+watch(modalAbierto, (abierto) => {
+  if (!abierto) dispararResplandor();
+});
+
 watch(vista, (nueva) => {
-  if (nueva === 'jugar') iniciarTurnoMaquina();
+  if (nueva === 'jugar') {
+    iniciarTurnoMaquina();
+    dispararResplandor();
+  } else {
+    cancelarResplandor();
+  }
   if (nueva === 'progreso') {
     personajeProgreso.value = personaje.value;
     filtroResultadoHistorial.value = 'todos';
@@ -698,6 +1050,15 @@ watch([personajeProgreso, filtroResultadoHistorial], () => {
 
 onBeforeUnmount(() => {
   cerrarGestor();
+  cancelarResplandor();
+  terminarCelebracion();
+  detenerReloj();
+});
+
+// El reloj corre solo mientras hay un duelo en curso a la vista (como Connect IV).
+watch([vista, resultadoHumano], ([vistaActual, resultado]) => {
+  if (vistaActual === 'jugar' && resultado === null) iniciarReloj();
+  else detenerReloj();
 });
 
 function openLesson(origin: 'jugar' | 'academia'): void {
@@ -967,6 +1328,7 @@ async function closeLesson(): Promise<void> {
                     :recursos="recursos"
                     :interactive="false"
                     :show-legal="false"
+                    :muestra="true"
                     label="Tablero de presentación de una partida de Reversi"
                   />
                 </div>
@@ -1092,107 +1454,293 @@ async function closeLesson(): Promise<void> {
           :style="estiloEscena('jugar')"
         >
           <div class="escena escena-jugar">
-            <div class="panel pergamino vista-cabecera panel-ornamentado">
-              <EsquinasPanel />
-              <FiligranaCentral />
-              <h2 id="jugar-title" class="vista-titulo">Jugar</h2>
-              <p class="meta">{{ metaDuelo }}</p>
-              <button
-                ref="jugarLessonButtonRef"
-                type="button"
-                class="boton secundario lesson-action"
-                @click="openLesson('jugar')"
-              >
-                <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
-                <span>Abrir lección: encerrar y voltear fichas</span>
-              </button>
-            </div>
+            <div class="arena" :inert="modalAbierto ? true : undefined">
+              <header class="juego-cabecera">
+                <div class="juego-titulo-bloque">
+                  <h2 id="jugar-title" class="juego-titulo">El duelo</h2>
+                </div>
+                <div class="juego-datos">
+                  <span class="chip">{{ NOMBRES_MODO[partida.modo] }}</span>
+                  <span class="chip nivel-chip">{{ nivelIa(partida.nivel).nombre }}</span>
+                  <span class="chip">Juegas {{ nombreColorHumano }}</span>
+                  <span v-if="serie" class="chip serie">
+                    Ronda {{ rondaSerieMostrada }} de 3 · Tú {{ serie.victorias }} ·
+                    {{ serie.derrotas }} Rival
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="boton-icono destructivo cabecera-salir"
+                  aria-label="Salir al inicio"
+                  title="Salir al inicio"
+                  @click="abandonarPartida"
+                >
+                  <img
+                    class="boton-icono"
+                    :src="iconos.cerrar"
+                    alt=""
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                  />
+                </button>
+              </header>
 
-            <div class="jugar-jugadores">
-              <PanelDuelo
-                :ficha="fichaPersonalidadPartida"
-                etiqueta="Tu personalidad"
-                @abrir="abrirFicha($event, false)"
-              />
-              <PanelDuelo
-                :ficha="fichaAdversarioPartida"
-                :etiqueta="etiquetaAdversario"
-                @abrir="abrirFicha($event, false)"
-              />
-            </div>
+              <div class="arena-disposicion">
+                <PanelDuelo
+                  class="arena-panel-humano"
+                  :ficha="fichaPersonalidadPartida"
+                  etiqueta="El desafiante"
+                  :descripcion="descripcionPersona"
+                  :pieza="colorHumano"
+                  :texto-piezas="textoPiezasHumano"
+                  :datos="datosJugador"
+                  @abrir="abrirFicha($event, false)"
+                />
 
-            <div class="jugar-disposicion">
-              <Board
-                ref="boardRef"
-                :position="partida.posicion"
-                :recursos="recursos"
-                :interactive="puedeJugar"
-                :label="labelTablero"
-                @select="playAt"
-              />
-
-              <aside class="jugar-lateral">
-                <section class="panel pergamino" aria-label="Marcador y estado">
-                  <div class="barra barra--marcador">
-                    <p class="score">
-                      <span>Negras <strong class="number">{{ marcador.black }}</strong></span>
-                      <span aria-hidden="true">·</span>
-                      <span>Blancas <strong class="number">{{ marcador.white }}</strong></span>
-                    </p>
-                  </div>
-                  <div class="status" role="status" aria-live="polite" aria-atomic="true">
-                    <div class="barra barra--turno">
-                      <p class="turn">
-                        <img
-                          v-if="iconoResultado"
-                          class="boton-icono"
-                          :src="iconos[iconoResultado]"
-                          alt=""
-                          aria-hidden="true"
-                        />
-                        <span>{{ statusText }}</span>
-                      </p>
-                    </div>
-                    <ul v-if="passMessages.length > 0" class="passes">
-                      <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
-                    </ul>
-                    <p v-if="illegalNotice" class="notice">
-                      <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                      <span>{{ illegalNotice }}</span>
-                    </p>
-                    <p v-if="avisoMaquina" class="notice">
-                      <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                      <span>{{ avisoMaquina }}</span>
-                    </p>
-                    <p v-if="saveNotice" class="notice">
-                      <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                      <span>{{ saveNotice }}</span>
-                    </p>
-                  </div>
-                  <button
-                    v-if="partidaTerminada(partida)"
-                    type="button"
-                    class="boton primario restart"
-                    @click="restart"
+                <div class="mesa-juego">
+                  <div
+                    class="estado-turno"
+                    :class="clasesEstadoTurno"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
                   >
-                    <img class="boton-icono" :src="iconos.nuevaPartida" alt="" aria-hidden="true" />
-                    <span>Jugar de nuevo</span>
-                  </button>
-                </section>
+                    <div class="estado-turno-zona estado-turno-negras">
+                      <img
+                        class="estado-turno-ficha"
+                        :src="recursos.fichaOscura"
+                        alt=""
+                        aria-hidden="true"
+                        width="256"
+                        height="256"
+                      />
+                      <span class="estado-turno-marcador">
+                        <span class="estado-turno-etiqueta">Negras</span>
+                        <span class="estado-turno-valor">{{ marcador.black }}</span>
+                      </span>
+                    </div>
+                    <div class="estado-turno-centro">
+                      <span class="estado-punto" aria-hidden="true" />
+                      <div class="estado-turno-estado">
+                        <span class="estado-turno-rol">{{
+                          resultadoHumano !== null
+                            ? 'Resultado'
+                            : turnoHumano(partida)
+                              ? 'Tu turno'
+                              : 'Turno rival'
+                        }}</span>
+                        <span class="estado-turno-texto">
+                          <img
+                            v-if="iconoResultado"
+                            class="boton-icono estado-icono"
+                            :src="iconos[iconoResultado]"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>{{ statusText }}</span>
+                        </span>
+                      </div>
+                      <span v-if="pensando" class="chip calculando">Pensando…</span>
+                    </div>
+                    <div class="estado-turno-zona estado-turno-blancas">
+                      <span class="estado-turno-marcador">
+                        <span class="estado-turno-etiqueta">Blancas</span>
+                        <span class="estado-turno-valor">{{ marcador.white }}</span>
+                      </span>
+                      <img
+                        class="estado-turno-ficha"
+                        :src="recursos.fichaClara"
+                        alt=""
+                        aria-hidden="true"
+                        width="256"
+                        height="256"
+                      />
+                    </div>
+                  </div>
+                  <div class="mesa-tablero">
+                    <Board
+                      ref="boardRef"
+                      :position="partida.posicion"
+                      :recursos="recursos"
+                      :interactive="puedeJugar"
+                      :label="labelTablero"
+                      :ultima="casillaUltima"
+                      :flipped="casillasVolteadas"
+                      :sugerida="sugerenciaCasilla"
+                      @select="playAt"
+                    />
+                    <div v-if="celebracionVictoria" class="celebracion-victoria" aria-hidden="true">
+                      <p class="cartel-victoria">Victoria</p>
+                      <i
+                        v-for="(particula, indice) in particulasVictoria"
+                        :key="indice"
+                        class="particula"
+                        :style="particula"
+                      />
+                    </div>
+                  </div>
+                </div>
 
-                <p class="help">
-                  Coloca una ficha en las casillas marcadas. Con teclado: flechas para moverte por el
-                  tablero e Intro para jugar. El rival responde en cuanto calcula su jugada.
-                </p>
+                <div class="mesa-mensajes" role="status" aria-live="polite">
+                  <p v-if="textoAreaAyuda" class="aviso aviso-sugerencia mensaje-ayuda">
+                    <img
+                      class="aviso-icono"
+                      :src="iconos.sugerencia"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span>{{ textoAreaAyuda }}</span>
+                  </p>
+                  <div v-if="passMessages.length > 0" class="mesa-pases aviso">
+                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+                    <ul class="passes">
+                      <li v-for="(message, index) in passMessages" :key="index">
+                        {{ message }}
+                      </li>
+                    </ul>
+                  </div>
+                  <p v-if="illegalNotice" class="aviso aviso-amenaza" role="alert">
+                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+                    <span>{{ illegalNotice }}</span>
+                  </p>
+                  <p v-if="avisoMaquina" class="aviso aviso-amenaza" role="alert">
+                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+                    <span>{{ avisoMaquina }}</span>
+                  </p>
+                  <p v-if="saveNotice" class="aviso aviso-amenaza" role="alert">
+                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+                    <span>{{ saveNotice }}</span>
+                  </p>
+                </div>
+
+                <PanelDuelo
+                  class="arena-panel-rival"
+                  :ficha="fichaAdversarioPartida"
+                  :etiqueta="etiquetaAdversario"
+                  :titulo="tituloAdversario"
+                  :descripcion="descripcionAdversario"
+                  :pieza="colorMaquina"
+                  :texto-piezas="textoPiezasMaquina"
+                  @abrir="abrirFicha($event, false)"
+                >
+                  <template #acciones>
+                    <section class="acciones-panel" aria-labelledby="titulo-acciones">
+                      <h4 id="titulo-acciones" class="acciones-titulo">Acciones</h4>
+                      <div class="juego-acciones">
+                        <button
+                          ref="jugarLessonButtonRef"
+                          type="button"
+                          class="boton secundario accion-ayuda"
+                          @click="openLesson('jugar')"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="iconos.comoJugar"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>Encerrar y voltear fichas</span>
+                        </button>
+                        <button
+                          v-if="preferenciasActuales.ayudas.sugerencias"
+                          class="boton secundario accion-ayuda"
+                          type="button"
+                          :disabled="!sugerirDisponible"
+                          @click="pedirSugerencia"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="iconos.sugerencia"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>Sugerir jugada</span>
+                        </button>
+                        <button
+                          v-if="preferenciasActuales.ayudas.avisos"
+                          class="boton secundario accion-ayuda"
+                          type="button"
+                          :disabled="!avisoDisponible"
+                          @click="pedirAviso"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="iconos.aviso"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>Aviso</span>
+                        </button>
+                        <button
+                          v-if="partida.modo === 'entrenamiento' && puedeDeshacerVista"
+                          class="boton secundario accion-ayuda"
+                          type="button"
+                          @click="deshacerJugadaHumana"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="iconos.deshacer"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>Deshacer</span>
+                        </button>
+                        <hr class="acciones-divisor" aria-hidden="true" />
+                        <button
+                          v-if="partidaTerminada(partida)"
+                          class="boton primario accion-gestion"
+                          type="button"
+                          @click="accionResultado"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="serieAbierta ? iconos.siguiente : iconos.nuevaPartida"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>{{ serieAbierta ? 'Siguiente ronda' : 'Jugar de nuevo' }}</span>
+                        </button>
+                        <button
+                          class="boton secundario madera accion-gestion"
+                          type="button"
+                          @click="solicitarNuevaPartida"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="iconos.nuevaPartida"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>Nueva partida</span>
+                        </button>
+                        <button
+                          class="boton destructivo accion-gestion"
+                          type="button"
+                          @click="abandonarPartida"
+                        >
+                          <img
+                            class="boton-icono"
+                            :src="iconos.abandonar"
+                            alt=""
+                            aria-hidden="true"
+                          />
+                          <span>Salir al inicio</span>
+                        </button>
+                      </div>
+                    </section>
+                  </template>
+                </PanelDuelo>
 
                 <VitrinaHonores
-                  class="vitrina-arena"
+                  class="vitrina-arena arena-vitrina"
                   :logros="vitrinaActiva"
                   :desbloqueados="honoresActivosConseguidos"
+                  :resaltados="logrosResaltados"
                   titulo="La vitrina de honores."
                   :subtitulo="`Cada victoria de ${nombrePersonalidad(personaje)} escribe una página de tu historia.`"
                 />
-              </aside>
+              </div>
             </div>
           </div>
         </section>
@@ -1521,48 +2069,12 @@ async function closeLesson(): Promise<void> {
               <EsquinasPanel />
               <FiligranaCentral />
               <h2 id="configuracion-title" class="vista-titulo">Configuración</h2>
-              <h3 class="vitrina-titulo">Apariencia</h3>
-              <p class="lesson-text">
-                Elige cómo se muestra Firenze. «Automático» sigue la preferencia del sistema; la
-                elección se guarda en este navegador.
-              </p>
-              <label class="config-apariencia">
-                <span class="apariencia-etiqueta">
-                  <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
-                  <span>Modo de apariencia</span>
-                </span>
-                <select v-model="apariencia">
-                  <option
-                    v-for="opcion in OPCIONES_APARIENCIA"
-                    :key="opcion.valor"
-                    :value="opcion.valor"
-                  >
-                    {{ opcion.etiqueta }}
-                  </option>
-                </select>
-              </label>
-              <section class="config-elenco" aria-labelledby="titulo-elenco-config">
-                <h3 id="titulo-elenco-config" class="vitrina-titulo">
-                  Personalidad y adversario
-                </h3>
-                <p class="lesson-text">
-                  Elige una personalidad o un adversario desde su ficha y confirma la elección; se
-                  guarda en este navegador. La personalidad no altera las reglas ni la dificultad, y
-                  el adversario corresponde al nivel del rival.
-                </p>
-                <div class="rejilla-protagonistas">
-                  <PanelElenco
-                    grupo="personalidades"
-                    :seleccion="personaje"
-                    @abrir="abrirFicha($event, true)"
-                  />
-                  <PanelElenco
-                    grupo="adversarios"
-                    :seleccion="adversarioParaNivel(nivel)"
-                    @abrir="abrirFicha($event, true)"
-                  />
-                </div>
-              </section>
+              <PreparacionPartida
+                :preferencias="preferenciasActuales"
+                @cambiar="cambiarPreferencias"
+                @empezar="empezarPartida"
+                @abrir-ficha="abrirFicha($event, true)"
+              />
             </div>
           </div>
         </section>
@@ -1596,5 +2108,694 @@ async function closeLesson(): Promise<void> {
       :restantes="restantesDesbloqueos"
       @cerrar="cerrarDesbloqueo"
     />
+
+    <DialogoResultado
+      v-if="resultadoAbierto && resultadoHumano !== null"
+      :resultado="resultadoHumano"
+      :titulo="etiquetaResultado(resultadoHumano)"
+      :texto="`Marcador final: negras ${marcador.black}, blancas ${marcador.white}.`"
+      :motivo="motivoResultado"
+      :serie="textoSerieTerminadaVista || null"
+      :etiqueta-accion="serieAbierta ? 'Siguiente ronda' : 'Jugar de nuevo'"
+      @accion="accionResultado"
+      @cerrar="cerrarResultado"
+    />
+
+    <DialogoConfirmacion
+      v-if="confirmacionNueva"
+      titulo="¿Empezar una partida nueva?"
+      descripcion="Se perderá la partida en curso."
+      texto-confirmar="Sí, empezar"
+      texto-cancelar="Seguir jugando"
+      @confirmar="confirmarNuevaPartida"
+      @cancelar="cancelarNuevaPartida"
+    />
   </div>
 </template>
+
+<style scoped>
+.vista--jugar {
+  --mesa-padding: 8px;
+}
+
+.escena-jugar {
+  gap: 0;
+  min-height: 0;
+  padding-block: 0.15rem clamp(20px, 3vw, 36px);
+  padding-inline: max(clamp(14px, 3vw, 30px), calc((100% - 1360px) / 2));
+}
+
+.arena,
+.arena-disposicion,
+.mesa-juego {
+  min-width: 0;
+}
+
+.arena {
+  position: relative;
+}
+
+/* Cabecera de la arena copiada de Connect IV. */
+.juego-cabecera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+
+.juego-titulo-bloque {
+  display: grid;
+  min-width: 0;
+}
+
+.juego-titulo {
+  margin: 0;
+  color: var(--fz-texto-sobre-oscuro);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-shadow:
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 85%, transparent),
+    0 0 14px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent);
+}
+
+.juego-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  background: linear-gradient(
+    180deg,
+    var(--fz-surface) 0%,
+    var(--fz-surface-2) 62%,
+    var(--fz-surface-3) 100%
+  );
+  border: 1px solid var(--fz-border-strong);
+  border-radius: 3px;
+  color: var(--fz-text);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--fz-marfil) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 61%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, var(--fz-border-strong) 78%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
+}
+
+.chip.nivel-chip {
+  color: var(--fz-accent);
+}
+
+.chip.serie {
+  color: var(--fz-text-soft);
+}
+
+.cabecera-salir {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 62%, var(--fz-border-strong));
+  border-radius: var(--fz-radio-m);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      var(--fz-grupo-adversario-claro) 0%,
+      var(--fz-grupo-adversario-fondo) 32%,
+      var(--fz-grupo-adversario-fondo-2) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 24%, transparent),
+    0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent);
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    filter var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.cabecera-salir .boton-icono {
+  width: 24px;
+  height: 24px;
+}
+
+.cabecera-salir:hover {
+  border-color: var(--fz-grupo-oro);
+  filter: brightness(1.13);
+}
+
+.cabecera-salir:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 35%, transparent);
+}
+
+.cabecera-salir:focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 3px;
+}
+
+.arena-disposicion {
+  display: grid;
+  /* Misma rejilla que la arena de Connect IV: paneles a los lados, mesa en el centro y vitrina debajo. */
+  grid-template-columns: 1fr minmax(410px, min(58%, 112svh - 276px)) 1fr;
+  grid-template-areas:
+    "humano tablero rival"
+    ". mensajes ."
+    ". vitrina .";
+  align-items: center;
+  column-gap: clamp(12px, 2vw, 22px);
+  row-gap: 0;
+}
+
+/* Paneles alineados por arriba con la mesa: no se centran ni se estiran. */
+.arena-panel-humano {
+  grid-area: humano;
+  align-self: start;
+}
+
+.arena-panel-rival {
+  grid-area: rival;
+  align-self: start;
+}
+
+.mesa-juego {
+  grid-area: tablero;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Barra de estado de tres zonas, copiada de Jade VI y con las barras de Firenze. */
+.estado-turno {
+  --barra-acento: var(--fz-grupo-oro);
+  --barra-texto: var(--fz-texto-sobre-oscuro);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-self: center;
+  width: min(100%, 700px);
+  min-height: 62px;
+  margin: 0;
+  padding: 0;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 46px;
+  border-image-source: var(--art-barra-marcador);
+  border-image-slice: 0 150 fill;
+  border-image-width: 0 46px;
+  border-image-repeat: stretch;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--barra-texto);
+  font-family: var(--fz-fuente-titulo);
+  font-weight: 700;
+  filter: drop-shadow(
+    0 6px 14px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent)
+  );
+  transition: filter var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.estado-turno.turno-adversario,
+.estado-turno.resultado-derrota {
+  border-image-source: var(--art-barra-turno);
+}
+
+.estado-turno.resultado-victoria {
+  filter:
+    drop-shadow(0 6px 14px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent))
+    drop-shadow(0 0 7px color-mix(in srgb, var(--fz-grupo-oro) 55%, transparent));
+}
+
+.estado-turno.resultado-derrota {
+  filter:
+    drop-shadow(0 6px 14px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent))
+    drop-shadow(0 0 7px color-mix(in srgb, var(--fz-grupo-adversario-claro) 65%, transparent));
+}
+
+.estado-turno-zona {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.estado-turno-negras {
+  justify-self: start;
+}
+
+.estado-turno-blancas {
+  justify-self: end;
+}
+
+.estado-turno-ficha {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent));
+}
+
+.estado-turno-marcador {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.estado-turno-blancas .estado-turno-marcador {
+  justify-items: end;
+}
+
+.estado-turno-etiqueta {
+  color: var(--barra-acento);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.estado-turno-valor {
+  color: var(--barra-texto);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.estado-turno-centro {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  min-width: 0;
+  padding: 2px clamp(8px, 1.8vw, 18px);
+  border-inline: 1px solid color-mix(in srgb, var(--barra-acento) 32%, transparent);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--barra-acento) 10%, transparent),
+    transparent 72%
+  );
+}
+
+.estado-turno-estado {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 0;
+  text-align: center;
+}
+
+.estado-punto {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--barra-acento);
+  border-radius: 2px;
+  background: var(--barra-acento);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--barra-acento) 55%, transparent);
+  transform: rotate(45deg);
+}
+
+.estado-turno-rol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--barra-acento) 44%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+  color: var(--barra-acento);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.estado-turno-texto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--barra-texto);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(1rem, 0.94rem + 0.32vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow:
+    0 1px 4px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent),
+    0 0 12px color-mix(in srgb, var(--barra-acento) 24%, transparent);
+}
+
+.estado-icono {
+  width: 18px;
+  height: 18px;
+}
+
+.estado-turno .chip {
+  padding: 2px 8px;
+  border-color: color-mix(in srgb, var(--barra-acento) 60%, transparent);
+  background: color-mix(in srgb, var(--fz-nogal-profundo) 48%, transparent);
+  color: var(--barra-texto);
+  font-size: 11px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.mesa-tablero {
+  position: relative;
+  width: min(100%, 700px);
+  margin-inline: auto;
+  padding: var(--mesa-padding);
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 56%, var(--fz-border-strong));
+  border-radius: var(--fz-radio-l);
+  background:
+    var(--ui-grano),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-oro-ornamento) 16%, transparent),
+      transparent 64%
+    ),
+    var(--art-textura-nogal) center / 150px repeat,
+    color-mix(in srgb, var(--fz-nogal-profundo) 90%, transparent);
+  background-blend-mode: soft-light, normal, soft-light, normal;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 26%, transparent),
+    var(--fz-sombra-2);
+}
+
+/* Celebración de victoria copiada de Connect IV y Jade VI, con los tokens de Firenze. */
+.celebracion-victoria {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cartel-victoria {
+  position: absolute;
+  top: clamp(2px, 1.2vw, 8px);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px clamp(14px, 3vw, 22px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fz-surface) 94%, transparent),
+    color-mix(in srgb, var(--fz-surface-2) 94%, transparent)
+  );
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--fz-radio-s);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 36%, transparent),
+    inset 0 0 0 3px color-mix(in srgb, var(--fz-border-strong) 26%, transparent),
+    0 4px 12px -6px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent);
+  color: var(--fz-text);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(15px, 2.4vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.15;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--fz-marfil) 78%, transparent);
+  transform: translateX(-50%);
+  animation: cartel-victoria 520ms var(--fz-curva) both;
+}
+
+.cartel-victoria::before,
+.cartel-victoria::after {
+  content: "";
+  width: clamp(18px, 4vw, 42px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fz-oro-ornamento));
+}
+
+.cartel-victoria::after {
+  background: linear-gradient(90deg, var(--fz-oro-ornamento), transparent);
+}
+
+@keyframes cartel-victoria {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.particula {
+  position: absolute;
+  left: var(--p-x);
+  top: var(--p-y);
+  width: var(--p-tam);
+  height: var(--p-tam);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--fz-marfil),
+    var(--fz-oro-ornamento) 60%,
+    var(--fz-grupo-oro)
+  );
+  box-shadow: 0 0 4px color-mix(in srgb, var(--fz-oro-ornamento) 55%, transparent);
+  opacity: 0;
+  animation: particula-oro var(--p-dur) ease-out both;
+  animation-delay: var(--p-retardo);
+}
+
+@keyframes particula-oro {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.7);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--p-dx), var(--p-dy)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartel-victoria,
+  .particula {
+    animation: none;
+  }
+  .particula {
+    display: none;
+  }
+}
+
+.mesa-tablero :deep(.board-area) {
+  width: 100%;
+  max-width: 690px;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mesa-mensajes {
+  grid-area: mensajes;
+  display: grid;
+  gap: 8px;
+  width: min(86%, 560px);
+  margin: clamp(12px, 1.5vw, 16px) auto 0;
+  min-width: 0;
+}
+
+.mesa-mensajes:empty {
+  margin: 0;
+}
+
+.acciones-panel {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.acciones-titulo {
+  margin: 0;
+  color: var(--fz-grupo-oro);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.juego-acciones {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
+.juego-acciones .boton {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.juego-acciones .boton .boton-icono {
+  width: 20px;
+  height: 20px;
+}
+
+.acciones-divisor {
+  width: 100%;
+  margin: 2px 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 38%, transparent);
+}
+
+.arena-vitrina {
+  grid-area: vitrina;
+}
+
+@media (max-width: 1120px) {
+  .arena-disposicion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "tablero tablero"
+      "mensajes mensajes"
+      "vitrina vitrina"
+      "humano rival";
+    row-gap: 10px;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .vista--jugar {
+    --mesa-padding: 6px;
+  }
+
+  .arena-disposicion {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "tablero"
+      "mensajes"
+      "vitrina"
+      "humano"
+      "rival";
+  }
+
+  .mesa-mensajes {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .estado-turno {
+    min-height: 54px;
+    border-width: 0 38px;
+    border-image-width: 0 38px;
+  }
+
+  .estado-turno-zona {
+    gap: 5px;
+    padding: 0 3px;
+  }
+
+  .estado-turno-ficha {
+    width: 20px;
+    height: 20px;
+  }
+
+  .estado-turno-etiqueta {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .estado-turno-valor {
+    font-size: 0.88rem;
+  }
+
+  .estado-turno-centro {
+    gap: 3px 5px;
+    padding: 1px 4px;
+  }
+
+  .estado-turno-rol {
+    font-size: 0.5rem;
+    padding: 0 0.32rem;
+  }
+
+  .estado-turno-texto {
+    font-size: 0.92rem;
+  }
+
+  .estado-turno .chip {
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera-salir,
+  .estado-turno {
+    transition: none;
+  }
+
+  .cabecera-salir:hover,
+  .cabecera-salir:active {
+    transform: none;
+  }
+}
+</style>

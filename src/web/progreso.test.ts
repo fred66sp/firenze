@@ -8,7 +8,8 @@ import {
   registrarAviso,
   registrarSugerencia,
 } from '../dominio/partida.ts';
-import type { ResultadoSerie } from '../dominio/serie.ts';
+import { crearSerie } from '../dominio/serie.ts';
+import type { ResultadoSerie, Serie } from '../dominio/serie.ts';
 import type { NivelIa } from '../ia/niveles.ts';
 import { createPosition, parseSquare } from '../motor/reversi.ts';
 import type { Board, Cell } from '../motor/reversi.ts';
@@ -35,6 +36,7 @@ import {
   registrarInicioPartida,
   vitrinaLogros,
 } from './progreso.ts';
+import type { ResultadoFinPartida } from './progreso.ts';
 
 function tablero(negras: readonly string[], blancas: readonly string[]): Board {
   const board = Array<Cell>(64).fill(null);
@@ -83,6 +85,29 @@ function partidaFinal(
   if (!jugada.ok) throw new Error('jugada terminal rechazada');
   assert.equal(jugada.partida.posicion.over, true);
   return jugada.partida;
+}
+
+function partidaEmpate(id: string, modo: ModoJuego = 'mejor_de_tres'): Partida {
+  const posicionInicial = createPosition(
+    Array.from({ length: 64 }, (_, indice): Cell => (indice % 2 === 0 ? 'black' : 'white')),
+    'black',
+  );
+  const partida = crearPartida({
+    id,
+    modo,
+    nivel: 'normal',
+    color: 'negras',
+    personaje: PERSONAJE_PREDETERMINADO,
+    posicionInicial,
+    azar: () => 0,
+  });
+  assert.equal(partida.posicion.over, true);
+  return partida;
+}
+
+function serieNoNula(serie: Serie | null): Serie {
+  if (serie === null) throw new Error('serie ausente');
+  return serie;
 }
 
 interface DatosRegistro {
@@ -208,6 +233,190 @@ test('repetir el cierre no duplica historial ni logros ni vuelve a desbloquear',
   assert.deepEqual(reevaluado.desbloqueados, []);
   assert.equal(almacen.obtener(CLAVES.historial), brutoHistorial);
   assert.equal(almacen.obtener(CLAVES.logros), brutoLogros);
+});
+
+test('serie mejor de tres: dos victorias cierran la serie en la segunda ronda', () => {
+  const almacen = crearAlmacenMemoria();
+  const serieInicial = crearSerie('normal');
+  const primera = partidaFinal('victoria', {
+    id: 'serie-2-0-r1',
+    modo: 'mejor_de_tres',
+  });
+  const r1 = registrarFinDePartida(almacen, primera, {
+    ahora: () => new Date('2027-01-01T10:00:00.000Z'),
+    serie: serieInicial,
+  });
+  assert.equal(r1.estado, 'registrada');
+  assert.deepEqual(r1.serie, {
+    nivel: 'normal',
+    victorias: 1,
+    derrotas: 0,
+    empates: 0,
+    ronda: 2,
+  });
+  assert.equal(r1.serieFinal, null);
+  assert.equal(r1.registro?.resultadoSerie, undefined);
+  const serieRonda2 = serieNoNula(r1.serie);
+
+  const segunda = partidaFinal('victoria', {
+    id: 'serie-2-0-r2',
+    modo: 'mejor_de_tres',
+  });
+  const r2 = registrarFinDePartida(almacen, segunda, {
+    ahora: () => new Date('2027-01-01T11:00:00.000Z'),
+    serie: serieRonda2,
+  });
+  assert.equal(r2.estado, 'registrada');
+  assert.deepEqual(r2.serie, {
+    nivel: 'normal',
+    victorias: 2,
+    derrotas: 0,
+    empates: 0,
+    ronda: 3,
+  });
+  assert.equal(r2.serieFinal, 'ganada');
+  assert.equal(r2.registro?.resultadoSerie, 'ganada');
+
+  const historial = cargarHistorial(almacen);
+  assert.equal(historial.length, 2);
+  assert.equal(historial[0]?.resultadoSerie, undefined);
+  assert.equal(historial[1]?.resultadoSerie, 'ganada');
+});
+
+test('serie mejor de tres: 1-1-1 tras tres rondas da empate', () => {
+  const almacen = crearAlmacenMemoria();
+  let serie = crearSerie('normal');
+  const resultados: readonly Partida[] = [
+    partidaFinal('victoria', { id: 'serie-111-r1', modo: 'mejor_de_tres' }),
+    partidaFinal('derrota', { id: 'serie-111-r2', modo: 'mejor_de_tres' }),
+    partidaEmpate('serie-111-r3'),
+  ];
+  const cierres: readonly ResultadoFinPartida[] = resultados.map((partida, indice) => {
+    const cierre = registrarFinDePartida(almacen, partida, {
+      ahora: () => new Date(`2027-01-01T1${indice}:00:00.000Z`),
+      serie,
+    });
+    serie = serieNoNula(cierre.serie);
+    return cierre;
+  });
+  assert.equal(cierres[0]?.serieFinal, null);
+  assert.equal(cierres[1]?.serieFinal, null);
+  assert.equal(cierres[2]?.serieFinal, 'empate');
+  assert.deepEqual(serie, {
+    nivel: 'normal',
+    victorias: 1,
+    derrotas: 1,
+    empates: 1,
+    ronda: 4,
+  });
+  const historial = cargarHistorial(almacen);
+  assert.deepEqual(
+    historial.map((item) => item.resultadoSerie),
+    [undefined, undefined, 'empate'],
+  );
+});
+
+test('serie mejor de tres: dos derrotas cierran perdiendo', () => {
+  const almacen = crearAlmacenMemoria();
+  const serieInicial = crearSerie('dificil');
+  const r1 = registrarFinDePartida(
+    almacen,
+    partidaFinal('derrota', { id: 'serie-0-2-r1', modo: 'mejor_de_tres' }),
+    { serie: serieInicial },
+  );
+  assert.equal(r1.serieFinal, null);
+  assert.equal(r1.serie?.derrotas, 1);
+  const r2 = registrarFinDePartida(
+    almacen,
+    partidaFinal('derrota', { id: 'serie-0-2-r2', modo: 'mejor_de_tres' }),
+    { serie: serieNoNula(r1.serie) },
+  );
+  assert.deepEqual(r2.serie, {
+    nivel: 'dificil',
+    victorias: 0,
+    derrotas: 2,
+    empates: 0,
+    ronda: 3,
+  });
+  assert.equal(r2.serieFinal, 'perdida');
+  assert.equal(r2.registro?.resultadoSerie, 'perdida');
+});
+
+test('serie mejor de tres: cerrar dos veces la misma ronda no duplica ni avanza', () => {
+  const almacen = crearAlmacenMemoria();
+  const serie = crearSerie('normal');
+  const primera = partidaFinal('victoria', { id: 'serie-dup-r1', modo: 'mejor_de_tres' });
+  const r1 = registrarFinDePartida(almacen, primera, {
+    ahora: () => new Date('2027-01-01T10:00:00.000Z'),
+    serie,
+  });
+  const avanzada = serieNoNula(r1.serie);
+  const brutoHistorial = almacen.obtener(CLAVES.historial);
+
+  const duplicada = registrarFinDePartida(almacen, primera, {
+    ahora: () => new Date('2027-01-01T11:00:00.000Z'),
+    serie,
+  });
+  assert.equal(duplicada.estado, 'duplicada');
+  assert.deepEqual(duplicada.serie, avanzada);
+  assert.equal(duplicada.serieFinal, null);
+  assert.equal(almacen.obtener(CLAVES.historial), brutoHistorial);
+
+  const reintento = registrarFinDePartida(almacen, primera, {
+    ahora: () => new Date('2027-01-01T12:00:00.000Z'),
+    serie: avanzada,
+  });
+  assert.equal(reintento.estado, 'duplicada');
+  assert.deepEqual(reintento.serie, avanzada);
+  assert.equal(cargarHistorial(almacen).length, 1);
+
+  const segunda = partidaFinal('victoria', { id: 'serie-dup-r2', modo: 'mejor_de_tres' });
+  const r2 = registrarFinDePartida(almacen, segunda, { serie: avanzada });
+  assert.equal(r2.serieFinal, 'ganada');
+  const brutoCierre = almacen.obtener(CLAVES.historial);
+  const cierreDuplicado = registrarFinDePartida(almacen, segunda, { serie: avanzada });
+  assert.equal(cierreDuplicado.estado, 'duplicada');
+  assert.equal(cierreDuplicado.serieFinal, 'ganada');
+  assert.deepEqual(cierreDuplicado.serie, r2.serie);
+  assert.equal(almacen.obtener(CLAVES.historial), brutoCierre);
+  assert.equal(cargarHistorial(almacen).length, 2);
+});
+
+test('sin serie, el cierre mantiene el registro sin resultadoSerie y una serie nula', () => {
+  const almacen = crearAlmacenMemoria();
+  const sinSerie = registrarFinDePartida(
+    almacen,
+    partidaFinal('victoria', { id: 'sin-serie-1', modo: 'mejor_de_tres' }),
+  );
+  assert.equal(sinSerie.estado, 'registrada');
+  assert.equal(sinSerie.serie, null);
+  assert.equal(sinSerie.serieFinal, null);
+  assert.equal(sinSerie.registro?.resultadoSerie, undefined);
+
+  const clasica = registrarFinDePartida(
+    almacen,
+    partidaFinal('victoria', { id: 'clasica-1', modo: 'clasica' }),
+    { serie: crearSerie('normal') },
+  );
+  assert.equal(clasica.estado, 'registrada');
+  assert.equal(clasica.serie, null);
+  assert.equal(clasica.serieFinal, null);
+  assert.equal(clasica.registro?.resultadoSerie, undefined);
+
+  const enCurso = crearPartida({
+    id: 'en-curso-serie',
+    modo: 'mejor_de_tres',
+    nivel: 'normal',
+    color: 'negras',
+    personaje: PERSONAJE_PREDETERMINADO,
+    azar: () => 0,
+  });
+  const noTerminada = registrarFinDePartida(almacen, enCurso, {
+    serie: crearSerie('normal'),
+  });
+  assert.equal(noTerminada.estado, 'no-terminada');
+  assert.deepEqual(noTerminada.serie, crearSerie('normal'));
+  assert.equal(noTerminada.serieFinal, null);
 });
 
 test('personalidades aisladas: cada una registra y desbloquea solo sus partidas', () => {

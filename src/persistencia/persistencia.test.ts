@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PERSONAJE_PREDETERMINADO, aplicarJugadaHumana, aplicarJugadaMaquina, crearPartida, registrarAviso, registrarSugerencia } from '../dominio/partida.ts';
 import type { Partida } from '../dominio/partida.ts';
+import { crearSerie, registrarResultado } from '../dominio/serie.ts';
 import { createPosition, initialPosition, legalMoves, parseSquare } from '../motor/reversi.ts';
 import type { Board, Cell } from '../motor/reversi.ts';
 import { SAVE_KEY } from '../duelo/save.ts';
@@ -415,6 +416,103 @@ test('Instantánea: datos corruptos o inválidos se descartan sin afectar a otra
     assert.equal(cargarInstantanea(almacen).estado, 'invalida', crudo);
     assert.equal(almacen.obtener(CLAVES.instantanea), null, crudo);
   }
+});
+
+test('Instantánea: la serie se guarda, se restaura y su ausencia devuelve null', () => {
+  const partida = partidaJugada();
+  const serie = registrarResultado(registrarResultado(crearSerie('normal'), 'victoria'), 'derrota');
+  assert.deepEqual(crearInstantanea(partida, serie).serie, serie);
+
+  const almacen = crearAlmacenMemoria();
+  assert.equal(guardarInstantanea(almacen, partida, serie), true);
+  const bruto = almacen.obtener(CLAVES.instantanea);
+  assert.notEqual(bruto, null);
+  if (bruto !== null) {
+    const datos = (JSON.parse(bruto) as { datos: Record<string, unknown> }).datos;
+    assert.deepEqual(datos['serie'], {
+      nivel: 'normal',
+      victorias: 1,
+      derrotas: 1,
+      empates: 0,
+      ronda: 3,
+    });
+  }
+  const cargada = cargarInstantanea(almacen);
+  assert.equal(cargada.estado, 'restaurada');
+  if (cargada.estado !== 'restaurada') return;
+  assert.deepEqual(cargada.serie, serie);
+  assert.deepEqual(cargada.partida, partida);
+
+  const sinArgumento = crearAlmacenMemoria();
+  assert.equal(guardarInstantanea(sinArgumento, partida), true);
+  const brutoSinArgumento = sinArgumento.obtener(CLAVES.instantanea);
+  assert.notEqual(brutoSinArgumento, null);
+  if (brutoSinArgumento !== null) {
+    const datos = (JSON.parse(brutoSinArgumento) as { datos: Record<string, unknown> }).datos;
+    assert.equal('serie' in datos, false);
+  }
+  const cargadaSinArgumento = cargarInstantanea(sinArgumento);
+  assert.equal(cargadaSinArgumento.estado, 'restaurada');
+  if (cargadaSinArgumento.estado !== 'restaurada') return;
+  assert.equal(cargadaSinArgumento.serie, null);
+
+  const conNull = crearAlmacenMemoria();
+  assert.equal(guardarInstantanea(conNull, partida, null), true);
+  const cargadaConNull = cargarInstantanea(conNull);
+  assert.equal(cargadaConNull.estado, 'restaurada');
+  if (cargadaConNull.estado !== 'restaurada') return;
+  assert.equal(cargadaConNull.serie, null);
+});
+
+test('Instantánea: un guardado anterior sin campo serie sigue cargando como válido', () => {
+  const almacen = crearAlmacenMemoria();
+  almacen.poner(CLAVES.instantanea, JSON.stringify({ version: 1, datos: instantaneaBase() }));
+  const espia = espiar(almacen);
+
+  const cargada = cargarInstantanea(espia.almacen);
+  assert.equal(cargada.estado, 'restaurada');
+  assert.deepEqual(espia.operaciones.map((o) => o.tipo), ['obtener']);
+  if (cargada.estado !== 'restaurada') return;
+  assert.equal(cargada.serie, null);
+  assert.equal(cargada.partida.id, 'partida-x');
+});
+
+test('Instantánea: una serie corrupta invalida la instantánea', () => {
+  const base = instantaneaBase();
+  const seriesInvalidas: unknown[] = [
+    null,
+    'ninguna',
+    [],
+    { nivel: 'normal', victorias: -1, derrotas: 0, empates: 0, ronda: 1 },
+    { nivel: 'normal', victorias: 0, derrotas: 0.5, empates: 0, ronda: 1 },
+    { nivel: 'normal', victorias: 0, derrotas: 0, empates: 'uno', ronda: 1 },
+    { nivel: 'normal', victorias: 0, derrotas: 0, empates: 0, ronda: 0 },
+    { nivel: 'normal', victorias: 0, derrotas: 0, empates: 0, ronda: 1.5 },
+    { nivel: 'imposible', victorias: 0, derrotas: 0, empates: 0, ronda: 1 },
+  ];
+  for (const serie of seriesInvalidas) {
+    const almacen = crearAlmacenMemoria();
+    almacen.poner('otra:clave', 'intacta');
+    ponerRegistroCrudo(almacen, CLAVES.instantanea, { ...base, serie });
+    assert.equal(cargarInstantanea(almacen).estado, 'invalida', JSON.stringify(serie));
+    assert.equal(almacen.obtener(CLAVES.instantanea), null, JSON.stringify(serie));
+    assert.equal(almacen.obtener('otra:clave'), 'intacta');
+  }
+});
+
+test('Instantánea: versión no admitida con serie se conserva intacta', () => {
+  const almacen = crearAlmacenMemoria();
+  const datos = {
+    ...instantaneaBase(),
+    serie: { nivel: 'normal', victorias: 1, derrotas: 0, empates: 0, ronda: 2 },
+  };
+  const crudo = JSON.stringify({ version: 2, datos });
+  almacen.poner(CLAVES.instantanea, crudo);
+  const espia = espiar(almacen);
+
+  assert.deepEqual(cargarInstantanea(espia.almacen), { estado: 'incompatible', version: 2 });
+  assert.equal(almacen.obtener(CLAVES.instantanea), crudo);
+  assert.deepEqual(espia.operaciones.map((o) => o.tipo), ['obtener']);
 });
 
 test('Instantánea: versión no admitida se conserva y el almacén caído no bloquea', () => {

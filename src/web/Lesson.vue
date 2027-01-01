@@ -119,6 +119,7 @@ onMounted(() => {
         label="Tablero de la demostración, juegan negras"
         :interactive="false"
         :show-legal="false"
+        :muestra="true"
         :flipped="demoFlips"
       />
       <p class="lesson-status" role="status" aria-live="polite" aria-atomic="true">

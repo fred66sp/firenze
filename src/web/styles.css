@@ -624,6 +624,24 @@ button {
   gap: clamp(20px, 3vw, 36px);
   min-height: 100svh;
   padding-block: clamp(10px, 1.6vw, 18px) clamp(34px, 4.5vw, 56px);
+  overflow: clip;
+}
+
+/* La escena del duelo se muestra entera, a su proporción 1672:941, detrás de la arena
+   y se desvanece al pie; el tablero ilustrado queda bajo el interactivo. */
+.escena-jugar::before {
+  inset: 0 0 auto 0;
+  aspect-ratio: 1672 / 941;
+  height: auto;
+  background-position: center;
+  background-size: 100% 100%;
+  filter: saturate(0.95) brightness(0.94);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+}
+
+.escena-jugar::after {
+  content: none;
 }
 
 .escena-academia,
@@ -1026,6 +1044,108 @@ button {
     0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
 }
 
+/* Secundario de madera oscura para gestión de partida, no pergamino. */
+.boton.secundario.madera {
+  border-color: var(--ui-borde-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-oro-ornamento) 28%, transparent),
+      transparent 62%
+    ),
+    var(--art-textura-nogal) center / 150px repeat,
+    linear-gradient(
+      180deg,
+      var(--fz-nogal) 0%,
+      color-mix(in srgb, var(--fz-nogal) 60%, var(--fz-nogal-profundo)) 55%,
+      var(--fz-nogal-profundo) 100%
+    );
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    inset 0 -6px 10px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    0 3px 5px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent);
+}
+
+.boton.secundario.madera:hover:not(:disabled) {
+  border-color: var(--fz-grupo-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-grupo-oro) 34%, transparent),
+      transparent 62%
+    ),
+    var(--art-textura-nogal) center / 150px repeat,
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-nogal) 85%, var(--fz-oro-ornamento)) 0%,
+      var(--fz-nogal) 55%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 85%, var(--fz-nogal)) 100%
+    );
+  background-blend-mode: normal, soft-light, normal;
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 32%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 38%, transparent),
+    0 4px 8px color-mix(in srgb, var(--fz-nogal-profundo) 40%, transparent);
+}
+
+.boton.secundario.madera:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
+}
+
+.boton.destructivo {
+  border-radius: 9px;
+  border: 1px solid var(--ui-borde-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      var(--fz-grupo-adversario-claro) 0%,
+      var(--fz-grupo-adversario-fondo) 26%,
+      color-mix(in srgb, var(--fz-grupo-adversario-fondo-2) 78%, var(--fz-nogal-profundo)) 62%,
+      var(--fz-grupo-adversario-fondo-2) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-texto-sobre-oscuro) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 22%, transparent),
+    inset 0 -8px 12px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent),
+    0 2px 0 var(--fz-nogal-profundo),
+    0 5px 10px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+  text-shadow:
+    0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    0 -1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent);
+}
+
+.boton.destructivo:hover:not(:disabled) {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+  border-color: var(--fz-grupo-oro);
+}
+
+.boton.destructivo:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 58%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-grupo-oro) 18%, transparent),
+    0 0 0 1px var(--fz-nogal-profundo),
+    0 1px 0 var(--fz-cuero);
+}
+
 .restart,
 .lesson-action {
   align-self: flex-start;
@@ -1339,10 +1459,8 @@ button {
 /* --- Tablero y fichas --- */
 
 .board-area {
-  display: grid;
-  grid-template-columns: 1.25rem minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: 0.3rem;
+  --tablero-surco: 3px;
+  display: block;
   width: min(100%, 620px);
   min-width: 0;
   margin-inline: auto;
@@ -1355,65 +1473,127 @@ button {
     inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 52%, transparent);
 }
 
-.files {
-  grid-column: 2;
-  grid-row: 1;
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 2px;
-  padding-inline: 3px;
-  text-align: center;
-  font-family: var(--fz-fuente-numeros);
-  font-size: 0.8125rem;
-  color: var(--fz-text-soft);
-}
-
-.ranks {
-  grid-column: 1;
-  grid-row: 2;
-  display: grid;
-  grid-template-rows: repeat(8, 1fr);
-  padding-block: 3px;
-  align-items: center;
-  text-align: center;
-  font-family: var(--fz-fuente-numeros);
-  font-size: 0.8125rem;
-  color: var(--fz-text-soft);
-}
-
 .board-marco {
-  grid-column: 2;
-  grid-row: 2;
   position: relative;
   aspect-ratio: 1;
+  container-type: inline-size;
+  isolation: isolate;
   background-image: var(--marco-tablero);
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
 
+/* Velo suave sobre el marco ornamental para que domine la superficie de juego. */
+.board-marco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 18%, transparent) 52%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 48%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--fz-nogal-profundo) 28%, transparent);
+}
+
+.files {
+  position: absolute;
+  top: calc(var(--margen-hueco-tablero, 11.25%) + var(--hueco-tablero, 77.5%));
+  left: var(--margen-hueco-tablero, 11.25%);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--tablero-surco, 3px);
+  align-items: center;
+  width: var(--hueco-tablero, 77.5%);
+  height: calc(100% - var(--margen-hueco-tablero, 11.25%) - var(--hueco-tablero, 77.5%));
+  padding-inline: var(--tablero-surco, 3px);
+  font-family: var(--fz-fuente-numeros);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ranks {
+  position: absolute;
+  top: var(--margen-hueco-tablero, 11.25%);
+  left: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: var(--tablero-surco, 3px);
+  justify-items: center;
+  width: var(--margen-hueco-tablero, 11.25%);
+  height: var(--hueco-tablero, 77.5%);
+  padding-block: var(--tablero-surco, 3px);
+  font-family: var(--fz-fuente-numeros);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Coordenadas en medallón circular, centradas en la banda del marco. */
+.files span,
+.ranks span {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: clamp(1rem, 3.4cqi, 1.6rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 74%, var(--fz-marfil));
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 38% 28%,
+      color-mix(in srgb, var(--fz-nogal) 72%, var(--fz-oro-ornamento)) 0%,
+      var(--fz-nogal) 42%,
+      var(--fz-nogal-profundo) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 240 214 / 0.28),
+    inset 0 -2px 3px rgb(12 7 4 / 0.55),
+    0 2px 4px rgb(12 7 4 / 0.5);
+  color: var(--fz-marfil);
+  font-size: clamp(0.56rem, 1.9cqi, 0.78rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgb(12 7 4 / 0.75);
+}
+
 .board {
   position: absolute;
   top: var(--margen-hueco-tablero, 11.25%);
   left: var(--margen-hueco-tablero, 11.25%);
+  z-index: 1;
   display: grid;
   grid-template-rows: repeat(8, minmax(0, 1fr));
-  gap: 2px;
+  gap: var(--tablero-surco, 3px);
   width: var(--hueco-tablero, 77.5%);
   height: var(--hueco-tablero, 77.5%);
-  padding: 2px;
-  border-radius: 2px;
+  padding: var(--tablero-surco, 3px);
+  border-radius: 3px;
   background: var(--fz-nogal-profundo);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 78%, #000),
+    0 6px 18px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
 }
 
 .board-row {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 2px;
+  gap: var(--tablero-surco, 3px);
   min-height: 0;
 }
 
 .cell {
+  --relieve-casilla:
+    inset 0 1px 0 rgb(255 252 244 / 0.55),
+    inset 0 -2px 2px rgb(58 36 22 / 0.22),
+    inset 1px 0 0 rgb(255 252 244 / 0.18),
+    inset -1px 0 0 rgb(58 36 22 / 0.14);
   position: relative;
   display: grid;
   place-items: center;
@@ -1422,13 +1602,74 @@ button {
   padding: 0;
   border: 0;
   border-radius: 2px;
-  background: var(--fz-casilla-clara);
+  background-color: var(--fz-casilla-clara);
+  background-image:
+    linear-gradient(
+      145deg,
+      rgb(255 252 244 / 0.32) 0%,
+      rgb(255 252 244 / 0) 44%,
+      rgb(42 29 23 / 0.24) 100%
+    ),
+    var(--textura-marmol, none);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 280% 280%;
+  background-position: center, var(--textura-pos, 12% 18%);
+  background-blend-mode: normal, multiply;
+  box-shadow: var(--relieve-casilla);
   cursor: pointer;
+}
+
+.cell:nth-child(4n + 1) {
+  --textura-pos: 10% 16%;
+}
+
+.cell:nth-child(4n + 2) {
+  --textura-pos: 68% 22%;
+}
+
+.cell:nth-child(4n + 3) {
+  --textura-pos: 30% 74%;
+}
+
+.cell:nth-child(4n + 4) {
+  --textura-pos: 84% 62%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 1) {
+  --textura-pos: 58% 66%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 2) {
+  --textura-pos: 14% 58%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 3) {
+  --textura-pos: 76% 12%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 4) {
+  --textura-pos: 38% 38%;
 }
 
 .board-row:nth-child(odd) .cell:nth-child(even),
 .board-row:nth-child(even) .cell:nth-child(odd) {
-  background: var(--fz-casilla-oscura);
+  --relieve-casilla:
+    inset 0 1px 0 rgb(255 226 186 / 0.22),
+    inset 0 -2px 2px rgb(12 7 4 / 0.55),
+    inset 1px 0 0 rgb(255 226 186 / 0.08),
+    inset -1px 0 0 rgb(12 7 4 / 0.32);
+  background-color: var(--fz-casilla-oscura);
+  background-image:
+    linear-gradient(
+      145deg,
+      rgb(255 226 186 / 0.16) 0%,
+      rgb(255 226 186 / 0) 42%,
+      rgb(12 7 4 / 0.5) 100%
+    ),
+    var(--textura-nogal, none);
+  background-size: 100% 100%, 260% 260%;
+  background-position: center, var(--textura-pos, 68% 34%);
+  background-blend-mode: normal, multiply;
 }
 
 .cell:focus-visible {
@@ -1437,17 +1678,51 @@ button {
   outline-offset: 2px;
 }
 
-.cell:disabled {
+.cell:disabled,
+.cell[aria-disabled="true"] {
   opacity: 1;
   cursor: default;
 }
 
 .cell--legal {
-  box-shadow: inset 0 0 0 2px var(--fz-oro-ornamento);
+  box-shadow: var(--relieve-casilla), inset 0 0 0 2px var(--fz-oro-ornamento);
 }
 
 .cell--flipped {
-  box-shadow: inset 0 0 0 3px var(--fz-oro-ornamento);
+  box-shadow: var(--relieve-casilla), inset 0 0 0 3px var(--fz-oro-ornamento);
+}
+
+.cell--ultima,
+.cell--sugerida {
+  z-index: 1;
+}
+
+/* Misma marca discontinua de última jugada que Jade VI, contraste en ambos temas. */
+.marca-ultima {
+  position: absolute;
+  inset: 4%;
+  border: 2px dashed var(--fz-marfil);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px var(--fz-nogal-profundo),
+    inset 0 0 0 1px var(--fz-nogal-profundo);
+  pointer-events: none;
+}
+
+/* Rombo de sugerencia, distinto del punto redondo de casilla legal. */
+.marca-sugerida {
+  position: absolute;
+  top: 7%;
+  right: 7%;
+  width: 22%;
+  aspect-ratio: 1;
+  border: 2px solid var(--fz-marfil);
+  background: var(--fz-oro-ornamento);
+  box-shadow:
+    0 0 0 1px var(--fz-nogal-profundo),
+    0 0 6px color-mix(in srgb, var(--fz-oro-ornamento) 65%, transparent);
+  transform: rotate(45deg);
+  pointer-events: none;
 }
 
 .legal-mark {
@@ -1469,114 +1744,232 @@ button {
 }
 
 .piece {
-  width: 86%;
-  height: 86%;
+  position: relative;
+  display: block;
+  width: 89%;
+  height: 89%;
   aspect-ratio: 1;
+  border-radius: 50%;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
 }
 
+.piece::before {
+  content: "";
+  position: absolute;
+  inset: 1.5%;
+  border: 2px solid;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.piece::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 42%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 45% 45%,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0) 72%
+  );
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
 .piece--black {
   background-image: var(--ficha-oscura);
+  filter:
+    drop-shadow(0 3px 3px rgb(8 5 3 / 0.72))
+    drop-shadow(0 0 1.5px rgb(255 238 208 / 0.35));
+}
+
+.piece--black::before {
+  border-color: color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-marfil));
+  box-shadow:
+    inset 0 1px 2px rgb(255 240 214 / 0.3),
+    inset 0 -2px 4px rgb(0 0 0 / 0.55);
+}
+
+.piece--black::after {
+  opacity: 0.45;
 }
 
 .piece--white {
   background-image: var(--ficha-clara);
+  filter:
+    drop-shadow(0 3px 4px rgb(20 12 8 / 0.58))
+    drop-shadow(0 0 1px rgb(42 29 23 / 0.9));
 }
 
-/* --- Marcador, turno y avisos --- */
-
-.barra {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 32rem;
-  min-height: 3rem;
-  margin-inline: auto;
-  padding: 0.6rem 2.5rem;
-  border-radius: var(--fz-radio-m);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  color: var(--fz-texto-sobre-oscuro);
-  text-align: center;
-  box-shadow: var(--fz-sombra-1);
+.piece--white::before {
+  border-color: color-mix(in srgb, var(--fz-nogal-profundo) 52%, transparent);
+  box-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 0.55),
+    inset 0 -2px 4px rgb(58 36 22 / 0.32);
 }
 
-@media (max-width: 480px) {
-  .barra {
-    padding: 0.5rem 1.5rem;
-    font-size: 0.9rem;
+.piece--white::after {
+  opacity: 0.55;
+}
+
+/* Volteo breve al cambiar de bando; el estado final es el de la ficha ya colocada. */
+.piece--volteo {
+  backface-visibility: hidden;
+  animation: fz-volteo-ficha var(--fz-duracion-panel) var(--fz-curva) both;
+}
+
+@keyframes fz-volteo-ficha {
+  from {
+    opacity: 0;
+    transform: perspective(480px) rotateY(86deg) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(480px) rotateY(0deg) scale(1);
   }
 }
 
-.barra--turno {
-  aspect-ratio: 1200 / 207;
-  background-color: var(--fz-nogal-profundo);
-  background-image: var(--art-barra-turno);
+@media (prefers-reduced-motion: reduce) {
+  .piece--volteo {
+    animation: none;
+  }
 }
 
-.barra--marcador {
-  aspect-ratio: 1200 / 209;
-  background-color: var(--fz-nogal-profundo);
-  background-image: var(--art-barra-marcador);
-}
-
-.barra .score,
-.barra .turn {
-  color: var(--fz-texto-sobre-oscuro);
-}
-
-.score {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem;
-  margin: 0;
-  font-size: 0.95rem;
-}
+/* --- Marcador, turno y avisos --- */
 
 .number {
   font-family: var(--fz-fuente-numeros);
   font-variant-numeric: tabular-nums;
 }
 
-.status {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.turn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  font-weight: 600;
-}
-
 .passes {
+  display: grid;
+  gap: 2px;
   margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.9rem;
-  color: var(--fz-text-soft);
+  padding: 0;
+  list-style: none;
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
 }
 
+/* Avisos copiados de Connect IV (App.vue 5056-5131) con los tokens de Firenze. */
+.aviso,
 .notice {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 0.4rem;
+  gap: 10px;
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--fz-danger);
+  padding: 11px 18px 11px 15px;
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    var(--ui-grano),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-grupo-oro) 22%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      166deg,
+      var(--fz-grupo-personalidad-claro) 0%,
+      var(--fz-grupo-personalidad-fondo) 46%,
+      var(--fz-grupo-personalidad-fondo-2) 100%
+    );
+  background-blend-mode: soft-light, normal, normal;
+  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 85%, var(--fz-border-strong));
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 24%, transparent),
+    inset 0 0 0 4px var(--fz-grupo-personalidad-fondo-2),
+    inset 0 0 0 5px color-mix(in srgb, var(--fz-grupo-oro) 40%, transparent),
+    0 12px 24px -16px color-mix(in srgb, var(--fz-nogal-profundo) 85%, transparent);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
+}
+
+.aviso::before {
+  content: "";
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.42em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--fz-marfil),
+    var(--fz-grupo-oro) 60%,
+    var(--fz-oro-ornamento)
+  );
+  box-shadow: 0 0 7px color-mix(in srgb, var(--fz-grupo-oro) 55%, transparent);
+}
+
+.aviso-amenaza {
+  border-color: color-mix(in srgb, var(--fz-grupo-oro) 60%, var(--fz-border-strong));
+  background:
+    var(--ui-grano),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-danger) 26%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      166deg,
+      var(--fz-grupo-adversario-claro) 0%,
+      var(--fz-grupo-adversario-fondo) 46%,
+      var(--fz-grupo-adversario-fondo-2) 100%
+    );
+  background-blend-mode: soft-light, normal, normal;
+  color: var(--fz-texto-sobre-oscuro);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 26%, transparent),
+    inset 0 0 0 4px var(--fz-grupo-adversario-fondo-2),
+    inset 0 0 0 5px color-mix(in srgb, var(--fz-grupo-oro) 45%, transparent),
+    0 12px 26px -16px color-mix(in srgb, var(--fz-nogal-profundo) 85%, transparent);
+}
+
+.aviso-amenaza::before {
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--fz-marfil),
+    color-mix(in srgb, var(--fz-danger) 65%, var(--fz-grupo-oro)) 60%,
+    var(--fz-grupo-adversario-fondo-2)
+  );
+  box-shadow: 0 0 9px color-mix(in srgb, var(--fz-danger) 70%, transparent);
+}
+
+.aviso-sugerencia::before {
+  display: none;
+}
+
+.aviso-icono {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.15em;
+  object-fit: contain;
 }
 
 .notice .boton-icono {
-  margin-top: 0.1em;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.15em;
+}
+
+.mensaje-ayuda {
+  font-style: italic;
 }
 
 /* --- Academia, Progreso y Configuración --- */
@@ -2248,12 +2641,7 @@ button {
 
 @media (max-width: 480px) {
   .board-area {
-    grid-template-columns: 1.05rem minmax(0, 1fr);
     padding: 0.45rem 0.45rem 0.55rem;
-  }
-  .files,
-  .ranks {
-    font-size: 0.8125rem;
   }
 }
 
@@ -3258,17 +3646,6 @@ button {
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
 }
 
-/* La vitrina del duelo conserva la pieza de Connect IV adaptada al lateral. */
-.vitrina.vitrina-arena {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
-.jugar-lateral .vitrina.vitrina-arena {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
 
 /* Estilos base de Progreso: la lista detallada no es la vitrina de Connect IV. */
 section.vitrina {

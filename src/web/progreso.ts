@@ -1,5 +1,7 @@
+import { resultadoParaHumano } from '../dominio/partida.ts';
 import type { Resultado, Partida } from '../dominio/partida.ts';
-import type { ResultadoSerie } from '../dominio/serie.ts';
+import { registrarResultado, resultadoSerie, serieTerminada } from '../dominio/serie.ts';
+import type { ResultadoSerie, Serie } from '../dominio/serie.ts';
 import type { Almacen } from '../persistencia/almacen.ts';
 import { calcularEstadisticas } from '../progresion/estadisticas.ts';
 import type { Estadisticas } from '../progresion/estadisticas.ts';
@@ -11,6 +13,7 @@ import {
 import type { OpcionesRegistro, RegistroPartida } from '../progresion/historial.ts';
 import { avanceLogro, evaluarYGuardarLogros, vistaLogros } from '../progresion/logros.ts';
 import type { AvanceLogro, IdLogro, LogroVista, LogrosPersonaje } from '../progresion/logros.ts';
+import { rondaDePartidaId } from './dueloSesion.ts';
 
 export interface InicioPartidaSesion {
   readonly id: string;
@@ -40,6 +43,7 @@ export interface OpcionesFinPartida {
   readonly ahora?: () => Date;
   readonly duracionMs?: number;
   readonly resultadoSerie?: ResultadoSerie;
+  readonly serie?: Serie | null;
 }
 
 export type EstadoFinPartida = 'registrada' | 'duplicada' | 'no-guardada' | 'no-terminada';
@@ -48,25 +52,63 @@ export interface ResultadoFinPartida {
   readonly estado: EstadoFinPartida;
   readonly registro: RegistroPartida | null;
   readonly desbloqueos: readonly IdLogro[];
+  readonly serie: Serie | null;
+  readonly serieFinal: ResultadoSerie | null;
 }
 
 const SIN_DESBLOQUEOS: readonly IdLogro[] = Object.freeze([]);
 
+interface AvanceSerie {
+  readonly serie: Serie | null;
+  readonly serieFinal: ResultadoSerie | null;
+}
+
+function serieTrasCierre(
+  partida: Partida,
+  serie: Serie | null,
+  resultado: Resultado,
+): AvanceSerie {
+  if (partida.modo !== 'mejor_de_tres' || serie === null) {
+    return { serie: null, serieFinal: null };
+  }
+  const ronda = rondaDePartidaId(partida.id);
+  // En Firenze `ronda` es la ronda en curso (1-based) y asciende al cerrar cada una.
+  const yaContada = ronda !== null && serie.ronda > ronda;
+  const nueva = yaContada ? serie : registrarResultado(serie, resultado);
+  return {
+    serie: nueva,
+    serieFinal: serieTerminada(nueva) ? resultadoSerie(nueva) : null,
+  };
+}
+
 /**
  * Registra una partida terminada y evalúa sus condecoraciones.
  * Repetir el cierre de la misma partida devuelve `duplicada` sin duplicar datos
- * ni volver a presentar desbloqueos.
+ * ni volver a presentar desbloqueos; la serie avanza una sola vez por ronda.
  */
 export function registrarFinDePartida(
   almacen: Almacen,
   partida: Partida,
   opciones: OpcionesFinPartida = {},
 ): ResultadoFinPartida {
+  const serieEntrada = opciones.serie ?? null;
+  const resultado = resultadoParaHumano(partida);
+  if (resultado === null) {
+    return Object.freeze({
+      estado: 'no-terminada',
+      registro: null,
+      desbloqueos: SIN_DESBLOQUEOS,
+      serie: serieEntrada,
+      serieFinal: null,
+    });
+  }
+  const avance = serieTrasCierre(partida, serieEntrada, resultado);
+  const resultadoSerieHistorial = avance.serieFinal ?? opciones.resultadoSerie;
   const opcionesRegistro: OpcionesRegistro = {
     ...(opciones.ahora !== undefined ? { ahora: opciones.ahora } : {}),
     ...(opciones.duracionMs !== undefined ? { duracionMs: opciones.duracionMs } : {}),
-    ...(opciones.resultadoSerie !== undefined
-      ? { resultadoSerie: opciones.resultadoSerie }
+    ...(resultadoSerieHistorial !== undefined
+      ? { resultadoSerie: resultadoSerieHistorial }
       : {}),
   };
   const registrada = registrarPartida(almacen, partida, opcionesRegistro);
@@ -75,6 +117,8 @@ export function registrarFinDePartida(
       estado: 'no-terminada',
       registro: null,
       desbloqueos: SIN_DESBLOQUEOS,
+      serie: serieEntrada,
+      serieFinal: null,
     });
   }
   if (registrada.estado === 'no-guardada') {
@@ -82,6 +126,8 @@ export function registrarFinDePartida(
       estado: 'no-guardada',
       registro: registrada.registro,
       desbloqueos: SIN_DESBLOQUEOS,
+      serie: avance.serie,
+      serieFinal: avance.serieFinal,
     });
   }
   if (registrada.estado === 'duplicada') {
@@ -89,6 +135,8 @@ export function registrarFinDePartida(
       estado: 'duplicada',
       registro: registrada.registro,
       desbloqueos: SIN_DESBLOQUEOS,
+      serie: avance.serie,
+      serieFinal: avance.serieFinal,
     });
   }
   const historial = cargarHistorial(almacen);
@@ -97,6 +145,8 @@ export function registrarFinDePartida(
     estado: 'registrada',
     registro: registrada.registro,
     desbloqueos: evaluacion.desbloqueados,
+    serie: avance.serie,
+    serieFinal: avance.serieFinal,
   });
 }
 

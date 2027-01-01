@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { legalMoves, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Square } from '../motor/reversi.ts';
 import { HUECO_TABLERO, MARGEN_HUECO_TABLERO } from './materiales.ts';
@@ -11,13 +11,20 @@ const props = withDefaults(
     label: string;
     interactive?: boolean;
     showLegal?: boolean;
+    /** Tablero de muestra: sin foco ni clics; el de juego nunca se deshabilita para no perder el foco. */
+    muestra?: boolean;
     flipped?: readonly Square[];
+    ultima?: Square | null;
+    sugerida?: Square | null;
     recursos?: RecursosMateriales;
   }>(),
   {
     interactive: true,
     showLegal: true,
+    muestra: false,
     flipped: () => [],
+    ultima: null,
+    sugerida: null,
   },
 );
 
@@ -28,6 +35,8 @@ const estiloTablero = computed<Record<string, string>>(() => {
     '--marco-tablero': `url("${recursos.marcoTablero}")`,
     '--ficha-clara': `url("${recursos.fichaClara}")`,
     '--ficha-oscura': `url("${recursos.fichaOscura}")`,
+    '--textura-marmol': `url("${recursos.texturaMarmol}")`,
+    '--textura-nogal': `url("${recursos.texturaNogal}")`,
   };
 });
 
@@ -48,6 +57,14 @@ const SQUARES: readonly Square[] = Array.from({ length: 64 }, (_, index) => {
 
 const focusIndex = ref(0);
 const boardRef = ref<HTMLElement | null>(null);
+const volteo = ref(0);
+
+watch(
+  () => props.flipped,
+  () => {
+    volteo.value += 1;
+  },
+);
 
 const legalSet = computed(() => {
   if (!props.showLegal) return new Set<Square>();
@@ -64,6 +81,29 @@ function isLegal(index: number): boolean {
   return square !== undefined && !props.position.over && legalSet.value.has(square);
 }
 
+function isFlipped(index: number): boolean {
+  const square = SQUARES[index];
+  return square !== undefined && flippedSet.value.has(square);
+}
+
+function isUltima(index: number): boolean {
+  const square = SQUARES[index];
+  return square !== undefined && props.ultima === square;
+}
+
+function isSugerida(index: number): boolean {
+  const square = SQUARES[index];
+  return square !== undefined && props.sugerida === square;
+}
+
+function esVolteoAnimado(index: number): boolean {
+  return volteo.value > 0 && isFlipped(index);
+}
+
+function claveFicha(index: number): string {
+  return `${index}-${esVolteoAnimado(index) ? volteo.value : 0}`;
+}
+
 function squareLabel(index: number): string {
   const square = SQUARES[index];
   if (square === undefined) return '';
@@ -73,17 +113,21 @@ function squareLabel(index: number): string {
   else if (cell === 'white') label = `${square}, ficha blanca, símbolo B`;
   else if (!props.showLegal) label = `${square}, vacía`;
   else label = isLegal(index) ? `${square}, vacía, jugada legal` : `${square}, vacía, no legal`;
-  return flippedSet.value.has(square) ? `${label}, volteada` : label;
+  if (isFlipped(index)) label = `${label}, volteada`;
+  if (isUltima(index)) label = `${label}, última jugada`;
+  if (isSugerida(index)) label = `${label}, jugada sugerida`;
+  return label;
 }
 
 function cellClass(index: number): Record<string, boolean> {
   const cell = cellAt(index);
-  const square = SQUARES[index];
   return {
     'cell--legal': isLegal(index),
     'cell--black': cell === 'black',
     'cell--white': cell === 'white',
-    'cell--flipped': square !== undefined && flippedSet.value.has(square),
+    'cell--flipped': isFlipped(index),
+    'cell--ultima': isUltima(index),
+    'cell--sugerida': isSugerida(index),
   };
 }
 
@@ -94,7 +138,7 @@ function focusCell(index: number): void {
 }
 
 function onCellFocus(index: number): void {
-  if (props.interactive) focusIndex.value = index;
+  if (!props.muestra) focusIndex.value = index;
 }
 
 function onSelect(index: number): void {
@@ -102,7 +146,7 @@ function onSelect(index: number): void {
 }
 
 function onBoardKeydown(event: KeyboardEvent): void {
-  if (!props.interactive) return;
+  if (props.muestra) return;
   let row = Math.floor(focusIndex.value / 8);
   let col = focusIndex.value % 8;
   switch (event.key) {
@@ -144,13 +188,13 @@ defineExpose({ focusCell });
       '--hueco-tablero': `${HUECO_TABLERO}%`,
     }"
   >
-    <div class="files" aria-hidden="true">
-      <span v-for="file in FILES" :key="file">{{ file }}</span>
-    </div>
-    <div class="ranks" aria-hidden="true">
-      <span v-for="rank in RANKS" :key="rank">{{ rank }}</span>
-    </div>
     <div class="board-marco">
+      <div class="files" aria-hidden="true">
+        <span v-for="file in FILES" :key="file">{{ file }}</span>
+      </div>
+      <div class="ranks" aria-hidden="true">
+        <span v-for="rank in RANKS" :key="rank">{{ rank }}</span>
+      </div>
       <div
         ref="boardRef"
         class="board"
@@ -172,22 +216,36 @@ defineExpose({ focusCell });
             class="cell"
             :class="cellClass(rowIndex * 8 + colIndex)"
             :data-index="rowIndex * 8 + colIndex"
-            :tabindex="interactive ? (focusIndex === rowIndex * 8 + colIndex ? 0 : -1) : undefined"
+            :tabindex="muestra ? undefined : focusIndex === rowIndex * 8 + colIndex ? 0 : -1"
             :aria-label="squareLabel(rowIndex * 8 + colIndex)"
-            :aria-disabled="isLegal(rowIndex * 8 + colIndex) ? undefined : 'true'"
-            :disabled="!interactive"
+            :aria-disabled="!interactive || !isLegal(rowIndex * 8 + colIndex) ? 'true' : undefined"
+            :disabled="muestra"
             @focus="onCellFocus(rowIndex * 8 + colIndex)"
             @click="onSelect(rowIndex * 8 + colIndex)"
           >
             <span
               v-if="cellAt(rowIndex * 8 + colIndex) !== null"
+              :key="claveFicha(rowIndex * 8 + colIndex)"
               class="piece"
-              :class="cellAt(rowIndex * 8 + colIndex) === 'black' ? 'piece--black' : 'piece--white'"
+              :class="[
+                cellAt(rowIndex * 8 + colIndex) === 'black' ? 'piece--black' : 'piece--white',
+                { 'piece--volteo': esVolteoAnimado(rowIndex * 8 + colIndex) },
+              ]"
               aria-hidden="true"
             ></span>
             <span
               v-else-if="isLegal(rowIndex * 8 + colIndex)"
               class="legal-mark"
+              aria-hidden="true"
+            ></span>
+            <span
+              v-if="isUltima(rowIndex * 8 + colIndex)"
+              class="marca-ultima"
+              aria-hidden="true"
+            ></span>
+            <span
+              v-if="isSugerida(rowIndex * 8 + colIndex)"
+              class="marca-sugerida"
               aria-hidden="true"
             ></span>
           </button>

@@ -6,6 +6,7 @@ import type {
   ModoJuego,
   Partida,
 } from '../dominio/partida.ts';
+import type { Serie } from '../dominio/serie.ts';
 import { esNivelIa } from '../ia/niveles.ts';
 import type { NivelIa } from '../ia/niveles.ts';
 import { applyMove, createPosition, initialPosition } from '../motor/reversi.ts';
@@ -29,10 +30,11 @@ export interface InstantaneaGuardada {
   readonly ayudas: AyudasPartida;
   readonly posicionBase?: PosicionBaseGuardada;
   readonly origen?: 'poc';
+  readonly serie?: Serie;
 }
 
 export type ResultadoInstantanea =
-  | { readonly estado: 'restaurada'; readonly partida: Partida }
+  | { readonly estado: 'restaurada'; readonly partida: Partida; readonly serie: Serie | null }
   | { readonly estado: 'ausente' }
   | { readonly estado: 'invalida' }
   | { readonly estado: 'incompatible'; readonly version: number }
@@ -57,6 +59,34 @@ function esAyudas(valor: unknown): valor is AyudasPartida {
     }
   }
   return true;
+}
+
+function esEnteroNoNegativo(valor: unknown): valor is number {
+  return typeof valor === 'number' && Number.isInteger(valor) && valor >= 0;
+}
+
+function esSerie(valor: unknown): valor is Serie {
+  if (!esObjeto(valor)) return false;
+  if (!esNivelIa(valor['nivel'])) return false;
+  if (!esEnteroNoNegativo(valor['victorias'])) return false;
+  if (!esEnteroNoNegativo(valor['derrotas'])) return false;
+  if (!esEnteroNoNegativo(valor['empates'])) return false;
+  const ronda = valor['ronda'];
+  return typeof ronda === 'number' && Number.isInteger(ronda) && ronda >= 1;
+}
+
+function copiarSerie(serie: Serie): Serie {
+  return Object.freeze({
+    nivel: serie.nivel,
+    victorias: serie.victorias,
+    derrotas: serie.derrotas,
+    empates: serie.empates,
+    ronda: serie.ronda,
+  });
+}
+
+function normalizarSerie(serie: Serie | undefined): Serie | null {
+  return serie === undefined ? null : copiarSerie(serie);
 }
 
 function esPosicionBase(valor: unknown): valor is PosicionBaseGuardada {
@@ -151,6 +181,7 @@ function esInstantanea(valor: unknown): valor is InstantaneaGuardada {
     return false;
   }
   if (valor['origen'] !== undefined && valor['origen'] !== 'poc') return false;
+  if (valor['serie'] !== undefined && !esSerie(valor['serie'])) return false;
 
   return reconstruir(valor as unknown as InstantaneaGuardada) !== null;
 }
@@ -163,8 +194,11 @@ function esInstantanea(valor: unknown): valor is InstantaneaGuardada {
  * dominio no conserva si el color se eligió como aleatorio, por lo que
  * `colorElegido` refleja el color humano ya resuelto.
  */
-export function crearInstantanea(partida: Partida): InstantaneaGuardada {
-  const datos: {
+export function crearInstantanea(
+  partida: Partida,
+  serie?: Serie | null,
+): InstantaneaGuardada {
+  const base: {
     id: string;
     modo: ModoJuego;
     nivel: NivelIa;
@@ -174,6 +208,7 @@ export function crearInstantanea(partida: Partida): InstantaneaGuardada {
     historial: readonly Square[];
     ayudas: AyudasPartida;
     posicionBase?: PosicionBaseGuardada;
+    serie?: Serie;
   } = {
     id: partida.id,
     modo: partida.modo,
@@ -188,6 +223,10 @@ export function crearInstantanea(partida: Partida): InstantaneaGuardada {
       deshaceres: partida.ayudas.deshaceres,
     }),
   };
+  const datos: typeof base =
+    serie === undefined || serie === null
+      ? base
+      : { ...base, serie: copiarSerie(serie) };
   if (!posicionEsInicial(partida.posicionBase)) {
     return Object.freeze({
       ...datos,
@@ -201,8 +240,12 @@ export function crearInstantanea(partida: Partida): InstantaneaGuardada {
 }
 
 /** Guarda la instantánea de la partida; devuelve `false` si no se pudo escribir. */
-export function guardarInstantanea(almacen: Almacen, partida: Partida): boolean {
-  const datos = crearInstantanea(partida);
+export function guardarInstantanea(
+  almacen: Almacen,
+  partida: Partida,
+  serie?: Serie | null,
+): boolean {
+  const datos = crearInstantanea(partida, serie);
   if (!esInstantanea(datos)) return false;
   return guardarRegistro(almacen, CLAVES.instantanea, datos, VERSION_ESQUEMA);
 }
@@ -214,7 +257,11 @@ export function cargarInstantanea(almacen: Almacen): ResultadoInstantanea {
     case 'valida': {
       const partida = reconstruir(registro.datos);
       if (partida === null) return { estado: 'invalida' };
-      return { estado: 'restaurada', partida };
+      return {
+        estado: 'restaurada',
+        partida,
+        serie: normalizarSerie(registro.datos.serie),
+      };
     }
     case 'ausente':
       return { estado: 'ausente' };
