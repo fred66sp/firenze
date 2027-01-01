@@ -351,9 +351,11 @@ todos los anchos soportados.
 - La personalidad no altera reglas ni dificultad; el adversario asociado al
   nivel sí define el comportamiento del rival.
 - Cada personalidad acumula sus propias condecoraciones e historial.
-- Los nombres, perfiles, historias y citas se definirán conjuntamente con el PO
-  antes de solicitar sus lotes gráficos. Hasta entonces no hay nombres
-  definitivos aprobados.
+- El elenco está aprobado por Alfredo y su solicitud gráfica consta en
+  `docs/art-requests/06-elenco.md`: personalidades humanas El Estratega, La
+  Ingeniosa, El Profesor, La Humanista y El Capitán; adversarios El Aprendiz
+  (principiante), El Rival (fácil), La Mecenas (normal), El Consejero
+  (difícil) y El Magnífico (experto). Ninguna figura es histórica real.
 
 ## 16. Portada y vistas
 
@@ -482,8 +484,8 @@ Antes de implementar o solicitar los lotes gráficos correspondientes:
 
 | Decisión | Estado | Dependencia |
 |---|---|---|
-| Nombres, perfiles, historias y citas de las cinco personalidades humanas | Por concretar con el PO | Bloquea los lotes gráficos de retratos, medallones y fichas de cuerpo entero |
-| Nombres, perfiles, historias y citas de los cinco adversarios, uno por nivel | Por concretar con el PO | Bloquea sus lotes gráficos |
+| Nombres, perfiles, historias y citas de las cinco personalidades humanas | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
+| Nombres, perfiles, historias y citas de los cinco adversarios, uno por nivel | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
 | Nombres, temario y orden definitivos de los ocho tratados | Por concretar con el PO | Bloquea portadas y capitulares de la Academia |
 | Nombres, descripciones y criterios de los ocho tipos de condecoración | Por concretar con el PO | Bloquea las dieciséis ilustraciones (conseguida y bloqueada) |
 | Diferencia concreta de la modalidad rápida respecto de la clásica | Por concretar con el PO | No cambia las reglas de Reversi |
