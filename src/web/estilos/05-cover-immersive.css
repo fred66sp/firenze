@@ -1,0 +1,68 @@
+/* --- Portada inmersiva --- */
+
+.escena-inicio .hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+  align-items: start;
+  min-height: clamp(560px, 52vw, 880px);
+  margin: 0;
+  padding-block: clamp(64px, 6vw, 92px) clamp(48px, 5.4vw, 76px);
+  padding-inline: 0;
+}
+
+.hero-texto {
+  max-width: 660px;
+  min-width: 0;
+}
+
+.hero-antetitulo,
+.escena-inicio .hero .etiqueta {
+  margin: 0 0 9px;
+  color: color-mix(in srgb, var(--fz-oro-ornamento) 55%, var(--fz-marfil));
+  font-family: var(--fz-fuente-titulo);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--fz-nogal-profundo) 60%, transparent);
+}
+
+.hero-titulo {
+  margin: 0;
+  color: var(--fz-texto-sobre-oscuro);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(2.1rem, 1.2rem + 3.7vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--fz-nogal-profundo) 60%, transparent);
+}
+
+.hero-descripcion {
+  max-width: 48ch;
+  margin: 15px 0 10px;
+  color: color-mix(in srgb, var(--fz-texto-sobre-oscuro) 88%, var(--fz-marfil));
+  font-size: 17px;
+  line-height: 1.58;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.hero-acciones .boton {
+  flex: 0 1 auto;
+}
+
+.hero :focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 3px;
+}
+

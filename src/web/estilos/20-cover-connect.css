@@ -1,0 +1,107 @@
+/* --- Portada (Connect IV, adaptada a la paleta y datos de Firenze) --- */
+
+/* Base tipográfica y animaciones (Connect IV App.vue 2736-2834). */
+:where(.app) :where(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--fz-fuente-titulo);
+  line-height: 1.2;
+}
+:where(.app) :where(h1) {
+  font-size: clamp(32px, 4.2vw, 50px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+:where(.app) :where(h2) {
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 700;
+}
+:where(.app) :where(h3) {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vista:not(.vista--jugar) {
+  animation: vista-entrar var(--fz-duracion-entrada) var(--fz-curva) backwards;
+}
+@keyframes vista-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Aparición progresiva al montar la vista: una sola vez y sin bucles. */
+.app .panel,
+.tarjeta,
+.inicio-tratado {
+  animation: aparicion var(--fz-duracion-panel) var(--fz-curva) backwards;
+}
+.rejilla-modos > :nth-child(2),
+.niveles > :nth-child(2),
+.modos-config > :nth-child(2),
+.protagonistas-lista > :nth-child(2),
+.inicio-tratados > :nth-child(2),
+.kpis > :nth-child(2),
+.progreso-rejilla > :nth-child(2),
+.rejilla-logros > :nth-child(2),
+.config-formulario > :nth-child(2) {
+  animation-delay: 35ms;
+}
+.rejilla-modos > :nth-child(3),
+.niveles > :nth-child(3),
+.modos-config > :nth-child(3),
+.protagonistas-lista > :nth-child(3),
+.inicio-tratados > :nth-child(3),
+.kpis > :nth-child(3),
+.progreso-rejilla > :nth-child(3),
+.rejilla-logros > :nth-child(3),
+.config-formulario > :nth-child(3) {
+  animation-delay: 70ms;
+}
+.rejilla-modos > :nth-child(4),
+.niveles > :nth-child(4),
+.modos-config > :nth-child(4),
+.protagonistas-lista > :nth-child(4),
+.inicio-tratados > :nth-child(4),
+.kpis > :nth-child(4),
+.progreso-rejilla > :nth-child(4),
+.rejilla-logros > :nth-child(4),
+.config-formulario > :nth-child(4) {
+  animation-delay: 105ms;
+}
+.rejilla-modos > :nth-child(5),
+.niveles > :nth-child(5),
+.modos-config > :nth-child(5),
+.protagonistas-lista > :nth-child(5),
+.inicio-tratados > :nth-child(5),
+.kpis > :nth-child(5),
+.progreso-rejilla > :nth-child(5),
+.rejilla-logros > :nth-child(5),
+.config-formulario > :nth-child(5) {
+  animation-delay: 140ms;
+}
+.rejilla-modos > :nth-child(n + 6),
+.niveles > :nth-child(n + 6),
+.modos-config > :nth-child(n + 6),
+.protagonistas-lista > :nth-child(n + 6),
+.inicio-tratados > :nth-child(n + 6),
+.kpis > :nth-child(n + 6),
+.progreso-rejilla > :nth-child(n + 6),
+.rejilla-logros > :nth-child(n + 6),
+.config-formulario > :nth-child(n + 6) {
+  animation-delay: 175ms;
+}
+@keyframes aparicion {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+

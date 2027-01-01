@@ -1,0 +1,258 @@
+/* --- Banda de navegación con cuero y oro --- */
+
+.nav-barra {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  color: var(--fz-texto-sobre-oscuro);
+  background-color: var(--fz-cuero);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-cuero) 82%, transparent),
+      color-mix(in srgb, var(--fz-nogal-profundo) 88%, transparent)
+    ),
+    var(--art-textura-cuero);
+  background-position: center;
+  background-size: cover;
+  border-top: 2px solid var(--fz-oro-ornamento);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent);
+}
+
+.nav-barra .contenedor {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: min(100% - 2rem, 1180px);
+  min-height: 54px;
+  padding-block: 5px;
+}
+
+.nav-barra :focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 2px;
+}
+
+/* Placa hundida con borde de oro que contiene las placas esmaltadas. */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 62%, transparent);
+  border-radius: var(--fz-radio-m);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 7%, transparent), transparent 46%),
+    color-mix(in srgb, var(--fz-nogal-profundo) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 60%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 12%, transparent);
+}
+
+.nav-boton {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem clamp(0.65rem, 1.4vw, 1.25rem);
+  border: 1px solid transparent;
+  border-radius: var(--fz-radio-s);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 8%, transparent), color-mix(in srgb, var(--fz-nogal-profundo) 12%, transparent)),
+    transparent;
+  color: color-mix(in srgb, var(--fz-texto-sobre-oscuro) 88%, transparent);
+  font-family: var(--fz-fuente);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    color var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.nav-boton .boton-icono {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-boton > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nav-boton:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--fz-oro-ornamento) 58%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 16%, transparent), color-mix(in srgb, var(--fz-nogal-profundo) 8%, transparent)),
+    transparent;
+  color: var(--fz-texto-sobre-oscuro);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent);
+}
+
+.nav-boton:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 12%, transparent);
+}
+
+.nav-boton[aria-current="page"] {
+  border-color: var(--ui-oro);
+  background:
+    radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--fz-marfil) 24%, transparent), transparent 58%),
+    linear-gradient(180deg, var(--ui-esmalte-claro) 0%, var(--ui-esmalte-medio) 42%, var(--ui-esmalte-oscuro) 100%);
+  color: #fff8e6;
+  font-weight: 700;
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 34%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 24%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--fz-oro-ornamento) 16%, transparent),
+    inset 0 -8px 12px color-mix(in srgb, var(--fz-nogal-profundo) 32%, transparent),
+    0 2px 0 var(--fz-nogal-profundo),
+    0 4px 10px color-mix(in srgb, var(--fz-nogal-profundo) 38%, transparent);
+}
+
+.nav-boton[aria-current="page"]:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent);
+}
+
+/* Acciones de cabecera: botones de icono como placas de latón y cuero. */
+.acciones-cabecera {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accion-cabecera {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 75%, var(--fz-nogal-profundo));
+  border-radius: var(--fz-radio-m);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(circle at 35% 24%, color-mix(in srgb, var(--fz-marfil) 18%, transparent), transparent 62%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-cuero) 88%, var(--fz-marfil)),
+      var(--fz-cuero) 52%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 82%, var(--fz-cuero))
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-oro-ornamento) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 18%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 32%, transparent);
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    filter var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.accion-cabecera .boton-icono {
+  width: 24px;
+  height: 24px;
+}
+
+.accion-cabecera:hover {
+  border-color: var(--fz-oro-ornamento);
+  background:
+    radial-gradient(circle at 35% 24%, color-mix(in srgb, var(--fz-marfil) 22%, transparent), transparent 62%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-cuero) 78%, var(--fz-oro-ornamento)),
+      color-mix(in srgb, var(--fz-cuero) 92%, var(--fz-nogal-profundo)) 52%,
+      var(--fz-nogal-profundo)
+    );
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-oro-ornamento) 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 24%, transparent),
+    0 3px 7px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+}
+
+.accion-cabecera:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
+}
+
+.accion-cabecera:focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 2px;
+}
+
+.apariencia-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--fz-nogal-profundo);
+  font-weight: 700;
+}
+
+.apariencia-etiqueta .boton-icono {
+  width: 20px;
+  height: 20px;
+}
+
+.config-apariencia select {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--fz-radio-s);
+  background: var(--fz-surface);
+  color: var(--fz-text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.config-apariencia select:hover {
+  border-color: var(--fz-border-strong);
+}
+
+.config-apariencia select:focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 2px;
+}
+

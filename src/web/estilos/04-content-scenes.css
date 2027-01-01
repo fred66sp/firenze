@@ -1,0 +1,154 @@
+/* --- Contenido y escenas a sangre --- */
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.vista {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+}
+
+.escena {
+  position: relative;
+  isolation: isolate;
+  padding-inline: max(1rem, calc((100% - 1180px) / 2));
+}
+
+.escena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--fz-bg-2);
+  background-image: var(--escena-dia);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-apariencia="claro"]) .escena::before {
+    background-image: var(--escena-noche);
+  }
+}
+
+:root[data-apariencia="oscuro"] .escena::before {
+  background-image: var(--escena-noche);
+}
+
+.escena-inicio {
+  position: relative;
+  margin-bottom: clamp(22px, 3vw, 34px);
+  padding-block: 0;
+}
+
+.escena-inicio::before {
+  inset: 0 0 auto 0;
+  height: 100%;
+  background-image: var(--escena-dia);
+  background-position: center 32%;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+}
+
+.escena-inicio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fz-nogal-profundo) 95%, transparent) 0%,
+    color-mix(in srgb, var(--fz-nogal-profundo) 90%, transparent) 16%,
+    color-mix(in srgb, var(--fz-nogal-profundo) 74%, transparent) 30%,
+    color-mix(in srgb, var(--fz-nogal-profundo) 38%, transparent) 44%,
+    color-mix(in srgb, var(--fz-nogal-profundo) 12%, transparent) 52%,
+    transparent 62%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-apariencia="claro"]) .escena-inicio::before {
+    background-image: var(--escena-noche);
+  }
+}
+
+:root[data-apariencia="oscuro"] .escena-inicio::before {
+  background-image: var(--escena-noche);
+}
+
+.escena-jugar {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+  min-height: 100svh;
+  padding-block: clamp(10px, 1.6vw, 18px) clamp(34px, 4.5vw, 56px);
+  overflow: clip;
+}
+
+/* La escena del duelo se muestra entera, a su proporción 1672:941, detrás de la arena
+   y se desvanece al pie; el tablero ilustrado queda bajo el interactivo. */
+.escena-jugar::before {
+  inset: 0 0 auto 0;
+  aspect-ratio: 1672 / 941;
+  height: auto;
+  background-position: center;
+  background-size: 100% 100%;
+  filter: saturate(0.95) brightness(0.94);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+}
+
+.escena-jugar::after {
+  content: none;
+}
+
+.escena-academia,
+.escena-progreso,
+.escena-configuracion {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+  padding-block: clamp(18px, 2.4vw, 32px) clamp(34px, 4.5vw, 56px);
+}
+/* Ritmo de las vistas de Progreso y Configuración, igual que Jade VI. */
+.escena-progreso,
+.escena-configuracion {
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+  padding-block: clamp(1rem, 2.4vw, 2rem) clamp(2rem, 4vw, 3rem);
+}
+
+.escena-progreso .cabecera-seccion,
+.escena-configuracion .cabecera-seccion {
+  margin-bottom: 0;
+}
+
+/* La escena interior se ancla arriba y se limita a una pantalla: no se
+   redimensiona con el alto del contenido (como .escena-clara de Connect IV). */
+.escena-academia::before,
+.escena-progreso::before,
+.escena-configuracion::before {
+  inset: 0 0 auto 0;
+  height: 100%;
+  max-height: 100svh;
+  background-position: center top;
+}
+
+.escena-academia .vista-panel,
+.escena-progreso .vista-panel {
+  width: 100%;
+}
+

@@ -1,0 +1,266 @@
+/* --- Botones --- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 19px;
+  border: 1px solid transparent;
+  border-radius: var(--fz-radio-m);
+  font-family: var(--fz-fuente);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva),
+    filter var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.boton-icono {
+  flex: none;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.boton .boton-icono {
+  width: 22px;
+  height: 22px;
+}
+
+.boton:focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 3px;
+}
+
+.boton:disabled,
+.boton[aria-disabled="true"],
+.boton.lesson-action[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: saturate(0.6);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 25%, transparent);
+  transform: none;
+}
+
+.boton.primario,
+.boton.restart {
+  border-radius: 9px;
+  border: 1px solid var(--ui-borde-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 24%, transparent),
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ui-esmalte-claro) 0%,
+      var(--ui-esmalte-medio) 24%,
+      color-mix(in srgb, var(--ui-esmalte-oscuro) 72%, var(--fz-nogal-profundo)) 62%,
+      var(--ui-esmalte-oscuro) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-texto-sobre-oscuro) 38%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 26%, transparent),
+    inset 0 -8px 12px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent),
+    0 2px 0 var(--fz-nogal-profundo),
+    0 5px 10px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+  text-shadow:
+    0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    0 -1px 0 color-mix(in srgb, var(--fz-marfil) 18%, transparent);
+}
+
+.boton.primario:hover:not(:disabled),
+.boton.restart:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  border-color: var(--fz-oro-ornamento);
+}
+
+.boton.primario:active:not(:disabled),
+.boton.restart:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 58%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-oro-ornamento) 18%, transparent),
+    0 0 0 1px var(--fz-nogal-profundo),
+    0 1px 0 var(--fz-cuero);
+}
+
+.boton.secundario,
+.boton.lesson-action {
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 55%, var(--fz-border-strong));
+  color: var(--fz-nogal-profundo);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 60%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-marfil) 86%, var(--fz-oro-ornamento)) 0%,
+      color-mix(in srgb, var(--fz-marfil) 70%, var(--fz-oro-ornamento)) 58%,
+      color-mix(in srgb, var(--fz-marfil) 52%, var(--fz-oro-ornamento)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 67%, transparent),
+    inset 0 -6px 10px color-mix(in srgb, var(--fz-nogal-profundo) 18%, transparent),
+    0 3px 5px color-mix(in srgb, var(--fz-nogal-profundo) 28%, transparent);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--fz-marfil) 72%, transparent);
+}
+
+.boton.secundario:hover:not(:disabled),
+.boton.lesson-action:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--fz-oro-ornamento);
+  color: var(--fz-accent);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 72%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-marfil) 92%, var(--fz-oro-ornamento)) 0%,
+      color-mix(in srgb, var(--fz-marfil) 78%, var(--fz-oro-ornamento)) 58%,
+      color-mix(in srgb, var(--fz-marfil) 60%, var(--fz-oro-ornamento)) 100%
+    );
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-accent) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 76%, transparent),
+    0 4px 8px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
+}
+
+.boton.secundario:active:not(:disabled),
+.boton.lesson-action:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-cuero) 35%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 35%, transparent),
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
+}
+
+/* Secundario de madera oscura para gestión de partida, no pergamino. */
+.boton.secundario.madera {
+  border-color: var(--ui-borde-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-oro-ornamento) 28%, transparent),
+      transparent 62%
+    ),
+    var(--art-textura-nogal) center / 150px repeat,
+    linear-gradient(
+      180deg,
+      var(--fz-nogal) 0%,
+      color-mix(in srgb, var(--fz-nogal) 60%, var(--fz-nogal-profundo)) 55%,
+      var(--fz-nogal-profundo) 100%
+    );
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    inset 0 -6px 10px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    0 3px 5px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent);
+}
+
+.boton.secundario.madera:hover:not(:disabled) {
+  border-color: var(--fz-grupo-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--fz-grupo-oro) 34%, transparent),
+      transparent 62%
+    ),
+    var(--art-textura-nogal) center / 150px repeat,
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-nogal) 85%, var(--fz-oro-ornamento)) 0%,
+      var(--fz-nogal) 55%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 85%, var(--fz-nogal)) 100%
+    );
+  background-blend-mode: normal, soft-light, normal;
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 32%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 38%, transparent),
+    0 4px 8px color-mix(in srgb, var(--fz-nogal-profundo) 40%, transparent);
+}
+
+.boton.secundario.madera:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
+}
+
+.boton.destructivo {
+  border-radius: 9px;
+  border: 1px solid var(--ui-borde-oro);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 22%, transparent),
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      var(--fz-grupo-adversario-claro) 0%,
+      var(--fz-grupo-adversario-fondo) 26%,
+      color-mix(in srgb, var(--fz-grupo-adversario-fondo-2) 78%, var(--fz-nogal-profundo)) 62%,
+      var(--fz-grupo-adversario-fondo-2) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-texto-sobre-oscuro) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 22%, transparent),
+    inset 0 -8px 12px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent),
+    0 2px 0 var(--fz-nogal-profundo),
+    0 5px 10px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+  text-shadow:
+    0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    0 -1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent);
+}
+
+.boton.destructivo:hover:not(:disabled) {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+  border-color: var(--fz-grupo-oro);
+}
+
+.boton.destructivo:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--fz-nogal-profundo) 58%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-grupo-oro) 18%, transparent),
+    0 0 0 1px var(--fz-nogal-profundo),
+    0 1px 0 var(--fz-cuero);
+}
+
+.restart,
+.lesson-action {
+  align-self: flex-start;
+}
+

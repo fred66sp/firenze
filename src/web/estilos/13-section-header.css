@@ -1,0 +1,110 @@
+/* --- Cabecera común de sección (copiada de Connect IV CabeceraSeccion.vue) --- */
+
+/* Cabecera común de sección: copiada de Connect IV CabeceraSeccion.vue. */
+.cabecera-seccion {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 20px);
+  width: 100%;
+  min-height: 120px;
+  margin: 0 auto 28px;
+  padding: 22px clamp(24px, 2.4vw, 32px);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    var(--ui-grano),
+    radial-gradient(
+      ellipse 55% 90% at 24% 0%,
+      color-mix(in srgb, var(--fz-grupo-oro) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      166deg,
+      var(--fz-nogal) 0%,
+      var(--fz-nogal-profundo) 48%,
+      var(--fz-grupo-personalidad-fondo-2) 100%
+    );
+  background-blend-mode: soft-light, normal, normal;
+  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 85%, var(--fz-border-strong));
+  border-radius: var(--fz-radio-m);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 20%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent),
+    inset 0 0 0 4px var(--fz-nogal-profundo),
+    inset 0 0 0 5px color-mix(in srgb, var(--fz-grupo-oro) 48%, transparent),
+    0 18px 38px -26px color-mix(in srgb, var(--fz-nogal-profundo) 78%, transparent);
+}
+.cabecera-seccion::before,
+.cabecera-seccion::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 17px;
+  height: 17px;
+  background: var(--art-esquina) center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0.72;
+}
+.cabecera-seccion::before {
+  top: 4px;
+  left: 4px;
+}
+.cabecera-seccion::after {
+  right: 4px;
+  bottom: 4px;
+  transform: rotate(180deg);
+}
+.cabecera-seccion-icono {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.cabecera-seccion-texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  text-align: left;
+}
+.cabecera-seccion-titulo {
+  margin: 0;
+  color: var(--fz-grupo-oro);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(24px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.cabecera-seccion-descripcion {
+  margin: 0;
+  max-width: 76ch;
+  color: var(--fz-texto-sobre-oscuro);
+  font-family: var(--fz-fuente);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .cabecera-seccion {
+    min-height: 0;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .cabecera-seccion-icono {
+    width: 56px;
+    height: 56px;
+  }
+  .cabecera-seccion-titulo {
+    font-size: clamp(20px, 5.5vw, 23px);
+  }
+  .cabecera-seccion-descripcion {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+

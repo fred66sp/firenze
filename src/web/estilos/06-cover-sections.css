@@ -1,0 +1,149 @@
+/* --- Secciones ornamentales de portada --- */
+
+.inicio-cuerpo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inicio-seccion {
+  padding-inline: max(clamp(14px, 3vw, 30px), calc((100% - 1180px) / 2));
+  margin-bottom: clamp(24px, 3.2vw, 38px);
+}
+
+.inicio-cuerpo > .inicio-seccion:first-child {
+  margin-top: clamp(18px, 2.4vw, 30px);
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 13px;
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px color-mix(in srgb, var(--fz-bg) 85%, transparent);
+}
+
+.titulo-seccion::before,
+.titulo-seccion::after {
+  content: "";
+  flex: 0 1 auto;
+  width: min(60px, 12vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fz-oro-ornamento));
+}
+
+.titulo-seccion::after {
+  background: linear-gradient(90deg, var(--fz-oro-ornamento), transparent);
+}
+
+/* Paneles de presentación, modos, protagonistas, Academia y vitrina. */
+.inicio-previa.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 30px);
+  margin-top: 14px;
+  padding: clamp(16px, 2.2vw, 24px);
+}
+
+.inicio-previa-texto {
+  min-width: 0;
+}
+
+.etiqueta {
+  margin: 0 0 9px;
+  color: var(--fz-accent);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.inicio-previa-texto h3 {
+  margin: 0 0 8px;
+  color: var(--fz-text);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.2;
+}
+
+.inicio-previa-texto > p:not(.etiqueta) {
+  margin: 0;
+  color: var(--fz-text-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.hero-tablero {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px;
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-s);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--fz-oro-ornamento) 14%, var(--fz-surface-2)),
+    var(--fz-surface) 55%,
+    color-mix(in srgb, var(--fz-oro-ornamento) 10%, var(--fz-surface-2))
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 45%, transparent),
+    var(--fz-sombra-1);
+}
+
+.inicio-previa .hero-tablero {
+  justify-self: center;
+  max-width: 460px;
+}
+
+.tablero-previa .board-area {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Rejillas documentadas para las próximas secciones de la portada. */
+.rejilla-modos,
+.rejilla-protagonistas,
+.rejilla-honores,
+.rejilla-academia {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .rejilla-protagonistas,
+  .rejilla-academia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.inicio-protagonistas .rejilla-protagonistas {
+  align-items: stretch;
+}
+
+.config-elenco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+

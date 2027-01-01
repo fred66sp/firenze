@@ -1,0 +1,596 @@
+/* --- Progreso (portado de Connect IV App.vue 5454-5680 con paleta Firenze) --- */
+
+.escena-progreso .vacio {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 46px 20px;
+  text-align: center;
+}
+
+.vacio-icono {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.vacio h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.vacio p {
+  max-width: 44ch;
+  margin: 0 0 8px;
+  color: var(--fz-text-soft);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(0.65rem, 1.2vw, 0.9rem);
+  margin: 0;
+}
+
+.kpi {
+  padding: clamp(0.8rem, 1.4vw, 1.1rem) clamp(0.85rem, 1.5vw, 1.15rem);
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--fz-oro-ornamento) 12%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      170deg,
+      var(--fz-surface),
+      color-mix(in srgb, var(--fz-surface-2) 65%, var(--fz-surface))
+    );
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-l);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent),
+    var(--fz-sombra-1);
+}
+
+.kpi dt {
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.kpi dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.progreso-rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1rem);
+}
+
+.escena-progreso .panel {
+  border-radius: var(--fz-radio-l);
+}
+
+.escena-progreso .panel:not(.vacio) {
+  /* La banda superior deja libre la esquina ornamentada, como en Connect IV. */
+  padding: clamp(2rem, 2.4vw, 2.25rem) clamp(0.9rem, 1.8vw, 1.3rem) clamp(0.9rem, 1.8vw, 1.3rem);
+}
+
+.escena-progreso .panel h2 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+}
+
+.progreso-rejilla .panel.donut,
+.progreso-rejilla .panel.linea,
+.progreso-rejilla .panel.dificultad,
+.progreso-rejilla .panel.actividad {
+  grid-column: span 6;
+}
+
+
+/* Panel principal: filigrana arriba y abajo y esquinas mayores (Connect IV). */
+.panel.logros {
+  background-image:
+    var(--art-filigrana),
+    var(--art-filigrana),
+    var(--ui-grano),
+    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
+    linear-gradient(
+      170deg,
+      var(--fz-surface) 0%,
+      color-mix(in srgb, var(--fz-surface-2) 78%, var(--fz-surface)) 56%,
+      var(--fz-surface-2) 100%
+    );
+  background-position:
+    top 9px center,
+    bottom 7px center,
+    center,
+    center,
+    center,
+    center;
+  background-size:
+    min(180px, 42%) auto,
+    min(180px, 42%) auto,
+    auto,
+    auto,
+    auto,
+    auto;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: normal, normal, soft-light, normal, normal, normal;
+}
+
+.panel.logros::before,
+.panel.logros::after {
+  width: 36px;
+  height: 36px;
+  opacity: 0.82;
+}
+
+.panel-descripcion {
+  margin: -0.2rem 0 0;
+  color: var(--fz-text-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.progreso-grupo-barras {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.progreso-grupo-barras + .progreso-grupo-barras {
+  margin-top: 6px;
+}
+
+.progreso-grupo-barras h3 {
+  margin: 0;
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fz-text-soft);
+  font-size: 0.84rem;
+}
+
+.leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muestra {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.muestra.victorias {
+  background: var(--fz-victory);
+}
+
+.muestra.derrotas {
+  background: var(--fz-defeat);
+}
+
+.muestra.empates {
+  background: var(--fz-draw);
+}
+
+.rejilla-logros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.honor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-width: 0;
+  padding: 14px 12px;
+  text-align: center;
+  color: var(--fz-text);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--fz-gold) 10%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-surface) 93%, var(--fz-gold)),
+      var(--fz-surface)
+    );
+  border: 1px solid var(--fz-border);
+  border-radius: var(--fz-radio-l);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
+}
+
+.honor h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.honor p {
+  margin: 0 0 6px;
+  color: var(--fz-text-soft);
+  font-size: 0.875rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+
+.honor-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--fz-victory);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.honor--bloqueado {
+  color: var(--fz-text-soft);
+  background: color-mix(in srgb, var(--fz-surface) 72%, var(--fz-bg));
+  border-color: var(--fz-border);
+  border-style: dashed;
+}
+
+.honor--bloqueado .honor-cabecera {
+  color: var(--fz-text-tenue);
+}
+
+.honor--bloqueado h3 {
+  color: var(--fz-text-soft);
+}
+
+.honor--conseguido {
+  border-color: color-mix(in srgb, var(--fz-gold) 48%, var(--fz-border));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-gold) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent);
+}
+
+.honor-imagen {
+  display: block;
+  width: 96px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
+}
+
+.honor--bloqueado .honor-imagen {
+  opacity: 0.94;
+}
+
+.honor-avance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.honor-barra {
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--fz-border);
+  border-radius: 999px;
+  background: var(--fz-surface-3);
+}
+
+.honor-barra-relleno {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--fz-victory);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--fz-marfil) 35%, transparent) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+.honor--bloqueado .honor-barra-relleno {
+  background-color: var(--fz-text-tenue);
+}
+
+.honor p.honor-texto-avance {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.logros-personajes {
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  min-inline-size: 0;
+}
+
+.historial-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.vista--progreso .segmentado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-nogal-profundo) 14%, transparent),
+      color-mix(in srgb, var(--fz-marfil) 22%, transparent)
+    ),
+    color-mix(in srgb, var(--fz-surface-2) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-border-strong));
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 3px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent),
+    0 1px 0 color-mix(in srgb, var(--fz-marfil) 45%, transparent);
+}
+
+.vista--progreso .segmentado button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ui-papel-brillo) 67%, transparent),
+    color-mix(in srgb, var(--fz-border) 12%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--fz-border-strong) 45%, transparent);
+  border-radius: 4px;
+  color: var(--fz-text-soft);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-papel-brillo) 43%, transparent);
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.vista--progreso .segmentado button:hover {
+  color: var(--fz-text);
+  border-color: var(--fz-border-strong);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fz-surface) 85%, transparent),
+    color-mix(in srgb, var(--fz-border) 18%, transparent)
+  );
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 55%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 22%, transparent);
+}
+
+.vista--progreso .segmentado button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 25%, transparent);
+}
+
+.vista--progreso .segmentado button[aria-pressed="true"] {
+  color: var(--fz-surface);
+  background:
+    radial-gradient(
+      120% 85% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-accent) 78%, var(--fz-marfil)) 0%,
+      var(--fz-accent) 46%,
+      color-mix(in srgb, var(--fz-accent) 64%, var(--fz-nogal-profundo)) 100%
+    );
+  border-color: var(--fz-oro-ornamento);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    0 2px 3px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+}
+
+.vista--progreso .segmentado button[aria-pressed="true"]:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 45%, transparent);
+}
+
+.historial-filtro {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.historial-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.historial-pagina {
+  margin: 0;
+  min-width: 8em;
+  text-align: center;
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.historial-paginacion .boton {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
+.historial-cabecera,
+.historial-fila {
+  display: grid;
+  grid-template-columns: 110px minmax(84px, 0.8fr) minmax(104px, 1fr) minmax(96px, auto) 96px 96px;
+  align-items: center;
+  gap: 10px;
+}
+
+.historial-cabecera {
+  padding: 0 4px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fz-border) 70%, transparent);
+  color: var(--fz-text-tenue);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.historial-cabecera .historial-columna-numerica,
+.historial-duracion,
+.historial-movimientos {
+  text-align: right;
+}
+
+.historial-lista {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historial-fila {
+  padding: 8px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fz-border) 55%, transparent);
+  font-size: 14px;
+}
+
+.historial-fila:last-child {
+  border-bottom: 0;
+}
+
+.resultado-chip {
+  min-width: 80px;
+  padding: 3px 9px;
+  border: 1px solid var(--fz-border);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fz-surface) 40%, transparent),
+    color-mix(in srgb, var(--fz-oro-ornamento) 10%, transparent)
+  );
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
+}
+
+.chip-victoria {
+  color: var(--fz-victory);
+  border-color: color-mix(in srgb, var(--fz-victory) 45%, var(--fz-border));
+}
+
+.chip-derrota {
+  color: var(--fz-defeat);
+  border-color: color-mix(in srgb, var(--fz-defeat) 45%, var(--fz-border));
+}
+
+.chip-empate {
+  color: var(--fz-draw);
+  border-color: color-mix(in srgb, var(--fz-draw) 45%, var(--fz-border));
+}
+
+.historial-nivel {
+  font-weight: 700;
+}
+
+.historial-modo,
+.historial-fecha,
+.historial-duracion,
+.historial-movimientos {
+  color: var(--fz-text-soft);
+}
+
+.historial-duracion,
+.historial-movimientos {
+  font-family: var(--fz-fuente-numeros);
+  font-variant-numeric: tabular-nums;
+}
+
+.historial-vacio {
+  margin: 4px 0 0;
+  color: var(--fz-text-soft);
+  font-size: 0.9rem;
+}
+
+.config-apariencia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  max-width: 28rem;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-surface-2);
+  color: var(--fz-text);
+  font-size: 0.95rem;
+  box-shadow: var(--fz-sombra-1);
+}
+
+.config-apariencia .apariencia-etiqueta {
+  color: var(--fz-text);
+  font-weight: 600;
+}
+
+.config-apariencia select {
+  width: 100%;
+  min-height: 2.5rem;
+  font-size: 1rem;
+}
+

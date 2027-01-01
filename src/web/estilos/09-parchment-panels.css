@@ -1,0 +1,238 @@
+/* --- Paneles pergamino y materiales --- */
+
+.panel,
+.pergamino,
+.tratado,
+.vista-panel,
+.vista-cabecera {
+  position: relative;
+  min-width: 0;
+  color: var(--fz-text);
+  background-color: var(--fz-surface);
+  background-image:
+    var(--ui-grano),
+    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
+    linear-gradient(
+      170deg,
+      var(--fz-surface) 0%,
+      color-mix(in srgb, var(--fz-surface-2) 78%, var(--fz-surface)) 56%,
+      var(--fz-surface-2) 100%
+    );
+  background-position: center;
+  background-size: auto, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: soft-light, normal, normal, normal;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 45%, var(--fz-border-strong));
+  border-radius: var(--fz-radio-m);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 55%, transparent),
+    inset 0 0 0 4px var(--fz-surface),
+    inset 0 0 0 5px color-mix(in srgb, var(--fz-border) 88%, transparent),
+    inset 0 0 28px var(--ui-papel-sombra),
+    var(--fz-sombra-2);
+}
+
+.panel,
+.vista-panel,
+.vista-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.vista-panel {
+  gap: 0.85rem;
+}
+
+.panel > *,
+.pergamino > *,
+.tratado > *,
+.vista-panel > *,
+.vista-cabecera > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Adornos de esquina de los paneles, como Connect IV (.pergamino::before/::after). */
+.panel.pergamino::before,
+.panel.pergamino::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--art-esquina) left top / 190% auto no-repeat;
+  pointer-events: none;
+  opacity: 0.75;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent));
+}
+
+.panel.pergamino::before {
+  top: 4px;
+  left: 4px;
+}
+
+.panel.pergamino::after {
+  right: 4px;
+  bottom: 4px;
+  transform: rotate(180deg);
+}
+
+/* Los paneles que ya traen sus cuatro esquinas (EsquinasPanel) o que son
+   paneles de Academia con esquinas propias no las repiten. */
+.panel.pergamino:has(> .panel-esquina)::before,
+.panel.pergamino:has(> .panel-esquina)::after,
+.panel.pergamino.academia-panel::before,
+.panel.pergamino.academia-panel::after {
+  content: none;
+}
+
+.panel-ornamentado {
+  position: relative;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--fz-radio-l);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 63%, transparent),
+    inset 0 0 0 4px var(--fz-surface),
+    inset 0 0 0 5px color-mix(in srgb, var(--fz-oro-ornamento) 55%, var(--fz-border)),
+    inset 0 0 36px var(--ui-papel-sombra),
+    var(--fz-sombra-2);
+}
+
+.panel-ornamentado > .vista-titulo {
+  text-align: center;
+}
+
+.panel-ornamentado > .filigrana-central {
+  margin-top: -0.35rem;
+  margin-bottom: -0.15rem;
+}
+
+/* Materiales por vista, con grano y luz sobre el pergamino. */
+.vista--jugar .panel,
+.vista--jugar .vista-cabecera {
+  background-color: var(--fz-surface);
+  background-image:
+    var(--ui-grano),
+    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-surface) 90%, transparent),
+      color-mix(in srgb, var(--fz-surface) 90%, transparent)
+    ),
+    var(--art-textura-nogal);
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: soft-light, normal, normal, multiply;
+}
+
+.vista--academia .vista-panel {
+  min-height: 28rem;
+  padding: clamp(2rem, 4.5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
+  background-color: var(--fz-surface);
+  background-image:
+    var(--ui-grano),
+    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-surface) 86%, transparent),
+      color-mix(in srgb, var(--fz-surface) 86%, transparent)
+    ),
+    var(--art-manuscrito);
+  background-position: center, center, center, center top;
+  background-size: auto, auto, auto, 100% auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: soft-light, normal, normal, normal;
+}
+
+:root[data-apariencia="oscuro"] .vista--academia .vista-panel {
+  background-image:
+    var(--ui-grano),
+    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-bg) 84%, transparent),
+      color-mix(in srgb, var(--fz-bg) 84%, transparent)
+    ),
+    var(--art-manuscrito);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-apariencia="claro"]) .vista--academia .vista-panel {
+    background-image:
+      var(--ui-grano),
+      radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--fz-bg) 84%, transparent),
+        color-mix(in srgb, var(--fz-bg) 84%, transparent)
+      ),
+      var(--art-manuscrito);
+  }
+}
+
+.tratado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+}
+
+.tratado h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+/* Ornamentos de panel */
+.filigrana-central {
+  display: block;
+  align-self: center;
+  width: min(240px, 50%);
+  height: auto;
+  margin: 0 auto;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.panel-esquina {
+  position: absolute;
+  z-index: 2;
+  width: clamp(24px, 3.6vw, 42px);
+  height: clamp(24px, 3.6vw, 42px);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.panel-esquina img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.panel-esquina--si {
+  top: 6px;
+  left: 6px;
+}
+
+.panel-esquina--sd {
+  top: 6px;
+  right: 6px;
+  transform: scaleX(-1);
+}
+
+.panel-esquina--ii {
+  bottom: 6px;
+  left: 6px;
+  transform: scaleY(-1);
+}
+
+.panel-esquina--id {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+

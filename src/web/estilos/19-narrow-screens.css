@@ -1,0 +1,262 @@
+/* --- Adaptación a pantallas estrechas --- */
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .nav-barra .contenedor {
+    justify-content: space-between;
+  }
+  .acciones-cabecera {
+    position: static;
+  }
+}
+
+@media (max-width: 1024px) {
+  .rejilla-protagonistas,
+  .rejilla-academia {
+    grid-template-columns: 1fr;
+  }
+  .jugar-jugadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .escena-inicio {
+    background: linear-gradient(
+      180deg,
+      var(--fz-nogal-profundo),
+      color-mix(in srgb, var(--fz-nogal-profundo) 72%, var(--fz-bg-2))
+    );
+  }
+  .escena-inicio::before {
+    height: clamp(220px, 46vw, 380px);
+    background-position: center 28%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 64%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 64%, transparent 100%);
+  }
+  .escena-inicio .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: calc(clamp(220px, 46vw, 380px) - 16px);
+    padding-bottom: 34px;
+  }
+  .escena-inicio::after {
+    display: block;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 50%, transparent) 24%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 92%, transparent) 52%,
+      var(--fz-nogal-profundo) 100%
+    );
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-texto {
+    max-width: 560px;
+  }
+  .inicio-previa.panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-barra .contenedor {
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 6px;
+  }
+  .acciones-cabecera {
+    position: static;
+    order: -1;
+    justify-content: center;
+  }
+  .nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .nav-boton {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    padding: 0.3rem 0.2rem;
+    font-size: 0.68rem;
+  }
+  .hero-acciones {
+    gap: 8px;
+  }
+  .inicio-seccion {
+    margin-bottom: clamp(20px, 4vw, 30px);
+  }
+  .separador-pie {
+    margin-bottom: 0;
+    padding-top: 8px;
+  }
+  .pie {
+    padding-bottom: 14px;
+  }
+  .pie-banda {
+    width: min(100% - 1.5rem, 1000px);
+  }
+}
+
+@media (max-width: 960px) {
+  .progreso-rejilla .panel.donut,
+  .progreso-rejilla .panel.linea,
+  .progreso-rejilla .panel.dificultad,
+  .progreso-rejilla .panel.actividad {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 760px) {
+  .rejilla-logros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel.logros {
+    padding-inline: 8px;
+    overflow-wrap: anywhere;
+  }
+  .historial-cabecera {
+    display: none;
+  }
+  .historial-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .historial-paginacion {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .historial-duracion,
+  .historial-movimientos {
+    text-align: left;
+  }
+  .historial-duracion::before,
+  .historial-movimientos::before {
+    content: attr(data-etiqueta) ": ";
+    color: var(--fz-text-tenue);
+    font-family: var(--fz-fuente);
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .marca-cartela {
+    width: min(310px, 78vw);
+  }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-boton {
+    flex: 1 1 30%;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.84rem;
+  }
+  .actividad-grafico {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .board-area {
+    padding: 0.45rem 0.45rem 0.55rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .escena-inicio .hero {
+    padding-top: calc(clamp(120px, 40vw, 180px) - 12px);
+    padding-bottom: 26px;
+  }
+  .hero-acciones .boton {
+    width: 100%;
+  }
+  .panel-ornamentado {
+    padding: 1.5rem 1rem;
+  }
+  .panel-esquina {
+    width: 22px;
+    height: 22px;
+  }
+  .inicio-previa.panel {
+    padding: 14px;
+  }
+  .inicio-previa-texto h3 {
+    font-size: 20px;
+  }
+  .etiqueta {
+    font-size: 11px;
+  }
+  .lesson-header {
+    align-items: flex-start;
+  }
+  .rejilla-protagonistas,
+  .jugar-jugadores {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .vista,
+  .vista:not(.vista--jugar) {
+    animation: none;
+  }
+  .nav-boton,
+  .accion-cabecera,
+  .boton,
+  .marca,
+  .header-emblema {
+    transition: none;
+  }
+  .nav-boton:hover,
+  .nav-boton:active,
+  .nav-boton[aria-current="page"]:active,
+  .accion-cabecera:hover,
+  .accion-cabecera:active,
+  .boton:hover:not(:disabled),
+  .boton:active:not(:disabled),
+  .boton.primario:hover:not(:disabled),
+  .boton.primario:active:not(:disabled),
+  .boton.secundario:hover:not(:disabled),
+  .boton.secundario:active:not(:disabled),
+  .boton.restart:hover:not(:disabled),
+  .boton.restart:active:not(:disabled),
+  .boton.lesson-action:hover:not(:disabled),
+  .boton.lesson-action:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Filtro de tema en el paisaje de cabecera, como en Connect IV y Jade VI. */
+.header-paisaje {
+  filter: var(--fz-cielo-filtro);
+  transition: filter var(--fz-duracion-panel) var(--fz-curva);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-paisaje {
+    transition: none;
+  }
+}
+

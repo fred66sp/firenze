@@ -84,7 +84,7 @@ test('cada tratado usa el acento de la familia de color de su portada en Academi
   };
   const app = readFileSync(resolve(process.cwd(), 'src/web/App.vue'), 'utf8');
   const academia = readFileSync(resolve(process.cwd(), 'src/web/Academia.vue'), 'utf8');
-  const estilosInicio = readFileSync(resolve(process.cwd(), 'src/web/styles.css'), 'utf8');
+  const estilosInicio = readFileSync(resolve(process.cwd(), 'src/web/estilos/21-home.css'), 'utf8');
   const mapaInicio = /const ACENTOS_TRATADO[^=]*=\s*\{([\s\S]*?)\};/.exec(app)?.[1] ?? '';
   const acentoInicio: Record<string, string> = {};
   for (const par of mapaInicio.matchAll(/(\w+):\s*'([^']+)'/g)) {

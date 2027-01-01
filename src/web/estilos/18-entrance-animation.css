@@ -1,0 +1,17 @@
+/* --- Animación de entrada --- */
+
+.vista:not(.vista--jugar) {
+  animation: vista-entrar var(--fz-duracion-panel) var(--fz-curva) backwards;
+}
+
+@keyframes vista-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+

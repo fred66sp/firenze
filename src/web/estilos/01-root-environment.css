@@ -1,0 +1,90 @@
+/* --- Raíz, ambiente y estructura general --- */
+
+.app {
+  --ui-oro: var(--fz-oro-ornamento);
+  --ui-borde-oro: color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-border-strong));
+  --ui-crema: var(--fz-texto-sobre-oscuro);
+  --ui-crema-tenue: color-mix(in srgb, var(--fz-texto-sobre-oscuro) 88%, transparent);
+  --ui-esmalte-claro: color-mix(in srgb, var(--fz-accent) 55%, var(--fz-cuero));
+  --ui-esmalte-medio: color-mix(in srgb, var(--fz-accent) 38%, var(--fz-cuero));
+  --ui-esmalte-oscuro: color-mix(in srgb, var(--fz-nogal-profundo) 80%, var(--fz-accent));
+  --ui-papel-brillo: color-mix(in srgb, var(--fz-marfil) 34%, transparent);
+  --ui-papel-sombra: color-mix(in srgb, var(--fz-nogal-profundo) 28%, transparent);
+  --ui-grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  isolation: isolate;
+  background: var(--fz-bg);
+  color: var(--fz-text);
+  font-family: var(--fz-fuente);
+}
+
+.ambiente {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 380px,
+      color-mix(in srgb, var(--fz-oro-ornamento) 16%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      60rem 38rem at 10% -6%,
+      color-mix(in srgb, var(--fz-accent) 13%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      48rem 32rem at 92% 0%,
+      color-mix(in srgb, var(--fz-gold) 15%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      42rem 30rem at 55% 108%,
+      color-mix(in srgb, var(--fz-accent-2) 9%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(180deg, var(--fz-bg), var(--fz-bg-2));
+}
+
+.ambiente::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--ui-grano);
+  opacity: 0.38;
+  mix-blend-mode: overlay;
+}
+
+.salto-contenido {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 8px 14px;
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-accent);
+  color: var(--fz-texto-sobre-oscuro);
+  font-weight: 700;
+  text-decoration: none;
+  clip-path: inset(100%);
+}
+
+.salto-contenido:focus-visible {
+  clip-path: none;
+}
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+  width: min(100% - 2rem, 1180px);
+  min-width: 0;
+  margin-inline: auto;
+}
+

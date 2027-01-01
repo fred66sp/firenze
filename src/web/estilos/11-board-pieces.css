@@ -1,0 +1,397 @@
+/* --- Tablero y fichas --- */
+
+.board-area {
+  --tablero-surco: 3px;
+  display: block;
+  width: min(100%, 620px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0.65rem 0.65rem 0.75rem;
+  border: 1px solid var(--fz-border-strong);
+  border-radius: var(--fz-radio-m);
+  background: var(--fz-surface);
+  box-shadow:
+    var(--fz-sombra-2),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 52%, transparent);
+}
+
+.board-marco {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  isolation: isolate;
+  background-image: var(--marco-tablero);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Velo suave sobre el marco ornamental para que domine la superficie de juego. */
+.board-marco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 18%, transparent) 52%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 48%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--fz-nogal-profundo) 28%, transparent);
+}
+
+.files {
+  position: absolute;
+  top: calc(var(--margen-hueco-tablero, 11.25%) + var(--hueco-tablero, 77.5%));
+  left: var(--margen-hueco-tablero, 11.25%);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--tablero-surco, 3px);
+  align-items: center;
+  width: var(--hueco-tablero, 77.5%);
+  height: calc(100% - var(--margen-hueco-tablero, 11.25%) - var(--hueco-tablero, 77.5%));
+  padding-inline: var(--tablero-surco, 3px);
+  font-family: var(--fz-fuente-numeros);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ranks {
+  position: absolute;
+  top: var(--margen-hueco-tablero, 11.25%);
+  left: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: var(--tablero-surco, 3px);
+  justify-items: center;
+  width: var(--margen-hueco-tablero, 11.25%);
+  height: var(--hueco-tablero, 77.5%);
+  padding-block: var(--tablero-surco, 3px);
+  font-family: var(--fz-fuente-numeros);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Coordenadas en medallón circular, centradas en la banda del marco. */
+.files span,
+.ranks span {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: clamp(1rem, 3.4cqi, 1.6rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 74%, var(--fz-marfil));
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 38% 28%,
+      color-mix(in srgb, var(--fz-nogal) 72%, var(--fz-oro-ornamento)) 0%,
+      var(--fz-nogal) 42%,
+      var(--fz-nogal-profundo) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 240 214 / 0.28),
+    inset 0 -2px 3px rgb(12 7 4 / 0.55),
+    0 2px 4px rgb(12 7 4 / 0.5);
+  color: var(--fz-marfil);
+  font-size: clamp(0.56rem, 1.9cqi, 0.78rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgb(12 7 4 / 0.75);
+}
+
+.board {
+  position: absolute;
+  top: var(--margen-hueco-tablero, 11.25%);
+  left: var(--margen-hueco-tablero, 11.25%);
+  z-index: 1;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: var(--tablero-surco, 3px);
+  width: var(--hueco-tablero, 77.5%);
+  height: var(--hueco-tablero, 77.5%);
+  padding: var(--tablero-surco, 3px);
+  border-radius: 3px;
+  background: var(--fz-nogal-profundo);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 78%, #000),
+    0 6px 18px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent);
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--tablero-surco, 3px);
+  min-height: 0;
+}
+
+.cell {
+  --relieve-casilla:
+    inset 0 1px 0 rgb(255 252 244 / 0.55),
+    inset 0 -2px 2px rgb(58 36 22 / 0.22),
+    inset 1px 0 0 rgb(255 252 244 / 0.18),
+    inset -1px 0 0 rgb(58 36 22 / 0.14);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--fz-casilla-clara);
+  background-image:
+    linear-gradient(
+      145deg,
+      rgb(255 252 244 / 0.32) 0%,
+      rgb(255 252 244 / 0) 44%,
+      rgb(42 29 23 / 0.24) 100%
+    ),
+    var(--textura-marmol, none);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 280% 280%;
+  background-position: center, var(--textura-pos, 12% 18%);
+  background-blend-mode: normal, multiply;
+  box-shadow: var(--relieve-casilla);
+  cursor: pointer;
+}
+
+.cell:nth-child(4n + 1) {
+  --textura-pos: 10% 16%;
+}
+
+.cell:nth-child(4n + 2) {
+  --textura-pos: 68% 22%;
+}
+
+.cell:nth-child(4n + 3) {
+  --textura-pos: 30% 74%;
+}
+
+.cell:nth-child(4n + 4) {
+  --textura-pos: 84% 62%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 1) {
+  --textura-pos: 58% 66%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 2) {
+  --textura-pos: 14% 58%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 3) {
+  --textura-pos: 76% 12%;
+}
+
+.board-row:nth-child(even) .cell:nth-child(4n + 4) {
+  --textura-pos: 38% 38%;
+}
+
+.board-row:nth-child(odd) .cell:nth-child(even),
+.board-row:nth-child(even) .cell:nth-child(odd) {
+  --relieve-casilla:
+    inset 0 1px 0 rgb(255 226 186 / 0.22),
+    inset 0 -2px 2px rgb(12 7 4 / 0.55),
+    inset 1px 0 0 rgb(255 226 186 / 0.08),
+    inset -1px 0 0 rgb(12 7 4 / 0.32);
+  background-color: var(--fz-casilla-oscura);
+  background-image:
+    linear-gradient(
+      145deg,
+      rgb(255 226 186 / 0.16) 0%,
+      rgb(255 226 186 / 0) 42%,
+      rgb(12 7 4 / 0.5) 100%
+    ),
+    var(--textura-nogal, none);
+  background-size: 100% 100%, 260% 260%;
+  background-position: center, var(--textura-pos, 68% 34%);
+  background-blend-mode: normal, multiply;
+}
+
+.cell:focus-visible {
+  z-index: 2;
+  outline: var(--fz-foco-ancho) solid var(--fz-oro-ornamento);
+  outline-offset: 2px;
+}
+
+/* Contorno oscuro exterior: el oro no llega a 3:1 sobre casilla clara. */
+.cell:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--fz-nogal-profundo);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.cell:disabled,
+.cell[aria-disabled="true"] {
+  opacity: 1;
+  cursor: default;
+}
+
+.cell--legal {
+  box-shadow: var(--relieve-casilla), inset 0 0 0 2px var(--fz-oro-ornamento);
+}
+
+.cell--flipped {
+  box-shadow: var(--relieve-casilla), inset 0 0 0 3px var(--fz-oro-ornamento);
+}
+
+.cell--ultima,
+.cell--sugerida {
+  z-index: 1;
+}
+
+/* Misma marca discontinua de última jugada que Jade VI, contraste en ambos temas. */
+.marca-ultima {
+  position: absolute;
+  inset: 4%;
+  border: 2px dashed var(--fz-marfil);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px var(--fz-nogal-profundo),
+    inset 0 0 0 1px var(--fz-nogal-profundo);
+  pointer-events: none;
+}
+
+/* Rombo de sugerencia, distinto del punto redondo de casilla legal. */
+.marca-sugerida {
+  position: absolute;
+  top: 7%;
+  right: 7%;
+  width: 22%;
+  aspect-ratio: 1;
+  border: 2px solid var(--fz-marfil);
+  background: var(--fz-oro-ornamento);
+  box-shadow:
+    0 0 0 1px var(--fz-nogal-profundo),
+    0 0 6px color-mix(in srgb, var(--fz-oro-ornamento) 65%, transparent);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.legal-mark {
+  display: grid;
+  place-items: center;
+  width: 42%;
+  aspect-ratio: 1;
+  border: 2px solid var(--fz-texto-sobre-oscuro);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--fz-nogal-profundo);
+}
+
+.legal-mark::after {
+  content: "";
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fz-texto-sobre-oscuro);
+}
+
+.piece {
+  position: relative;
+  display: block;
+  width: 89%;
+  height: 89%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.piece::before {
+  content: "";
+  position: absolute;
+  inset: 1.5%;
+  border: 2px solid;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.piece::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 42%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 45% 45%,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0) 72%
+  );
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+.piece--black {
+  background-image: var(--ficha-oscura);
+  filter:
+    drop-shadow(0 3px 3px rgb(8 5 3 / 0.72))
+    drop-shadow(0 0 1.5px rgb(255 238 208 / 0.35));
+}
+
+.piece--black::before {
+  border-color: color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-marfil));
+  box-shadow:
+    inset 0 1px 2px rgb(255 240 214 / 0.3),
+    inset 0 -2px 4px rgb(0 0 0 / 0.55);
+}
+
+.piece--black::after {
+  opacity: 0.45;
+}
+
+.piece--white {
+  background-image: var(--ficha-clara);
+  filter:
+    drop-shadow(0 3px 4px rgb(20 12 8 / 0.58))
+    drop-shadow(0 0 1px rgb(42 29 23 / 0.9));
+}
+
+.piece--white::before {
+  border-color: color-mix(in srgb, var(--fz-nogal-profundo) 52%, transparent);
+  box-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 0.55),
+    inset 0 -2px 4px rgb(58 36 22 / 0.32);
+}
+
+.piece--white::after {
+  opacity: 0.55;
+}
+
+/* Volteo breve al cambiar de bando; el estado final es el de la ficha ya colocada. */
+.piece--volteo {
+  backface-visibility: hidden;
+  animation: fz-volteo-ficha var(--fz-duracion-panel) var(--fz-curva) both;
+}
+
+@keyframes fz-volteo-ficha {
+  from {
+    opacity: 0;
+    transform: perspective(480px) rotateY(86deg) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(480px) rotateY(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece--volteo {
+    animation: none;
+  }
+}
+

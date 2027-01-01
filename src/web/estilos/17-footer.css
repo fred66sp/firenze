@@ -1,0 +1,51 @@
+/* --- Pie --- */
+
+.separador-pie {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 10px 0 0;
+  margin-bottom: -8px;
+}
+
+.separador-ornamental {
+  display: block;
+  width: min(460px, 78vw);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  opacity: 0.88;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--fz-bg) 45%, transparent));
+}
+
+.pie {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 0 0 clamp(6px, 1.2vw, 14px);
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    color-mix(in srgb, var(--fz-oro-ornamento) 15%, transparent),
+    transparent 68%
+  );
+  color: var(--fz-text-soft);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.pie-banda {
+  display: block;
+  width: min(100% - 1.5rem, 1000px);
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  pointer-events: none;
+  user-select: none;
+}
+

@@ -1,0 +1,66 @@
+/* --- Jugar --- */
+
+.vista-titulo,
+.hero-titulo,
+.vitrina-titulo,
+.lesson-title {
+  font-family: var(--fz-fuente-titulo);
+  line-height: 1.35;
+}
+
+.vista-titulo {
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
+}
+
+.vitrina-titulo {
+  font-size: 1.1rem;
+}
+
+.vista-cabecera .meta {
+  text-align: center;
+}
+
+.vista-cabecera > .lesson-action {
+  align-self: center;
+}
+
+.vista-cabecera .lesson-action {
+  margin-top: 0.25rem;
+}
+
+.jugar-disposicion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .jugar-disposicion {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  }
+}
+
+.jugar-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.meta,
+.help {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--fz-text-soft);
+}
+
+.jugar-lateral .help {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--fz-border) 70%, transparent);
+  border-radius: var(--fz-radio-m);
+  background: color-mix(in srgb, var(--fz-surface) 88%, transparent);
+}
+
