@@ -411,7 +411,7 @@ adversarios, tratados o condecoraciones se solicita hasta que el PO apruebe sus
 nombres y perfiles. Las dimensiones son objetivos de integración y pueden
 ajustarse si ChatGPT entrega otra resolución o proporción, según §9. El
 inventario servido y la trazabilidad de los lotes recibidos están en
-[`arte.md`](arte.md).
+[`art-inventory.md`](art-inventory.md).
 
 ### Lote 1 — Identidad y cabecera
 
