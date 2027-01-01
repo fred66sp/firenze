@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\" \"src/duelo/*.test.ts\" \"src/leccion/*.test.ts\" \"src/dominio/*.test.ts\" \"src/persistencia/*.test.ts\" \"src/progresion/*.test.ts\" \"src/web/*.test.ts\"",
+    "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\" \"src/duelo/*.test.ts\" \"src/leccion/*.test.ts\" \"src/dominio/*.test.ts\" \"src/persistencia/*.test.ts\" \"src/progresion/*.test.ts\" \"src/web/*.test.ts\" \"src/academia/*.test.ts\"",
     "typecheck": "vue-tsc --noEmit",
     "ia:benchmark": "node src/ia/benchmark.ts"
   },

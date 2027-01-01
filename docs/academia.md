@@ -155,3 +155,18 @@ justifica por movilidad, frontera y paridad, con el motor comprobando cada paso.
 
 **Ejercicio**: resolver una posición de apertura con la jugada legal que
 mantiene un plan conjunto de movilidad, frontera y paridad.
+
+## Validación con el motor
+
+Las posiciones y secuencias de los ocho tratados están fijadas en
+[`src/academia/tratados.ts`](../src/academia/tratados.ts) y verificadas en
+[`src/academia/tratados.test.ts`](../src/academia/tratados.test.ts) con
+`node:test`: cada semilla y cada jugada de demostración o solución se aplica con
+el motor de Reversi desde la posición inicial (sin tableros escritos a mano) y
+cada objetivo aprobado —volteos y direcciones, esquina estable, casillas X y C,
+movilidad rival, frontera propia, paridad y última jugada, pase forzado y plan de
+apertura— se comprueba con datos del propio motor. Los intentos ilegales o
+insuficientes no alteran la posición del ejercicio. El tratado I reutiliza la
+lección existente (`d3` que voltea `d4`; ejercicio `e3` que voltea `d4` y `e4`
+en dos direcciones). Esta capa es contenido validado; la interfaz de la Academia
+pertenece a `fz-16`.
