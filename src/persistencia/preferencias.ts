@@ -24,7 +24,12 @@ export interface Preferencias {
   readonly color: ColorElegido;
   readonly ayudas: AyudasPreferencias;
   readonly personaje: string;
+  readonly animacionFondo: boolean;
 }
+
+type PreferenciasGuardadas = Omit<Preferencias, 'animacionFondo'> & {
+  readonly animacionFondo?: boolean;
+};
 
 export const PREFERENCIAS_POR_DEFECTO: Preferencias = Object.freeze({
   apariencia: '',
@@ -34,6 +39,7 @@ export const PREFERENCIAS_POR_DEFECTO: Preferencias = Object.freeze({
   color: 'negras',
   ayudas: Object.freeze({ sugerencias: true, avisos: true }),
   personaje: PERSONAJE_PREDETERMINADO,
+  animacionFondo: true,
 });
 
 function esObjeto(valor: unknown): valor is Record<string, unknown> {
@@ -44,13 +50,19 @@ function esApariencia(valor: unknown): valor is Apariencia {
   return valor === '' || valor === 'claro' || valor === 'oscuro';
 }
 
-function esPreferencias(valor: unknown): valor is Preferencias {
+function esPreferencias(valor: unknown): valor is PreferenciasGuardadas {
   if (!esObjeto(valor)) return false;
   if (!esApariencia(valor['apariencia'])) return false;
   if (typeof valor['sonido'] !== 'boolean') return false;
   if (!esNivelIa(valor['nivel'])) return false;
   if (!esModoJuego(valor['modo'])) return false;
   if (!esColorElegido(valor['color'])) return false;
+  if (
+    'animacionFondo' in valor &&
+    typeof valor['animacionFondo'] !== 'boolean'
+  ) {
+    return false;
+  }
 
   const ayudas = valor['ayudas'];
   if (!esObjeto(ayudas)) return false;
@@ -63,14 +75,22 @@ function esPreferencias(valor: unknown): valor is Preferencias {
 
 export { esPreferencias };
 
+function normalizarPreferencias(datos: PreferenciasGuardadas): Preferencias {
+  return { ...datos, animacionFondo: datos.animacionFondo ?? true };
+}
+
 /** Devuelve las preferencias guardadas o las de por defecto ante cualquier fallo. */
 export function cargarPreferencias(almacen: Almacen): Preferencias {
   const resultado = cargarRegistro(almacen, CLAVES.preferencias, esPreferencias);
-  return resultado.estado === 'valida' ? resultado.datos : PREFERENCIAS_POR_DEFECTO;
+  return resultado.estado === 'valida'
+    ? normalizarPreferencias(resultado.datos)
+    : PREFERENCIAS_POR_DEFECTO;
 }
 
 /** Valida las preferencias antes de escribirlas; devuelve `false` si no son válidas. */
 export function guardarPreferencias(almacen: Almacen, preferencias: Preferencias): boolean {
-  if (!esPreferencias(preferencias)) return false;
+  if (!esPreferencias(preferencias) || typeof preferencias.animacionFondo !== 'boolean') {
+    return false;
+  }
   return guardarRegistro(almacen, CLAVES.preferencias, preferencias);
 }

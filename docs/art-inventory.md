@@ -9,13 +9,16 @@ y se regenera con `node tools/art-catalog/build.mjs`, siguiendo
 `tools/art-catalog/AGENTS.md`; el generador y la fuente LaTeX están versionados en
 `tools/art-catalog/`.
 
-Cifras vigentes: **124 recursos servidos**, **124 en uso visual**, **0
-reservados**, **127 originales conservados** (8 del lote 01, 8 del lote 02, 9
-del lote 03, 33 del lote 04, 4 del lote 05, 30 del lote 06, 2 del lote 07, 16
-del lote 08 y 16 del lote 09, no servidos, más 1 original de colección
-`leather-original.png` de Connect IV) y **3 recursos sin consumidor**
-(`cartela-firenze.png`, `icono-candado.png` e `icono-estado-bloqueado.png`;
-estos dos últimos no se sirven pero conservan su original).
+Cifras vigentes: **128 recursos servidos** (124 imágenes y 4 vídeos), **128 en
+uso visual**, **0 reservados**, **131 originales conservados** (127 PNG: 8 del
+lote 01, 8 del lote 02, 9 del lote 03, 33 del lote 04, 4 del lote 05, 30 del
+lote 06, 2 del lote 07, 16 del lote 08 y 16 del lote 09, no servidos, más 1
+original de colección `leather-original.png` de Connect IV; y 4 vídeos del lote
+10, dos diurnos y dos nocturnos) y **3 recursos sin consumidor** (`cartela-firenze.png`,
+`icono-candado.png` e `icono-estado-bloqueado.png`; estos dos últimos no se
+sirven pero conservan su original). Alfredo registró el 1 de enero de 2027 la
+aceptación visual de la portada animada (lote 10) («revisado visualmente y todo
+ok»).
 
 Aceptaciones registradas en §7: los lotes 01 y 02 se aceptaron el 1 de enero de
 2027 tras revisar sus artefactos y el catálogo visual; los artefactos de los
@@ -25,7 +28,8 @@ enero de 2027 tras revisión de Alfredo; la cabecera y el menú de la aplicació
 paisaje y geometría igualada a Connect IV y Jade VI— se dieron por válidos por
 Alfredo el 1 de enero de 2027; y Alfredo registró el 1 de enero de 2027 la
 aceptación visual de los lotes 05, 06, 07, 08 y 09 y de la portada («ya está
-todo revisado y ok»); el refinamiento visual del duelo (casillas de mármol y
+todo revisado y ok»); y la de la portada animada (lote 10) el 1 de enero de
+2027 («revisado visualmente y todo ok»); el refinamiento visual del duelo (casillas de mármol y
 nogal, marco atenuado, coordenadas en medallón, fichas con volumen y volteo,
 barra de estado de tres zonas con las barras de turno y marcador, avisos solo
 con contenido, botones de ayuda y gestión diferenciados y escena completa tras
@@ -54,9 +58,10 @@ Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 | Elenco | 30 | 30 | 0 | WebP con alfa, WebP sin alfa |
 | Academia | 16 | 16 | 0 | WebP con alfa |
 | Condecoraciones | 16 | 16 | 0 | WebP con alfa |
-| **Total** | **124** | **124** | **0** | |
+| Recursos audiovisuales | 4 | 4 | 0 | WebM (VP9) y MP4 (H.264) sin audio |
+| **Total** | **128** | **128** | **0** | |
 
-Los 124 recursos servidos tienen uso visual confirmado y no queda ningún recurso
+Los 128 recursos servidos tienen uso visual confirmado y no queda ningún recurso
 reservado. Los 3 recursos sin consumidor (§4) no se sirven: la cartela
 ornamental y los dos iconos retirados (`icono-estado-bloqueado.png` e
 `icono-candado.png`), cuyos originales se conservan. Las ocho capitulares de
@@ -67,9 +72,12 @@ Academia están consumidas en los tratados (§2.9).
 Los ficheros se sirven desde `public/art/`, `public/art/escenas/`,
 `public/art/tablero/`, `public/art/materiales/`, `public/art/iconos/`,
 `public/art/ornamentos/`, `public/art/pie/`, `public/art/elenco/`,
-`public/art/academia/` y `public/art/condecoraciones/`. El peso es el tamaño
-real en disco en bytes y kibibytes (1 KiB = 1024 bytes); el total servido es
-16 024 500 bytes (15 648,9 KiB).
+`public/art/academia/` y `public/art/condecoraciones/`; los vídeos se sirven
+desde `public/art/escenas/`. El peso es el tamaño real en disco en bytes y
+kibibytes (1 KiB = 1024 bytes); el total servido es 28 513 118 bytes
+(27 844,8 KiB) y los cuatro vídeos suman 12 488 618 bytes (12 195,9 KiB):
+diurnos 5 757 000 bytes (5 622,1 KiB) y nocturnos 6 731 618 bytes
+(6 573,8 KiB).
 
 ### 2.1 Identidad y favicon
 
@@ -399,7 +407,7 @@ tienen consumo visual como inicial del primer párrafo de su tratado:
 por tratado con los tokens
 `--fz-academia-*` de `src/web/tema.css` y las tarjetas sin marcos; el precache
 PWA (`public/sw.js:11-26`) incluye las dieciséis piezas entre los 124 recursos
-servidos.
+de imagen servidos.
 
 _16 recursos; 16 en uso, 0 sin uso visual._
 
@@ -454,13 +462,60 @@ _16 recursos; 16 en uso, 0 sin uso visual._
 
 Suma de los 16 recursos: 2 209 994 bytes (2158,2 KiB): conseguidas 1 199 272 bytes (1171,2 KiB) y bloqueadas 1 010 722 bytes (987,0 KiB). `src/web/condecoraciones.test.ts` cubre el catálogo de los ocho tipos y las rutas de los dieciséis ficheros; Alfredo registró la aceptación visual de los lotes 08 y 09 el 1 de enero de 2027 («ya está todo revisado y ok»).
 
+### 2.11 Recursos audiovisuales
+
+Cuatro vídeos del lote 10 sin audio, de 1600 × 900 px, 12 s y 24 fps, que forman
+el fondo animado del hero de Inicio: en tema oscuro el vídeo nocturno con póster
+y respaldo `public/art/escenas/portada-noche.webp`, y en tema claro el vídeo
+diurno con póster y respaldo `public/art/escenas/portada-dia.webp`; la
+ilustración estática permanece debajo en ambos temas. Cada variante tiene su
+WebM VP9 prioritario (primero en `<source>`) y su MP4 H.264 alternativo; los
+cuatro son copia byte a byte sin recodificar de los originales de `lote-10/`.
+`src/web/escenas.ts:27-45,47-48` declara `VIDEOS_ESCENAS` y `videoEscena`, con
+`portada.dia` y `portada.noche` definidas; `App.vue` resuelve `videoPortada`
+según el tema y `VistaInicio.vue` monta `FondoAnimado.vue` sobre la escena
+estática, con la misma máscara, encuadre y adaptación responsive que
+`.escena-inicio::before`, bajo el velo `::after`. El vídeo se reproduce con
+`autoplay`/`muted`/`loop`/`playsinline` sin controles, tras el primer pintado y
+sin parpadeo porque debajo permanece la imagen estática; se detiene al abandonar
+Inicio o con la pestaña oculta (`visibilitychange`), y se desactiva con
+`prefers-reduced-motion` o con la preferencia persistida `animacionFondo` (interruptor
+«Animación de la portada» en Configuración). `public/sw.js:136,149,166` precarga
+los dos WebM (`const VIDEO = ["art/escenas/portada-dia-v1.webm",
+"art/escenas/portada-noche-v2.webm"]`) y sirve los MP4 desde la caché bajo
+demanda. Alfredo registró la aceptación visual de la portada animada el 1 de
+enero de 2027 («revisado visualmente y todo ok»).
+
+_4 recursos; 4 en uso, 0 sin uso visual._
+
+| Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
+|---|---|---|---:|---:|---:|---|---|---|
+| `art/escenas/portada-noche-v2.webm` | Fondo animado del hero de Inicio en tema oscuro (vídeo prioritario, primero en `<source>`); en tema claro se usa el vídeo diurno y el póster nocturno es `escenas/portada-noche.webp`. | 1600 × 900 px | WebM VP9 sin audio (12 s, 24 fps) | 1 327 516 | 1 296,4 | `docs/art/originals/lote-10/firenze-portada-noche-v2.webm` | Sí | `src/web/escenas.ts:27-45,47-48` (`VIDEOS_ESCENAS`, `videoEscena`); `src/web/App.vue:147-156,985` (`videoPortada`); `src/web/vistas/VistaInicio.vue:4,35,115` (`<FondoAnimado>`); `src/web/FondoAnimado.vue:43-100` (`visibilitychange`, `preload="none"`, `autoplay`/`muted`/`loop`/`playsinline`, póster y fuentes WebM/MP4); `src/web/PreparacionPartida.vue:146,385-392` (interruptor «Animación de la portada», `name="animacion-fondo"`); `src/web/estilos/04-content-scenes.css:64-87` y `src/web/estilos/22-narrow-screens-connect.css:30-34` (`.escena-inicio .fondo-animado`); `public/sw.js:136,149,166` (`const VIDEO` con ambos WebM, nombre de caché y precache) |
+| `art/escenas/portada-noche-v2.mp4` | Fondo animado del hero de Inicio en tema oscuro (vídeo alternativo para navegadores sin WebM, segundo en `<source>`); no se precarga en la PWA y se sirve desde la caché bajo demanda. | 1600 × 900 px | MP4 H.264 sin audio (12 s, 24 fps) | 5 404 102 | 5 277,4 | `docs/art/originals/lote-10/firenze-portada-noche-v2.mp4` | Sí | `src/web/escenas.ts:27-45,47-48` (`VIDEOS_ESCENAS`, `videoEscena`); `src/web/App.vue:147-156,985` (`videoPortada`); `src/web/vistas/VistaInicio.vue:4,35,115` (`<FondoAnimado>`); `src/web/FondoAnimado.vue:43-100` (`visibilitychange`, `preload="none"`, `autoplay`/`muted`/`loop`/`playsinline`, póster y fuentes WebM/MP4); `src/web/PreparacionPartida.vue:146,385-392` (interruptor «Animación de la portada», `name="animacion-fondo"`); `src/web/estilos/04-content-scenes.css:64-87` y `src/web/estilos/22-narrow-screens-connect.css:30-34` (`.escena-inicio .fondo-animado`); `public/sw.js:136,149,166` (`const VIDEO` con ambos WebM; caché bajo demanda del MP4) |
+| `art/escenas/portada-dia-v1.webm` | Fondo animado del hero de Inicio en tema claro (vídeo prioritario, primero en `<source>`); en tema oscuro se usa el vídeo nocturno y el póster diurno es `escenas/portada-dia.webp`. | 1600 × 900 px | WebM VP9 sin audio (12 s, 24 fps) | 1 149 743 | 1 122,8 | `docs/art/originals/lote-10/firenze-portada-dia-v1.webm` | Sí | `src/web/escenas.ts:27-45,47-48` (`VIDEOS_ESCENAS`, `videoEscena`); `src/web/App.vue:147-156,985` (`videoPortada`); `src/web/vistas/VistaInicio.vue:4,35,115` (`<FondoAnimado>`); `src/web/FondoAnimado.vue:43-100` (`visibilitychange`, `preload="none"`, `autoplay`/`muted`/`loop`/`playsinline`, póster y fuentes WebM/MP4); `src/web/PreparacionPartida.vue:146,385-392` (interruptor «Animación de la portada», `name="animacion-fondo"`); `src/web/estilos/04-content-scenes.css:64-87` y `src/web/estilos/22-narrow-screens-connect.css:30-34` (`.escena-inicio .fondo-animado`); `public/sw.js:136,149,166` (`const VIDEO` con ambos WebM, nombre de caché y precache) |
+| `art/escenas/portada-dia-v1.mp4` | Fondo animado del hero de Inicio en tema claro (vídeo alternativo para navegadores sin WebM, segundo en `<source>`); no se precarga en la PWA y se sirve desde la caché bajo demanda. | 1600 × 900 px | MP4 H.264 sin audio (12 s, 24 fps) | 4 607 257 | 4 499,3 | `docs/art/originals/lote-10/firenze-portada-dia-v1.mp4` | Sí | `src/web/escenas.ts:27-45,47-48` (`VIDEOS_ESCENAS`, `videoEscena`); `src/web/App.vue:147-156,985` (`videoPortada`); `src/web/vistas/VistaInicio.vue:4,35,115` (`<FondoAnimado>`); `src/web/FondoAnimado.vue:43-100` (`visibilitychange`, `preload="none"`, `autoplay`/`muted`/`loop`/`playsinline`, póster y fuentes WebM/MP4); `src/web/PreparacionPartida.vue:146,385-392` (interruptor «Animación de la portada», `name="animacion-fondo"`); `src/web/estilos/04-content-scenes.css:64-87` y `src/web/estilos/22-narrow-screens-connect.css:30-34` (`.escena-inicio .fondo-animado`); `public/sw.js:136,149,166` (`const VIDEO` con ambos WebM; caché bajo demanda del MP4) |
+
+Suma de los 4 recursos: 12 488 618 bytes (12 195,9 KiB): diurnos 5 757 000
+bytes (5 622,1 KiB) y nocturnos 6 731 618 bytes (6 573,8 KiB). La entrega
+nocturna v1 se descartó por un defecto; Alfredo entregó el 1 de enero de 2027
+la nocturna v2, conservada y servida junto a los dos vídeos diurnos. La
+preferencia `animacionFondo` se persiste en
+`src/persistencia/preferencias.ts:27,42,61-62,79,92` y `prefers-reduced-motion`
+se sigue en `src/web/composables/useMedioVisual.ts:13-15,20,24-26,32-35,43,47`
+y `src/web/App.vue:146-150`; los pósteres y respaldos son
+`public/art/escenas/portada-dia.webp` (1672 × 941 px, 282 178 bytes) y
+`public/art/escenas/portada-noche.webp` (1672 × 941 px, 301 900 bytes).
+
 ## 3. Originales conservados fuera del directorio servido
 
 Se conservan nueve paquetes con 126 PNG de los lotes 01 a 09 (8 del lote 01,
 8 del lote 02, 9 del lote 03, 33 del lote 04, 4 del lote 05, 30 del lote 06,
 2 del lote 07, 16 del lote 08 y 16 del lote 09) más 1 original de colección
-(`docs/art/originals/coleccion/leather-original.png`), 127 originales en total,
-todos fuera del directorio servido en `docs/art/originals/`.
+(`docs/art/originals/coleccion/leather-original.png`) y 4 vídeos del lote 10
+(`docs/art/originals/lote-10/firenze-portada-dia-v1.webm`,
+`firenze-portada-dia-v1.mp4`, `firenze-portada-noche-v2.webm` y
+`firenze-portada-noche-v2.mp4`), 131 originales en total, todos fuera del
+directorio servido en `docs/art/originals/`.
 
 El paquete recibido del lote 01 es
 `docs/art/originals/firenze-arte-lote-01-identidad.zip` (24 155 207 bytes,
@@ -826,6 +881,20 @@ Notas de correspondencia con la solicitud 09
 - Alfredo registró el 1 de enero de 2027 la aceptación visual del lote 09
   («ya está todo revisado y ok»).
 
+**Lote 10 (vídeos de la portada diurna y nocturna)**: la entrega nocturna v1 se
+descartó por un defecto y Alfredo entregó el 1 de enero de 2027 la nocturna v2,
+conservada y servida junto a los dos vídeos diurnos. Los cuatro vídeos se
+entregaron sueltos en `docs/art/originals/lote-10/`, sin ZIP de entrega. Son
+copia byte a byte sin recodificar de los ficheros servidos en
+`public/art/escenas/`; sus SHA-256 coinciden con los de las copias servidas.
+
+| Original | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | SHA-256 | Destino / estado respecto al recurso servido |
+|---|---|---|---:|---:|---|---|
+| `docs/art/originals/lote-10/firenze-portada-dia-v1.webm` | 1600 × 900 px | WebM VP9 sin audio (12 s, 24 fps) | 1 149 743 | 1 122,8 | `63ad954f7216d0b8e4b0e89ee7c22f465ac5abef7d75f74ef43cf19f9690079b` | Origen de `public/art/escenas/portada-dia-v1.webm` (copia byte a byte sin recodificar); no se sirve |
+| `docs/art/originals/lote-10/firenze-portada-dia-v1.mp4` | 1600 × 900 px | MP4 H.264 sin audio (12 s, 24 fps) | 4 607 257 | 4 499,3 | `b91fb5800fe54d54bbfad80b4e879f031d6854781b963a4ad1c963913987301c` | Origen de `public/art/escenas/portada-dia-v1.mp4` (copia byte a byte sin recodificar); no se sirve |
+| `docs/art/originals/lote-10/firenze-portada-noche-v2.webm` | 1600 × 900 px | WebM VP9 sin audio (12 s, 24 fps) | 1 327 516 | 1 296,4 | `8c49394cb03a96f979bd6c1e6cd7e288a822e996655db0a4ae0ed1918a5d35a9` | Origen de `public/art/escenas/portada-noche-v2.webm` (copia byte a byte sin recodificar); no se sirve |
+| `docs/art/originals/lote-10/firenze-portada-noche-v2.mp4` | 1600 × 900 px | MP4 H.264 sin audio (12 s, 24 fps) | 5 404 102 | 5 277,4 | `c821dca6d75083a03938a78cfe76f225f5e6c3b9d4ee9c9ea6dd6c20940720fc` | Origen de `public/art/escenas/portada-noche-v2.mp4` (copia byte a byte sin recodificar); no se sirve |
+
 **Original de colección (Connect IV)**: `docs/art/originals/coleccion/leather-original.png`
 se copió sin modificar desde Connect IV
 (`../connect-iv/docs/connect-iv-v3/assets/originales/leather-original.png`) y
@@ -856,20 +925,24 @@ es el origen de la textura de cuero teñido compartida.
   retiró de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
   `src/web/iconos.ts` por no existir vistas de bloqueo que lo consuman. El
   candado no se usa en la vitrina de honores (las tarjetas bloqueadas se
-  distinguen por estado y tooltip). Ninguno de los 124 recursos servidos carece
+  distinguen por estado y tooltip). Ninguno de los 128 recursos servidos carece
   de consumo visual comprobado en el código.
 
 ## 5. Procedencia y transformaciones reproducibles
 
-Los recursos servidos se obtuvieron de los originales de los lotes 01, 02, 03,
-04, 05, 06, 07, 08 y 09 (`docs/art/originals/lote-01/`,
+Los recursos gráficos servidos se obtuvieron de los originales de los lotes 01,
+02, 03, 04, 05, 06, 07, 08 y 09 (`docs/art/originals/lote-01/`,
 `docs/art/originals/lote-02/`, `docs/art/originals/lote-03/`,
 `docs/art/originals/lote-04/`, `docs/art/originals/lote-05/`,
 `docs/art/originals/lote-06/`, `docs/art/originals/lote-07/`,
 `docs/art/originals/lote-08/` y `docs/art/originals/lote-09/`) y del original de
 colección
 `docs/art/originals/coleccion/leather-original.png` con vips 8.18.0, ejecutando
-desde la raíz del proyecto:
+desde la raíz del proyecto. Los cuatro vídeos del lote 10 (diurnos y nocturnos)
+se copiaron byte a byte sin recodificar desde `docs/art/originals/lote-10/` y se
+comprobó la identidad con `cmp` y `sha256sum`; las miniaturas representativas
+del catálogo se derivan de `public/art/escenas/portada-dia.webp` y
+`public/art/escenas/portada-noche.webp`:
 
 ```sh
 # Emblema (WebP con alfa, 1280 × 640)
@@ -968,6 +1041,16 @@ for tipo in primera-victoria racha-tres victoria-facil victoria-dificil victoria
     vips copy "docs/art/originals/lote-09/condecoracion-$tipo-$estado.png" "public/art/condecoraciones/condecoracion-$tipo-$estado.webp[Q=82]"
   done
 done
+
+# Lote 10: vídeos de la portada diurna y nocturna (copia byte a byte sin recodificar)
+cp docs/art/originals/lote-10/firenze-portada-dia-v1.webm public/art/escenas/portada-dia-v1.webm
+cp docs/art/originals/lote-10/firenze-portada-dia-v1.mp4 public/art/escenas/portada-dia-v1.mp4
+cp docs/art/originals/lote-10/firenze-portada-noche-v2.webm public/art/escenas/portada-noche-v2.webm
+cp docs/art/originals/lote-10/firenze-portada-noche-v2.mp4 public/art/escenas/portada-noche-v2.mp4
+cmp docs/art/originals/lote-10/firenze-portada-dia-v1.webm public/art/escenas/portada-dia-v1.webm
+cmp docs/art/originals/lote-10/firenze-portada-dia-v1.mp4 public/art/escenas/portada-dia-v1.mp4
+cmp docs/art/originals/lote-10/firenze-portada-noche-v2.webm public/art/escenas/portada-noche-v2.webm
+cmp docs/art/originals/lote-10/firenze-portada-noche-v2.mp4 public/art/escenas/portada-noche-v2.mp4
 ```
 
 SHA-256 de los recursos servidos:
@@ -989,6 +1072,10 @@ SHA-256 de los recursos servidos:
 | `public/art/escenas/honores-noche.webp` | `4300f4ed5518486898eb390fd7fe56472a282f4d08051b7b6186af89b21e5310` |
 | `public/art/escenas/portada-dia.webp` | `8947439c353a51202ae3f0edd795b241be8ff02ad3ac5a13b687c998d0312e64` |
 | `public/art/escenas/portada-noche.webp` | `64877418303b065f157abd05352c84f4fb89d65c8c077fdd55ed196d361c276b` |
+| `public/art/escenas/portada-dia-v1.webm` | `63ad954f7216d0b8e4b0e89ee7c22f465ac5abef7d75f74ef43cf19f9690079b` |
+| `public/art/escenas/portada-dia-v1.mp4` | `b91fb5800fe54d54bbfad80b4e879f031d6854781b963a4ad1c963913987301c` |
+| `public/art/escenas/portada-noche-v2.webm` | `8c49394cb03a96f979bd6c1e6cd7e288a822e996655db0a4ae0ed1918a5d35a9` |
+| `public/art/escenas/portada-noche-v2.mp4` | `c821dca6d75083a03938a78cfe76f225f5e6c3b9d4ee9c9ea6dd6c20940720fc` |
 | `public/art/tablero/marco-tablero.webp` | `6c859e8ebc29867136cbb52ce3f1f0e30cddb43fff36440e786d584737bf263e` |
 | `public/art/tablero/ficha-clara.webp` | `3d3b35bc230d52aff61312d7b7e458919b25823e27ef7077a8ede49d32c418dc` |
 | `public/art/tablero/ficha-oscura.webp` | `f28107e24a3f69bc20da2e095a62f8af7cff5519a4d3a0f6e48008f129ef3575` |
@@ -1184,7 +1271,12 @@ la vitrina de honores compartida y, las conseguidas, también en el diálogo de
 desbloqueo). Los originales de ambos lotes se conservan en
 `docs/art/originals/lote-08/` y `docs/art/originals/lote-09/` junto a sus ZIP;
 Alfredo registró su aceptación visual el 1 de enero de 2027 («ya está todo
-revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
+revisado y ok»). El lote 10 (cuatro vídeos de la portada, día y noche) está
+recibido e integrado el 1 de enero de 2027 sin ZIP de entrega, como copia byte a
+byte de los originales de `docs/art/originals/lote-10/`; Alfredo registró su
+aceptación visual el 1 de enero de 2027 («revisado visualmente y todo ok»). Al
+recibir el siguiente lote,
+aplicar este procedimiento.
 
 ## 7. Límites y estado
 
@@ -1229,6 +1321,10 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
   enero de 2027 la aceptación visual de los lotes 08 y 09 y de la portada («ya
   está todo revisado y ok»), y aceptó visualmente la interfaz de la Academia el
   1 de enero de 2027 («revisado y ok»).
+- La **portada animada (lote 10)** con los vídeos diurnos y nocturnos se
+  revisó visualmente por Alfredo y se aceptó el 1 de enero de 2027 («revisado
+  visualmente y todo ok, ha quedado fantástico, parece otra cosa ahora con esta
+  pequeña animación»).
 - Los registros de los lotes 03, 04 y 05 corresponden a la revisión de los
   artefactos visuales, no al render de la aplicación: la comprobación del
   **render de la aplicación en navegador** de esos lotes (ambos temas, service
@@ -1257,15 +1353,21 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
   `src/web/FiligranaCentral.vue`, `src/web/PieFirenze.vue`,
   `src/web/apariencia.ts`, `src/web/tema.css` y `src/web/styles.css`); no mide
   la descarga real en ejecución ni las peticiones de red.
-- **Precache PWA**: el service worker precachea los 124 recursos servidos desde
-  `public/art/` (incluidos los 33 iconos, los 3 ornamentos, la banda del pie, el
-  cuero teñido, las 30 piezas del elenco, las 16 piezas de Academia y las 16
-  condecoraciones) y los assets del build (descubiertos del `index.html`
-  construido y de las importaciones de sus chunks); el array `ARTE` de
-  `public/sw.js` tiene 124 entradas y `src/web/pwa.test.ts` exige que coincida
-  con los 124 recursos de `public/art/`, por lo que un recurso nuevo o retirado
-  obliga a actualizarlo. El nombre de la caché se deriva de la lista.
-  Además precachea las fuentes locales (`fonts/fuentes.css`,
+- **Aceptación visual de la portada animada (lote 10)**: registrada por Alfredo
+  el 1 de enero de 2027 («revisado visualmente y todo ok»). Las pruebas
+  automáticas, el typecheck y el build no sustituyen esa revisión.
+- **Precache PWA**: el service worker precachea los 124 recursos de imagen
+  servidos desde `public/art/` (incluidos los 33 iconos, los 3 ornamentos, la
+  banda del pie, el cuero teñido, las 30 piezas del elenco, las 16 piezas de
+  Academia y las 16 condecoraciones) y los assets del build (descubiertos del
+  `index.html` construido y de las importaciones de sus chunks); el array `ARTE`
+  de `public/sw.js` tiene 124 entradas y `src/web/pwa.test.ts` exige que
+  coincida con los 124 recursos de imagen de `public/art/`, por lo que un
+  recurso nuevo o retirado obliga a actualizarlo. Además precachea los dos WebM
+  de la portada mediante `VIDEO` (`const VIDEO =
+  ["art/escenas/portada-dia-v1.webm", "art/escenas/portada-noche-v2.webm"]`);
+  los MP4 no se precargan y se sirven desde la caché bajo demanda. El nombre de
+  la caché se deriva de `ARTE` y `VIDEO`. También precachea las fuentes locales (`fonts/fuentes.css`,
   `fonts/alegreya-latin.woff2`, `fonts/cinzel-latin.woff2` y
   `fonts/inconsolata-var.woff2`). La comprobación de carga offline en navegador
   sigue pendiente de revisión.
@@ -1282,8 +1384,8 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
     navegador está registrada en `fz-16`, en el tablero local).
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node tools/art-catalog/build.mjs` y debe reflejar este
-  inventario: los 124 recursos servidos, los 124 en uso, los 0 reservados, los
-  127 originales conservados y los 3 recursos sin consumidor (la cartela y los dos
+  inventario: los 128 recursos servidos, los 128 en uso, los 0 reservados, los
+  131 originales conservados y los 3 recursos sin consumidor (la cartela y los dos
   iconos retirados). Las instrucciones de actualización están en
   `tools/art-catalog/AGENTS.md` (versionado, junto con el generador y la fuente
   LaTeX) y el procedimiento en §6; `.explanations/art-catalog/` es salida local
@@ -1321,13 +1423,21 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
   originales conservados y 3 recursos sin consumidor (la cartela y los dos
   iconos retirados, conservados solo como originales); el catálogo mantiene las
   125 miniaturas (124 recursos y la cartela) y el `.tex` es idempotente.
-  Recuento vigente del inventario: 124 recursos servidos, 124 en uso visual, 0
-  reservados, 127 originales y 3 recursos sin consumidor; la interfaz de la
-  Academia consume las ocho portadas y
+  Con el lote 10 (cuatro vídeos de la portada, día y noche) se regeneró de nuevo
+  el 1 de enero de 2027: 128 recursos servidos (124 imágenes y 4 vídeos), 128 en
+  uso, 0 reservados, 131 originales y 3 recursos sin consumidor; 36 páginas,
+  9 850 340 bytes, `Overfull: 0` (`Underfull: 73`) y `.tex` idempotente
+  (`065b77e2332ebf745341571dbc4898373734198c530f8bd5d8689c44e2513aa2`); el
+  catálogo tiene 129 miniaturas (124 recursos de imagen, 4 vídeos con miniatura
+  derivada de su póster y la cartela). Recuento vigente del inventario: 128 recursos
+  servidos, 128 en uso visual, 0 reservados, 131 originales y 3 recursos sin
+  consumidor; la interfaz de la Academia consume las ocho portadas y
   las ocho capitulares y los iconos `reiniciar`, `comprobar` y `ver-solucion`.
   La revisión en navegador de la interfaz de Academia está registrada en `fz-16`
   (tablero local); Alfredo revisó y aceptó visualmente la interfaz el 1 de
-  enero de 2027 («revisado y ok»).
+  enero de 2027 («revisado y ok»). La aceptación visual de la portada animada
+  (lote 10) la registró Alfredo el 1 de enero de 2027 («revisado visualmente y
+  todo ok»).
 
 ## 8. Comandos de comprobación ejecutados
 
@@ -1825,3 +1935,66 @@ Comprobaciones del retiro de los dos iconos sin consumidor (ejecutadas el 1 de e
   de la verificación y conclusión con 124/124, 127 originales y 3 sin
   consumidor); sin desbordes en columna.
 - `npm test` → 225 tests, 225 pass, 0 fail.
+
+Comprobaciones de la portada animada (lote 10, diurnos v1 y nocturnos v2; ejecutadas el 1 de enero de 2027):
+
+- La entrega nocturna v1 se descartó por un defecto; Alfredo entregó el 1 de
+  enero de 2027 la nocturna v2 y los dos vídeos diurnos, conservados en
+  `docs/art/originals/lote-10/` y servidos en `public/art/escenas/`.
+- `sha256sum docs/art/originals/lote-10/* public/art/escenas/portada-*.webm public/art/escenas/portada-*.mp4`
+  → diurnos WebM `63ad954f7216d0b8e4b0e89ee7c22f465ac5abef7d75f74ef43cf19f9690079b`
+  y MP4 `b91fb5800fe54d54bbfad80b4e879f031d6854781b963a4ad1c963913987301c`
+  (original y servido); nocturnos WebM
+  `8c49394cb03a96f979bd6c1e6cd7e288a822e996655db0a4ae0ed1918a5d35a9` y MP4
+  `c821dca6d75083a03938a78cfe76f225f5e6c3b9d4ee9c9ea6dd6c20940720fc`
+  (original y servido).
+- `cmp docs/art/originals/lote-10/firenze-portada-dia-v1.webm public/art/escenas/portada-dia-v1.webm`
+  y `cmp docs/art/originals/lote-10/firenze-portada-dia-v1.mp4 public/art/escenas/portada-dia-v1.mp4`
+  → ambos sin salida (copia byte a byte idéntica); lo mismo para los nocturnos
+  v2 con `cmp docs/art/originals/lote-10/firenze-portada-noche-v2.webm public/art/escenas/portada-noche-v2.webm`
+  y `cmp docs/art/originals/lote-10/firenze-portada-noche-v2.mp4 public/art/escenas/portada-noche-v2.mp4`.
+- `stat -c '%s %n' docs/art/originals/lote-10/* public/art/escenas/portada-*.webm public/art/escenas/portada-*.mp4 public/art/escenas/portada-dia.webp`
+  → diurnos WebM 1 149 743 bytes (1 122,8 KiB), MP4 4 607 257 bytes (4 499,3 KiB);
+  nocturnos WebM 1 327 516 bytes (1 296,4 KiB), MP4 5 404 102 bytes (5 277,4 KiB);
+  póster diurno 282 178 bytes y nocturno 301 900 bytes.
+- `/home/alfredo/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux -i public/art/escenas/portada-dia-v1.webm`
+  → `matroska,webm`, VP9, `1600x900`, `12.00` s, `24 fps`, 766 kb/s, sin pista
+  de audio; el nocturno v2 ya se comprobó con el mismo binario (`1600x900`,
+  `12.00` s, `24 fps`, sin audio).
+- Parser propio de cajas ISO BMFF sobre `docs/art/originals/lote-10/firenze-portada-dia-v1.mp4`
+  → `tkhd` 1600 × 900; `mdhd` timescale 12288 y duración 147456 (12 s); `hdlr`
+  `vide` (sin audio); `stsd` `avc1`; `stts` 288 muestras de 512 (24 fps); el
+  nocturno v2 ya se comprobó con el mismo parser.
+- `find public/art -type f | wc -l` → 128;
+  `grep -c 'art/escenas/portada-dia-v1.webm' public/sw.js` → 1,
+  `grep -c 'art/escenas/portada-noche-v2.webm' public/sw.js` → 1 y
+  `grep -c 'art/escenas/portada-noche-v2.mp4' public/sw.js` → 0;
+  `src/web/pwa.test.ts` exige `VIDEO` con los dos WebM y que los MP4 no estén en
+  el precache.
+- `node tools/art-catalog/build.mjs` → salida 0, dos pasadas de `pdflatex`,
+  `Overfull: 0; Underfull: 73`, 2 miniaturas nuevas regeneradas (130 y 131) y
+  127 reutilizadas; PDF regenerado con 128 recursos (124 imágenes y 4 vídeos) y
+  131 originales.
+- `node tools/art-catalog/build.mjs` (reejecución) → `Sin cambios en el
+  catálogo: 128 recursos, 0 miniaturas regeneradas, 129 reutilizadas; PDF al
+  día.`
+- `sha256sum tools/art-catalog/firenze-asset-catalog.tex` en las dos
+  ejecuciones → `065b77e2332ebf745341571dbc4898373734198c530f8bd5d8689c44e2513aa2`
+  (idempotente).
+- `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` → título
+  «Catálogo de arte servido de Firenze», 36 páginas, 9 850 340 bytes, A4, PDF 1.7.
+- `ls .explanations/art-catalog/thumbs | wc -l` → 129 miniaturas;
+  `pdftotext .explanations/art-catalog/firenze-asset-catalog.pdf - | grep -c portada-dia-v1`
+  → 8 coincidencias y `grep -c portada-noche-v2` → 7.
+- Páginas renderizadas con `pdftoppm -png -r 110` a
+  `/tmp/opencode/catalogo-pdf-check/` e inspeccionadas: 1 (portada: 128
+  servidos, 128 en uso, 0 sin consumo, 131 originales, 3 sin consumidor), 3
+  (método con metadatos audiovisuales y resumen por familia con Recursos
+  audiovisuales 4/4/0 y total 128/128/0), 4-5 (hallazgos principales con los
+  cuatro vídeos y la aceptación de la portada animada), 23-24 (2.11
+  Recursos audiovisuales con las cuatro filas y miniaturas derivadas de los
+  pósteres), 33-34 (originales diurnos y nocturnos del lote 10 en la tabla y
+  nota sin ZIP) y 36 (resultado de la verificación y conclusión con 128/128,
+  131 originales, vídeos día/noche, pósteres/PWA y aceptación registrada); sin
+  desbordes en columna.
+- `npm test` → 236 tests, 236 pass, 0 fail.

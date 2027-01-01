@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Board from '../Board.vue';
 import EsquinasPanel from '../EsquinasPanel.vue';
+import FondoAnimado from '../FondoAnimado.vue';
 import PanelElenco from '../PanelElenco.vue';
 import SeparadorOrnamental from '../SeparadorOrnamental.vue';
 import VitrinaHonores from '../VitrinaHonores.vue';
@@ -8,7 +9,7 @@ import { MODALIDADES, NOMBRES_MODO } from '../modalidades.ts';
 import { portadasTratados } from '../academiaArte.ts';
 import type { IdTratado } from '../academiaArte.ts';
 import { TRATADOS } from '../../academia/tratados.ts';
-import type { Vista } from '../escenas.ts';
+import type { VideoEscena, Vista } from '../escenas.ts';
 import type { FichaReferencia } from '../fichas.ts';
 import { PERSONALIDADES, ADVERSARIOS } from '../elenco.ts';
 import type { Adversario, Personalidad } from '../elenco.ts';
@@ -31,6 +32,7 @@ defineProps<{
   metaDuelo: string;
   vitrinaActiva: readonly LogroVitrina[];
   honoresActivosConseguidos: number;
+  videoPortada: VideoEscena | null;
 }>();
 
 const emit = defineEmits<{
@@ -110,6 +112,7 @@ const posicionPresentacion: Position = SECUENCIA_PRESENTACION.reduce<Position>(
     aria-labelledby="inicio-title"
   >
     <div class="escena escena-inicio">
+      <FondoAnimado v-if="videoPortada" :key="videoPortada.webm" :video="videoPortada" />
       <div class="hero">
         <div class="hero-texto">
           <p class="hero-antetitulo etiqueta">FIRENZE · El arte de la estrategia</p>

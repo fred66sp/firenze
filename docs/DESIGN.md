@@ -342,6 +342,17 @@ vitrina de honores; pie.
   indicadores** resume la colección: 5 personalidades, 5 adversarios, 4 modos,
   8 tratados y 8 condecoraciones (`INDICADORES_PORTADA`, derivado de los datos,
   no escrito a mano).
+- **Fondo animado del hero (día y noche)**: sobre la escena estática se monta
+  una capa de vídeo ambiental (`src/web/FondoAnimado.vue`) con la misma máscara,
+  encuadre y adaptación responsive que `.escena-inicio::before`, bajo el velo
+  `::after`. En tema oscuro usa `public/art/escenas/portada-noche-v2.webm`
+  (prioritario) y `.mp4` (alternativo) con póster y respaldo
+  `escenas/portada-noche.webp`; en tema claro usa `public/art/escenas/portada-dia-v1.webm`
+  (prioritario) y `.mp4` (alternativo) con póster y respaldo
+  `escenas/portada-dia.webp`. Los vídeos son mudos, en bucle y sin controles; se
+  definen por escena y variante en `src/web/escenas.ts` (`VIDEOS_ESCENAS`,
+  `videoEscena`, `portada.dia` y `portada.noche`), sin recursos ficticios, y se
+  precargan los dos WebM en la PWA mientras los MP4 se sirven bajo demanda.
 - **Acciones del hero**: botones «Jugar ahora» (`iconos.jugar`, abre Jugar),
   «Configurar partida» (`iconos.configuracion`, abre Configuración) y «Entrar en
   la Academia.» (`iconos.academia`, abre Academia). Si hay una partida
@@ -405,9 +416,10 @@ vitrina de honores; pie.
     blancas, aleatorio) y nota de que el color no cambia las reglas ni la
     dificultad.
   - **Apariencia**: segmentado con `aria-pressed` (Automático, Claro, Oscuro).
-  - Ajustes con interruptores `role="switch"` (Sugerencias, Avisos y Sonido),
-    con su descripción y la nota de que deshacer solo está disponible en
-    entrenamiento.
+  - Ajustes con interruptores `role="switch"` (Sugerencias, Avisos y Sonido, y
+    «Animación de la portada», que persiste la preferencia `animacionFondo` y
+    desactivado deja el fondo estático), con su descripción y la nota de que
+    deshacer solo está disponible en entrenamiento.
 - Previa: personaje y adversario elegidos (retrato que abre la ficha, nombre y
   descripción), tablero de muestra, resumen con Modalidad, Dificultad, Color y
   Ayudas, y botón principal «Comenzar el duelo» con icono. Los cambios se
@@ -614,18 +626,23 @@ vitrina de honores; pie.
 
 - Las transiciones de vista se limitan al contenido y evitan animar el tablero
   o retrasar su interactividad; entrar o salir del duelo no espera animación.
-- Los fondos y escenas permanecen estáticos durante la carga y los cambios de
-  vista; el cambio de tema puede fundir la escena diurna y la nocturna con la
-  misma composición, sin movimiento.
+- Las demás escenas y fondos permanecen estáticos durante la carga y los
+  cambios de vista; el cambio de tema puede fundir la escena diurna y la
+  nocturna con la misma composición, sin movimiento. La excepción es el vídeo
+  ambiental de la portada (`FondoAnimado.vue`, diurno o nocturno según el tema):
+  arranca tras el primer pintado sin parpadeo porque debajo permanece la imagen
+  estática, se detiene al abandonar Inicio o con la pestaña oculta
+  (`visibilitychange`) y no se activa con la preferencia `animacionFondo`
+  desactivada.
 - El volteo de fichas y el resaltado de la última jugada explican el cambio de
   estado con duración breve; las microinteracciones de botones y tarjetas usan
   `--fz-duracion-micro`.
 - Los avisos de ayuda y los desbloqueos aparecen sin tapar el tablero ni
   bloquear la lectura del resultado.
 - Con `prefers-reduced-motion: reduce` se anulan las animaciones decorativas, el
-  volteo animado, la escena animada, el fundido de tema y las transiciones de
-  vista; los cambios de color, opacidad y contorno breves que comunican estado
-  se conservan. Nada queda oculto esperando una animación.
+  volteo animado, el vídeo ambiental de la portada, el fundido de tema y las
+  transiciones de vista; los cambios de color, opacidad y contorno breves que
+  comunican estado se conservan. Nada queda oculto esperando una animación.
 - El contenido nunca depende de JavaScript para ser visible: sin animación o
   sin observador de intersección, todo se muestra desde el primer momento.
 

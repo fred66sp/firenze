@@ -141,6 +141,11 @@ function alCambiarSonido(evento: Event): void {
   emitir({ sonido: origen?.checked === true });
 }
 
+function alCambiarAnimacionFondo(evento: Event): void {
+  const origen = evento.target as HTMLInputElement | null;
+  emitir({ animacionFondo: origen?.checked === true });
+}
+
 function abrirPreviaPersona(): void {
   abrirFichaPersonaje(normalizarPersonalidad(props.preferencias.personaje));
 }
@@ -369,6 +374,23 @@ function empezar(): void {
           <span class="interruptor-texto">
             <span>Sonido</span>
             <small>Efectos sintetizados al jugar, sin descargas.</small>
+          </span>
+        </label>
+
+        <label class="interruptor">
+          <input
+            class="control"
+            type="checkbox"
+            role="switch"
+            name="animacion-fondo"
+            :aria-checked="preferencias.animacionFondo ? 'true' : 'false'"
+            :checked="preferencias.animacionFondo"
+            @change="alCambiarAnimacionFondo"
+          >
+          <span class="interruptor-pista" aria-hidden="true"></span>
+          <span class="interruptor-texto">
+            <span>Animación de la portada</span>
+            <small>Mueve el fondo nocturno de Inicio con un vídeo ambiental; desactivado deja la ilustración fija.</small>
           </span>
         </label>
 

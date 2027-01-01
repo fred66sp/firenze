@@ -25,9 +25,12 @@ commit ni a otra tarea:
    `firenze-asset-catalog.tex`), incluidas las miniaturas `thumbs/` de los recursos cuyo
    dibujo haya cambiado.
 3. `docs/DESIGN.md` cuando describa los recursos o la revisión visual
-   afectada. El precache PWA existe en `public/sw.js`: su array `ARTE` (124 entradas)
-   debe coincidir exactamente con los recursos de `public/art/` y la prueba
-   `src/web/pwa.test.ts` lo exige; el nombre de caché se deriva de esa lista, sin versión
+   afectada. El precache PWA existe en `public/sw.js`: su array `ARTE` (124 imágenes)
+   debe coincidir exactamente con los recursos de imagen de `public/art/` y la prueba
+   `src/web/pwa.test.ts` lo exige; los WebM de la portada (diurno y nocturno) se declaran aparte en
+   `VIDEO = ["art/escenas/portada-dia-v1.webm", "art/escenas/portada-noche-v2.webm"]`
+   y se precargan ambos WebM, mientras que los MP4 no se precargan y se sirven desde la
+   caché bajo demanda. El nombre de caché se deriva de `ARTE` y `VIDEO`, sin versión
    escrita a mano.
 
 ## Ficheros versionados y salida local
@@ -38,7 +41,7 @@ commit ni a otra tarea:
 | `firenze-asset-catalog.tex` | `tools/art-catalog/firenze-asset-catalog.tex` (versionado) | Fuente LaTeX: portada, método, resumen por familia, una `longtable` por familia (una línea por recurso), tabla de originales no servidos, recursos sin consumidor y resultado de verificación. |
 | `AGENTS.md` | `tools/art-catalog/AGENTS.md` (versionado) | Este documento. |
 | `firenze-asset-catalog.pdf` | `.explanations/art-catalog/firenze-asset-catalog.pdf` (ignorado) | PDF compilado. No se edita directamente. |
-| `thumbs/` | `.explanations/art-catalog/thumbs/` (ignorado) | 125 miniaturas PNG RGB (`3 bands`, sin alfa) de **440 × 280 px** sobre fondo blanco `#FFFFFF`, con la imagen escalada uniformemente (sin deformar) a un lado mayor de **232 px** y centrada (124 recursos servidos más la cartela sin consumidor). Nombres: `01-emblema-firenze-webp.png`, `02-favicon-firenze-png.png`, `03-cabecera-01-arno-webp.png`, `04-cabecera-02-duomo-webp.png`, `05-cabecera-03-palazzo-webp.png`, `06-cabecera-04-jardin-webp.png`, `07-cabecera-05-colinas-webp.png`, `08-cartela-firenze-original-png.png`, `09-escenas-portada-dia-webp.png`, `10-escenas-portada-noche-webp.png`, `11-escenas-duelo-dia-webp.png`, `12-escenas-duelo-noche-webp.png`, `13-escenas-academia-dia-webp.png`, `14-escenas-academia-noche-webp.png`, `15-escenas-honores-dia-webp.png`, `16-escenas-honores-noche-webp.png`, `17-marco-tablero-webp.png`, `18-ficha-clara-webp.png`, `19-ficha-oscura-webp.png`, `20-barra-turno-webp.png`, `21-barra-marcador-webp.png`, `22-textura-nogal-webp.png`, `23-textura-marmol-webp.png`, `24-textura-cuero-webp.png`, `25-manuscrito-base-webp.png` y las del lote 04 `26-icono-inicio-webp.png`, `27-icono-jugar-webp.png`, `28-icono-academia-webp.png`, `29-icono-progreso-webp.png`, `30-icono-configuracion-webp.png`, `31-icono-sonido-activo-webp.png`, `32-icono-sonido-silenciado-webp.png`, `33-icono-tema-automatico-webp.png`, `34-icono-tema-claro-webp.png`, `35-icono-tema-oscuro-webp.png`, `36-icono-continuar-webp.png`, `37-icono-cerrar-webp.png`, `38-icono-anterior-webp.png`, `39-icono-siguiente-webp.png`, `40-icono-confirmar-webp.png`, `41-icono-sugerencia-webp.png`, `42-icono-aviso-webp.png`, `43-icono-deshacer-webp.png`, `44-icono-abandonar-webp.png`, `45-icono-nueva-partida-webp.png`, `46-icono-como-jugar-webp.png`, `47-icono-reiniciar-webp.png`, `48-icono-comprobar-webp.png`, `49-icono-ver-solucion-webp.png`, `50-icono-modalidad-clasica-webp.png`, `51-icono-modalidad-rapida-webp.png`, `52-icono-modalidad-mejor-de-tres-webp.png`, `53-icono-modalidad-entrenamiento-webp.png`, `54-icono-estado-victoria-webp.png`, `55-icono-estado-derrota-webp.png`, `56-icono-estado-empate-webp.png` y las del lote 05 `59-separador-ornamental-webp.png`, `60-esquina-ornamental-webp.png`, `61-filigrana-central-webp.png`, `62-banda-pie-webp.png`; las del lote 06 `63-retrato-estratega-webp.png`, `64-retrato-ingeniosa-webp.png`, `65-retrato-profesor-webp.png`, `66-retrato-humanista-webp.png`, `67-retrato-capitan-webp.png`, `68-retrato-aprendiz-webp.png`, `69-retrato-rival-webp.png`, `70-retrato-mecenas-webp.png`, `71-retrato-consejero-webp.png`, `72-retrato-magnifico-webp.png`, `73-medallon-estratega-webp.png`, `74-medallon-ingeniosa-webp.png`, `75-medallon-profesor-webp.png`, `76-medallon-humanista-webp.png`, `77-medallon-capitan-webp.png`, `78-medallon-aprendiz-webp.png`, `79-medallon-rival-webp.png`, `80-medallon-mecenas-webp.png`, `81-medallon-consejero-webp.png`, `82-medallon-magnifico-webp.png`, `83-cuerpo-estratega-webp.png`, `84-cuerpo-ingeniosa-webp.png`, `85-cuerpo-profesor-webp.png`, `86-cuerpo-humanista-webp.png`, `87-cuerpo-capitan-webp.png`, `88-cuerpo-aprendiz-webp.png`, `89-cuerpo-rival-webp.png`, `90-cuerpo-mecenas-webp.png`, `91-cuerpo-consejero-webp.png`, `92-cuerpo-magnifico-webp.png`; las nuevas `93-textura-cuero-tenido-webp.png`, `94-icono-personaje-webp.png` y `95-icono-adversario-webp.png`, las del lote 08 `96-academia-academia-01-encerrar-y-voltear-fichas-webp.png`, `97-academia-academia-02-las-esquinas-y-las-fichas-estables-webp.png`, `98-academia-academia-03-casillas-envenenadas-webp.png`, `99-academia-academia-04-movilidad-webp.png`, `100-academia-academia-05-la-frontera-webp.png`, `101-academia-academia-06-paridad-y-final-de-partida-webp.png`, `102-academia-academia-07-tempo-y-pases-webp.png`, `103-academia-academia-08-apertura-y-plan-webp.png`, `104-academia-capitular-a-webp.png`, `105-academia-capitular-c-webp.png`, `106-academia-capitular-e-webp.png`, `107-academia-capitular-f-webp.png`, `108-academia-capitular-l-webp.png`, `109-academia-capitular-m-webp.png`, `110-academia-capitular-p-webp.png`, `111-academia-capitular-t-webp.png` y las del lote 09 `112-condecoraciones-condecoracion-primera-victoria-conseguida-webp.png`, `113-condecoraciones-condecoracion-primera-victoria-bloqueada-webp.png`, `114-condecoraciones-condecoracion-racha-tres-conseguida-webp.png`, `115-condecoraciones-condecoracion-racha-tres-bloqueada-webp.png`, `116-condecoraciones-condecoracion-victoria-facil-conseguida-webp.png`, `117-condecoraciones-condecoracion-victoria-facil-bloqueada-webp.png`, `118-condecoraciones-condecoracion-victoria-dificil-conseguida-webp.png`, `119-condecoraciones-condecoracion-victoria-dificil-bloqueada-webp.png`, `120-condecoraciones-condecoracion-victoria-experto-conseguida-webp.png`, `121-condecoraciones-condecoracion-victoria-experto-bloqueada-webp.png`, `122-condecoraciones-condecoracion-victoria-sin-ayudas-conseguida-webp.png`, `123-condecoraciones-condecoracion-victoria-sin-ayudas-bloqueada-webp.png`, `124-condecoraciones-condecoracion-diez-partidas-conseguida-webp.png`, `125-condecoraciones-condecoracion-diez-partidas-bloqueada-webp.png`, `126-condecoraciones-condecoracion-serie-ganada-conseguida-webp.png` y `127-condecoraciones-condecoracion-serie-ganada-bloqueada-webp.png`. |
+| `thumbs/` | `.explanations/art-catalog/thumbs/` (ignorado) | 129 miniaturas PNG RGB (`3 bands`, sin alfa) de **440 × 280 px** sobre fondo blanco `#FFFFFF`, con la imagen escalada uniformemente (sin deformar) a un lado mayor de **232 px** y centrada (124 imágenes servidas, 4 vídeos con miniatura derivada de su póster y la cartela sin consumidor). Nombres: `01-emblema-firenze-webp.png`, `02-favicon-firenze-png.png`, `03-cabecera-01-arno-webp.png`, `04-cabecera-02-duomo-webp.png`, `05-cabecera-03-palazzo-webp.png`, `06-cabecera-04-jardin-webp.png`, `07-cabecera-05-colinas-webp.png`, `08-cartela-firenze-original-png.png`, `09-escenas-portada-dia-webp.png`, `10-escenas-portada-noche-webp.png`, `11-escenas-duelo-dia-webp.png`, `12-escenas-duelo-noche-webp.png`, `13-escenas-academia-dia-webp.png`, `14-escenas-academia-noche-webp.png`, `15-escenas-honores-dia-webp.png`, `16-escenas-honores-noche-webp.png`, `17-marco-tablero-webp.png`, `18-ficha-clara-webp.png`, `19-ficha-oscura-webp.png`, `20-barra-turno-webp.png`, `21-barra-marcador-webp.png`, `22-textura-nogal-webp.png`, `23-textura-marmol-webp.png`, `24-textura-cuero-webp.png`, `25-manuscrito-base-webp.png` y las del lote 04 `26-icono-inicio-webp.png`, `27-icono-jugar-webp.png`, `28-icono-academia-webp.png`, `29-icono-progreso-webp.png`, `30-icono-configuracion-webp.png`, `31-icono-sonido-activo-webp.png`, `32-icono-sonido-silenciado-webp.png`, `33-icono-tema-automatico-webp.png`, `34-icono-tema-claro-webp.png`, `35-icono-tema-oscuro-webp.png`, `36-icono-continuar-webp.png`, `37-icono-cerrar-webp.png`, `38-icono-anterior-webp.png`, `39-icono-siguiente-webp.png`, `40-icono-confirmar-webp.png`, `41-icono-sugerencia-webp.png`, `42-icono-aviso-webp.png`, `43-icono-deshacer-webp.png`, `44-icono-abandonar-webp.png`, `45-icono-nueva-partida-webp.png`, `46-icono-como-jugar-webp.png`, `47-icono-reiniciar-webp.png`, `48-icono-comprobar-webp.png`, `49-icono-ver-solucion-webp.png`, `50-icono-modalidad-clasica-webp.png`, `51-icono-modalidad-rapida-webp.png`, `52-icono-modalidad-mejor-de-tres-webp.png`, `53-icono-modalidad-entrenamiento-webp.png`, `54-icono-estado-victoria-webp.png`, `55-icono-estado-derrota-webp.png`, `56-icono-estado-empate-webp.png` y las del lote 05 `59-separador-ornamental-webp.png`, `60-esquina-ornamental-webp.png`, `61-filigrana-central-webp.png`, `62-banda-pie-webp.png`; las del lote 06 `63-retrato-estratega-webp.png`, `64-retrato-ingeniosa-webp.png`, `65-retrato-profesor-webp.png`, `66-retrato-humanista-webp.png`, `67-retrato-capitan-webp.png`, `68-retrato-aprendiz-webp.png`, `69-retrato-rival-webp.png`, `70-retrato-mecenas-webp.png`, `71-retrato-consejero-webp.png`, `72-retrato-magnifico-webp.png`, `73-medallon-estratega-webp.png`, `74-medallon-ingeniosa-webp.png`, `75-medallon-profesor-webp.png`, `76-medallon-humanista-webp.png`, `77-medallon-capitan-webp.png`, `78-medallon-aprendiz-webp.png`, `79-medallon-rival-webp.png`, `80-medallon-mecenas-webp.png`, `81-medallon-consejero-webp.png`, `82-medallon-magnifico-webp.png`, `83-cuerpo-estratega-webp.png`, `84-cuerpo-ingeniosa-webp.png`, `85-cuerpo-profesor-webp.png`, `86-cuerpo-humanista-webp.png`, `87-cuerpo-capitan-webp.png`, `88-cuerpo-aprendiz-webp.png`, `89-cuerpo-rival-webp.png`, `90-cuerpo-mecenas-webp.png`, `91-cuerpo-consejero-webp.png`, `92-cuerpo-magnifico-webp.png`; las nuevas `93-textura-cuero-tenido-webp.png`, `94-icono-personaje-webp.png` y `95-icono-adversario-webp.png`, las del lote 08 `96-academia-academia-01-encerrar-y-voltear-fichas-webp.png`, `97-academia-academia-02-las-esquinas-y-las-fichas-estables-webp.png`, `98-academia-academia-03-casillas-envenenadas-webp.png`, `99-academia-academia-04-movilidad-webp.png`, `100-academia-academia-05-la-frontera-webp.png`, `101-academia-academia-06-paridad-y-final-de-partida-webp.png`, `102-academia-academia-07-tempo-y-pases-webp.png`, `103-academia-academia-08-apertura-y-plan-webp.png`, `104-academia-capitular-a-webp.png`, `105-academia-capitular-c-webp.png`, `106-academia-capitular-e-webp.png`, `107-academia-capitular-f-webp.png`, `108-academia-capitular-l-webp.png`, `109-academia-capitular-m-webp.png`, `110-academia-capitular-p-webp.png`, `111-academia-capitular-t-webp.png` y las del lote 09 `112-condecoraciones-condecoracion-primera-victoria-conseguida-webp.png`, `113-condecoraciones-condecoracion-primera-victoria-bloqueada-webp.png`, `114-condecoraciones-condecoracion-racha-tres-conseguida-webp.png`, `115-condecoraciones-condecoracion-racha-tres-bloqueada-webp.png`, `116-condecoraciones-condecoracion-victoria-facil-conseguida-webp.png`, `117-condecoraciones-condecoracion-victoria-facil-bloqueada-webp.png`, `118-condecoraciones-condecoracion-victoria-dificil-conseguida-webp.png`, `119-condecoraciones-condecoracion-victoria-dificil-bloqueada-webp.png`, `120-condecoraciones-condecoracion-victoria-experto-conseguida-webp.png`, `121-condecoraciones-condecoracion-victoria-experto-bloqueada-webp.png`, `122-condecoraciones-condecoracion-victoria-sin-ayudas-conseguida-webp.png`, `123-condecoraciones-condecoracion-victoria-sin-ayudas-bloqueada-webp.png`, `124-condecoraciones-condecoracion-diez-partidas-conseguida-webp.png`, `125-condecoraciones-condecoracion-diez-partidas-bloqueada-webp.png`, `126-condecoraciones-condecoracion-serie-ganada-conseguida-webp.png`, `127-condecoraciones-condecoracion-serie-ganada-bloqueada-webp.png`, `128-escenas-portada-noche-v2-webm.png`, `129-escenas-portada-noche-v2-mp4.png`, `130-escenas-portada-dia-v1-webm.png` y `131-escenas-portada-dia-v1-mp4.png`. |
 
 ## Requisitos y regeneración desde un clon limpio
 
@@ -51,7 +54,7 @@ commit ni a otra tarea:
   ```bash
   node tools/art-catalog/build.mjs
   ```
-  crea `.explanations/art-catalog/` con las 125 miniaturas, el PDF y la caché; el
+  crea `.explanations/art-catalog/` con las 129 miniaturas, el PDF y la caché; el
   `.tex` versionado queda igual (idempotente). En frío tarda unos 23 s.
 - Tener disponibles en el entorno `node` (solo módulos integrados) y los binarios
   `/usr/bin/vips` y `/usr/bin/pdflatex`. No instalar paquetes npm ni LaTeX.
@@ -69,41 +72,58 @@ commit ni a otra tarea:
 
 ## Qué automatiza `build.mjs` y qué exige edición manual
 
-`build.mjs` automatiza los objetos de los arrays `ITEMS` (los 124 recursos
-servidos: 24 de los lotes 01–03, 33 iconos de los lotes 04 y 07, 4 ornamentos y pie
+`build.mjs` automatiza los objetos de los arrays `ITEMS` (los 128 recursos
+servidos: 24 imágenes de los lotes 01–03, 33 iconos de los lotes 04 y 07, 4 ornamentos y pie
 del lote 05, 30 piezas del elenco del lote 06, 16 piezas de Academia del lote 08, 16
-condecoraciones del lote 09 y el cuero teñido de colección) y
-`ORIGINALS` (los 127 PNG originales: 126 de los lotes 01–09 y 1 de colección), más
-la miniatura de la cartela original sin consumidor. De los 127 originales, 3 no se
-sirven ni tienen consumidor (la cartela y los dos iconos retirados del lote 04,
-`icono-estado-bloqueado.png` e `icono-candado.png`): quedan documentados en la tabla
-de originales y en la sección «Recursos sin consumidor»:
+condecoraciones del lote 09, el cuero teñido de colección y 4 vídeos del lote 10, dos
+diurnos y dos nocturnos) y
+`ORIGINALS` (los 131 originales: 127 PNG —126 de los lotes 01–09 y 1 de colección— y
+4 vídeos del lote 10), más la miniatura de la cartela original sin consumidor. De los
+131 originales, 3 no se sirven ni tienen consumidor (la cartela y los dos iconos
+retirados del lote 04, `icono-estado-bloqueado.png` e `icono-candado.png`): quedan
+documentados en la tabla de originales y en la sección «Recursos sin consumidor»:
 
 - Comprueba recursivamente que el conjunto de ficheros de `public/art/` coincide
   exactamente con las rutas declaradas en `ITEMS`; falla si sobra un fichero no declarado
   o falta uno declarado.
-- Comprueba con `vipsheader` que ancho, alto y bandas/alfa de cada recurso servido y de
-  cada original coinciden con lo esperado; falla si no coinciden.
+- Comprueba con `vipsheader` que ancho, alto y bandas/alfa de cada recurso de imagen
+  servido y de cada original PNG coinciden con lo esperado; falla si no coinciden. En los
+  recursos con `tipo: "video"` no llama a `vipsheader`: usa `w`, `h` y `alpha` declarados
+  y genera la miniatura desde `thumbSrc` (póster WebP validado con `vipsheader`).
 - Comprueba que los ficheros y agujas de evidencia existen en el código (`src/web/App.vue`
   contiene los cinco nombres de cabecera, `'emblema-firenze.webp'`, `cabeceraUrl`,
   `emblemaUrl`, `header-art`, `estiloEscena('inicio')`, `estiloEscena('jugar')`,
   `estiloEscena('academia')`, `estiloEscena('progreso')`,
   `estiloEscena('configuracion')`, `LOGROS`, `barra--turno`, `barra--marcador`,
   `art-textura-nogal`, `art-textura-marmol`, `art-textura-cuero`, `art-cuero-tenido`,
-  `art-manuscrito` y `:recursos="recursos"`; `src/web/materiales.ts` contiene las diez
+  `art-manuscrito`, `recursosIconos`, `boton-icono`, `PieFirenze`, `PanelDuelo`,
+  `FichaPersonaje`, `recursosCondecoraciones`, `DialogoDesbloqueo`, `VitrinaHonores`,
+  `alternarSonido`, `sonidoActivo`, `sonidoSilenciado`, `ciclarApariencia`,
+  `siguienteApariencia`, `irAInicio`, `indiceCabecera`, `accion-cabecera`,
+  `vitrina-arena` y `videoPortada`; `src/web/vistas/VistaInicio.vue` contiene
+  `<FondoAnimado`, `videoPortada`, `:recursos="recursos"`, `EsquinasPanel`,
+  `PanelElenco`, `MODOS_PORTADA`, `rejilla-modos`, `modo-emblema`, `hero-duelo`,
+  `hero-medallon`, `hero-indicadores`, `INDICADORES_PORTADA`, `como-jugar`,
+  `inicio-academia`, `inicio-tratados`, `inicio-tratado-portada`,
+  `SeparadorOrnamental`, `ACENTOS_TRATADO`, `vitrina-inicio`, `portadasTratados`,
+  `tratadosPortada` e `iconos.continuar`; `src/web/vistas/VistaConfiguracion.vue`
+  contiene `PreparacionPartida`; `src/web/vistas/VistaProgreso.vue` contiene
+  `honor-imagen`; `src/web/PreparacionPartida.vue` contiene `animacion-fondo` y
+  `Animación de la portada`; `src/web/FondoAnimado.vue` contiene `visibilitychange`,
+  `preload="none"` y `class="fondo-animado"`; `public/sw.js` contiene `const VIDEO`,
+  `art/escenas/portada-dia-v1.webm` y `art/escenas/portada-noche-v2.webm`;
+  `src/web/materiales.ts` contiene las diez
   rutas de materiales (incluida `'materiales/textura-cuero-tenido.webp'`) y
   `MARGEN_HUECO_TABLERO`; `src/web/Board.vue` contiene `board-marco`,
   `--marco-tablero`, `--ficha-clara`, `--ficha-oscura` y
   `recursos?: RecursosMateriales`; `src/web/escenas.ts` contiene las ocho rutas de
-  escena y `VISTA_ESCENA`; `src/web/iconos.ts` contiene `'iconos/icono-inicio.webp'`,
+  escena, `VISTA_ESCENA`, `VIDEOS_ESCENAS`, `videoEscena` y los nombres
+  `'escenas/portada-dia-v1.webm'`, `'escenas/portada-dia-v1.mp4'`,
+  `'escenas/portada-noche-v2.webm'` y `'escenas/portada-noche-v2.mp4'`;
+  `src/web/iconos.ts` contiene `'iconos/icono-inicio.webp'`,
   `'iconos/icono-personaje.webp'`,
   `'iconos/icono-adversario.webp'` y `ICONO_APARIENCIA`; `src/web/Lesson.vue` contiene
   `recursosIconos`, `boton-icono`, `iconos.anterior` e `iconos.siguiente`;
-  `src/web/App.vue` contiene `recursosIconos`, `boton-icono`, `PieFirenze`,
-  `EsquinasPanel`, `PanelElenco`,
-  `PanelDuelo`, `FichaPersonaje`, `PreparacionPartida`,
-  `recursosCondecoraciones`, `honor-imagen`, `DialogoDesbloqueo`, `VitrinaHonores`,
-  `portadasTratados` y `tratadosPortada`;
   `src/web/elenco.ts` contiene `PIEZAS_ELENCO`, `rutaElenco`, `recursosElenco` y
   `FIGURAS_ELENCO`; `src/web/PanelElenco.vue` contiene `recursosElenco`,
   `recursos.retrato`, `elenco-retrato`, `iconos.confirmar`, `iconos.personaje`,
@@ -123,33 +143,46 @@ de originales y en la sección «Recursos sin consumidor»:
   `panel-esquina--id` y `ornamentos.esquina`; `src/web/FiligranaCentral.vue` contiene
   `filigrana-central`; `src/web/PieFirenze.vue` contiene `bandaPie` y `pie-banda`;
   `index.html` contiene `./art/favicon-firenze.png`;
-  `src/web/App.vue` contiene `alternarSonido`, `sonidoActivo`, `sonidoSilenciado`,
-  `ciclarApariencia`, `indiceCabecera` y `MODOS_PORTADA`;
   `src/web/VitrinaHonores.vue` contiene `recursosCondecoraciones` y `vitrina-imagen`;
   `src/web/academiaArte.ts` contiene `PORTADAS_ACADEMIA`, `rutaPortadaAcademia`,
   `portadasTratados`, `CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`;
-  `src/web/styles.css` contiene `.header-art`, `.header-paisaje`, `.header-emblema`,
-  `.panel-ornamentado`, `.boton`, `.boton-icono`, `.panel-esquina--sd`,
-  `scaleX(-1)` y `.pie-banda`). Falla si
-  falta cualquier fichero o aguja.
+  `src/web/Academia.vue` contiene `rutaPortadaAcademia` y `rutaCapitularAcademia`;
+  `src/web/componentes/AcademiaIndice.vue` contiene `class="libro-imagen"`;
+  `src/web/componentes/AcademiaCabeceraLeccion.vue` contiene
+  `class="academia-leccion-portada-imagen"`; `src/web/componentes/AcademiaLectura.vue`
+  contiene `class="capitular"`; `src/web/componentes/AcademiaPracticaPanel.vue`
+  contiene `iconos.reiniciar`, `iconos.comprobar` y `iconos.verSolucion`; los estilos
+  se comprueban en sus ficheros de `src/web/estilos/` (cabecera en
+  `02-header-brand.css`, navegación en `03-nav-band.css`, `.escena-jugar` y
+  `.escena-inicio .fondo-animado` en `04-content-scenes.css`, botones en
+  `08-buttons.css`, paneles en `09-parchment-panels.css`, Progreso en
+  `15-progress.css`, pie en `17-footer.css`, portada en `21-home.css` y adaptación
+  estrecha en `22-narrow-screens-connect.css`). Falla si falta cualquier fichero o aguja.
 - Rellena desde el disco lo que no haga falta declarar a mano: si un objeto de `ITEMS`
-  omite `thumb`, le asigna el siguiente número libre (mayor prefijo existente + 1) y la ruta (`NN-<ruta-con-guiones>.png`);
-  si omite `w`, `h` o `alpha`, los mide con `vipsheader`; si omite `origen`, busca el
-  único PNG de `docs/art/originals/` con el mismo nombre base que el recurso servido. En
-  `ORIGINALS` pueden omitirse `w`, `h` y `alpha`. `thumb`, `origen` explícitos se
+  omite `thumb`, le asigna el siguiente número libre (mayor prefijo existente + 1,
+  ignorando los vídeos que numeran la suya a mano) y la ruta (`NN-<ruta-con-guiones>.png`);
+  si omite `w`, `h` o `alpha`, los mide con `vipsheader`, salvo en `tipo: "video"`, que
+  declara sus dimensiones y usa `thumbSrc` como origen de la miniatura; si omite
+  `origen`, busca el único PNG de `docs/art/originals/` con el mismo nombre base que el
+  recurso servido. En `ORIGINALS` pueden omitirse `w`, `h` y `alpha` (los vídeos los
+  declaran). `thumb`, `thumbSrc`, `origen`, `formato` y `duracion` explícitos se
   respetan tal cual.
 - Regenera solo las miniaturas 440 × 280 px RGB sobre blanco cuyo origen ha cambiado
   (huella mtime + tamaño + dimensiones en `.cache-build.json`) y reutiliza las demás;
-  verifica dimensiones y bandas de las regeneradas.
+  verifica dimensiones y bandas de las regeneradas. En los vídeos, la miniatura se
+  genera desde `thumbSrc` (póster `public/art/escenas/portada-dia.webp` o
+  `public/art/escenas/portada-noche.webp`) y se valida su meta.
 - Reescribe de forma idempotente cada fila servida anclada en
   `\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/<thumb>}` y cada fila de original
   anclada en `\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}<lote>/\allowbreak{}<fichero>}`
-  con `<lote>` `lote-01` a `lote-09` o `coleccion`. Cada ancla debe existir exactamente
+  con `<lote>` `lote-01` a `lote-10` o `coleccion`. Cada ancla debe existir exactamente
   una vez; falla si aparece 0 o más de 1 vez.
 - Escribe ruta servida, `Origen`, `Consumo`, `Evidencia`, dimensiones, formato
-  (`WebP con alfa` / `WebP sin alfa` / `PNG con alfa`), bytes con `\,`, KiB con coma
-  decimal y el estado generado desde `estado` de cada objeto de `ITEMS`: «En uso» con
-  caja verde o «Reservado» con caja ámbar y el añadido «Sin consumo todavía».
+  (`WebP con alfa` / `WebP sin alfa` / `PNG con alfa`, o `WebM VP9` / `MP4 H.264` con
+  duración/fps/sin audio en los vídeos), bytes con `\,`, KiB con coma decimal y el
+  estado generado desde `estado` de cada objeto de `ITEMS`: «En uso» con caja verde o
+  «Reservado» con caja ámbar y el añadido «Sin consumo todavía». La fila del original
+  escribe el `formato` indicado en `ORIGINALS` sin llamar a `checkMeta` en vídeos.
 - Escribe el `.tex` solo si su contenido cambia. Si no cambia y el PDF está al día, no
   ejecuta `pdflatex` y lo indica («Sin cambios en el catálogo»). Si compila, ejecuta
   `pdflatex -interaction=nonstopmode -halt-on-error firenze-asset-catalog.tex` en este
@@ -167,12 +200,12 @@ de originales y en la sección «Recursos sin consumidor»:
 - No actualiza `docs/art-inventory.md`, `docs/DESIGN.md` ni `docs/art-requests/`.
 - No modifica la prosa de la sección de la cartela sin consumidor.
 - No adivina el estado de uso: los recursos servidos sin consumo visual se declaran en
-  `ITEMS` con `estado: "reservado"` (el resto usa «En uso»; hoy los 124 servidos están en
+  `ITEMS` con `estado: "reservado"` (el resto usa «En uso»; hoy los 128 servidos están en
   uso y no hay reservados); las familias actuales son identidad y favicon, cabeceras
   exteriores, tablero/fichas/barras, materiales y manuscrito, escenas ambientales, los 33
   iconos de los lotes 04 y 07, los 4 ornamentos y pie del lote 05, las 30 piezas del
-  elenco del lote 06, las 16 piezas de Academia del lote 08 y las 16 condecoraciones del
-  lote 09.
+  elenco del lote 06, las 16 piezas de Academia del lote 08, las 16 condecoraciones del
+  lote 09 y los 4 recursos audiovisuales del lote 10.
 
 ## Procedimiento A: sustituir o modificar recursos (sin cambiar el número de recursos)
 
@@ -271,5 +304,9 @@ de presentar el trabajo:
 5. Comprobar la idempotencia del `.tex`:
    `sha256sum tools/art-catalog/firenze-asset-catalog.tex`, reejecutar
    `build.mjs` y confirmar el mismo SHA-256.
+   En recursos audiovisuales, comprobar los metadatos del vídeo (dimensiones, duración,
+   fps y ausencia de audio) con el `ffmpeg` de Playwright para el WebM y un parser de
+   cajas MP4 para el `.mp4`, y que las miniaturas del catálogo se ven como los pósteres
+   `escenas/portada-dia.webp` y `escenas/portada-noche.webp`.
 6. Declarar en `docs/verificacion.md` o en la entrega correspondiente la fecha, las
    páginas inspeccionadas y el resultado de la revisión visual.

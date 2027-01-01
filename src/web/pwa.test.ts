@@ -34,6 +34,8 @@ interface OpcionesEntorno {
   readonly baseUrl?: string;
   readonly sinRed?: boolean;
   readonly clavesCache?: readonly string[];
+  readonly respuestas?: Readonly<Record<string, Response>>;
+  readonly fallarPut?: readonly string[];
 }
 
 function ejecutarServiceWorker(
@@ -45,6 +47,7 @@ function ejecutarServiceWorker(
   const archivos = opciones.archivos ?? {};
   const datos = opciones.datos ?? new Map<string, Response>();
   const fallar = new Set(opciones.fallar ?? []);
+  const fallarPut = new Set(opciones.fallarPut ?? []);
   const manejadores = new Map<string, (evento: Record<string, unknown>) => void>();
   const cachesEliminadas: string[] = [];
   const llamadas: Llamadas = { skipWaiting: 0, claim: 0, fetch: 0, abiertas: [] };
@@ -62,7 +65,10 @@ function ejecutarServiceWorker(
       datos.set(ruta, new Response(archivos[ruta] ?? '', { status: 200 }));
     },
     put: async (clave: unknown, valor: Response) => {
-      datos.set(rutaDe(clave), valor);
+      const ruta = rutaDe(clave);
+      if (valor.status === 206) throw new TypeError(`Respuesta parcial no cacheable: ${ruta}`);
+      if (fallarPut.has(ruta)) throw new Error(`Fallo simulado al guardar: ${ruta}`);
+      datos.set(ruta, valor);
     },
     match: async (clave: unknown) => {
       const guardada = datos.get(rutaDe(clave));
@@ -77,6 +83,8 @@ function ejecutarServiceWorker(
     llamadas.fetch += 1;
     if (opciones.sinRed) throw new Error('Simulación sin red');
     const ruta = rutaDe(entrada);
+    const respuestaEspecial = opciones.respuestas?.[ruta];
+    if (respuestaEspecial) return respuestaEspecial.clone();
     const texto = archivos[ruta];
     if (texto === undefined) return new Response('', { status: 404 });
     return new Response(texto, { status: 200 });
@@ -160,6 +168,13 @@ function arteDeSw(fuente: string): string[] {
   return JSON.parse(`[${contenido}]`) as string[];
 }
 
+function videoDeSw(fuente: string): string[] {
+  const bloque = fuente.match(/const VIDEO = \[([\s\S]*?)\];/);
+  assert.ok(bloque, 'No se encontró el array VIDEO en public/sw.js');
+  const contenido = (bloque[1] ?? '').trim().replace(/,\s*$/, '');
+  return JSON.parse(`[${contenido}]`) as string[];
+}
+
 test('el manifiesto es JSON válido con icono any y los campos requeridos', () => {
   const manifiesto = JSON.parse(leer('public/manifest.webmanifest')) as Record<string, unknown>;
   assert.equal(manifiesto.name, 'Firenze — El arte de la estrategia');
@@ -185,8 +200,10 @@ test('el manifiesto es JSON válido con icono any y los campos requeridos', () =
   assert.ok(existsSync(resolve(raiz, 'public', 'art', 'favicon-firenze.png')));
 });
 
-test('ARTE coincide exactamente con los 124 recursos de public/art/', () => {
-  const arte = listarArte(resolve(raiz, 'public', 'art'));
+test('ARTE coincide exactamente con los 124 recursos gráficos de public/art/', () => {
+  const archivos = listarArte(resolve(raiz, 'public', 'art'));
+  assert.equal(archivos.length, 128);
+  const arte = archivos.filter((ruta) => !/\.(webm|mp4)$/.test(ruta));
   assert.equal(arte.length, 124);
   const declarados = arteDeSw(serviceWorker);
   assert.equal(new Set(declarados).size, declarados.length);
@@ -195,6 +212,20 @@ test('ARTE coincide exactamente con los 124 recursos de public/art/', () => {
     assert.match(ruta, /^art\/[a-z0-9/-]+\.(webp|png)$/);
     assert.ok(existsSync(resolve(raiz, 'public', ruta)), `Falta public/${ruta}`);
   }
+});
+
+test('VIDEO declara solo los WebM de la portada, existen y no incluye los MP4', () => {
+  const videos = videoDeSw(serviceWorker);
+  assert.deepEqual(videos, [
+    'art/escenas/portada-dia-v1.webm',
+    'art/escenas/portada-noche-v2.webm',
+  ]);
+  for (const ruta of videos) {
+    assert.match(ruta, /\.webm$/);
+    assert.ok(existsSync(resolve(raiz, 'public', ruta)), `Falta public/${ruta}`);
+  }
+  assert.equal(videos.some((ruta) => ruta.endsWith('.mp4')), false);
+  assert.match(serviceWorker, /\.\.\.VIDEO/);
 });
 
 test('sw.js no contiene URLs externas', () => {
@@ -247,6 +278,56 @@ test('install precachea shell, arte y assets del índice, incluidos chunks impor
   assert.ok(entorno.datos.has('/assets/index-1.css'));
   assert.ok(entorno.datos.has('/assets/chunk-1.js'));
   assert.ok(entorno.datos.has('/assets/ia.worker-1.js'));
+  assert.ok(entorno.datos.has('/art/escenas/portada-dia-v1.webm'));
+  assert.ok(entorno.datos.has('/art/escenas/portada-noche-v2.webm'));
+  assert.equal(entorno.datos.has('/art/escenas/portada-dia-v1.mp4'), false);
+  assert.equal(entorno.datos.has('/art/escenas/portada-noche-v2.mp4'), false);
+});
+
+test('una respuesta parcial 206 se devuelve a la red sin cachearse', async () => {
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    respuestas: {
+      '/art/escenas/portada-noche-v2.webm': new Response('parcial', { status: 206 }),
+    },
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    'fetch',
+    {
+      request: {
+        method: 'GET',
+        mode: 'cors',
+        url: 'https://firenze.test/art/escenas/portada-noche-v2.webm',
+      },
+    },
+    'respondWith',
+  )) as Response;
+  assert.equal(respuesta.status, 206);
+  assert.equal(await respuesta.text(), 'parcial');
+  assert.equal(entorno.datos.has('/art/escenas/portada-noche-v2.webm'), false);
+});
+
+test('un fallo al guardar en caché no sustituye la respuesta de red por un error', async () => {
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    respuestas: {
+      '/art/escenas/portada-noche-v2.webm': new Response('completo', { status: 200 }),
+    },
+    fallarPut: ['/art/escenas/portada-noche-v2.webm'],
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    'fetch',
+    {
+      request: {
+        method: 'GET',
+        mode: 'cors',
+        url: 'https://firenze.test/art/escenas/portada-noche-v2.webm',
+      },
+    },
+    'respondWith',
+  )) as Response;
+  assert.equal(respuesta.status, 200);
+  assert.equal(await respuesta.text(), 'completo');
 });
 
 test('la navegación con red devuelve el índice nuevo y poda los assets del build anterior', async () => {

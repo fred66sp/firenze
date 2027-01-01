@@ -50,3 +50,9 @@ export function aplicarApariencia(apariencia: Apariencia, raiz: RaizApariencia |
     raiz.setAttribute('data-apariencia', apariencia);
   }
 }
+
+export function esTemaOscuro(apariencia: Apariencia, prefiereOscuro: boolean): boolean {
+  if (apariencia === 'oscuro') return true;
+  if (apariencia === 'claro') return false;
+  return prefiereOscuro;
+}

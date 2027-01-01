@@ -20,10 +20,11 @@ import { NOMBRES_MODO } from './modalidades.ts';
 import { useCelebracionVictoria } from './composables/useCelebracionVictoria.ts';
 import { useDatosProgreso } from './composables/useDatosProgreso.ts';
 import { useReloj } from './composables/useReloj.ts';
+import { useMedioVisual } from './composables/useMedioVisual.ts';
 import { avisoDePosicion } from './ayudas.ts';
 import type { IdTratado } from './academiaArte.ts';
-import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
-import type { Vista } from './escenas.ts';
+import { ESCENAS, VISTA_ESCENA, videoEscena } from './escenas.ts';
+import type { VideoEscena, Vista } from './escenas.ts';
 import { aplicarApariencia, siguienteApariencia } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { baseDocumento, cssUrl, recursosMateriales } from './materiales.ts';
@@ -142,6 +143,18 @@ const historial = ref<readonly RegistroPartida[]>(cargarHistorial(almacen));
 const logros = ref<LogrosPersonaje>(cargarLogros(almacen));
 const preferenciasIniciales = cargarPreferencias(almacen);
 const apariencia = ref<Apariencia>(preferenciasIniciales.apariencia);
+const { oscuro, movimientoReducido } = useMedioVisual(apariencia);
+const animacionFondo = ref(preferenciasIniciales.animacionFondo);
+const videoPortada = computed<VideoEscena | null>(() => {
+  if (!animacionFondo.value || movimientoReducido.value) return null;
+  const video = videoEscena(VISTA_ESCENA.inicio, oscuro.value ? 'noche' : 'dia');
+  if (video === null) return null;
+  return {
+    webm: rutaArte(video.webm),
+    mp4: rutaArte(video.mp4),
+    poster: rutaArte(video.poster),
+  };
+});
 const sonido = ref(preferenciasIniciales.sonido);
 const personaje = ref<Personalidad>(normalizarPersonalidad(preferenciasIniciales.personaje));
 const nivel = ref<NivelIa>(preferenciasIniciales.nivel);
@@ -157,6 +170,7 @@ const preferenciasActuales = computed<Preferencias>(() => ({
   color: color.value,
   ayudas: ayudas.value,
   personaje: personaje.value,
+  animacionFondo: animacionFondo.value,
 }));
 const reproductor = crearReproductorSonido({ activo: () => sonido.value });
 function reproducir(evento: EventoSonido): void {
@@ -748,6 +762,7 @@ function cambiarPreferencias(cambio: Partial<Preferencias>): void {
   if (cambio.personaje !== undefined) {
     personaje.value = normalizarPersonalidad(cambio.personaje);
   }
+  if (cambio.animacionFondo !== undefined) animacionFondo.value = cambio.animacionFondo;
 }
 
 const partidasCerradas = new Set<string>();
@@ -967,6 +982,7 @@ async function closeLesson(): Promise<void> {
           :meta-duelo="metaDuelo"
           :vitrina-activa="vitrinaActiva"
           :honores-activos-conseguidos="honoresActivosConseguidos"
+          :video-portada="videoPortada"
           :style="estiloEscena('inicio')"
           @ir="irA"
           @abrir-ficha="abrirFicha($event, true)"

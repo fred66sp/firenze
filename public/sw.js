@@ -133,6 +133,7 @@ const ARTE = [
   "art/tablero/ficha-oscura.webp",
   "art/tablero/marco-tablero.webp",
 ];
+const VIDEO = ["art/escenas/portada-dia-v1.webm", "art/escenas/portada-noche-v2.webm"];
 
 // Hash corto y determinista (FNV-1a 32 bits): un lote de arte nuevo invalida
 // la caché anterior sin tocar una versión a mano.
@@ -145,7 +146,7 @@ function huella(texto) {
   return (hash >>> 0).toString(36);
 }
 
-const CACHE = "firenze-" + huella(ARTE.join("|"));
+const CACHE = "firenze-" + huella([...ARTE, ...VIDEO].join("|"));
 const PREFIJO_CACHE = "firenze-";
 // Base pública desde la URL del propio SW ("/" en la raíz, "/firenze/" en subruta).
 const BASE = new URL("./", self.location.href).pathname;
@@ -158,7 +159,12 @@ const FUENTES = [
   "/fonts/cinzel-latin.woff2",
   "/fonts/inconsolata-var.woff2",
 ];
-const FIJOS = ["/manifest.webmanifest", ...FUENTES, ...ARTE.map((ruta) => `/${ruta}`)];
+const FIJOS = [
+  "/manifest.webmanifest",
+  ...FUENTES,
+  ...ARTE.map((ruta) => `/${ruta}`),
+  ...VIDEO.map((ruta) => `/${ruta}`),
+];
 const OBLIGATORIOS = ["/", "/index.html"];
 
 function resolverRuta(ruta) {
@@ -290,7 +296,13 @@ self.addEventListener("fetch", (evento) => {
       if (guardada) return guardada;
       try {
         const respuesta = await fetch(request);
-        if (respuesta.ok) await cache.put(request, respuesta.clone());
+        if (respuesta.status === 200) {
+          try {
+            await cache.put(request, respuesta.clone());
+          } catch {
+            // Una respuesta no cacheable no debe romper la entrega.
+          }
+        }
         return respuesta;
       } catch {
         return Response.error();

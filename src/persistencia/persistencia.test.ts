@@ -221,6 +221,7 @@ test('Preferencias: valores por defecto, round-trip y lectura sin escrituras', (
     color: 'negras',
     ayudas: { sugerencias: true, avisos: true },
     personaje: PERSONAJE_PREDETERMINADO,
+    animacionFondo: true,
   });
 
   const almacen = crearAlmacenMemoria();
@@ -236,6 +237,7 @@ test('Preferencias: valores por defecto, round-trip y lectura sin escrituras', (
     color: 'blancas',
     ayudas: { sugerencias: false, avisos: true },
     personaje: 'copista',
+    animacionFondo: false,
   };
   assert.equal(guardarPreferencias(espia.almacen, personalizadas), true);
   const bruto = almacen.obtener(CLAVES.preferencias);
@@ -264,6 +266,7 @@ test('Preferencias: invalidez al validar y al cargar', () => {
     { ...validas, ayudas: { sugerencias: true } },
     { ...validas, ayudas: { sugerencias: 1, avisos: true } },
     { ...validas, personaje: '   ' },
+    { ...validas, animacionFondo: 'si' },
   ];
   for (const invalida of invalidas) {
     assert.equal(esPreferencias(invalida), false, JSON.stringify(invalida));
@@ -287,6 +290,21 @@ test('Preferencias: invalidez al validar y al cargar', () => {
   almacen.poner(CLAVES.preferencias, JSON.stringify({ version: 7, datos: {} }));
   assert.deepEqual(cargarPreferencias(almacen), PREFERENCIAS_POR_DEFECTO);
   assert.notEqual(almacen.obtener(CLAVES.preferencias), null);
+});
+
+test('Preferencias: un guardado antiguo sin animacionFondo carga con true sin reescribir', () => {
+  const almacen = crearAlmacenMemoria();
+  const { animacionFondo: _omitida, ...antiguas } = PREFERENCIAS_POR_DEFECTO;
+  const crudo = JSON.stringify({ version: 1, datos: antiguas });
+  almacen.poner(CLAVES.preferencias, crudo);
+  const espia = espiar(almacen);
+
+  const cargadas = cargarPreferencias(espia.almacen);
+  assert.deepEqual(cargadas, PREFERENCIAS_POR_DEFECTO);
+  assert.equal(cargadas.animacionFondo, true);
+  assert.deepEqual(espia.operaciones.map((o) => o.tipo), ['obtener']);
+  assert.equal(almacen.obtener(CLAVES.preferencias), crudo);
+  assert.equal(esPreferencias(antiguas), true);
 });
 
 // --- Instantánea ---

@@ -1341,9 +1341,74 @@ const ITEMS = [
     evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
     estado: "en-uso",
   },
+  // Lote 10: Recursos audiovisuales de la portada (día y noche, 1600 × 900 px, 12 s, 24 fps, sin audio).
+  {
+    thumb: "128-escenas-portada-noche-v2-webm.png",
+    rel: "escenas/portada-noche-v2.webm",
+    tipo: "video",
+    thumbSrc: "public/art/escenas/portada-noche.webp",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    formato: "WebM VP9",
+    duracion: "12 s, 24 fps, sin audio",
+    origen: "docs/art/originals/lote-10/firenze-portada-noche-v2.webm (1600 × 900 px, WebM VP9, 12 s, 24 fps, sin audio)",
+    consumo:
+      "Fondo animado del hero de Inicio en tema oscuro (vídeo prioritario, primero en la lista de fuentes); en tema claro se usa el vídeo diurno y el póster nocturno es escenas/portada-noche.webp.",
+    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM, nombre de caché y precache)",
+    estado: "en-uso",
+  },
+  {
+    thumb: "129-escenas-portada-noche-v2-mp4.png",
+    rel: "escenas/portada-noche-v2.mp4",
+    tipo: "video",
+    thumbSrc: "public/art/escenas/portada-noche.webp",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    formato: "MP4 H.264",
+    duracion: "12 s, 24 fps, sin audio",
+    origen: "docs/art/originals/lote-10/firenze-portada-noche-v2.mp4 (1600 × 900 px, MP4 H.264, 12 s, 24 fps, sin audio)",
+    consumo:
+      "Fondo animado del hero de Inicio en tema oscuro (vídeo alternativo para navegadores sin WebM, segundo en la lista de fuentes); no se precarga en la PWA y se sirve desde la caché bajo demanda.",
+    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM; caché bajo demanda del MP4)",
+    estado: "en-uso",
+  },
+  {
+    thumb: "130-escenas-portada-dia-v1-webm.png",
+    rel: "escenas/portada-dia-v1.webm",
+    tipo: "video",
+    thumbSrc: "public/art/escenas/portada-dia.webp",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    formato: "WebM VP9",
+    duracion: "12 s, 24 fps, sin audio",
+    origen: "docs/art/originals/lote-10/firenze-portada-dia-v1.webm (1600 × 900 px, WebM VP9, 12 s, 24 fps, sin audio)",
+    consumo:
+      "Fondo animado del hero de Inicio en tema claro (vídeo prioritario, primero en la lista de fuentes); en tema oscuro se usa el vídeo nocturno y el póster diurno es escenas/portada-dia.webp.",
+    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM, nombre de caché y precache)",
+    estado: "en-uso",
+  },
+  {
+    thumb: "131-escenas-portada-dia-v1-mp4.png",
+    rel: "escenas/portada-dia-v1.mp4",
+    tipo: "video",
+    thumbSrc: "public/art/escenas/portada-dia.webp",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    formato: "MP4 H.264",
+    duracion: "12 s, 24 fps, sin audio",
+    origen: "docs/art/originals/lote-10/firenze-portada-dia-v1.mp4 (1600 × 900 px, MP4 H.264, 12 s, 24 fps, sin audio)",
+    consumo:
+      "Fondo animado del hero de Inicio en tema claro (vídeo alternativo para navegadores sin WebM, segundo en la lista de fuentes); no se precarga en la PWA y se sirve desde la caché bajo demanda.",
+    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM; caché bajo demanda del MP4)",
+    estado: "en-uso",
+  },
 ];
 
-// Originales PNG conservados en docs/art/originals/ (lotes 01, 02, 03, 04, 05 y 06; no servidos).
+// Originales conservados en docs/art/originals/ (lotes 01–10 y colección; no servidos).
 // Rellena desde el disco lo que no haga falta declarar a mano: miniatura, dimensiones, canales y origen.
 function normalizarItems(items) {
   const originales = [];
@@ -1354,13 +1419,15 @@ function normalizarItems(items) {
       else if (/\.png$/i.test(entry.name)) originales.push(claveRel(full));
     }
   })(path.join(ROOT, "docs/art/originals"));
+  // Los vídeos numeran sus miniaturas a mano (128–131); los huecos 57–58 son recursos retirados.
   let siguienteNumero =
     items.reduce((maximo, it) => {
-      const prefijo = /^(\d+)-/.exec(it.thumb ?? "");
+      const prefijo = it.tipo === "video" ? null : /^(\d+)-/.exec(it.thumb ?? "");
       return prefijo ? Math.max(maximo, Number(prefijo[1])) : maximo;
     }, 0) + 1;
   items.forEach((it) => {
     it.thumb ??= `${String(siguienteNumero++).padStart(2, "0")}-${it.rel.replaceAll("/", "-").replaceAll(".", "-")}.png`;
+    if (it.tipo === "video") return;
     const meta = info(path.join(ROOT, "public/art", it.rel));
     it.w ??= meta.w;
     it.h ??= meta.h;
@@ -2391,6 +2458,46 @@ const ORIGINALS = [
     estado: "Origen de public/art/condecoraciones/condecoracion-serie-ganada-bloqueada.webp (800 × 960 px)",
   },
   {
+    lote: "lote-10",
+    name: "firenze-portada-noche-v2.webm",
+    tipo: "video",
+    formato: "WebM VP9, 12 s, 24 fps, sin audio",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    estado: "Origen de public/art/escenas/portada-noche-v2.webm (1600 × 900 px, copia byte a byte sin recodificar)",
+  },
+  {
+    lote: "lote-10",
+    name: "firenze-portada-noche-v2.mp4",
+    tipo: "video",
+    formato: "MP4 H.264, 12 s, 24 fps, sin audio",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    estado: "Origen de public/art/escenas/portada-noche-v2.mp4 (1600 × 900 px, copia byte a byte sin recodificar)",
+  },
+  {
+    lote: "lote-10",
+    name: "firenze-portada-dia-v1.webm",
+    tipo: "video",
+    formato: "WebM VP9, 12 s, 24 fps, sin audio",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    estado: "Origen de public/art/escenas/portada-dia-v1.webm (1600 × 900 px, copia byte a byte sin recodificar)",
+  },
+  {
+    lote: "lote-10",
+    name: "firenze-portada-dia-v1.mp4",
+    tipo: "video",
+    formato: "MP4 H.264, 12 s, 24 fps, sin audio",
+    w: 1600,
+    h: 900,
+    alpha: false,
+    estado: "Origen de public/art/escenas/portada-dia-v1.mp4 (1600 × 900 px, copia byte a byte sin recodificar)",
+  },
+  {
     lote: "coleccion",
     name: "leather-original.png",
     w: 300,
@@ -2403,7 +2510,7 @@ const ORIGINALS = [
 // Miniatura de la cartela original sin consumidor (no servida).
 // Las dimensiones y canales de los originales también se derivan del disco si faltan.
 for (const o of ORIGINALS) {
-  if (o.w === undefined || o.h === undefined || o.alpha === undefined) {
+  if (o.tipo !== "video" && (o.w === undefined || o.h === undefined || o.alpha === undefined)) {
     const meta = info(path.join(ROOT, `docs/art/originals/${o.lote}/${o.name}`));
     o.w ??= meta.w;
     o.h ??= meta.h;
@@ -2446,17 +2553,12 @@ const CHECKS = [
       "art-textura-cuero",
       "art-cuero-tenido",
       "art-manuscrito",
-      ':recursos="recursos"',
       "recursosIconos",
       "boton-icono",
       "PieFirenze",
-      "EsquinasPanel",
-      "PanelElenco",
       "PanelDuelo",
       "FichaPersonaje",
-      "PreparacionPartida",
       "recursosCondecoraciones",
-      "honor-imagen",
       "DialogoDesbloqueo",
       "alternarSonido",
       "sonidoActivo",
@@ -2466,6 +2568,19 @@ const CHECKS = [
       "irAInicio",
       "indiceCabecera",
       "accion-cabecera",
+      "VitrinaHonores",
+      "vitrina-arena",
+      "videoPortada",
+    ],
+  },
+  {
+    file: "src/web/vistas/VistaInicio.vue",
+    needles: [
+      '<FondoAnimado',
+      "videoPortada",
+      ':recursos="recursos"',
+      "EsquinasPanel",
+      "PanelElenco",
       "MODOS_PORTADA",
       "rejilla-modos",
       "modo-emblema",
@@ -2479,13 +2594,31 @@ const CHECKS = [
       "inicio-tratado-portada",
       "SeparadorOrnamental",
       "ACENTOS_TRATADO",
-      "VitrinaHonores",
       "vitrina-inicio",
-      "vitrina-arena",
       "portadasTratados",
       "tratadosPortada",
       "iconos.continuar",
     ],
+  },
+  {
+    file: "src/web/vistas/VistaConfiguracion.vue",
+    needles: ["PreparacionPartida"],
+  },
+  {
+    file: "src/web/vistas/VistaProgreso.vue",
+    needles: ["honor-imagen"],
+  },
+  {
+    file: "src/web/PreparacionPartida.vue",
+    needles: ["animacion-fondo", "Animación de la portada"],
+  },
+  {
+    file: "src/web/FondoAnimado.vue",
+    needles: ["visibilitychange", 'preload="none"', 'class="fondo-animado"'],
+  },
+  {
+    file: "public/sw.js",
+    needles: ["const VIDEO", "art/escenas/portada-dia-v1.webm", "art/escenas/portada-noche-v2.webm"],
   },
   {
     file: "src/web/apariencia.ts",
@@ -2521,13 +2654,23 @@ const CHECKS = [
     needles: [
       "rutaPortadaAcademia",
       "rutaCapitularAcademia",
-      'class="libro-imagen"',
-      'class="academia-leccion-portada-imagen"',
-      'class="capitular"',
-      "iconos.reiniciar",
-      "iconos.comprobar",
-      "iconos.verSolucion",
     ],
+  },
+  {
+    file: "src/web/componentes/AcademiaIndice.vue",
+    needles: ['class="libro-imagen"'],
+  },
+  {
+    file: "src/web/componentes/AcademiaCabeceraLeccion.vue",
+    needles: ['class="academia-leccion-portada-imagen"'],
+  },
+  {
+    file: "src/web/componentes/AcademiaLectura.vue",
+    needles: ['class="capitular"'],
+  },
+  {
+    file: "src/web/componentes/AcademiaPracticaPanel.vue",
+    needles: ["iconos.reiniciar", "iconos.comprobar", "iconos.verSolucion"],
   },
   {
     file: "src/web/VitrinaHonores.vue",
@@ -2655,6 +2798,7 @@ const CHECKS = [
     needles: [
       "'escenas/portada-dia.webp'",
       "'escenas/portada-noche.webp'",
+      "'escenas/portada-dia.webp'",
       "'escenas/duelo-dia.webp'",
       "'escenas/duelo-noche.webp'",
       "'escenas/academia-dia.webp'",
@@ -2662,6 +2806,12 @@ const CHECKS = [
       "'escenas/honores-dia.webp'",
       "'escenas/honores-noche.webp'",
       "VISTA_ESCENA",
+      "VIDEOS_ESCENAS",
+      "videoEscena",
+      "'escenas/portada-dia-v1.webm'",
+      "'escenas/portada-dia-v1.mp4'",
+      "'escenas/portada-noche-v2.webm'",
+      "'escenas/portada-noche-v2.mp4'",
     ],
   },
   {
@@ -2669,22 +2819,36 @@ const CHECKS = [
     needles: ["./art/favicon-firenze.png"],
   },
   {
-    file: "src/web/styles.css",
+    file: "src/web/estilos/02-header-brand.css",
+    needles: [".header-art", ".header-paisaje", ".header-emblema", ".marca-cartela"],
+  },
+  {
+    file: "src/web/estilos/03-nav-band.css",
+    needles: [".accion-cabecera"],
+  },
+  {
+    file: "src/web/estilos/04-content-scenes.css",
+    needles: [".escena-jugar", ".escena-inicio .fondo-animado"],
+  },
+  {
+    file: "src/web/estilos/08-buttons.css",
+    needles: [".boton", ".boton-icono"],
+  },
+  {
+    file: "src/web/estilos/09-parchment-panels.css",
+    needles: [".panel-ornamentado", ".panel-esquina--sd", "scaleX(-1)"],
+  },
+  {
+    file: "src/web/estilos/15-progress.css",
+    needles: [".honor-imagen", ".honor--conseguido", ".honor--bloqueado"],
+  },
+  {
+    file: "src/web/estilos/17-footer.css",
+    needles: [".pie-banda"],
+  },
+  {
+    file: "src/web/estilos/21-home.css",
     needles: [
-      ".header-art",
-      ".header-paisaje",
-      ".header-emblema",
-      ".marca-cartela",
-      ".panel-ornamentado",
-      ".accion-cabecera",
-      ".boton",
-      ".boton-icono",
-      ".panel-esquina--sd",
-      "scaleX(-1)",
-      ".pie-banda",
-      ".honor-imagen",
-      ".honor--conseguido",
-      ".honor--bloqueado",
       ".hero-duelo",
       ".hero-indicadores",
       ".rejilla-modos",
@@ -2694,8 +2858,11 @@ const CHECKS = [
       ".inicio-tratados",
       ".inicio-tratado-portada",
       ".inicio-honores .vitrina",
-      ".escena-jugar",
     ],
+  },
+  {
+    file: "src/web/estilos/22-narrow-screens-connect.css",
+    needles: [".escena-inicio .fondo-animado"],
   },
   {
     file: "src/web/ornamentos.ts",
@@ -2828,7 +2995,14 @@ function makeThumb(srcRel, thumb, expected) {
 }
 
 for (const it of ITEMS) {
-  makeThumb(`public/art/${it.rel}`, it.thumb, it);
+  if (it.tipo === "video") {
+    if (!it.thumbSrc) throw new Error(`Vídeo sin thumbSrc: ${it.rel}`);
+    const meta = info(path.join(ROOT, it.thumbSrc));
+    if (meta.w < 1 || meta.h < 1) throw new Error(`Miniatura de origen inválida: ${it.thumbSrc}`);
+    makeThumb(it.thumbSrc, it.thumb, meta);
+  } else {
+    makeThumb(`public/art/${it.rel}`, it.thumb, it);
+  }
 }
 makeThumb(CARTELA_THUMB.src, CARTELA_THUMB.thumb, CARTELA_THUMB);
 
@@ -2854,15 +3028,21 @@ function replaceLineByPrefix(prefix, newLine) {
 
 for (const it of ITEMS) {
   const fpath = path.join(ROOT, "public/art", it.rel);
-  const meta = checkMeta(fpath, it, `public/art/${it.rel}`);
+  const esVideo = it.tipo === "video";
+  const meta = esVideo ? { w: it.w, h: it.h } : checkMeta(fpath, it, `public/art/${it.rel}`);
   const bytes = fs.statSync(fpath).size;
-  const fmt = it.rel.endsWith(".png")
-    ? meta.alpha
-      ? "PNG con alfa"
-      : "PNG sin alfa"
-    : meta.alpha
-      ? "WebP con alfa"
-      : "WebP sin alfa";
+  const fmt = esVideo
+    ? it.formato
+    : it.rel.endsWith(".png")
+      ? meta.alpha
+        ? "PNG con alfa"
+        : "PNG sin alfa"
+      : meta.alpha
+        ? "WebP con alfa"
+        : "WebP sin alfa";
+  const datos = esVideo
+    ? String.raw`$ ${it.w} \times ${it.h} $ px\newline ${it.formato}\newline ${it.duracion}\newline ${intTex(bytes)} B\newline ${kib(bytes)} KiB`
+    : String.raw`$ ${meta.w} \times ${meta.h} $ px\newline ${fmt}\newline ${intTex(bytes)} B\newline ${kib(bytes)} KiB`;
   const estado = it.estado ?? "en-uso";
   const usoCaja =
     estado === "reservado"
@@ -2871,16 +3051,16 @@ for (const it of ITEMS) {
   const consumo =
     estado === "reservado" ? `${it.consumo} Sin consumo todavía.` : it.consumo;
   const anchor = String.raw`\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/${it.thumb}}`;
-  const row = String.raw`\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/${it.thumb}} & \vspace{0pt}\texttt{\footnotesize ${ab(`art/${it.rel}`)}}\newline {\scriptsize\color{fzmuted} Origen: ${ab(it.origen)}\newline Consumo: ${consumo}\newline Evidencia: ${ab(it.evid)}\par} & $ ${meta.w} \times ${meta.h} $ px\newline ${fmt}\newline ${intTex(bytes)} B\newline ${kib(bytes)} KiB & ${usoCaja} \\`;
+  const row = String.raw`\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/${it.thumb}} & \vspace{0pt}\texttt{\footnotesize ${ab(`art/${it.rel}`)}}\newline {\scriptsize\color{fzmuted} Origen: ${ab(it.origen)}\newline Consumo: ${consumo}\newline Evidencia: ${ab(it.evid)}\par} & ${datos} & ${usoCaja} \\`;
   replaceLineByAnchor(anchor, () => row);
 }
 
 for (const o of ORIGINALS) {
   const rel = `docs/art/originals/${o.lote}/${o.name}`;
   const fpath = path.join(ROOT, rel);
-  const meta = checkMeta(fpath, o, rel);
+  const meta = o.tipo === "video" ? { w: o.w, h: o.h } : checkMeta(fpath, o, rel);
   const bytes = fs.statSync(fpath).size;
-  const fmt = meta.alpha ? "PNG con alfa" : "PNG sin alfa";
+  const fmt = o.tipo === "video" ? o.formato : meta.alpha ? "PNG con alfa" : "PNG sin alfa";
   const prefix = String.raw`\texttt{\footnotesize ` + ab(rel) + "}";
   const row = String.raw`${prefix} & $ ${meta.w} \times ${meta.h} $ px & ${fmt} & ${intTex(bytes)} B\newline ${kib(bytes)} KiB & ${ab(o.estado)} \\`;
   replaceLineByPrefix(prefix, row);

@@ -7,6 +7,7 @@ import {
   OPCIONES_APARIENCIA,
   aplicarApariencia,
   cargarApariencia,
+  esTemaOscuro,
   guardarApariencia,
   siguienteApariencia,
 } from './apariencia.ts';
@@ -34,6 +35,15 @@ test('guardarApariencia conserva el resto de preferencias y cargarApariencia las
   assert.equal(cargarApariencia(almacen), 'claro');
   assert.equal(guardarApariencia(almacen, ''), true);
   assert.equal(cargarApariencia(almacen), '');
+});
+
+test('esTemaOscuro combina la apariencia elegida con la preferencia del sistema', () => {
+  assert.equal(esTemaOscuro('oscuro', false), true);
+  assert.equal(esTemaOscuro('oscuro', true), true);
+  assert.equal(esTemaOscuro('claro', true), false);
+  assert.equal(esTemaOscuro('claro', false), false);
+  assert.equal(esTemaOscuro('', true), true);
+  assert.equal(esTemaOscuro('', false), false);
 });
 
 test('siguienteApariencia cicla automático, oscuro, claro y vuelve a automático', () => {

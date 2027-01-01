@@ -61,6 +61,31 @@
   mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
 }
 
+.escena-inicio .fondo-animado {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fz-duracion-panel) var(--fz-curva);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+}
+
+.escena-inicio .fondo-animado--visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escena-inicio .fondo-animado {
+    display: none;
+  }
+}
+
 .escena-inicio::after {
   content: "";
   position: absolute;

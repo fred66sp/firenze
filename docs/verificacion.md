@@ -15,11 +15,16 @@ y registra los comandos con sus resultados observados. La aceptación de product
   [`persistencia.md`](persistencia.md), [`progresion.md`](progresion.md),
   [`academia.md`](academia.md), [`condecoraciones.md`](condecoraciones.md) y
   [`art-inventory.md`](art-inventory.md).
-- La puerta vigente está en verde: `npm test` (225 pruebas), `npm run typecheck` y
+- La puerta vigente está en verde: `npm test` (236 pruebas), `npm run typecheck` y
   `npm run build`.
 - Una sesión real de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` verificó la
   carga con service worker, la recarga sin red, un duelo sin red con respuesta de la IA y la
   ausencia de peticiones externas o errores de consola (sección 3).
+- La portada animada con los vídeos diurno v1 y nocturno v2 (`fz-38`) se verificó en Chromium
+  headless: reproducción y bucle, cambio entre temas, preferencia desactivada, movimiento
+  reducido, navegación fuera de Inicio, pestaña oculta, escritorio, móvil y offline con ambos
+  WebM cacheados (sección 11). Alfredo registró su aceptación visual el 1 de enero de 2027
+  («revisado visualmente y todo ok»).
 - La comprobación de accesibilidad y adaptación de `fz-18` se ejecutó en Chromium headless;
   la medición de contraste AA es parcial (sección 4).
 - No hay linter configurado: `package.json` no define `npm run lint`. El análisis estático
@@ -32,7 +37,7 @@ Ejecutada desde la raíz del proyecto el 1 de enero de 2027. Resultados observad
 
 | Comando | Resultado observado |
 |---|---|
-| `npm test` | 225 pruebas, 225 pass, 0 fail; salida 0 |
+| `npm test` | 236 pruebas, 236 pass, 0 fail; salida 0 |
 | `npm run typecheck` | `vue-tsc --noEmit` sin errores; salida 0 |
 | `npm run build` | compilación correcta con `vue-tsc --noEmit && vite build`; salida 0; genera `dist/` con rutas relativas |
 
@@ -46,10 +51,11 @@ Sesión ejecutada el 1 de enero de 2027 sobre la compilación estática de `dist
 localhost y Chromium headless mediante `playwright-cli` 0.1.23. Resultados observados:
 
 - Primera carga online: service worker en estado `activated` y `controller` verdadero.
-- Caché `firenze-*` con 134 entradas: 124 recursos de arte, el manifiesto, `/` e `index.html`,
-  4 ficheros de fuentes (`fonts/fuentes.css`, `alegreya-latin.woff2`, `cinzel-latin.woff2` e
-  `inconsolata-var.woff2`) y los assets hasheados del build (`index-*.js`, `index-*.css` e
-  `ia.worker-*.js`).
+- Caché `firenze-*` con 136 entradas: 124 imágenes de arte, los vídeos
+  `art/escenas/portada-dia-v1.webm` y `art/escenas/portada-noche-v2.webm`, el manifiesto, `/` e
+  `index.html`, 4 ficheros de fuentes (`fonts/fuentes.css`, `alegreya-latin.woff2`,
+  `cinzel-latin.woff2` e `inconsolata-var.woff2`) y los assets hasheados del build (`index-*.js`,
+  `index-*.css` e `ia.worker-*.js`). Los MP4 de la portada no se precargan.
 - Recarga sin red: la aplicación carga desde la caché.
 - Duelo sin red: jugada legal humana `d3` y respuesta legal de la máquina `c5`; el estado
   muestra `MOVIMIENTOS 2` y `TU TURNO`.
@@ -101,16 +107,19 @@ pantalla o dispositivo físico.
 El inventario canónico es [`art-inventory.md`](art-inventory.md). Cifras vigentes a la fecha
 de este estado:
 
-- 124 recursos servidos en `public/art/`, 124 en uso visual y 0 reservados.
-- 127 originales conservados fuera del directorio servido en `docs/art/originals/`.
+- 128 recursos servidos en `public/art/` (124 imágenes y 4 vídeos), 128 en uso visual y 0
+  reservados.
+- 131 originales conservados fuera del directorio servido en `docs/art/originals/` (127 PNG
+  de los lotes 01–09 y la colección, y los 4 vídeos del lote 10: dos diurnos y dos nocturnos).
 - 3 recursos sin consumidor: la cartela `cartela-firenze.png` y los iconos retirados
   `icono-candado.png` e `icono-estado-bloqueado.png`, conservados solo como originales.
-- El array `ARTE` de `public/sw.js` contiene los 124 recursos servidos y `src/web/pwa.test.ts`
-  exige que coincida con `public/art/`.
-- El catálogo PDF se regeneró con `node tools/art-catalog/build.mjs`: 34 páginas, 9 522 725
+- El array `ARTE` de `public/sw.js` contiene las 124 imágenes servidas y `VIDEO` contiene
+  `art/escenas/portada-dia-v1.webm` y `art/escenas/portada-noche-v2.webm`;
+  `src/web/pwa.test.ts` exige que coincidan con `public/art/` y que los MP4 no se precarguen.
+- El catálogo PDF se regeneró con `node tools/art-catalog/build.mjs`: 36 páginas, 9 850 554
   bytes, `Overfull: 0`, `.tex` idempotente con SHA-256
-  `390187705da3228a9641ff7807135184c16fa8da69ee7634edf872aa04b24b34` y páginas 1, 3, 4, 10,
-  11, 27, 33 y 34 inspeccionadas.
+  `edef7c29c1096a49d282ef5c91805adc85d1d0212b9608c2d7b185ea88e92fc2` y páginas 1, 3, 4, 5, 23,
+  24, 33, 34 y 36 inspeccionadas.
 
 `docs/art-inventory.md` registra el procedimiento, los originales por lote y los comandos de
 comprobación del arte. El catálogo PDF vive en `.explanations/art-catalog/`, que está ignorado
@@ -122,21 +131,23 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 |---|---|---|---|
 | `fz-29` | Las URL relativas de arte guardadas en propiedades CSS personalizadas se resolvían contra `/assets/` y devolvían 404 en `/assets/art/` con base relativa | Se resuelven a URL absolutas con `cssUrl` y `baseDocumento` en `src/web/materiales.ts` | Sin respuestas 404 en carga online ni offline; el arte se ve sin red |
 | `fz-30` | El chunk del Worker de IA no se precacheaba; sin red la IA quedaba en «Pensando…» y el gestor no trataba el error del Worker | `public/sw.js` descubre también `new URL("<archivo>.js", import.meta.url)`; `src/ia/gestor.ts` trata el error del Worker con respaldo síncrono | El worker de IA está en la caché `firenze-*`; sin red la máquina responde `c5` |
+| `fz-38` | Al cambiar de tema con vídeo diurno y nocturno, el mismo `<video>` conservaba el `<source>` del tema anterior aunque cambiaba el póster | `:key="videoPortada.webm"` en `src/web/vistas/VistaInicio.vue` remonta `FondoAnimado`, detiene el vídeo anterior y carga el del tema nuevo | Claro muestra `portada-dia-v1.webm` con póster `portada-dia.webp` y oscuro `portada-noche-v2.webm` con `portada-noche.webp` |
 
 ## 8. Comandos ejecutados y resultados observados
 
 | Comando o comprobación | Resultado observado |
 |---|---|
-| `npm test` | 225 pruebas, 225 pass, 0 fail; salida 0 |
+| `npm test` | 236 pruebas, 236 pass, 0 fail; salida 0 |
 | `npm run typecheck` | sin errores; salida 0 |
 | `npm run build` | correcto; salida 0 |
-| `node tools/art-catalog/build.mjs` | salida 0; dos pasadas de `pdflatex`; `Overfull: 0`; PDF de 34 páginas y 9 522 725 bytes |
-| `sha256sum tools/art-catalog/firenze-asset-catalog.tex` | `390187705da3228a9641ff7807135184c16fa8da69ee7634edf872aa04b24b34`, idéntico en dos ejecuciones |
-| `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` | 34 páginas, 9 522 725 bytes, PDF 1.7 |
-| `find public/art -type f \| wc -l` | 124 |
+| `node tools/art-catalog/build.mjs` | salida 0; reejecución: `Sin cambios en el catálogo: 128 recursos, 0 miniaturas regeneradas, 129 reutilizadas; PDF al día`; `Overfull: 0`; PDF de 36 páginas y 9 850 554 bytes |
+| `sha256sum tools/art-catalog/firenze-asset-catalog.tex` | `edef7c29c1096a49d282ef5c91805adc85d1d0212b9608c2d7b185ea88e92fc2`, idéntico en dos ejecuciones |
+| `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` | 36 páginas, 9 850 554 bytes, PDF 1.7 |
+| `find public/art -type f \| wc -l` | 128 |
+| Sesión de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` con los vídeos diurno v1 y nocturno v2 | tema claro `portada-dia-v1.webm` y oscuro `portada-noche-v2.webm`, bucle continuo en ambos, cambio de tema correcto, pestaña oculta y navegación detienen, preferencia y movimiento reducido sin vídeo, móvil 390 × 220, caché `firenze-*` con 136 entradas y ambos WebM, offline en ambos temas, 0 errores de consola, 0 MP4 solicitados (sección 11) |
 | Sesión de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` | service worker `activated` y `controller` verdadero; caché `firenze-*` con 134 entradas; recarga offline correcta; duelo sin red `d3` → `c5`; 118 peticiones 200; 0 respuestas 404; 0 errores de consola; manifiesto 200 con JSON válido; 0 peticiones externas |
 | Sesión de accesibilidad de `fz-18` en Chromium headless | 80 combinaciones sin desbordamiento; teclado, foco, diálogos, movimiento reducido y parejas día/noche comprobados; contraste de anillo de foco 4,55:1 y 10,35:1; contraste AA parcial solo a 1440 px |
-| `npx -y node@22 --test …` y typecheck con Node 22.24.0 | 225 pruebas, 225 pass, 0 fail; typecheck sin errores; salida 0 |
+| `npx -y node@22 --test …` y typecheck con Node 22.24.0 | 236 pruebas, 236 pass, 0 fail; typecheck sin errores; salida 0 |
 | `npx vite build --base=/firenze/` con Node 22.24.0 | correcto; `dist/index.html` referencia `/firenze/assets/index-9m-_xBC0.js` y `/firenze/assets/index-DbDI_qJX.css` |
 | Sesión de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` servido en `http://localhost:4200/firenze/` | service worker `activated` con ámbito `/firenze/` y `controller` verdadero; caché `firenze-*` con 134 entradas; 45 peticiones online y 119 offline todas 200 bajo `/firenze/`; 0 respuestas 404; 0 externas; 0 errores de consola; arte con URL absoluta `/firenze/art/…` y visible; duelo sin red `d3` → `c5`; manifiesto 200 con JSON válido |
 | `npm run build` tras la verificación de subruta | correcto; `dist/` restaurado con base `./` |
@@ -174,7 +185,65 @@ Verificado localmente: ambos builds y la compilación con base `/firenze/` servi
 
 Publicado y verificado en GitHub Pages: el 1 de enero de 2027, tras autorización expresa de Alfredo, el `push` a `main` ejecutó el workflow en verde (typecheck, 225 pruebas, build con base `/firenze/`, artefacto y despliegue) y la sesión de Chromium headless sobre `https://fred66sp.github.io/firenze/` confirmó el service worker con ámbito `/firenze/`, la caché de 134 entradas, 45 peticiones online y 119 offline todas 200 del origen, 0 respuestas 404, 0 peticiones externas, el arte con URL absoluta y visible, el duelo sin red `d3` → `c5` y el manifiesto 200 (sección 8). Netlify sigue pendiente de crear y conectar el sitio. Publicar exige autorización expresa del PO.
 
-## 11. Fuentes y referencias
+## 11. Portada animada con vídeos diurno y nocturno (`fz-38`)
+
+Sesión de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` servido en
+`http://localhost:4180/`, el 1 de enero de 2027. Recursos servidos: diurnos
+`portada-dia-v1.webm` y `.mp4` (póster y respaldo `portada-dia.webp`) y nocturnos
+`portada-noche-v2.webm` y `.mp4` (póster y respaldo `portada-noche.webp`), copia byte a byte
+de los originales de `docs/art/originals/lote-10/`; la entrega nocturna v1 se descartó por un
+defecto. Metadatos comprobados: 1600 × 900 px, 12 s, 24 fps, sin audio, en los cuatro
+vídeos; WebM VP9 y MP4 H.264 (`avc1`, 288 muestras de 512 ticks a 24 fps).
+
+- **Tema oscuro**: el elemento `<video>` existe con `autoplay`, `muted`, `loop`, `playsinline`,
+  `preload="none"`, sin `controls`, póster `./art/escenas/portada-noche.webp` y `<source>` WebM
+  antes que MP4. Reproduce sin interacción (`paused: false`, `currentTime` avanza), con
+  `videoWidth` 1600 y `videoHeight` 900, `duration` 12, `readyState` 4 y sin error; fuente
+  `portada-noche-v2.webm`.
+- **Tema claro**: muestra `portada-dia-v1.webm` con póster `./art/escenas/portada-dia.webp`,
+  también con `autoplay`, `muted`, `loop`, `playsinline`, `preload="none"` y sin controles;
+  reproduce, 1600 × 900, 12 s y sin error. Solo se solicitó el WebM del tema activo.
+- **Cambio de tema**: alternar claro, oscuro y claro cambia el `<video>` y su póster entre
+  `portada-dia-v1.webm`/`portada-dia.webp` y `portada-noche-v2.webm`/`portada-noche.webp`, y
+  reproduce en ambos. La verificación detectó y corrigió un fallo previo: sin remontar el
+  componente, el `<source>` no se recargaba al cambiar de tema (sección 7).
+- **Encuadre y capas**: el rectángulo del vídeo coincide exactamente con `.escena-inicio`
+  (1440 × 748,8 px a 1440 px de ancho), `object-fit: cover`, `object-position: 50% 32%`,
+  máscara al 76 %, `z-index: -1`, `pointer-events: none` y opacidad 1 tras `playing`. El velo
+  `::after` y la cabecera y navegación permanecen intactos.
+- **Bucle continuo**: con `currentTime = duration - 0,3` el tiempo vuelve a 0,89 s tras
+  900 ms en diurno y nocturno, sin `ended` y sin pausa.
+- **`prefers-reduced-motion: reduce`**: no se monta el elemento `<video>` y queda la
+  ilustración estática del tema; al retirar la preferencia vuelve a reproducir.
+- **Preferencia de Configuración**: el interruptor «Animación de la portada» (`role="switch"`,
+  `name="animacion-fondo"`) responde al clic en la etiqueta y a la barra espaciadora, persiste
+  en `firenze.preferencias` (`animacionFondo: false`) y tras recargar mantiene el fondo
+  estático; al reactivarlo vuelve el vídeo.
+- **Navegación y pestaña oculta**: al abandonar Inicio el elemento `<video>` desaparece y al
+  volver se monta y reproduce. Con `visibilitychange` y `document.hidden` simulado el vídeo se
+  pausa y deja de avanzar; al volver a visible se reanuda.
+- **Escritorio y móvil**: capturas de escritorio en claro y oscuro y de móvil (390 × 844) en
+  oscuro, inspeccionadas visualmente; composición, textos y botones conservados. En móvil el
+  vídeo ocupa 390 × 220 px (`height: clamp(220px, 46vw, 380px)`), `object-position: 50% 28%`,
+  máscara al 64 %, reproduce y no hay desbordamiento horizontal (`scrollWidth` 390).
+- **PWA y offline**: el service worker está `activated` y controla la página; la caché
+  `firenze-*` tiene 136 entradas con `art/escenas/portada-dia-v1.webm` y
+  `art/escenas/portada-noche-v2.webm` y sin MP4. Tras recargar sin red, en tema claro se
+  reproduce `portada-dia-v1.webm` y en oscuro `portada-noche-v2.webm`, ambos desde la caché
+  (`currentTime` avanzando, `readyState` 4, sin error). En la carga inicial el WebM empieza a
+  pedirse después de `load` (`domContentLoaded` 106 ms, `load` 196 ms, inicio del WebM 203 ms),
+  sin bloquear el inicio.
+- **Subruta**: `npx vite build --base=/firenze/` compila correctamente y sobre
+  `http://localhost:4181/firenze/` el vídeo nocturno se sirve en
+  `/firenze/art/escenas/portada-noche-v2.webm` con el service worker en `/firenze/sw.js`.
+- **Pruebas y consola**: 236 pruebas en Node 26 y en Node 22.24.0; 0 errores y 0 avisos de
+  consola. Sin MP4 en las peticiones de Chromium.
+- **Aceptación**: Alfredo revisó visualmente la portada animada diurna y nocturna y la aceptó
+  el 1 de enero de 2027 («revisado visualmente y todo ok»).
+- **No verificado**: reproducción de los MP4 alternativos en un navegador sin WebM
+  (Safari/iOS); instalación real de la PWA y dispositivo físico.
+
+## 12. Fuentes y referencias
 
 - Producto y requisitos: [`PRD.md`](PRD.md).
 - Evidencia de aceptación: [`aceptacion.md`](aceptacion.md).
