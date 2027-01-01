@@ -136,6 +136,10 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 | `find public/art -type f \| wc -l` | 124 |
 | Sesión de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` | service worker `activated` y `controller` verdadero; caché `firenze-*` con 134 entradas; recarga offline correcta; duelo sin red `d3` → `c5`; 118 peticiones 200; 0 respuestas 404; 0 errores de consola; manifiesto 200 con JSON válido; 0 peticiones externas |
 | Sesión de accesibilidad de `fz-18` en Chromium headless | 80 combinaciones sin desbordamiento; teclado, foco, diálogos, movimiento reducido y parejas día/noche comprobados; contraste de anillo de foco 4,55:1 y 10,35:1; contraste AA parcial solo a 1440 px |
+| `npx -y node@22 --test …` y typecheck con Node 22.24.0 | 225 pruebas, 225 pass, 0 fail; typecheck sin errores; salida 0 |
+| `npx vite build --base=/firenze/` con Node 22.24.0 | correcto; `dist/index.html` referencia `/firenze/assets/index-9m-_xBC0.js` y `/firenze/assets/index-DbDI_qJX.css` |
+| Sesión de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` servido en `http://localhost:4200/firenze/` | service worker `activated` con ámbito `/firenze/` y `controller` verdadero; caché `firenze-*` con 134 entradas; 45 peticiones online y 119 offline todas 200 bajo `/firenze/`; 0 respuestas 404; 0 externas; 0 errores de consola; arte con URL absoluta `/firenze/art/…` y visible; duelo sin red `d3` → `c5`; manifiesto 200 con JSON válido |
+| `npm run build` tras la verificación de subruta | correcto; `dist/` restaurado con base `./` |
 
 ## 9. Lo que no está verificado
 
@@ -154,8 +158,20 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 - Lectores de pantalla y auditoría de accesibilidad global con tecnologías de apoyo.
 - Render en navegador de los lotes de arte fuera del alcance revisado según
   [`art-inventory.md`](art-inventory.md) §7.
+- Publicación real en Netlify y GitHub Pages sobre HTTPS: la configuración está preparada y la
+  compilación con base `/firenze/` está verificada en localhost, pero el sitio publicado no se
+  ha comprobado todavía.
 
-## 10. Fuentes y referencias
+## 10. Despliegue
+
+Firenze queda preparada para publicarse como sitio estático en dos destinos independientes, como Connect IV:
+
+- **Netlify** (`https://firenze-reverse.netlify.app/`): `netlify.toml` construye con `npm run build` (base `./`, Node 22) y publica `dist`, con redirección SPA y cabeceras de caché (assets y fuentes inmutables un año; `index.html`, `sw.js` y `manifest.webmanifest` se revalidan en cada carga).
+- **GitHub Pages** (`https://fred66sp.github.io/firenze/`): `.github/workflows/pages.yml` construye con Node 22, `npm ci`, `npm run typecheck`, `npm test` y `npx vite build --base=/firenze/`, añade `dist/.nojekyll`, sube `dist` como artefacto de Pages y lo publica con `actions/deploy-pages`. Se dispara con un `push` a `main`, con `pull_request` (que solo comprueba sin desplegar) y con `workflow_dispatch`.
+
+Verificado localmente: ambos builds y la compilación con base `/firenze/` servida en localhost con el service worker dentro de su ámbito, el arte y las fuentes sin 404, el manifiesto válido y el duelo completo sin red tras la primera carga (sección 8). La publicación en los destinos reales y su comprobación sobre HTTPS quedan declarados en el tablero local (`fz-31`); publicar exige autorización expresa del PO.
+
+## 11. Fuentes y referencias
 
 - Producto y requisitos: [`PRD.md`](PRD.md).
 - Evidencia de aceptación: [`aceptacion.md`](aceptacion.md).
