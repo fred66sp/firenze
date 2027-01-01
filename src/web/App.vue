@@ -180,6 +180,9 @@ watch([personaje, nivel], () => {
     partida.value.historial.length === 0 &&
     crearInstantanea(partida.value).posicionBase === undefined;
   if (sinEmpezar) {
+    // El turno de la máquina en curso pertenece a la partida anterior: se cancela
+    // para que su respuesta no sustituya a la nueva.
+    cerrarGestor();
     partida.value = crearPartidaNueva(actualizadas, nuevoIdPartida());
     persistirPartida(partida.value);
   }
