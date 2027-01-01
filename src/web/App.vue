@@ -9,6 +9,7 @@ import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PieFirenze from './PieFirenze.vue';
 import DueloAcciones from './vistas/DueloAcciones.vue';
+import DueloMensajes from './vistas/DueloMensajes.vue';
 import VistaAcademia from './vistas/VistaAcademia.vue';
 import VistaConfiguracion from './vistas/VistaConfiguracion.vue';
 import VistaInicio from './vistas/VistaInicio.vue';
@@ -133,11 +134,6 @@ function estiloEscena(vista: Vista): Record<string, string> {
     '--escena-noche': cssUrl(rutaArte(escena.noche), baseDocumento()),
   };
 }
-
-const PASS_TEXT: Record<Color, string> = {
-  white: 'Las blancas pasan: no tienen jugada legal. Vuelven a jugar las negras.',
-  black: 'Las negras pasan: no tienen jugada legal. Vuelven a jugar las blancas.',
-};
 
 const almacen = crearAlmacenNavegador();
 migrarLegado(almacen);
@@ -336,11 +332,6 @@ const nombreColorMaquina = computed(() =>
 );
 const marcador = computed(() => puntuacion(partida.value));
 const resultadoHumano = computed<Resultado | null>(() => resultadoParaHumano(partida.value));
-const passMessages = computed(() =>
-  partida.value.historial.flatMap((jugada) =>
-    jugada.passed === null ? [] : [PASS_TEXT[jugada.passed]],
-  ),
-);
 const puedeJugar = computed(() => !pensando.value && turnoHumano(partida.value));
 const labelTablero = computed(() => `Tablero de Reversi, juegas ${nombreColorHumano.value}`);
 const ultimaJugada = computed(() => partida.value.historial.at(-1) ?? null);
@@ -1248,37 +1239,13 @@ async function closeLesson(): Promise<void> {
                   </div>
                 </div>
 
-                <div class="mesa-mensajes" role="status" aria-live="polite">
-                  <p v-if="textoAreaAyuda" class="aviso aviso-sugerencia mensaje-ayuda">
-                    <img
-                      class="aviso-icono"
-                      :src="iconos.sugerencia"
-                      alt=""
-                      aria-hidden="true"
-                    />
-                    <span>{{ textoAreaAyuda }}</span>
-                  </p>
-                  <div v-if="passMessages.length > 0" class="mesa-pases aviso">
-                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                    <ul class="passes">
-                      <li v-for="(message, index) in passMessages" :key="index">
-                        {{ message }}
-                      </li>
-                    </ul>
-                  </div>
-                  <p v-if="illegalNotice" class="aviso aviso-amenaza" role="alert">
-                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                    <span>{{ illegalNotice }}</span>
-                  </p>
-                  <p v-if="avisoMaquina" class="aviso aviso-amenaza" role="alert">
-                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                    <span>{{ avisoMaquina }}</span>
-                  </p>
-                  <p v-if="saveNotice" class="aviso aviso-amenaza" role="alert">
-                    <img class="aviso-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-                    <span>{{ saveNotice }}</span>
-                  </p>
-                </div>
+                <DueloMensajes
+                  :partida="partida"
+                  :texto-area-ayuda="textoAreaAyuda"
+                  :illegal-notice="illegalNotice"
+                  :aviso-maquina="avisoMaquina"
+                  :save-notice="saveNotice"
+                />
 
                 <PanelDuelo
                   class="arena-panel-rival"
@@ -1921,19 +1888,6 @@ async function closeLesson(): Promise<void> {
   box-shadow: none;
 }
 
-.mesa-mensajes {
-  grid-area: mensajes;
-  display: grid;
-  gap: 8px;
-  width: min(86%, 560px);
-  margin: clamp(12px, 1.5vw, 16px) auto 0;
-  min-width: 0;
-}
-
-.mesa-mensajes:empty {
-  margin: 0;
-}
-
 .arena-vitrina {
   grid-area: vitrina;
 }
@@ -1966,11 +1920,6 @@ async function closeLesson(): Promise<void> {
       "vitrina"
       "humano"
       "rival";
-  }
-
-  .mesa-mensajes {
-    width: 100%;
-    margin-top: 0;
   }
 
   .estado-turno {
