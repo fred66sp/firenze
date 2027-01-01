@@ -6,5 +6,5 @@ node_modules/
 dist/
 .agent-memory/
 .run/
-.explanations/*
-.playwright-cli/*
+.explanations/
+.playwright-cli
