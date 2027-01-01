@@ -752,79 +752,6 @@ onMounted(() => {
   border: 0;
 }
 
-/* Materiales del sistema: copiados de Connect IV Academia.vue con paleta Firenze. */
-.academia-panel {
-  position: relative;
-  color: var(--fz-text);
-  background:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
-    radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
-    linear-gradient(
-      170deg,
-      var(--fz-surface) 0%,
-      color-mix(in srgb, var(--fz-surface-2) 78%, var(--fz-surface)) 56%,
-      var(--fz-surface-2) 100%
-    );
-  background-blend-mode: soft-light, normal, normal, normal;
-  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 55%, var(--fz-border-strong));
-  border-radius: var(--fz-radio-m);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 61%, transparent),
-    inset 0 0 0 3px var(--fz-surface),
-    inset 0 0 0 4px color-mix(in srgb, var(--fz-border) 55%, transparent),
-    inset 0 0 34px var(--ui-papel-sombra),
-    var(--fz-sombra-2);
-}
-.academia-panel::before,
-.academia-panel::after {
-  content: "";
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  background: var(--art-esquina) center / contain no-repeat;
-  pointer-events: none;
-  opacity: 0.68;
-  filter: drop-shadow(0 1px 1px rgba(58, 34, 18, 0.32));
-}
-.academia-panel::before {
-  top: 5px;
-  left: 5px;
-}
-.academia-panel::after {
-  right: 5px;
-  bottom: 5px;
-  transform: rotate(180deg);
-}
-.academia-panel > * {
-  position: relative;
-  z-index: 1;
-}
-
-.boton.fantasma {
-  background: transparent;
-  border-color: transparent;
-  color: var(--fz-text-soft);
-}
-.boton.fantasma:hover:not(:disabled) {
-  color: var(--fz-text);
-  background: color-mix(in srgb, var(--fz-text) 7%, transparent);
-  transform: translateY(-1px);
-}
-.boton.ancho {
-  width: 100%;
-}
-
-.etiqueta {
-  margin: 0 0 9px;
-  color: var(--fz-accent);
-  font-family: var(--fz-fuente-titulo);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
 .academia {
   --academia-ancho: 840px;
   --academia-acento: var(--fz-accent);
@@ -843,18 +770,6 @@ onMounted(() => {
   inset: 0 0 auto 0;
   height: 100%;
   max-height: 100svh;
-}
-
-.titulo-seccion {
-  margin: 0;
-  font-family: var(--fz-fuente-titulo);
-  font-size: clamp(19px, 2.2vw, 24px);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.academia-panel {
-  position: relative;
 }
 
 /* --- Índice: ocho volúmenes con portada y cartela --- */
