@@ -336,7 +336,8 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
   pase se anuncia de forma visible y accesible.
 - **Resultado**: victoria, derrota o empate con texto, símbolo y color
   semántico, sin depender del color; la presentación de desbloqueo de
-  condecoraciones se muestra en cola y el cierre repetido no duplica datos.
+  condecoraciones se muestra en cola, con la ilustración de la condecoración
+  conseguida junto al texto, y el cierre repetido no duplica datos.
 - **Paneles de duelo**: cada jugador muestra el medallón de su figura —la
   personalidad humana y el adversario asociado al nivel— con su nombre y, en el
   rival, el nivel; el panel usa el código de color de su grupo (verde inglés o
@@ -346,7 +347,10 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
   sugerencia, aviso y deshacer (solo entrenamiento), y acceso a la ficha del
   rival; en partida de varias rondas se muestra la ronda y el marcador de serie.
 - **Vitrina de honores**: la misma pieza de la portada, adaptada al ancho del
-  panel, con estado real y sin tapar el tablero.
+  panel, con estado real, la ilustración de la condecoración —conseguida o
+  bloqueada— junto al texto y sin tapar el tablero. Las portadas y capitulares
+  de la Academia (lote 08) quedan servidas y reservadas hasta la interfaz de la
+  Academia (`fz-16`).
 - **Mesa y marco**: el tablero es el objeto central; el resto de paneles no
   compite por atención. Las ayudas y avisos se muestran en un área propia que no
   provoca saltos ni desplaza el tablero.
@@ -374,7 +378,11 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
   vacío claro.
 - Selector de personalidad para consultar sus condecoraciones e historial.
 - Vitrina de las ocho condecoraciones con estado conseguido o bloqueado, avance
-  real y nombre accesible; el contador muestra la personalidad activa.
+  real y nombre accesible; el contador muestra la personalidad activa. La
+  vitrina muestra la ilustración de la condecoración (conseguida o bloqueada)
+  junto al texto, y el diálogo de desbloqueo muestra la versión conseguida. Las
+  portadas y capitulares de la Academia (lote 08) quedan reservadas hasta
+  `fz-16`.
 - Gráficos y barras usan los colores semánticos con etiqueta y patrón, no solo
   color.
 
@@ -553,6 +561,15 @@ y misma lectura en tema claro y oscuro.
 Aprobado por el PO el 1 de enero de 2027: propuesta en [`academia.md`](academia.md)
 y solicitud en [`art-requests/08-academia.md`](art-requests/08-academia.md).
 
+**Recibido** como lote artístico 08 el 1 de enero de 2027: 16 PNG RGBA con
+transparencia real servidos como WebP con alfa sin reescalar en
+`public/art/academia/` (8 portadas de tratado de 1200 × 1600 px y 8 capitulares
+de 512 × 512 px), con originales en `docs/art/originals/lote-08/` y el ZIP
+`firenze-arte-lote-08-academia.zip`. Las portadas y capitulares quedan servidas
+y reservadas sin consumo visual hasta la interfaz de la Academia (`fz-16`)
+(`docs/art-requests/08-academia.md`, `docs/art-inventory.md` §2.9). La
+aceptación visual de Alfredo del lote 08 está pendiente y no se declara.
+
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
 | Portada de tratado | 8 | 1200 × 1600 px (3:4, con alfa) | PNG | Índice, portada y cabecera del tratado |
@@ -564,6 +581,16 @@ Ocho tipos de condecoración reutilizados por las cinco personalidades; no se
 producen cuarenta ilustraciones distintas. Aprobado por el PO el 1 de enero de
 2027: propuesta en [`condecoraciones.md`](condecoraciones.md) y solicitud en
 [`art-requests/09-condecoraciones.md`](art-requests/09-condecoraciones.md).
+
+**Recibido** como lote artístico 09 el 1 de enero de 2027: 16 PNG RGBA con
+transparencia real de 800 × 960 px servidos como WebP con alfa sin reescalar en
+`public/art/condecoraciones/` (8 tipos × versión conseguida y bloqueada), con
+originales en `docs/art/originals/lote-09/` y el ZIP
+`firenze-arte-lote-09-condecoraciones.zip`. Las conseguidas se muestran en la
+vitrina de honores de Progreso y en el diálogo de desbloqueo; las bloqueadas, en
+la vitrina (`docs/art-requests/09-condecoraciones.md`, `docs/art-inventory.md`
+§2.10). La aceptación visual de Alfredo del lote 09 está pendiente y no se
+declara.
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
