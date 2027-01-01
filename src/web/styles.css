@@ -1698,6 +1698,16 @@ button {
   outline-offset: 2px;
 }
 
+/* Contorno oscuro exterior: el oro no llega a 3:1 sobre casilla clara. */
+.cell:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--fz-nogal-profundo);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
 .cell:disabled,
 .cell[aria-disabled="true"] {
   opacity: 1;
