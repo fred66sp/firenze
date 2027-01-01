@@ -89,7 +89,13 @@ const BASE = new URL("./", self.location.href).pathname;
 const enBase = (ruta) => `${BASE}${ruta.replace(/^\/+/, "")}`;
 const RUTA_INDICE = enBase("/index.html");
 const PREFIJO_ASSETS = enBase("/assets/");
-const FIJOS = ["/manifest.webmanifest", ...ARTE.map((ruta) => `/${ruta}`)];
+const FUENTES = [
+  "/fonts/fuentes.css",
+  "/fonts/alegreya-latin.woff2",
+  "/fonts/cinzel-latin.woff2",
+  "/fonts/inconsolata-var.woff2",
+];
+const FIJOS = ["/manifest.webmanifest", ...FUENTES, ...ARTE.map((ruta) => `/${ruta}`)];
 const OBLIGATORIOS = ["/", "/index.html"];
 
 function resolverRuta(ruta) {

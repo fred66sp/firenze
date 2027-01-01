@@ -388,3 +388,27 @@ test('precarga y sirve offline en la subruta /firenze/ sin tocar la raíz', asyn
   assert.equal(offline.ok, true);
   assert.equal(await offline.text(), html);
 });
+
+test('las fuentes locales están precacheadas, con licencia y enlazadas en el índice', () => {
+  const bloque = serviceWorker.match(/const FUENTES = \[([\s\S]*?)\];/);
+  assert.ok(bloque, 'No se encontró el array FUENTES en public/sw.js');
+  const contenido = (bloque[1] ?? '').trim().replace(/,\s*$/, '');
+  const fuentes = JSON.parse(`[${contenido}]`) as string[];
+  assert.deepEqual([...fuentes].sort(), [
+    '/fonts/alegreya-latin.woff2',
+    '/fonts/cinzel-latin.woff2',
+    '/fonts/fuentes.css',
+    '/fonts/inconsolata-var.woff2',
+  ]);
+  for (const ruta of fuentes) {
+    assert.ok(
+      existsSync(resolve(raiz, 'public', ruta.replace(/^\//, ''))),
+      `Falta public${ruta}`,
+    );
+  }
+  for (const licencia of ['OFL-Alegreya.txt', 'OFL-Cinzel.txt', 'OFL-Inconsolata.txt']) {
+    assert.ok(existsSync(resolve(raiz, 'public', 'fonts', licencia)), `Falta ${licencia}`);
+  }
+  assert.match(serviceWorker, /\.\.\.FUENTES/);
+  assert.match(indice, /<link\s+rel="stylesheet"\s+href="\.\/fonts\/fuentes\.css"\s*\/?>/);
+});

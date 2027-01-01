@@ -1,0 +1,27 @@
+/*
+ * Tipografías locales de Firenze, sin CDN. Licencias OFL junto a los ficheros.
+ * Las rutas son relativas a este CSS para servir la aplicación en raíz o subruta.
+ */
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("alegreya-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("cinzel-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inconsolata";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("inconsolata-var.woff2") format("woff2");
+}

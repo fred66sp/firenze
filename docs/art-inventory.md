@@ -61,7 +61,7 @@ _2 recursos; 2 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `art/emblema-firenze.webp` | Emblema principal FIRENZE con lirio y «El arte de la estrategia»; se superpone centrado sobre el paisaje de cabecera. | 1280 × 640 px | WebP con alfa (4 bandas) | 362 960 | 354,5 | `docs/art/originals/lote-01/logo-firenze.png` | Sí | `src/web/App.vue:40` (`emblemaUrl = rutaArte('emblema-firenze.webp')`) y `src/web/App.vue:173-180` (`<img class="header-emblema" :src="emblemaUrl">`) dentro de `.header-art` (`src/web/styles.css:46-77`) |
+| `art/emblema-firenze.webp` | Emblema principal FIRENZE con lirio y «El arte de la estrategia»; se superpone centrado sobre el paisaje de cabecera. | 1280 × 640 px | WebP con alfa (4 bandas) | 362 960 | 354,5 | `docs/art/originals/lote-01/logo-firenze.png` | Sí | `src/web/App.vue:46` (`emblemaUrl = rutaArte('emblema-firenze.webp')`) y `src/web/App.vue:265-273` (`<img class="header-emblema" :src="emblemaUrl">`) dentro de `.header-art` (`src/web/styles.css:196-204`) |
 | `art/favicon-firenze.png` | Favicon de la pestaña e icono de aplicación (`icon` y `apple-touch-icon`). | 512 × 512 px | PNG con alfa (4 bandas) | 140 552 | 137,3 | `docs/art/originals/lote-01/favicon-firenze.png` | Sí | `index.html:10-11` (`<link rel="icon" type="image/png" ...>` y `<link rel="apple-touch-icon" ...>` hacia `./art/favicon-firenze.png`) |
 
 ### 2.2 Cabeceras exteriores
@@ -74,16 +74,17 @@ _5 recursos; 5 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `art/cabecera-01-arno.webp` | Cabecera rotativa: Florencia vista desde el Arno al amanecer, con Ponte Vecchio y la cúpula al fondo. | 1920 × 640 px | WebP sin alfa (3 bandas) | 412 546 | 402,9 | `docs/art/originals/lote-01/cabecera-01-arno.png` | Sí | `src/web/App.vue:20-26` (`CABECERAS`), `src/web/App.vue:37-39` (selección aleatoria) y `src/web/App.vue:173-180` (`<img class="header-paisaje" :src="cabeceraUrl">`); composición en `src/web/styles.css:46-77` |
+| `art/cabecera-01-arno.webp` | Cabecera rotativa: Florencia vista desde el Arno al amanecer, con Ponte Vecchio y la cúpula al fondo. | 1920 × 640 px | WebP sin alfa (3 bandas) | 412 546 | 402,9 | `docs/art/originals/lote-01/cabecera-01-arno.png` | Sí | `src/web/App.vue:26-32` (`CABECERAS`), `src/web/App.vue:43-45` (selección aleatoria) y `src/web/App.vue:254-263` (`<img class="header-paisaje" :src="cabeceraUrl">`); composición en `src/web/styles.css:196-267` |
 | `art/cabecera-02-duomo.webp` | Cabecera rotativa: la cúpula de Santa María del Fiore y los tejados de terracota a mediodía. | 1920 × 640 px | WebP sin alfa (3 bandas) | 403 880 | 394,4 | `docs/art/originals/lote-01/cabecera-02-duomo.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
 | `art/cabecera-03-palazzo.webp` | Cabecera rotativa: Palazzo della Signoria y la plaza florentina al atardecer. | 1920 × 640 px | WebP sin alfa (3 bandas) | 386 098 | 377,0 | `docs/art/originals/lote-01/cabecera-03-palazzo.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
 | `art/cabecera-04-jardin.webp` | Cabecera rotativa: jardines y villa toscana entre cipreses y olivos, con luz dorada. | 1920 × 640 px | WebP sin alfa (3 bandas) | 463 006 | 452,2 | `docs/art/originals/lote-01/cabecera-04-jardin.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
 | `art/cabecera-05-colinas.webp` | Cabecera rotativa: vista panorámica de Florencia desde las colinas de Fiesole, con luz de mañana. | 1920 × 640 px | WebP sin alfa (3 bandas) | 364 824 | 356,3 | `docs/art/originals/lote-01/cabecera-05-colinas.png` | Sí | Igual que la cabecera 01 (`CABECERAS`, `cabeceraUrl`, `.header-paisaje`) |
 
-La composición de cabecera está definida en `src/web/styles.css:46-77`:
-`.header`, `.header-art` (`aspect-ratio: 3 / 1`, `overflow: hidden`),
-`.header-paisaje` (`object-fit: cover`) y `.header-emblema` (superpuesto y
-centrado).
+La composición de cabecera está definida en `src/web/styles.css:172-267`:
+`.cabecera` y `.marca` (`172-194`), `.header-art` (`overflow: hidden`,
+`196-204`), `.header-paisaje` (`object-fit: cover`, `206-213`), el velo de
+`.header-art::after` (`216-239`) y `.marca-cartela` / `.header-emblema`
+(`241-267`, superpuesto y centrado).
 
 ### 2.3 Tablero, fichas y barras
 
@@ -101,11 +102,11 @@ _5 recursos; 5 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
-| `tablero/marco-tablero.webp` | Marco o mesa del tablero 8×8; hueco interior transparente de 620 × 620 px donde se dibuja la cuadrícula. | 800 × 800 px | WebP con alfa (4 bandas) | 107 474 | 105,0 | `docs/art/originals/lote-03/marco-tablero.png` | Sí | `src/web/Board.vue:28,153` (`--marco-tablero` en `estiloTablero` y `.board-marco`), `src/web/styles.css:327-337` (`.board-marco` y `.board` con el hueco) y `src/web/materiales.ts:2` (`MATERIALES.marcoTablero`) |
-| `tablero/ficha-clara.webp` | Ficha clara de marfil con aro interior grabado; piezas blancas. | 256 × 256 px | WebP con alfa (4 bandas) | 18 056 | 17,6 | `docs/art/originals/lote-03/ficha-clara.png` | Sí | `src/web/Board.vue:29` (`--ficha-clara`) y `src/web/styles.css:408-423` (`.piece` y `.piece--white`) |
-| `tablero/ficha-oscura.webp` | Ficha oscura de nogal con lirio estilizado; piezas negras. | 256 × 256 px | WebP con alfa (4 bandas) | 16 136 | 15,8 | `docs/art/originals/lote-03/ficha-oscura.png` | Sí | `src/web/Board.vue:30` (`--ficha-oscura`) y `src/web/styles.css:417-419` (`.piece--black`) |
-| `tablero/barra-turno.webp` | Barra burdeos ornamental del turno en Jugar, con texto HTML superpuesto. | 1200 × 207 px | WebP con alfa (4 bandas) | 61 792 | 60,3 | `docs/art/originals/lote-03/barra-turno.png` | Sí | `src/web/App.vue:44,265` (`--art-barra-turno` y `.barra--turno`) y `src/web/styles.css:151-162` |
-| `tablero/barra-marcador.webp` | Barra azul ultramar ornamental del marcador en Jugar, con texto HTML superpuesto. | 1200 × 209 px | WebP con alfa (4 bandas) | 56 312 | 55,0 | `docs/art/originals/lote-03/barra-marcador.png` | Sí | `src/web/App.vue:45,257` (`--art-barra-marcador` y `.barra--marcador`) y `src/web/styles.css:155-166` |
+| `tablero/marco-tablero.webp` | Marco o mesa del tablero 8×8; hueco interior transparente de 620 × 620 px donde se dibuja la cuadrícula. | 800 × 800 px | WebP con alfa (4 bandas) | 107 474 | 105,0 | `docs/art/originals/lote-03/marco-tablero.png` | Sí | `src/web/Board.vue:28,153` (`--marco-tablero` en `estiloTablero` y `.board-marco`), `src/web/styles.css:1335-1358` (`.board-marco` y `.board` con el hueco) y `src/web/materiales.ts:2` (`MATERIALES.marcoTablero`) |
+| `tablero/ficha-clara.webp` | Ficha clara de marfil con aro interior grabado; piezas blancas. | 256 × 256 px | WebP con alfa (4 bandas) | 18 056 | 17,6 | `docs/art/originals/lote-03/ficha-clara.png` | Sí | `src/web/Board.vue:29` (`--ficha-clara`) y `src/web/styles.css:1422-1437` (`.piece` y `.piece--white`) |
+| `tablero/ficha-oscura.webp` | Ficha oscura de nogal con lirio estilizado; piezas negras. | 256 × 256 px | WebP con alfa (4 bandas) | 16 136 | 15,8 | `docs/art/originals/lote-03/ficha-oscura.png` | Sí | `src/web/Board.vue:30` (`--ficha-oscura`) y `src/web/styles.css:1431-1433` (`.piece--black`) |
+| `tablero/barra-turno.webp` | Barra burdeos ornamental del turno en Jugar, con texto HTML superpuesto. | 1200 × 207 px | WebP con alfa (4 bandas) | 61 792 | 60,3 | `docs/art/originals/lote-03/barra-turno.png` | Sí | `src/web/App.vue:50,432` (`--art-barra-turno` y `.barra--turno`) y `src/web/styles.css:1465-1469` |
+| `tablero/barra-marcador.webp` | Barra azul ultramar ornamental del marcador en Jugar, con texto HTML superpuesto. | 1200 × 209 px | WebP con alfa (4 bandas) | 56 312 | 55,0 | `docs/art/originals/lote-03/barra-marcador.png` | Sí | `src/web/App.vue:51,424` (`--art-barra-marcador` y `.barra--marcador`) y `src/web/styles.css:1471-1475` |
 
 Suma de los 5 recursos: 259 770 bytes (253,7 KiB). `src/web/materiales.test.ts`
 (3 pruebas) verifica las nueve claves de `MATERIALES`, la existencia de los
@@ -126,10 +127,10 @@ _4 recursos; 4 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
-| `materiales/textura-nogal.webp` | Textura de nogal bajo velo del 92 % en el panel de cabecera de Jugar. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 169 114 | 165,2 | `docs/art/originals/lote-03/textura-nogal.png` | Sí | `src/web/App.vue:46` (`--art-textura-nogal`) y `src/web/styles.css:532-539` (`.vista--jugar .vista-cabecera`) |
-| `materiales/textura-marmol.webp` | Textura de mármol bajo velo del 94 % en el panel de Progreso. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 28 876 | 28,2 | `docs/art/originals/lote-03/textura-marmol.png` | Sí | `src/web/App.vue:47` (`--art-textura-marmol`) y `src/web/styles.css:544-551` (`.vista--progreso .vista-panel`) |
-| `materiales/textura-cuero.webp` | Textura de cuero bajo velo del 92 % en el panel de Configuración. | 512 × 512 px | WebP con alfa (4 bandas) | 71 928 | 70,2 | `docs/art/originals/lote-03/textura-cuero.png` | Sí | `src/web/App.vue:48` (`--art-textura-cuero`) y `src/web/styles.css:556-563` (`.vista--configuracion .vista-panel`) |
-| `materiales/manuscrito-base.webp` | Fondo editorial del panel de Academia, con el contenido en HTML. | 1086 × 1448 px | WebP sin alfa (3 bandas) | 226 844 | 221,5 | `docs/art/originals/lote-03/manuscrito-base.png` | Sí | `src/web/App.vue:49` (`--art-manuscrito`) y `src/web/styles.css:568-603` (`.vista--academia .vista-panel`, con variante oscura) |
+| `materiales/textura-nogal.webp` | Textura de nogal bajo velo del 92 % en el panel de cabecera de Jugar. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 169 114 | 165,2 | `docs/art/originals/lote-03/textura-nogal.png` | Sí | `src/web/App.vue:52` (`--art-textura-nogal`) y `src/web/styles.css:1064-1080` (`.vista--jugar .panel` y `.vista--jugar .vista-cabecera`) |
+| `materiales/textura-marmol.webp` | Textura de mármol bajo velo del 94 % en el panel de Progreso. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 28 876 | 28,2 | `docs/art/originals/lote-03/textura-marmol.png` | Sí | `src/web/App.vue:53` (`--art-textura-marmol`) y `src/web/styles.css:1082-1097` (`.vista--progreso .vista-panel`) |
+| `materiales/textura-cuero.webp` | Textura de cuero bajo velo del 92 % en el panel de Configuración. | 512 × 512 px | WebP con alfa (4 bandas) | 71 928 | 70,2 | `docs/art/originals/lote-03/textura-cuero.png` | Sí | `src/web/App.vue:54` (`--art-textura-cuero`) y `src/web/styles.css:1099-1114` (`.vista--configuracion .vista-panel`) |
+| `materiales/manuscrito-base.webp` | Fondo editorial del panel de Academia, con el contenido en HTML. | 1086 × 1448 px | WebP sin alfa (3 bandas) | 226 844 | 221,5 | `docs/art/originals/lote-03/manuscrito-base.png` | Sí | `src/web/App.vue:55` (`--art-manuscrito`) y `src/web/styles.css:1116-1159` (`.vista--academia .vista-panel`, con variante oscura) |
 
 Suma de los 4 recursos: 496 762 bytes (485,1 KiB). La suma del lote 03
 completo servido es 756 532 bytes (738,8 KiB).
@@ -146,21 +147,21 @@ parte de este lote y se producirán posteriormente como recursos independientes.
 
 El cambio día/noche respeta el selector de apariencia (claro, oscuro o automático),
 persistido en `firenze.preferencias` y aplicado con `data-apariencia` en el elemento raíz
-(`src/web/apariencia.ts:10-37`, `src/web/App.vue:59-65`, `src/web/styles.css:16-35,462-470`);
+(`src/web/apariencia.ts:10-37`, `src/web/App.vue:113-118`, `src/web/tema.css:63-97`, `src/web/styles.css:538-546`);
 el modo automático no fija atributo y sigue `prefers-color-scheme`.
 
 _8 recursos; 8 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `escenas/portada-dia.webp` | Escena de portada (día): loggia o balcón florentino con la cúpula al fondo y mesa con tablero de Reversi; hero de Inicio. | 1672 × 941 px | WebP sin alfa (3 bandas) | 282 178 | 275,6 | `docs/art/originals/lote-02/portada-dia.png` | Sí | `src/web/escenas.ts:2` (`ESCENAS.portada.dia`), `src/web/escenas.ts:12` (`VISTA_ESCENA.inicio`), `src/web/App.vue:42-48` (`estiloEscena`) y `src/web/App.vue:204-225` (`:style="estiloEscena('inicio')"` en 208); fondo en `src/web/styles.css:446-470` |
-| `escenas/portada-noche.webp` | Escena de portada (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 900 | 294,8 | `docs/art/originals/lote-02/portada-noche.png` | Sí | Igual que portada-dia con `ESCENAS.portada.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` (`@media (prefers-color-scheme: dark)` y `data-apariencia="oscuro"`) |
-| `escenas/duelo-dia.webp` | Escena de duelo (día): sala renacentista con mesa de nogal y tablero de Reversi 8×8; fondo de Jugar. | 1672 × 941 px | WebP sin alfa (3 bandas) | 279 326 | 272,8 | `docs/art/originals/lote-02/duelo-dia.png` | Sí | `src/web/escenas.ts:3` (`ESCENAS.duelo.dia`), `src/web/escenas.ts:13` (`VISTA_ESCENA.duelo`), `src/web/App.vue:42-48` (`estiloEscena`) y `src/web/App.vue:227-276` (`:style="estiloEscena('jugar')"` en 231); fondo en `src/web/styles.css:446-470` |
-| `escenas/duelo-noche.webp` | Escena de duelo (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 243 276 | 237,6 | `docs/art/originals/lote-02/duelo-noche.png` | Sí | Igual que duelo-dia con `ESCENAS.duelo.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` |
-| `escenas/academia-dia.webp` | Escena de Academia (día): sala de manuscritos iluminados y atriles; fondo de Academia. | 1672 × 941 px | WebP sin alfa (3 bandas) | 342 184 | 334,2 | `docs/art/originals/lote-02/academia-dia.png` | Sí | `src/web/escenas.ts:4` (`ESCENAS.academia.dia`), `src/web/escenas.ts:14` (`VISTA_ESCENA.academia`), `src/web/App.vue:42-48` (`estiloEscena`) y `src/web/App.vue:278-303` (`:style="estiloEscena('academia')"` en 282); fondo en `src/web/styles.css:446-470` |
-| `escenas/academia-noche.webp` | Escena de Academia (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 264 | 294,2 | `docs/art/originals/lote-02/academia-noche.png` | Sí | Igual que academia-dia con `ESCENAS.academia.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` |
-| `escenas/honores-dia.webp` | Escena de honores (día): galería de palazzo con medallones heráldicos; fondo de Progreso y de Configuración (secciones independientes). | 1672 × 941 px | WebP sin alfa (3 bandas) | 332 062 | 324,3 | `docs/art/originals/lote-02/honores-dia.png` | Sí | `src/web/escenas.ts:5` (`ESCENAS.honores.dia`), `src/web/escenas.ts:15-16` (`VISTA_ESCENA.progreso` y `VISTA_ESCENA.configuracion`), `src/web/App.vue:42-48` (`estiloEscena`), `src/web/App.vue:305-324` (`:style="estiloEscena('progreso')"` en 309) y `src/web/App.vue:326-352` (`:style="estiloEscena('configuracion')"` en 330); fondo en `src/web/styles.css:446-470` |
-| `escenas/honores-noche.webp` | Escena de honores (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 354 506 | 346,2 | `docs/art/originals/lote-02/honores-noche.png` | Sí | Igual que honores-dia con `ESCENAS.honores.noche` y la variante `--escena-noche` de `src/web/styles.css:462-470` |
+| `escenas/portada-dia.webp` | Escena de portada (día): loggia o balcón florentino con la cúpula al fondo y mesa con tablero de Reversi; hero de Inicio. | 1672 × 941 px | WebP sin alfa (3 bandas) | 282 178 | 275,6 | `docs/art/originals/lote-02/portada-dia.png` | Sí | `src/web/escenas.ts:2` (`ESCENAS.portada.dia`), `src/web/escenas.ts:12` (`VISTA_ESCENA.inicio`), `src/web/App.vue:58-64` (`estiloEscena`) y `src/web/App.vue:317-388` (`:style="estiloEscena('inicio')"` en 321); fondo en `src/web/styles.css:523-546,554-590` |
+| `escenas/portada-noche.webp` | Escena de portada (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 900 | 294,8 | `docs/art/originals/lote-02/portada-noche.png` | Sí | Igual que portada-dia con `ESCENAS.portada.noche` y la variante `--escena-noche` de `src/web/styles.css:582-590` (`@media (prefers-color-scheme: dark)` y `data-apariencia="oscuro"`) |
+| `escenas/duelo-dia.webp` | Escena de duelo (día): sala renacentista con mesa de nogal y tablero de Reversi 8×8; fondo de Jugar. | 1672 × 941 px | WebP sin alfa (3 bandas) | 279 326 | 272,8 | `docs/art/originals/lote-02/duelo-dia.png` | Sí | `src/web/escenas.ts:3` (`ESCENAS.duelo.dia`), `src/web/escenas.ts:13` (`VISTA_ESCENA.duelo`), `src/web/App.vue:58-64` (`estiloEscena`) y `src/web/App.vue:390-474` (`:style="estiloEscena('jugar')"` en 394); fondo en `src/web/styles.css:523-546` |
+| `escenas/duelo-noche.webp` | Escena de duelo (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 243 276 | 237,6 | `docs/art/originals/lote-02/duelo-noche.png` | Sí | Igual que duelo-dia con `ESCENAS.duelo.noche` y la variante `--escena-noche` de `src/web/styles.css:538-546` |
+| `escenas/academia-dia.webp` | Escena de Academia (día): sala de manuscritos iluminados y atriles; fondo de Academia. | 1672 × 941 px | WebP sin alfa (3 bandas) | 342 184 | 334,2 | `docs/art/originals/lote-02/academia-dia.png` | Sí | `src/web/escenas.ts:4` (`ESCENAS.academia.dia`), `src/web/escenas.ts:14` (`VISTA_ESCENA.academia`), `src/web/App.vue:58-64` (`estiloEscena`) y `src/web/App.vue:476-506` (`:style="estiloEscena('academia')"` en 480); fondo en `src/web/styles.css:523-546` |
+| `escenas/academia-noche.webp` | Escena de Academia (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 301 264 | 294,2 | `docs/art/originals/lote-02/academia-noche.png` | Sí | Igual que academia-dia con `ESCENAS.academia.noche` y la variante `--escena-noche` de `src/web/styles.css:538-546` |
+| `escenas/honores-dia.webp` | Escena de honores (día): galería de palazzo con medallones heráldicos; fondo de Progreso y de Configuración (secciones independientes). | 1672 × 941 px | WebP sin alfa (3 bandas) | 332 062 | 324,3 | `docs/art/originals/lote-02/honores-dia.png` | Sí | `src/web/escenas.ts:5` (`ESCENAS.honores.dia`), `src/web/escenas.ts:15-16` (`VISTA_ESCENA.progreso` y `VISTA_ESCENA.configuracion`), `src/web/App.vue:58-64` (`estiloEscena`), `src/web/App.vue:508-531` (`:style="estiloEscena('progreso')"` en 512) y `src/web/App.vue:533-566` (`:style="estiloEscena('configuracion')"` en 537); fondo en `src/web/styles.css:523-546` |
+| `escenas/honores-noche.webp` | Escena de honores (noche): misma composición con luz nocturna. | 1672 × 941 px | WebP sin alfa (3 bandas) | 354 506 | 346,2 | `docs/art/originals/lote-02/honores-noche.png` | Sí | Igual que honores-dia con `ESCENAS.honores.noche` y la variante `--escena-noche` de `src/web/styles.css:538-546` |
 
 Suma de las 8 escenas: 2 436 696 bytes (2 379,6 KiB). Las reglas de las cuatro
 parejas, las ocho rutas únicas y las cuatro asignaciones de vista están cubiertas
@@ -173,9 +174,9 @@ Treinta y tres iconos del lote 04, todos de 256 × 256 px y WebP con alfa
 `public/art/iconos/`. El módulo `src/web/iconos.ts` declara las 33 claves
 (`ICONOS`), la tabla `ICONO_APARIENCIA` y las utilidades `rutaIcono` y
 `recursosIconos`. La hoja `src/web/styles.css` define la base `.boton`
-(`src/web/styles.css:216-230`) y el icono `.boton-icono` de 1.25em
-(`src/web/styles.css:232-237`), con un desplazamiento para `.notice .boton-icono`
-(`src/web/styles.css:212-214`).
+(`src/web/styles.css:823-847`) y el icono `.boton-icono` de 22 px
+(`src/web/styles.css:849-855`), con un desplazamiento para `.notice .boton-icono`
+(`src/web/styles.css:1529-1531`).
 
 De los 33 iconos, **16 tienen consumo visual** hoy y **17 quedan reservados** en
 `src/web/iconos.ts` para controles o vistas que aún no existen: sonido,
@@ -186,27 +187,27 @@ _33 recursos; 16 en uso, 17 sin uso visual todavía._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
-| `iconos/icono-inicio.webp` | Acceso a la sección Inicio. | 256 × 256 px | WebP con alfa (4 bandas) | 20 382 | 19,9 | `docs/art/originals/lote-04/icono-inicio.png` | Sí | `src/web/App.vue:32` (`VISTAS`, clave `inicio`), `src/web/App.vue:215-223` (`.nav-boton` con `.boton-icono` en 222) y `src/web/iconos.ts:4` (`ICONOS.inicio`) |
-| `iconos/icono-jugar.webp` | Acceso a la sección Jugar. | 256 × 256 px | WebP con alfa (4 bandas) | 16 650 | 16,3 | `docs/art/originals/lote-04/icono-jugar.png` | Sí | `src/web/App.vue:33` (`VISTAS`), `src/web/App.vue:215-223` (`.nav-boton`) y `src/web/App.vue:253-254` (botón «Jugar ahora» del hero); `src/web/iconos.ts:5` |
-| `iconos/icono-academia.webp` | Acceso a la sección Academia. | 256 × 256 px | WebP con alfa (4 bandas) | 16 720 | 16,3 | `docs/art/originals/lote-04/icono-academia.png` | Sí | `src/web/App.vue:34` (`VISTAS`), `src/web/App.vue:215-223` (`.nav-boton`) y `src/web/App.vue:257-258` (botón «Academia de estrategia» del hero); `src/web/iconos.ts:6` |
-| `iconos/icono-progreso.webp` | Acceso a la sección Progreso. | 256 × 256 px | WebP con alfa (4 bandas) | 21 374 | 20,9 | `docs/art/originals/lote-04/icono-progreso.png` | Sí | `src/web/App.vue:35` (`VISTAS`), `src/web/App.vue:215-223` (`.nav-boton`) y `src/web/iconos.ts:7` (`ICONOS.progreso`) |
-| `iconos/icono-configuracion.webp` | Acceso a la sección Configuración. | 256 × 256 px | WebP con alfa (4 bandas) | 22 154 | 21,6 | `docs/art/originals/lote-04/icono-configuracion.png` | Sí | `src/web/App.vue:36` (`VISTAS`), `src/web/App.vue:215-223` (`.nav-boton`) y `src/web/iconos.ts:8` (`ICONOS.configuracion`) |
+| `iconos/icono-inicio.webp` | Acceso a la sección Inicio. | 256 × 256 px | WebP con alfa (4 bandas) | 20 382 | 19,9 | `docs/art/originals/lote-04/icono-inicio.png` | Sí | `src/web/App.vue:35` (`VISTAS`, clave `inicio`), `src/web/App.vue:282-292` (`.nav-boton` con `.boton-icono` en 290) y `src/web/iconos.ts:4` (`ICONOS.inicio`) |
+| `iconos/icono-jugar.webp` | Acceso a la sección Jugar. | 256 × 256 px | WebP con alfa (4 bandas) | 16 650 | 16,3 | `docs/art/originals/lote-04/icono-jugar.png` | Sí | `src/web/App.vue:36` (`VISTAS`), `src/web/App.vue:282-292` (`.nav-boton`) y `src/web/App.vue:333-336` (botón «Jugar ahora» del hero); `src/web/iconos.ts:5` |
+| `iconos/icono-academia.webp` | Acceso a la sección Academia. | 256 × 256 px | WebP con alfa (4 bandas) | 16 720 | 16,3 | `docs/art/originals/lote-04/icono-academia.png` | Sí | `src/web/App.vue:37` (`VISTAS`), `src/web/App.vue:282-292` (`.nav-boton`) y `src/web/App.vue:337-344` (botón «Academia de estrategia» del hero); `src/web/iconos.ts:6` |
+| `iconos/icono-progreso.webp` | Acceso a la sección Progreso. | 256 × 256 px | WebP con alfa (4 bandas) | 21 374 | 20,9 | `docs/art/originals/lote-04/icono-progreso.png` | Sí | `src/web/App.vue:38` (`VISTAS`), `src/web/App.vue:282-292` (`.nav-boton`) y `src/web/iconos.ts:7` (`ICONOS.progreso`) |
+| `iconos/icono-configuracion.webp` | Acceso a la sección Configuración. | 256 × 256 px | WebP con alfa (4 bandas) | 22 154 | 21,6 | `docs/art/originals/lote-04/icono-configuracion.png` | Sí | `src/web/App.vue:39` (`VISTAS`), `src/web/App.vue:282-292` (`.nav-boton`) y `src/web/iconos.ts:8` (`ICONOS.configuracion`) |
 | `iconos/icono-sonido-activo.webp` | Sonido activado en la cabecera. | 256 × 256 px | WebP con alfa (4 bandas) | 20 036 | 19,6 | `docs/art/originals/lote-04/icono-sonido-activo.png` | No | Sin consumo todavía: reservado para el control de sonido de la cabecera (no existe el control) |
 | `iconos/icono-sonido-silenciado.webp` | Sonido silenciado en la cabecera. | 256 × 256 px | WebP con alfa (4 bandas) | 19 304 | 18,9 | `docs/art/originals/lote-04/icono-sonido-silenciado.png` | No | Sin consumo todavía: reservado para el control de sonido de la cabecera (no existe el control) |
-| `iconos/icono-tema-automatico.webp` | Tema automático (sigue al sistema). | 256 × 256 px | WebP con alfa (4 bandas) | 23 426 | 22,9 | `docs/art/originals/lote-04/icono-tema-automatico.png` | Sí | `src/web/iconos.ts:41-45` (`ICONO_APARIENCIA['']`), `src/web/App.vue:121` (`iconoApariencia`), `src/web/App.vue:226-230` (icono junto a la etiqueta en cabecera) y `src/web/App.vue:406-410` (Configuración) |
-| `iconos/icono-tema-claro.webp` | Tema claro. | 256 × 256 px | WebP con alfa (4 bandas) | 21 694 | 21,2 | `docs/art/originals/lote-04/icono-tema-claro.png` | Sí | `src/web/iconos.ts:41-45` (`ICONO_APARIENCIA.claro`), `src/web/App.vue:121` (`iconoApariencia`), `src/web/App.vue:226-230` (cabecera) y `src/web/App.vue:406-410` (Configuración) |
-| `iconos/icono-tema-oscuro.webp` | Tema oscuro. | 256 × 256 px | WebP con alfa (4 bandas) | 16 812 | 16,4 | `docs/art/originals/lote-04/icono-tema-oscuro.png` | Sí | `src/web/iconos.ts:41-45` (`ICONO_APARIENCIA.oscuro`), `src/web/App.vue:121` (`iconoApariencia`), `src/web/App.vue:226-230` (cabecera) y `src/web/App.vue:406-410` (Configuración) |
+| `iconos/icono-tema-automatico.webp` | Tema automático (sigue al sistema). | 256 × 256 px | WebP con alfa (4 bandas) | 23 426 | 22,9 | `docs/art/originals/lote-04/icono-tema-automatico.png` | Sí | `src/web/iconos.ts:41-45` (`ICONO_APARIENCIA['']`), `src/web/App.vue:161` (`iconoApariencia`), `src/web/App.vue:295-299` (icono junto a la etiqueta en cabecera) y `src/web/App.vue:549-563` (Configuración) |
+| `iconos/icono-tema-claro.webp` | Tema claro. | 256 × 256 px | WebP con alfa (4 bandas) | 21 694 | 21,2 | `docs/art/originals/lote-04/icono-tema-claro.png` | Sí | `src/web/iconos.ts:41-45` (`ICONO_APARIENCIA.claro`), `src/web/App.vue:161` (`iconoApariencia`), `src/web/App.vue:295-299` (cabecera) y `src/web/App.vue:549-563` (Configuración) |
+| `iconos/icono-tema-oscuro.webp` | Tema oscuro. | 256 × 256 px | WebP con alfa (4 bandas) | 16 812 | 16,4 | `docs/art/originals/lote-04/icono-tema-oscuro.png` | Sí | `src/web/iconos.ts:41-45` (`ICONO_APARIENCIA.oscuro`), `src/web/App.vue:161` (`iconoApariencia`), `src/web/App.vue:295-299` (cabecera) y `src/web/App.vue:549-563` (Configuración) |
 | `iconos/icono-continuar.webp` | Continuar una partida recuperable. | 256 × 256 px | WebP con alfa (4 bandas) | 23 586 | 23,0 | `docs/art/originals/lote-04/icono-continuar.png` | No | Sin consumo todavía: reservado para continuar una partida recuperable (no existe el control) |
 | `iconos/icono-cerrar.webp` | Cerrar diálogos y paneles. | 256 × 256 px | WebP con alfa (4 bandas) | 20 896 | 20,4 | `docs/art/originals/lote-04/icono-cerrar.png` | No | Sin consumo todavía: reservado para los diálogos y paneles cerrables (no hay diálogo con cierre) |
 | `iconos/icono-anterior.webp` | Paso o página anterior. | 256 × 256 px | WebP con alfa (4 bandas) | 12 608 | 12,3 | `docs/art/originals/lote-04/icono-anterior.png` | Sí | `src/web/Lesson.vue:102-104` (botón «Volver» de la lección, con `volverLabel`) y `src/web/Lesson.vue:30` (`recursosIconos`) |
 | `iconos/icono-siguiente.webp` | Paso o página siguiente. | 256 × 256 px | WebP con alfa (4 bandas) | 12 220 | 11,9 | `docs/art/originals/lote-04/icono-siguiente.png` | Sí | `src/web/Lesson.vue:129-134` (botón «Ejecutar demostración») y `src/web/Lesson.vue:30` (`recursosIconos`) |
 | `iconos/icono-confirmar.webp` | Confirmar una acción o un diálogo. | 256 × 256 px | WebP con alfa (4 bandas) | 13 018 | 12,7 | `docs/art/originals/lote-04/icono-confirmar.png` | No | Sin consumo todavía: reservado para confirmar acciones o diálogos (no existe el diálogo) |
 | `iconos/icono-sugerencia.webp` | Mostrar una sugerencia de jugada. | 256 × 256 px | WebP con alfa (4 bandas) | 13 846 | 13,5 | `docs/art/originals/lote-04/icono-sugerencia.png` | No | Sin consumo todavía: reservado para la sugerencia de jugada del duelo (no existe la ayuda) |
-| `iconos/icono-aviso.webp` | Mostrar un aviso de jugada. | 256 × 256 px | WebP con alfa (4 bandas) | 15 042 | 14,7 | `docs/art/originals/lote-04/icono-aviso.png` | Sí | `src/web/App.vue:310-313` (`illegalNotice`) y `src/web/App.vue:314-317` (`saveNotice`), ambos párrafos `.notice` con `.boton-icono` (`src/web/styles.css:212-214`) |
+| `iconos/icono-aviso.webp` | Mostrar un aviso de jugada. | 256 × 256 px | WebP con alfa (4 bandas) | 15 042 | 14,7 | `docs/art/originals/lote-04/icono-aviso.png` | Sí | `src/web/App.vue:447-450` (`illegalNotice`) y `src/web/App.vue:451-454` (`saveNotice`), ambos párrafos `.notice` con `.boton-icono` (`src/web/styles.css:1529-1531`) |
 | `iconos/icono-deshacer.webp` | Deshacer la última jugada. | 256 × 256 px | WebP con alfa (4 bandas) | 15 444 | 15,1 | `docs/art/originals/lote-04/icono-deshacer.png` | No | Sin consumo todavía: reservado para deshacer en el duelo (no existe la acción) |
 | `iconos/icono-abandonar.webp` | Abandonar la partida en curso. | 256 × 256 px | WebP con alfa (4 bandas) | 19 974 | 19,5 | `docs/art/originals/lote-04/icono-abandonar.png` | No | Sin consumo todavía: reservado para abandonar la partida (no existe el control) |
-| `iconos/icono-nueva-partida.webp` | Iniciar una nueva partida. | 256 × 256 px | WebP con alfa (4 bandas) | 17 078 | 16,7 | `docs/art/originals/lote-04/icono-nueva-partida.png` | Sí | `src/web/App.vue:319-327` (botón «Jugar de nuevo» con `iconos.nuevaPartida` en 325) |
-| `iconos/icono-como-jugar.webp` | Abrir la ayuda breve de cómo se juega. | 256 × 256 px | WebP con alfa (4 bandas) | 23 624 | 23,1 | `docs/art/originals/lote-04/icono-como-jugar.png` | Sí | `src/web/App.vue:275-283` (Jugar, «Abrir lección: encerrar y voltear fichas») y `src/web/App.vue:359-367` (Academia, mismo botón) |
+| `iconos/icono-nueva-partida.webp` | Iniciar una nueva partida. | 256 × 256 px | WebP con alfa (4 bandas) | 17 078 | 16,7 | `docs/art/originals/lote-04/icono-nueva-partida.png` | Sí | `src/web/App.vue:456-464` (botón «Jugar de nuevo» con `iconos.nuevaPartida` en 462) |
+| `iconos/icono-como-jugar.webp` | Abrir la ayuda breve de cómo se juega. | 256 × 256 px | WebP con alfa (4 bandas) | 23 624 | 23,1 | `docs/art/originals/lote-04/icono-como-jugar.png` | Sí | `src/web/App.vue:402-410` (Jugar, «Abrir lección: encerrar y voltear fichas») y `src/web/App.vue:494-502` (Academia, mismo botón) |
 | `iconos/icono-reiniciar.webp` | Reiniciar la demostración o el ejercicio de la Academia. | 256 × 256 px | WebP con alfa (4 bandas) | 19 284 | 18,8 | `docs/art/originals/lote-04/icono-reiniciar.png` | No | Sin consumo todavía: reservado para reiniciar demostración o ejercicio (Academia completa pendiente) |
 | `iconos/icono-comprobar.webp` | Comprobar la solución del ejercicio. | 256 × 256 px | WebP con alfa (4 bandas) | 16 724 | 16,3 | `docs/art/originals/lote-04/icono-comprobar.png` | No | Sin consumo todavía: reservado para comprobar el ejercicio (Academia completa pendiente) |
 | `iconos/icono-ver-solucion.webp` | Mostrar la solución del ejercicio. | 256 × 256 px | WebP con alfa (4 bandas) | 21 742 | 21,2 | `docs/art/originals/lote-04/icono-ver-solucion.png` | No | Sin consumo todavía: reservado para mostrar la solución del ejercicio (Academia completa pendiente) |
@@ -214,9 +215,9 @@ _33 recursos; 16 en uso, 17 sin uso visual todavía._
 | `iconos/icono-modalidad-rapida.webp` | Modalidad rápida. | 256 × 256 px | WebP con alfa (4 bandas) | 13 740 | 13,4 | `docs/art/originals/lote-04/icono-modalidad-rapida.png` | No | Sin consumo todavía: reservado para la tarjeta y cabecera de la modalidad rápida (no existen las tarjetas) |
 | `iconos/icono-modalidad-mejor-de-tres.webp` | Modalidad mejor de tres. | 256 × 256 px | WebP con alfa (4 bandas) | 19 326 | 18,9 | `docs/art/originals/lote-04/icono-modalidad-mejor-de-tres.png` | No | Sin consumo todavía: reservado para la tarjeta y cabecera de la modalidad mejor de tres (no existen las tarjetas) |
 | `iconos/icono-modalidad-entrenamiento.webp` | Modalidad de entrenamiento. | 256 × 256 px | WebP con alfa (4 bandas) | 20 706 | 20,2 | `docs/art/originals/lote-04/icono-modalidad-entrenamiento.png` | No | Sin consumo todavía: reservado para la tarjeta y cabecera de la modalidad de entrenamiento (no existen las tarjetas) |
-| `iconos/icono-estado-victoria.webp` | Resultado de victoria. | 256 × 256 px | WebP con alfa (4 bandas) | 18 836 | 18,4 | `docs/art/originals/lote-04/icono-estado-victoria.png` | Sí | `src/web/App.vue:123-137` (`iconoResultado`, gana `black` en 126-127) y `src/web/App.vue:297-303` (icono del estado en la barra de turno); el jugador juega negras (`src/web/App.vue:274`) |
-| `iconos/icono-estado-derrota.webp` | Resultado de derrota. | 256 × 256 px | WebP con alfa (4 bandas) | 18 040 | 17,6 | `docs/art/originals/lote-04/icono-estado-derrota.png` | Sí | `src/web/App.vue:123-137` (`iconoResultado`, gana `white` en 128-129) y `src/web/App.vue:297-303` (icono del estado en la barra de turno) |
-| `iconos/icono-estado-empate.webp` | Resultado de empate. | 256 × 256 px | WebP con alfa (4 bandas) | 21 850 | 21,3 | `docs/art/originals/lote-04/icono-estado-empate.png` | Sí | `src/web/App.vue:123-137` (`iconoResultado`, `draw` en 130-131) y `src/web/App.vue:297-303` (icono del estado en la barra de turno) |
+| `iconos/icono-estado-victoria.webp` | Resultado de victoria. | 256 × 256 px | WebP con alfa (4 bandas) | 18 836 | 18,4 | `docs/art/originals/lote-04/icono-estado-victoria.png` | Sí | `src/web/App.vue:163-177` (`iconoResultado`, gana `black` en 166-167) y `src/web/App.vue:434-440` (icono del estado en la barra de turno); el jugador juega negras (`src/web/App.vue:401`) |
+| `iconos/icono-estado-derrota.webp` | Resultado de derrota. | 256 × 256 px | WebP con alfa (4 bandas) | 18 040 | 17,6 | `docs/art/originals/lote-04/icono-estado-derrota.png` | Sí | `src/web/App.vue:163-177` (`iconoResultado`, gana `white` en 168-169) y `src/web/App.vue:434-440` (icono del estado en la barra de turno) |
+| `iconos/icono-estado-empate.webp` | Resultado de empate. | 256 × 256 px | WebP con alfa (4 bandas) | 21 850 | 21,3 | `docs/art/originals/lote-04/icono-estado-empate.png` | Sí | `src/web/App.vue:163-177` (`iconoResultado`, `draw` en 170-171) y `src/web/App.vue:434-440` (icono del estado en la barra de turno) |
 | `iconos/icono-estado-bloqueado.webp` | Contenido o función aún no disponible. | 256 × 256 px | WebP con alfa (4 bandas) | 23 606 | 23,1 | `docs/art/originals/lote-04/icono-estado-bloqueado.png` | No | Sin consumo todavía: reservado para estados bloqueados de condecoraciones y Academia (vistas pendientes) |
 | `iconos/icono-candado.webp` | Candado genérico de bloqueo. | 256 × 256 px | WebP con alfa (4 bandas) | 17 584 | 17,2 | `docs/art/originals/lote-04/icono-candado.png` | No | Sin consumo todavía: reservado para el bloqueo de contenidos y condecoraciones (vistas pendientes) |
 
@@ -234,8 +235,8 @@ en `public/art/pie/`. El módulo `src/web/ornamentos.ts` declara las cuatro clav
 
 El **pie común** (`src/web/PieFirenze.vue`) muestra el separador sobre la banda y
 se monta en `src/web/App.vue` al pie de las cinco secciones, oculto cuando la
-lección está abierta (`v-if="!lessonOpen"`, `src/web/App.vue:205`); la banda mide
-el ancho completo con tope de 1000 px (`src/web/styles.css:786-812`). Los
+lección está abierta (`v-if="!lessonOpen"`, `src/web/App.vue:246,577`); la banda mide
+el ancho completo con tope de 1000 px (`src/web/styles.css:1699-1725`). Los
 **paneles ornamentados** (`.panel-ornamentado`) son la cabecera de Jugar
 (`.vista-cabecera`) y el panel de Academia, Progreso y Configuración
 (`.vista-panel`): llevan la misma esquina en las cuatro esquinerías, espejadas
@@ -246,10 +247,10 @@ _4 recursos; 4 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---:|---:|---:|---|---|---|
-| `ornamentos/separador-ornamental.webp` | Separador ornamental horizontal entre secciones y filetes; se muestra centrado sobre la banda del pie común. | 1200 × 120 px | WebP con alfa (4 bandas) | 32 088 | 31,3 | `docs/art/originals/lote-05/separador-ornamental.png` | Sí | `src/web/ornamentos.ts:2` (`ORNAMENTOS.separador`), `src/web/SeparadorOrnamental.vue:4,9-10`, `src/web/PieFirenze.vue:2,10`, `src/web/App.vue:205,435` y `src/web/styles.css:796-804` (`.separador-ornamental`) |
-| `ornamentos/esquina-ornamental.webp` | Esquina ornamental de paneles principales, repetida en las cuatro esquinerías y espejada según la esquina. | 240 × 240 px | WebP con alfa (4 bandas) | 7 922 | 7,7 | `docs/art/originals/lote-05/esquina-ornamental.png` | Sí | `src/web/ornamentos.ts:3` (`ORNAMENTOS.esquina`), `src/web/EsquinasPanel.vue:8-18` (cuatro imágenes espejadas), `src/web/App.vue:4,275-276,355-356,385-386,408-409` (Jugar, Academia, Progreso y Configuración) y `src/web/styles.css:748-784` (`.panel-esquina--si/sd/ii/id` con `scaleX(-1)`, `scaleY(-1)` y `rotate(180deg)`) |
-| `ornamentos/filigrana-central.webp` | Filigrana ornamental centrada como remate superior de los paneles principales. | 640 × 72 px | WebP con alfa (4 bandas) | 18 448 | 18,0 | `docs/art/originals/lote-05/filigrana-central.png` | Sí | `src/web/ornamentos.ts:4` (`ORNAMENTOS.filigrana`), `src/web/FiligranaCentral.vue:4,9-10`, `src/web/App.vue:5,277,357,387,410` y `src/web/styles.css:739-746` (`.filigrana-central`) |
-| `pie/banda-pie.webp` | Banda ilustrada del pie común con identidad FIRENZE, lirio florentino y lema «El arte de cambiar el destino». | 1920 × 640 px | WebP con alfa (4 bandas) | 417 970 | 408,2 | `docs/art/originals/lote-05/banda-pie.png` | Sí | `src/web/ornamentos.ts:5` (`ORNAMENTOS.bandaPie`), `src/web/PieFirenze.vue:5,11-19` (banda en 13, `alt` «Firenze — El arte de cambiar el destino» en 14), `src/web/App.vue:7,205,435` y `src/web/styles.css:786-812` (`.pie`, `.pie-banda`) |
+| `ornamentos/separador-ornamental.webp` | Separador ornamental horizontal entre secciones y filetes; se muestra centrado sobre la banda del pie común. | 1200 × 120 px | WebP con alfa (4 bandas) | 32 088 | 31,3 | `docs/art/originals/lote-05/separador-ornamental.png` | Sí | `src/web/ornamentos.ts:2` (`ORNAMENTOS.separador`), `src/web/SeparadorOrnamental.vue:4,9-10`, `src/web/PieFirenze.vue:2,10`, `src/web/App.vue:577` y `src/web/styles.css:1688-1697` (`.separador-ornamental`) |
+| `ornamentos/esquina-ornamental.webp` | Esquina ornamental de paneles principales, repetida en las cuatro esquinerías y espejada según la esquina. | 240 × 240 px | WebP con alfa (4 bandas) | 7 922 | 7,7 | `docs/art/originals/lote-05/esquina-ornamental.png` | Sí | `src/web/ornamentos.ts:3` (`ORNAMENTOS.esquina`), `src/web/EsquinasPanel.vue:8-18` (cuatro imágenes espejadas), `src/web/App.vue:4,357,398,484,516,541` (Inicio, Jugar, Academia, Progreso y Configuración) y `src/web/styles.css:1185-1222` (`.panel-esquina--si/sd/ii/id` con `scaleX(-1)`, `scaleY(-1)` y `rotate(180deg)`) |
+| `ornamentos/filigrana-central.webp` | Filigrana ornamental centrada como remate superior de los paneles principales. | 640 × 72 px | WebP con alfa (4 bandas) | 18 448 | 18,0 | `docs/art/originals/lote-05/filigrana-central.png` | Sí | `src/web/ornamentos.ts:4` (`ORNAMENTOS.filigrana`), `src/web/FiligranaCentral.vue:4,9-10`, `src/web/App.vue:5,399,485,517,542` y `src/web/styles.css:1175-1183` (`.filigrana-central`) |
+| `pie/banda-pie.webp` | Banda ilustrada del pie común con identidad FIRENZE, lirio florentino y lema «El arte de cambiar el destino». | 1920 × 640 px | WebP con alfa (4 bandas) | 417 970 | 408,2 | `docs/art/originals/lote-05/banda-pie.png` | Sí | `src/web/ornamentos.ts:5` (`ORNAMENTOS.bandaPie`), `src/web/PieFirenze.vue:5,13-21` (banda en 15, `alt` «Firenze — El arte de cambiar el destino» en 16), `src/web/App.vue:7,246,577` y `src/web/styles.css:1699-1725` (`.pie`, `.pie-banda`) |
 
 Suma de los 4 recursos: 476 428 bytes (465,3 KiB). `src/web/ornamentos.test.ts`
 (4 pruebas) verifica las cuatro claves de `ORNAMENTOS`, la existencia de los
@@ -645,13 +646,15 @@ El lote 05 (ornamentos y pie, «Lote 8 — Ornamentos y pie» de `docs/DESIGN.md
 ya está recibido e integrado, según la solicitud
 `docs/art-requests/05-ornamentos-y-pie.md`.
 
-El siguiente lote previsto es el **Lote 4 — Elenco** (10 retratos de 512 × 512 px
+El siguiente lote es el **Lote 4 — Elenco** (10 retratos de 512 × 512 px
 PNG, 10 medallones de 512 × 512 px PNG con alfa y 10 fichas de cuerpo entero de
-1024 × 1536 px PNG con alfa), pero queda **bloqueado** hasta que el PO apruebe la
-propuesta del elenco (nombres, perfiles y citas); los protagonistas de la
-portada pertenecen al elenco. Los lotes 6 (Academia) y 7 (condecoraciones)
-siguen **bloqueados** hasta que el PO apruebe nombres, temario y tipos. No hay
-solicitud redactada todavía para el Lote 4. Al recibir el siguiente lote, aplicar
+1024 × 1536 px PNG con alfa). Alfredo ha aprobado el elenco de diez figuras:
+cinco personalidades (El Estratega, La Ingeniosa, El Profesor, La Humanista y
+El Capitán) y cinco adversarios (El Aprendiz, El Rival, La Mecenas, El
+Consejero y El Magnífico); la solicitud está redactada en
+`docs/art-requests/06-elenco.md` y los protagonistas de la portada pertenecen al
+elenco. Los lotes 6 (Academia) y 7 (condecoraciones) siguen **bloqueados** hasta
+que el PO apruebe nombres, temario y tipos. Al recibir el siguiente lote, aplicar
 este procedimiento.
 
 ## 7. Límites y estado
@@ -679,7 +682,7 @@ este procedimiento.
   texturas, manuscrito, iconografía, ornamentos ni pie común; las pruebas
   automáticas y la compilación no sustituyen la revisión visual. La banda del pie
   se sirve a ancho completo con tope de 1000 px
-  (`src/web/styles.css:786-812`); la ausencia de desbordamiento en 320 px y la
+  (`src/web/styles.css:1699-1725`); la ausencia de desbordamiento en 320 px y la
   lectura en ambos temas quedan cubiertas por la verificación en navegador
   pendiente.
 - Las escenas del lote 02 miden 1672 × 941 px frente a los 1920 × 1080 px
@@ -699,24 +702,29 @@ este procedimiento.
   importaciones de sus chunks); el array `ARTE` de `public/sw.js` tiene 61
   entradas y `src/web/pwa.test.ts` exige que coincida con los 61 recursos de
   `public/art/`, por lo que un recurso nuevo o retirado obliga a actualizarlo.
-  El nombre de la caché se deriva de la lista (`public/sw.js:85`). La
-  comprobación de carga offline en navegador sigue pendiente de revisión.
+  El nombre de la caché se deriva de la lista. Además precachea las fuentes
+  locales (`fonts/fuentes.css`, `fonts/alegreya-latin.woff2`,
+  `fonts/cinzel-latin.woff2` y `fonts/inconsolata-var.woff2`). La comprobación
+  de carga offline en navegador sigue pendiente de revisión.
 - **Comprobaciones pendientes para la verificación final**:
   - (a) invalidación de la caché del service worker cuando cambia el código de
     la aplicación sin cambiar los recursos artísticos (el nombre de caché solo
     depende de `ARTE`, y la prueba cubre el cambio de la lista, no un build
     nuevo con los mismos recursos);
-  - (b) cobertura offline de las futuras fuentes tipográficas y recursos
-    sonoros cuando se añadan (hoy no existen);
+  - (b) cobertura offline de las fuentes tipográficas (resuelta: Alegreya,
+    Cinzel e Inconsolata con `fonts/fuentes.css`, en el precache del service
+    worker y con prueba) y de los futuros recursos sonoros, que hoy no existen;
   - (c) instalación y funcionamiento reales de la PWA en navegador.
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node .explanations/art-catalog/build.mjs` y debe reflejar este
   inventario: los 61 recursos servidos, los 62 originales conservados y la
   cartela sin consumidor. Las instrucciones de actualización están en
   `.explanations/art-catalog/AGENTS.md` y el procedimiento en §6. Con el lote 05
-  se regeneró: 19 páginas, 4 179 100 bytes, 62 miniaturas, `Overfull: 0`
-  (`Underfull: 3`) y `.tex` idempotente
-  (`28604638d23cd7d36e55fd992a523ffab3d1b9f1553d294e7d65dffb87d8d13b`); incluye
+  se regeneró (19 páginas, 4 179 100 bytes, 62 miniaturas, `Overfull: 0`);
+  tras refrescar la evidencia de consumo se regeneró de nuevo: 19 páginas,
+  4 179 137 bytes, 62 miniaturas, `Overfull: 0` (`Underfull: 8`) y `.tex`
+  idempotente
+  (`371391e2f83960fa7d57624fddf469abbc1f871c8183118bb9b2aad892a1c3ab`); incluye
   la sección Ornamentos y pie con los 4 recursos en uso. Siguen **pendientes** la
   aceptación visual del catálogo con el lote 04, la del artefacto del lote 05 y
   la del render en navegador de ambos temas.

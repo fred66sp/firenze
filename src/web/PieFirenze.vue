@@ -6,8 +6,10 @@ const ornamentos = recursosOrnamentos(import.meta.env.BASE_URL);
 </script>
 
 <template>
-  <footer class="pie">
+  <div class="separador-pie" aria-hidden="true">
     <SeparadorOrnamental />
+  </div>
+  <footer class="pie">
     <img
       class="pie-banda"
       :src="ornamentos.bandaPie"

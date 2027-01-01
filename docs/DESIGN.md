@@ -34,11 +34,11 @@ Los requisitos de producto están en [`PRD.md`](PRD.md).
 
 ### 1.1 Dirección no fijada como definitiva
 
-- La fuente única de tokens propuesta es `src/web/tema.css`. La PoC usa
-  `src/web/styles.css` con tokens provisionales que no constituyen el sistema de
-  diseño.
-- La tipografía definitiva, los hexadecimales concretos y las muestras de arte
-  requieren aprobación antes de considerarse cerrados.
+- La fuente única de tokens es `src/web/tema.css` (tokens `--fz-*` de §2); la
+  hoja `src/web/styles.css` consume solo esos tokens y las familias de §3.
+- La tipografía local (Alegreya, Cinzel e Inconsolata), los hexadecimales de §2
+  y las muestras de arte quedan implementados; su aceptación visual es de
+  Alfredo y se comprueba en navegador.
 - El **estudio humanista** se reserva para una futura escena ambiental interior;
   no se incluye en los lotes gráficos iniciales.
 - La **cartela ornamental** solo se mantiene si tiene una función visual
@@ -154,10 +154,11 @@ valores propuestos.
 
 ### 2.5 Reglas de color
 
-- La fuente única de tokens es `src/web/tema.css` (propuesta hasta su
-  implementación). El bloque claro se declara por `prefers-color-scheme` y por
-  `data-theme="light"`, y debe permanecer idéntico en ambos lugares; las
-  pruebas del proyecto comprobarán que no divergen.
+- La fuente única de tokens es `src/web/tema.css`. El bloque oscuro se declara
+  por `prefers-color-scheme` y por `data-apariencia="oscuro"` (el claro por
+  `data-apariencia="claro"`), y debe permanecer idéntico en ambos lugares;
+  `src/web/tema.test.ts` comprueba que no divergen y que los valores coinciden
+  con §2.
 - Los estados semánticos de victoria, derrota, empate y error se acompañan
   siempre de texto, icono o forma además del color.
 - Los estados de las casillas (jugada legal, última jugada, volteo) y de las
@@ -172,22 +173,19 @@ valores propuestos.
 
 ## 3. Tipografía
 
-Propuesta hasta confirmar con el PO. Todas las fuentes se servirán localmente,
-sin CDN, con `font-display: swap`, subconjuntos latinos y sus archivos de
-licencia junto a las fuentes en el directorio servido.
+Implementada con tres familias libres bajo OFL servidas localmente, sin CDN,
+con `font-display: swap`, subconjuntos latinos y su licencia junto a los
+ficheros en `public/fonts/`. Se declaran en `public/fonts/fuentes.css`
+(enlazado en `index.html`) y el service worker las precachea; `src/web/tema.test.ts`
+y `src/web/pwa.test.ts` lo comprueban.
 
-- **Titulares y cartelas**: familia de inspiración renacentista con carcasa
-  editorial y mayúsculas de inscripción; candidatas con licencia libre bajo
-  OFL como Cormorant Garamond o Cinzel. La elección final está pendiente de
-  confirmar con el PO.
-- **Prosa e interfaz**: serif editorial legible para lectura sostenida, con
-  cuerpo base de 16 px e interlineado cómodo (1,5–1,6); candidatas OFL como
-  Alegreya o Source Serif 4. La elección final está pendiente de confirmar con
-  el PO.
-- **Números, coordenadas y notación**: familia monoespaciada o de cifras
-  tabulares, local y con licencia libre, para coordenadas `a`–`h` y `1`–`8`,
-  marcadores, contadores, estadísticas y duración. Candidatas OFL como
-  Inconsolata o IBM Plex Mono.
+- **Titulares y cartelas**: **Cinzel** (mayúsculas de inscripción renacentista),
+  con alternativa `Georgia, serif`.
+- **Prosa e interfaz**: **Alegreya** (serif editorial), con cuerpo base de
+  16 px e interlineado de 1,5–1,6.
+- **Números, coordenadas y notación**: **Inconsolata** (cifras tabulares) para
+  coordenadas `a`–`h` y `1`–`8`, marcadores, contadores, estadísticas y
+  duración.
 
 Roles:
 
@@ -232,14 +230,17 @@ Roles:
 
 ## 5. Componentes
 
-Los componentes consumen los tokens de `src/web/tema.css` (propuesta) y los
+Los componentes consumen los tokens de `src/web/tema.css` y los
 textos del diccionario único. Su implementación concreta corresponde al código;
 este apartado fija el comportamiento visual esperado.
 
 ### 5.1 Cabecera y navegación
 
-- Cabecera con uno de los **cinco paisajes exteriores** de Florencia y la
-  Toscana (una sola ilustración por paisaje; el tema claro u oscuro aplica velo y tratamiento de luz, sin exigir una imagen distinta por tema). Se muestra el encuadre completo o recortado sin deformar la imagen. El paisaje puede rotar entre cargas o mantenerse estable durante la sesión, sin recargar ni repetir de forma molesta; el criterio exacto se decide en implementación.
+- Cabecera panorámica a ancho completo con uno de los **cinco paisajes
+  exteriores** de Florencia y la Toscana (una sola ilustración por paisaje; el
+  tema claro u oscuro aplica velo y tratamiento de luz, sin exigir una imagen
+  distinta por tema), con el emblema centrado y una banda de navegación de cuero
+  y oro debajo. Se muestra el encuadre completo o recortado sin deformar la imagen. El paisaje puede rotar entre cargas o mantenerse estable durante la sesión, sin recargar ni repetir de forma molesta; el criterio exacto se decide en implementación.
 - **Emblema FIRENZE** con lirio y «El arte de la estrategia»; el acceso al
   inicio no repite la navegación ni provoca saltos de composición.
 - **Navegación principal**: Inicio, Jugar, Academia, Progreso y Configuración
@@ -471,7 +472,14 @@ reducen el contraste del texto.
 
 ### Lote 4 — Elenco: personalidades y adversarios
 
-Bloqueado hasta que el PO apruebe nombres, perfiles, historias y citas.
+**Solicitado** como lote artístico 06 el 1 de enero de 2027
+(`docs/art-requests/06-elenco.md`). El elenco está aprobado por Alfredo: cinco
+personalidades humanas (El Estratega, La Ingeniosa, El Profesor, La Humanista y
+El Capitán), que no alteran reglas ni dificultad y acumulan su propio historial
+y condecoraciones, y cinco adversarios, uno por nivel del rival (El Aprendiz en
+principiante, El Rival en fácil, La Mecenas en normal, El Consejero en difícil y
+El Magnífico en experto), con sus perfiles, indumentarias, ambientaciones y
+citas. Ninguna figura es histórica real.
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|

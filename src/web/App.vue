@@ -19,7 +19,7 @@ import { ICONO_APARIENCIA, recursosIconos } from './iconos.ts';
 import type { ClaveIcono } from './iconos.ts';
 import { playHumanTurn } from '../duelo/duel.ts';
 import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
-import { initialPosition, score, squareName } from '../motor/reversi.ts';
+import { applyMove, initialPosition, score, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Score } from '../motor/reversi.ts';
 import { LOGROS } from '../progresion/logros.ts';
 
@@ -67,6 +67,43 @@ const PASS_TEXT: Record<Color, string> = {
   white: 'Las blancas pasan: no tienen jugada legal. Sigues jugando negras.',
   black: 'Las negras pasan: no tienen jugada legal. Las blancas vuelven a jugar.',
 };
+
+// Secuencia legal verificada con src/motor/reversi.ts para la vista previa de portada.
+const SECUENCIA_PRESENTACION = [
+  'd3',
+  'c5',
+  'd6',
+  'e7',
+  'f5',
+  'f4',
+  'b6',
+  'c4',
+  'c3',
+  'c2',
+  'g4',
+  'g5',
+  'f6',
+  'b4',
+  'd8',
+  'b3',
+  'a4',
+  'e3',
+  'h4',
+  'a7',
+  'c1',
+  'g7',
+] as const;
+
+const posicionPresentacion: Position = SECUENCIA_PRESENTACION.reduce<Position>(
+  (posicion, jugada) => {
+    const resultado = applyMove(posicion, jugada);
+    if (!resultado.ok) {
+      throw new Error(`Jugada ilegal en la secuencia de presentación: ${jugada}`);
+    }
+    return resultado.position;
+  },
+  initialPosition(),
+);
 
 const storage = browserStorage();
 const restored = restoreDuel(storage);
@@ -201,244 +238,342 @@ async function closeLesson(): Promise<void> {
 </script>
 
 <template>
-  <main class="app" :style="estiloRecursos">
-    <template v-if="!lessonOpen">
-      <header class="header">
-        <div class="header-art">
-          <img class="header-paisaje" :src="cabeceraUrl" alt="" aria-hidden="true" />
+  <div class="app" :style="estiloRecursos">
+    <div class="ambiente" aria-hidden="true" />
+
+    <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header v-if="!lessonOpen" class="cabecera">
+      <button
+        type="button"
+        class="marca"
+        aria-label="Firenze. El arte de la estrategia. Volver a Inicio"
+        @click="irA('inicio')"
+      >
+        <span class="header-art">
           <img
-            class="header-emblema"
-            :src="emblemaUrl"
-            alt="Firenze. El arte de la estrategia"
+            class="header-paisaje"
+            :src="cabeceraUrl"
+            alt=""
+            aria-hidden="true"
+            width="1920"
+            height="640"
+            fetchpriority="high"
+            decoding="async"
           />
-        </div>
-        <h1 class="visually-hidden">Firenze · El arte de la estrategia</h1>
-        <nav class="nav" aria-label="Navegación principal">
-          <button
-            v-for="item in VISTAS"
-            :key="item.id"
-            type="button"
-            class="boton nav-boton"
-            :aria-current="vista === item.id ? 'page' : undefined"
-            @click="irA(item.id)"
-          >
-            <img class="boton-icono" :src="iconos[item.icono]" alt="" aria-hidden="true" />
-            <span>{{ item.etiqueta }}</span>
-          </button>
-        </nav>
-        <label class="apariencia-campo">
-          <span class="apariencia-etiqueta">
-            <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
-            <span>Apariencia</span>
+          <span class="marca-cartela">
+            <img
+              class="header-emblema"
+              :src="emblemaUrl"
+              alt="Firenze. El arte de la estrategia"
+              width="1280"
+              height="640"
+              fetchpriority="high"
+              decoding="async"
+            />
           </span>
-          <select v-model="apariencia">
-            <option v-for="opcion in OPCIONES_APARIENCIA" :key="opcion.valor" :value="opcion.valor">
-              {{ opcion.etiqueta }}
-            </option>
-          </select>
-        </label>
-      </header>
+        </span>
+      </button>
+      <h1 class="visually-hidden">Firenze · El arte de la estrategia</h1>
 
-      <section
-        v-if="vista === 'inicio'"
-        class="vista vista--inicio"
-        aria-labelledby="inicio-title"
-        :style="estiloEscena('inicio')"
-      >
-        <div class="hero">
-          <p class="hero-antetitulo">FIRENZE · El arte de la estrategia</p>
-          <h2 id="inicio-title" class="hero-titulo">El arte de cambiar el destino</h2>
-          <p class="hero-texto">
-            Reversi 8×8 en la Florencia del Renacimiento. Juega partidas locales sin cuentas
-            ni servidor.
-          </p>
-          <div class="hero-acciones">
-            <button type="button" class="boton restart" @click="irA('jugar')">
-              <img class="boton-icono" :src="iconos.jugar" alt="" aria-hidden="true" />
-              <span>Jugar ahora</span>
+      <div class="nav-barra">
+        <div class="contenedor">
+          <nav class="nav" aria-label="Navegación principal">
+            <button
+              v-for="item in VISTAS"
+              :key="item.id"
+              type="button"
+              class="nav-boton"
+              :aria-current="vista === item.id ? 'page' : undefined"
+              @click="irA(item.id)"
+            >
+              <img class="boton-icono" :src="iconos[item.icono]" alt="" aria-hidden="true" />
+              <span>{{ item.etiqueta }}</span>
             </button>
-            <button type="button" class="boton lesson-action" @click="irA('academia')">
-              <img class="boton-icono" :src="iconos.academia" alt="" aria-hidden="true" />
-              <span>Academia de estrategia</span>
-            </button>
+          </nav>
+          <div class="acciones-cabecera">
+            <label class="apariencia-campo">
+              <span class="apariencia-etiqueta">
+                <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
+                <span>Apariencia</span>
+              </span>
+              <select v-model="apariencia">
+                <option
+                  v-for="opcion in OPCIONES_APARIENCIA"
+                  :key="opcion.valor"
+                  :value="opcion.valor"
+                >
+                  {{ opcion.etiqueta }}
+                </option>
+              </select>
+            </label>
           </div>
-          <!-- Los protagonistas de la portada se producirán como recursos independientes. -->
         </div>
-      </section>
+      </div>
+    </header>
 
-      <section
-        v-if="vista === 'jugar'"
-        class="vista vista--jugar"
-        aria-labelledby="jugar-title"
-        :style="estiloEscena('jugar')"
-      >
-        <div class="panel vista-cabecera panel-ornamentado">
-          <EsquinasPanel />
-          <FiligranaCentral />
-          <h2 id="jugar-title" class="vista-titulo">Jugar</h2>
-          <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
-          <button
-            ref="jugarLessonButtonRef"
-            type="button"
-            class="boton lesson-action"
-            @click="openLesson('jugar')"
-          >
-            <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
-            <span>Abrir lección: encerrar y voltear fichas</span>
-          </button>
-        </div>
-
-        <section class="panel" aria-label="Marcador y estado">
-          <div class="barra barra--marcador">
-            <p class="score">
-              <span>Negras <strong class="number">{{ finalScore.black }}</strong></span>
-              <span aria-hidden="true">·</span>
-              <span>Blancas <strong class="number">{{ finalScore.white }}</strong></span>
-            </p>
-          </div>
-          <div class="status" role="status" aria-live="polite" aria-atomic="true">
-            <div class="barra barra--turno">
-              <p class="turn">
-                <img
-                  v-if="iconoResultado"
-                  class="boton-icono"
-                  :src="iconos[iconoResultado]"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <span>{{ statusText }}</span>
-              </p>
+    <main id="contenido" class="contenido">
+      <template v-if="!lessonOpen">
+        <section
+          v-if="vista === 'inicio'"
+          class="vista vista--inicio"
+          aria-labelledby="inicio-title"
+          :style="estiloEscena('inicio')"
+        >
+          <div class="escena escena-inicio">
+            <div class="hero">
+              <div class="hero-texto">
+                <p class="hero-antetitulo etiqueta">FIRENZE · El arte de la estrategia</p>
+                <h2 id="inicio-title" class="hero-titulo">El arte de cambiar el destino</h2>
+                <p class="hero-descripcion">
+                  Reversi 8×8 en la Florencia del Renacimiento. Juega partidas locales sin cuentas
+                  ni servidor.
+                </p>
+                <div class="hero-acciones">
+                  <button type="button" class="boton primario restart" @click="irA('jugar')">
+                    <img class="boton-icono" :src="iconos.jugar" alt="" aria-hidden="true" />
+                    <span>Jugar ahora</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="boton secundario lesson-action"
+                    @click="irA('academia')"
+                  >
+                    <img class="boton-icono" :src="iconos.academia" alt="" aria-hidden="true" />
+                    <span>Academia de estrategia</span>
+                  </button>
+                </div>
+              </div>
             </div>
-            <ul v-if="passMessages.length > 0" class="passes">
-              <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
-            </ul>
-            <p v-if="illegalNotice" class="notice">
-              <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-              <span>{{ illegalNotice }}</span>
-            </p>
-            <p v-if="saveNotice" class="notice">
-              <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
-              <span>{{ saveNotice }}</span>
-            </p>
           </div>
-          <button
-            v-if="position.over"
-            type="button"
-            class="boton restart"
-            @click="restart"
-          >
-            <img class="boton-icono" :src="iconos.nuevaPartida" alt="" aria-hidden="true" />
-            <span>Jugar de nuevo</span>
-          </button>
+
+          <div class="inicio-cuerpo">
+            <section
+              class="inicio-seccion inicio-presentacion"
+              aria-labelledby="titulo-presentacion"
+            >
+              <h2 id="titulo-presentacion" class="titulo-seccion">El tablero</h2>
+              <div class="inicio-previa panel pergamino">
+                <EsquinasPanel />
+                <div class="inicio-previa-texto">
+                  <p class="etiqueta">Reversi</p>
+                  <h3>Un duelo de visión y adaptación.</h3>
+                  <p>
+                    En cada turno colocas una ficha, capturas las del rival al flanquearlas y
+                    cambias el equilibrio del tablero. La partida termina cuando no quedan
+                    movimientos, y vence quien controle más casillas.
+                  </p>
+                </div>
+                <div class="hero-tablero tablero-previa">
+                  <Board
+                    :position="posicionPresentacion"
+                    :recursos="recursos"
+                    :interactive="false"
+                    :show-legal="false"
+                    label="Tablero de presentación de una partida de Reversi"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!--
+              Contenedores documentados para las secciones pendientes, sin tarjetas ni imágenes
+              ficticias:
+              .inicio-seccion.inicio-modos > .rejilla-modos
+              .inicio-seccion.inicio-protagonistas > .rejilla-protagonistas
+              .inicio-seccion.inicio-academia > .rejilla-academia
+              .inicio-seccion.inicio-honores > .rejilla-honores
+            -->
+          </div>
         </section>
 
-        <Board
-          ref="boardRef"
-          :position="position"
-          :recursos="recursos"
-          label="Tablero de Reversi, juegas negras"
-          @select="playAt"
-        />
-
-        <p class="help">
-          Coloca una ficha en las casillas marcadas. Con teclado: flechas para moverte por el
-          tablero e Intro para jugar. Las blancas responden al instante.
-        </p>
-      </section>
-
-      <section
-        v-if="vista === 'academia'"
-        class="vista vista--academia"
-        aria-labelledby="academia-title"
-        :style="estiloEscena('academia')"
-      >
-        <div class="panel vista-panel panel-ornamentado">
-          <EsquinasPanel />
-          <FiligranaCentral />
-          <h2 id="academia-title" class="vista-titulo">Academia de estrategia</h2>
-          <p class="lesson-text">Primer tratado disponible.</p>
-          <article class="tratado" aria-labelledby="tratado-titulo">
-            <h3 id="tratado-titulo">Encerrar y voltear fichas</h3>
-            <p class="lesson-text">
-              Demostración guiada y ejercicio interactivo sobre cómo una ficha rival encerrada
-              entre dos propias cambia de color.
-            </p>
-            <button
-              ref="academiaLessonButtonRef"
-              type="button"
-              class="boton lesson-action"
-              @click="openLesson('academia')"
-            >
-              <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
-              <span>Abrir lección: encerrar y voltear fichas</span>
-            </button>
-          </article>
-        </div>
-      </section>
-
-      <section
-        v-if="vista === 'progreso'"
-        class="vista vista--progreso"
-        aria-labelledby="progreso-title"
-        :style="estiloEscena('progreso')"
-      >
-        <div class="panel vista-panel panel-ornamentado">
-          <EsquinasPanel />
-          <FiligranaCentral />
-          <h2 id="progreso-title" class="vista-titulo">Progreso</h2>
-          <h3 class="vitrina-titulo">Honores</h3>
-          <p class="lesson-text">
-            Ocho tipos de condecoración del catálogo, compartidos por las personalidades.
-          </p>
-          <ul class="vitrina" aria-label="Tipos de condecoración">
-            <li v-for="logro in LOGROS" :key="logro.id" class="honor">
-              <h3>{{ logro.nombre }}</h3>
-              <p>{{ logro.descripcion }}</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section
-        v-if="vista === 'configuracion'"
-        class="vista vista--configuracion"
-        aria-labelledby="configuracion-title"
-        :style="estiloEscena('configuracion')"
-      >
-        <div class="panel vista-panel panel-ornamentado">
-          <EsquinasPanel />
-          <FiligranaCentral />
-          <h2 id="configuracion-title" class="vista-titulo">Configuración</h2>
-          <h3 class="vitrina-titulo">Apariencia</h3>
-          <p class="lesson-text">
-            Elige cómo se muestra Firenze. «Automático» sigue la preferencia del sistema; la
-            elección se guarda en este navegador.
-          </p>
-          <label class="config-apariencia">
-            <span class="apariencia-etiqueta">
-              <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
-              <span>Modo de apariencia</span>
-            </span>
-            <select v-model="apariencia">
-              <option
-                v-for="opcion in OPCIONES_APARIENCIA"
-                :key="opcion.valor"
-                :value="opcion.valor"
+        <section
+          v-if="vista === 'jugar'"
+          class="vista vista--jugar"
+          aria-labelledby="jugar-title"
+          :style="estiloEscena('jugar')"
+        >
+          <div class="escena escena-jugar">
+            <div class="panel pergamino vista-cabecera panel-ornamentado">
+              <EsquinasPanel />
+              <FiligranaCentral />
+              <h2 id="jugar-title" class="vista-titulo">Jugar</h2>
+              <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
+              <button
+                ref="jugarLessonButtonRef"
+                type="button"
+                class="boton secundario lesson-action"
+                @click="openLesson('jugar')"
               >
-                {{ opcion.etiqueta }}
-              </option>
-            </select>
-          </label>
-        </div>
-      </section>
+                <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
+                <span>Abrir lección: encerrar y voltear fichas</span>
+              </button>
+            </div>
 
-      <PieFirenze />
-    </template>
+            <div class="jugar-disposicion">
+              <Board
+                ref="boardRef"
+                :position="position"
+                :recursos="recursos"
+                label="Tablero de Reversi, juegas negras"
+                @select="playAt"
+              />
 
-    <Lesson
-      v-else
-      :volver-label="lessonOrigin === 'academia' ? 'Volver a la Academia' : 'Volver a Jugar'"
-      @close="closeLesson"
-    />
-  </main>
+              <aside class="jugar-lateral">
+                <section class="panel pergamino" aria-label="Marcador y estado">
+                  <div class="barra barra--marcador">
+                    <p class="score">
+                      <span>Negras <strong class="number">{{ finalScore.black }}</strong></span>
+                      <span aria-hidden="true">·</span>
+                      <span>Blancas <strong class="number">{{ finalScore.white }}</strong></span>
+                    </p>
+                  </div>
+                  <div class="status" role="status" aria-live="polite" aria-atomic="true">
+                    <div class="barra barra--turno">
+                      <p class="turn">
+                        <img
+                          v-if="iconoResultado"
+                          class="boton-icono"
+                          :src="iconos[iconoResultado]"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <span>{{ statusText }}</span>
+                      </p>
+                    </div>
+                    <ul v-if="passMessages.length > 0" class="passes">
+                      <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
+                    </ul>
+                    <p v-if="illegalNotice" class="notice">
+                      <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+                      <span>{{ illegalNotice }}</span>
+                    </p>
+                    <p v-if="saveNotice" class="notice">
+                      <img class="boton-icono" :src="iconos.aviso" alt="" aria-hidden="true" />
+                      <span>{{ saveNotice }}</span>
+                    </p>
+                  </div>
+                  <button
+                    v-if="position.over"
+                    type="button"
+                    class="boton primario restart"
+                    @click="restart"
+                  >
+                    <img class="boton-icono" :src="iconos.nuevaPartida" alt="" aria-hidden="true" />
+                    <span>Jugar de nuevo</span>
+                  </button>
+                </section>
+
+                <p class="help">
+                  Coloca una ficha en las casillas marcadas. Con teclado: flechas para moverte por el
+                  tablero e Intro para jugar. Las blancas responden al instante.
+                </p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section
+          v-if="vista === 'academia'"
+          class="vista vista--academia"
+          aria-labelledby="academia-title"
+          :style="estiloEscena('academia')"
+        >
+          <div class="escena escena-academia">
+            <div class="panel pergamino vista-panel panel-ornamentado">
+              <EsquinasPanel />
+              <FiligranaCentral />
+              <h2 id="academia-title" class="vista-titulo">Academia de estrategia</h2>
+              <p class="lesson-text">Primer tratado disponible.</p>
+              <article class="tratado" aria-labelledby="tratado-titulo">
+                <h3 id="tratado-titulo">Encerrar y voltear fichas</h3>
+                <p class="lesson-text">
+                  Demostración guiada y ejercicio interactivo sobre cómo una ficha rival encerrada
+                  entre dos propias cambia de color.
+                </p>
+                <button
+                  ref="academiaLessonButtonRef"
+                  type="button"
+                  class="boton secundario lesson-action"
+                  @click="openLesson('academia')"
+                >
+                  <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
+                  <span>Abrir lección: encerrar y voltear fichas</span>
+                </button>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          v-if="vista === 'progreso'"
+          class="vista vista--progreso"
+          aria-labelledby="progreso-title"
+          :style="estiloEscena('progreso')"
+        >
+          <div class="escena escena-progreso">
+            <div class="panel pergamino vista-panel panel-ornamentado">
+              <EsquinasPanel />
+              <FiligranaCentral />
+              <h2 id="progreso-title" class="vista-titulo">Progreso</h2>
+              <h3 class="vitrina-titulo">Honores</h3>
+              <p class="lesson-text">
+                Ocho tipos de condecoración del catálogo, compartidos por las personalidades.
+              </p>
+              <ul class="vitrina" aria-label="Tipos de condecoración">
+                <li v-for="logro in LOGROS" :key="logro.id" class="honor">
+                  <h3>{{ logro.nombre }}</h3>
+                  <p>{{ logro.descripcion }}</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          v-if="vista === 'configuracion'"
+          class="vista vista--configuracion"
+          aria-labelledby="configuracion-title"
+          :style="estiloEscena('configuracion')"
+        >
+          <div class="escena escena-configuracion">
+            <div class="panel pergamino vista-panel panel-ornamentado">
+              <EsquinasPanel />
+              <FiligranaCentral />
+              <h2 id="configuracion-title" class="vista-titulo">Configuración</h2>
+              <h3 class="vitrina-titulo">Apariencia</h3>
+              <p class="lesson-text">
+                Elige cómo se muestra Firenze. «Automático» sigue la preferencia del sistema; la
+                elección se guarda en este navegador.
+              </p>
+              <label class="config-apariencia">
+                <span class="apariencia-etiqueta">
+                  <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
+                  <span>Modo de apariencia</span>
+                </span>
+                <select v-model="apariencia">
+                  <option
+                    v-for="opcion in OPCIONES_APARIENCIA"
+                    :key="opcion.valor"
+                    :value="opcion.valor"
+                  >
+                    {{ opcion.etiqueta }}
+                  </option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </section>
+      </template>
+
+      <div v-else class="contenedor lesson-contenedor">
+        <Lesson
+          :volver-label="lessonOrigin === 'academia' ? 'Volver a la Academia' : 'Volver a Jugar'"
+          @close="closeLesson"
+        />
+      </div>
+    </main>
+
+    <PieFirenze v-if="!lessonOpen" />
+  </div>
 </template>
