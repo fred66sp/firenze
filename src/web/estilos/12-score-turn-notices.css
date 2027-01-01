@@ -127,3 +127,28 @@
   font-style: italic;
 }
 
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  background: linear-gradient(
+    180deg,
+    var(--fz-surface) 0%,
+    var(--fz-surface-2) 62%,
+    var(--fz-surface-3) 100%
+  );
+  border: 1px solid var(--fz-border-strong);
+  border-radius: 3px;
+  color: var(--fz-text);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--fz-marfil) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 61%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, var(--fz-border-strong) 78%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
+}
