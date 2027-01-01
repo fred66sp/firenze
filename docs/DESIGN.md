@@ -189,7 +189,15 @@ media noche):
 
 La portada de Academia de Estrategia usa esos acentos en el filete y el numeral
 de cada portada de tratado y en la cabecera del panel; `src/web/styles.css`
-conserva el token de grupo como respaldo.
+conserva el token de grupo como respaldo. El acento de cada tratado se alinea con
+el color dominante de su portada: `encerrar` (`doble-amenaza`, rojo), `esquinas`
+(`defensa`, verde), `envenenadas` (`superpuestas`, azul), `movilidad` (`centro`,
+verde azulado), `frontera` (`doble-amenaza`, rojo), `paridad` (`iniciativa`, morado),
+`tempo` (`defensa`, verde) y `apertura` (`analisis`, azul marino). El mapa
+`ACENTOS_TRATADO` de `src/web/App.vue` rige las tarjetas de Inicio y
+`src/web/Academia.vue` aplica la misma asignación en `.libro-*` y
+`.academia-tratado-*`; `src/web/academiaArte.test.ts` comprueba que ambos
+coinciden con la familia de color de la portada.
 
 ### 2.5 Reglas de color
 
@@ -363,8 +371,8 @@ vitrina de honores; pie.
   Academia.». A su derecha muestra las **ocho portadas del lote 08** (1200 ×
   1600 px, sin marcos) en rejilla de cuatro columnas, cada una con su número
   romano y título y acentos por tratado (`--fz-academia-*`); cada portada es un
-  botón que abre la vista Academia (el tratado concreto es de `fz-16`). Las
-  ocho capitulares del lote 08 siguen reservadas hasta esa interfaz.
+  botón que abre su tratado en la vista Academia (`src/web/App.vue:682-685,1399`).
+  Las ocho capitulares del lote 08 se consumen en los tratados de la Academia.
 - La **vitrina de honores** «La vitrina de honores.» usa el componente
   compartido `src/web/VitrinaHonores.vue` (copia de VitrinaLogros de Connect IV):
   medallones de las ocho condecoraciones, estado conseguido o bloqueado,
@@ -457,29 +465,50 @@ vitrina de honores; pie.
   `vitrina-arena`): título «La vitrina de honores.» y medallones de las ocho
   condecoraciones con su estado real y **tooltip en hover y foco**, con
   resplandor en las recién conseguidas al cerrar el resultado; sin tapar el
-  tablero ni generar desbordamiento. Las ocho portadas del lote 08 están en uso en la portada;
-  solo las capitulares siguen reservadas hasta la interfaz de la Academia
-  (`fz-16`).
+  tablero ni generar desbordamiento. Las ocho portadas y las ocho capitulares
+  del lote 08 están en uso en la portada y en la Academia.
 - **Mesa y marco**: el tablero es el objeto central; el resto de paneles no
   compite por atención. Las ayudas y avisos se muestran en un área propia que no
   provoca saltos ni desplaza el tablero.
 
 ### 5.5 Academia de Estrategia
 
-- Índice con los ocho tratados en orden fijo, con portada, número romano y
-  título.
-- Vista de tratado con cabecera editorial, miniatura de portada, contexto,
-  explicación, principio estratégico, demostración guiada paso a paso con
-  controles de anterior, siguiente y reinicio, e indicador de paso.
-- Ejercicio interactivo con tablero de la misma escala que el duelo, intentos
-  que no alteran la posición salvo jugadas legales, pista, comprobar, ver
-  solución y reinicio. Los aciertos y errores se anuncian en una región viva.
-- Los controles de demostración y práctica no se cortan en móvil ni generan
-  desbordamiento; el estado es efímero y no se persiste.
+- Índice con los ocho tratados en orden fijo, con portada, número romano, título
+  y resumen; cada portada abre su tratado. Incluye el acceso «Practicar en una
+  partida» que lleva a Configuración (`src/web/Academia.vue:350-415`).
+- Vista de tratado con cabecera editorial, portada, contexto, ficha didáctica
+  con conceptos clave, explicación con la capitular ilustrada como inicial del
+  primer párrafo y principio estratégico (`src/web/Academia.vue:416-505`).
+- Pestañas **Demostración** y **Práctica** con el tablero de la misma escala
+  que el duelo (`src/web/Academia.vue:507-575`). La demostración avanza paso a
+  paso con controles de anterior, siguiente, indicador de paso y reinicio
+  (`src/web/Academia.vue:576-634`).
+- Ejercicio interactivo con selección de casilla, pista, comprobar, ver solución
+  y reinicio; los aciertos, errores y la pista se anuncian en una región viva.
+  La cabecera usa el título breve «Ejercicio» y el enunciado completo se muestra
+  debajo como párrafo de lectura, siguiendo la separación de Jade VI.
+  La evaluación solo acepta la solución canónica fijada para cada tratado; los
+  intentos ilegales o insuficientes no alteran la posición
+  (`src/web/Academia.vue:636-707`).
+- El taller tiene relleno lateral propio para separar el tablero del borde del
+  panel, sin cambiar el componente `Board`. La conclusión usa una columna
+  contraíble y altura natural, alineada arriba, en lugar de estirarse al alto
+  de la lectura; sus elementos de texto permiten contraer el ancho intrínseco.
+- Navegación al tratado anterior y siguiente y vuelta al índice
+  (`src/web/Academia.vue:709-740`). Los controles de demostración y práctica
+  deben caber en móvil sin recortes ni desbordamiento; el estado es efímero y
+  no se persiste ni escribe en las claves del duelo.
 - Portada de respaldo tipográfica con el número romano si faltara una imagen.
-- Las ocho portadas del lote 08 ya se consumen en la portada de Inicio con sus
-  acentos por tratado y abren esta vista; las ocho capitulares siguen servidas
-  y reservadas hasta que el índice y los tratados las consuman en `fz-16`.
+- Las ocho portadas y las ocho capitulares del lote 08 se consumen en esta
+  vista; la portada de Inicio abre el tratado elegido. La lección breve
+  «Encerrar y voltear fichas» permanece disponible desde el duelo. La
+  verificación anterior en navegador de la Academia está registrada en `fz-16`
+  (tablero local). La corrección posterior de jerarquía, conclusión, separación
+  del tablero y alineación de acentos con las portadas se comprobó por
+  estructura, tipos, 221 pruebas y compilación sin abrir navegador; Alfredo
+  revisó el resultado y lo aceptó visualmente el 1 de enero de 2027 («revisado y
+  ok»). Esa aceptación cubre la revisión visual de la Academia, no una auditoría
+  global de accesibilidad.
 
 ### 5.6 Progreso y honores
 
@@ -494,8 +523,8 @@ vitrina de honores; pie.
   conserva la lista detallada con la ilustración (conseguida o bloqueada) junto
   al texto; la portada y la columna central del duelo usan el componente compartido
   `VitrinaHonores.vue` con medallones y tooltips. El diálogo de desbloqueo
-  muestra la versión conseguida. Las portadas del lote 08 están en uso en la
-  portada; las capitulares siguen reservadas hasta `fz-16`.
+  muestra la versión conseguida. Las portadas y las capitulares del lote 08
+  están en uso en la portada y en la Academia.
 - Gráficos y barras usan los colores semánticos con etiqueta y patrón, no solo
   color.
 
@@ -655,9 +684,11 @@ citas. Ninguna figura es histórica real.
 el lote artístico 07 el 1 de enero de 2027: 2 iconos de 256 × 256 px con alfa
 (el busto para personalidades y las espadas cruzadas para adversarios),
 servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`, que pasa
-a 35 claves. En total, 26 iconos tienen consumo actual y 9 quedan reservados
-para vistas y controles pendientes (`docs/art-requests/04-iconografia.md`,
-`docs/art-requests/07-iconos-elenco.md`, `docs/art-inventory.md` §2.6).
+a 35 claves. En total, 33 iconos tienen consumo actual —incluidos reiniciar,
+comprobar y ver solución en la Academia— y 2 quedan reservados para vistas de
+bloqueo aún no existentes: estado bloqueado y candado
+(`docs/art-requests/04-iconografia.md`, `docs/art-requests/07-iconos-elenco.md`,
+`docs/art-inventory.md` §2.6).
 
 Un solo estilo para navegación, modos, acciones y estados, con margen homogéneo
 y misma lectura en tema claro y oscuro.
@@ -679,11 +710,13 @@ transparencia real servidos como WebP con alfa sin reescalar en
 `public/art/academia/` (8 portadas de tratado de 1200 × 1600 px y 8 capitulares
 de 512 × 512 px), con originales en `docs/art/originals/lote-08/` y el ZIP
 `firenze-arte-lote-08-academia.zip`. Las 8 portadas tienen consumo visual en la
-portada de Inicio con acentos por tratado; las 8 capitulares siguen reservadas
-sin consumo visual hasta la interfaz de la Academia (`fz-16`)
-(`docs/art-requests/08-academia.md`, `docs/art-inventory.md` §2.9). Alfredo
-registró la aceptación visual del lote 08 y de la portada el 1 de enero de 2027
-(«ya está todo revisado y ok»).
+portada de Inicio con acentos por tratado y en el índice y la cabecera de cada
+tratado; las 8 capitulares se muestran como inicial del primer párrafo de su
+tratado en la Academia (`docs/art-requests/08-academia.md`,
+`docs/art-inventory.md` §2.9). Alfredo registró la aceptación visual del lote 08
+y de la portada el 1 de enero de 2027 («ya está todo revisado y ok»), y aceptó
+visualmente la interfaz de la Academia el 1 de enero de 2027 («revisado y ok»);
+su verificación en navegador está registrada en `fz-16` (tablero local).
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|

@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { TRATADOS } from '../academia/tratados.ts';
 import {
+  CAPITULARES_ACADEMIA,
   PORTADAS_ACADEMIA,
   portadasTratados,
+  rutaCapitularAcademia,
   rutaPortadaAcademia,
 } from './academiaArte.ts';
+import type { IdTratado } from './academiaArte.ts';
 
 test('los ocho tratados tienen portada declarada, única y sin capitulares', () => {
   assert.equal(TRATADOS.length, 8);
@@ -30,6 +33,89 @@ test('cada portada declarada existe en public/art/academia/', () => {
   for (const ruta of Object.values(PORTADAS_ACADEMIA)) {
     const archivo = resolve(process.cwd(), 'public', 'art', ruta);
     assert.ok(existsSync(archivo), `Falta public/art/${ruta}`);
+  }
+});
+
+test('los ocho tratados tienen capitular declarada, única y acorde a su inicial', () => {
+  assert.equal(Object.keys(CAPITULARES_ACADEMIA).length, 8);
+  assert.deepEqual(
+    Object.keys(CAPITULARES_ACADEMIA).sort(),
+    TRATADOS.map((tratado) => tratado.id).sort(),
+  );
+  const rutas = Object.values(CAPITULARES_ACADEMIA);
+  assert.equal(new Set(rutas).size, 8);
+  for (const tratado of TRATADOS) {
+    const ruta = rutaCapitularAcademia(tratado.id);
+    assert.equal(ruta, `academia/capitular-${tratado.inicial.toLowerCase()}.webp`);
+    assert.ok(existsSync(resolve(process.cwd(), 'public', 'art', ruta)), `Falta public/art/${ruta}`);
+  }
+});
+
+test('cada tratado usa el acento de la familia de color de su portada en Academia e Inicio', () => {
+  const acentoEsperado: Readonly<Record<IdTratado, string>> = {
+    encerrar: 'doble-amenaza',
+    esquinas: 'defensa',
+    envenenadas: 'amenazas-superpuestas',
+    movilidad: 'centro',
+    frontera: 'doble-amenaza',
+    paridad: 'iniciativa',
+    tempo: 'defensa',
+    apertura: 'analisis',
+  };
+  const familiaPortada: Readonly<Record<IdTratado, string>> = {
+    encerrar: 'rojo',
+    esquinas: 'verde',
+    envenenadas: 'azul',
+    movilidad: 'verde azulado',
+    frontera: 'rojo',
+    paridad: 'morado',
+    tempo: 'verde',
+    apertura: 'azul',
+  };
+  const familiaAcento: Readonly<Record<string, string>> = {
+    'doble-amenaza': 'rojo',
+    defensa: 'verde',
+    'amenazas-superpuestas': 'azul',
+    centro: 'verde azulado',
+    finales: 'rojo',
+    iniciativa: 'morado',
+    paridad: 'marrón',
+    analisis: 'azul',
+  };
+  const app = readFileSync(resolve(process.cwd(), 'src/web/App.vue'), 'utf8');
+  const academia = readFileSync(resolve(process.cwd(), 'src/web/Academia.vue'), 'utf8');
+  const estilosInicio = readFileSync(resolve(process.cwd(), 'src/web/styles.css'), 'utf8');
+  const mapaInicio = /const ACENTOS_TRATADO[^=]*=\s*\{([\s\S]*?)\};/.exec(app)?.[1] ?? '';
+  const acentoInicio: Record<string, string> = {};
+  for (const par of mapaInicio.matchAll(/(\w+):\s*'([^']+)'/g)) {
+    if (par[1] && par[2]) acentoInicio[par[1]] = par[2];
+  }
+
+  assert.deepEqual(Object.keys(acentoInicio).sort(), TRATADOS.map((tratado) => tratado.id).sort());
+  for (const tratado of TRATADOS) {
+    const acento = acentoEsperado[tratado.id];
+    assert.ok(acento, `${tratado.id}: acento esperado`);
+    assert.equal(acentoInicio[tratado.id], acento, `${tratado.id}: acento en Inicio`);
+    assert.equal(
+      familiaAcento[acento],
+      familiaPortada[tratado.id],
+      `${tratado.id}: acento ${acento} debe coincidir con su portada`,
+    );
+    const token =
+      acento === 'amenazas-superpuestas' ? 'superpuestas' : acento;
+    const bloque = new RegExp(
+      `\\.libro-${tratado.id},\\s*\\.academia-tratado-${tratado.id}\\s*\\{([^}]*)\\}`,
+    ).exec(academia);
+    assert.ok(bloque, `${tratado.id}: bloque de acento en Academia.vue`);
+    assert.match(
+      bloque?.[1] ?? '',
+      new RegExp(`--academia-acento:\\s*var\\(--fz-academia-${token}\\)`),
+      `${tratado.id}: token CSS ${token}`,
+    );
+    assert.ok(
+      estilosInicio.includes(`.inicio-tratado-${acento} {`),
+      `${tratado.id}: clase de acento en Inicio`,
+    );
   }
 });
 

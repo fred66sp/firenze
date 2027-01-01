@@ -599,33 +599,33 @@ const ITEMS = [
     rel: "iconos/icono-reiniciar.webp",
     origen: "docs/art/originals/lote-04/icono-reiniciar.png (256 × 256 px, PNG con alfa)",
     consumo: "Reiniciar la demostración o el ejercicio de la Academia.",
-    evid: "src/web/iconos.ts:25",
+    evid: "src/web/iconos.ts:25; src/web/Academia.vue:624,698 (iconos.reiniciar)",
     w: 256,
     h: 256,
     alpha: true,
-    estado: "reservado",
+    estado: "en-uso",
   },
   {
     thumb: "48-icono-comprobar-webp.png",
     rel: "iconos/icono-comprobar.webp",
     origen: "docs/art/originals/lote-04/icono-comprobar.png (256 × 256 px, PNG con alfa)",
     consumo: "Comprobar la solución del ejercicio.",
-    evid: "src/web/iconos.ts:26",
+    evid: "src/web/iconos.ts:26; src/web/Academia.vue:668 (iconos.comprobar)",
     w: 256,
     h: 256,
     alpha: true,
-    estado: "reservado",
+    estado: "en-uso",
   },
   {
     thumb: "49-icono-ver-solucion-webp.png",
     rel: "iconos/icono-ver-solucion.webp",
     origen: "docs/art/originals/lote-04/icono-ver-solucion.png (256 × 256 px, PNG con alfa)",
     consumo: "Mostrar la solución del ejercicio.",
-    evid: "src/web/iconos.ts:27",
+    evid: "src/web/iconos.ts:27; src/web/Academia.vue:687 (iconos.verSolucion)",
     w: 256,
     h: 256,
     alpha: true,
-    estado: "reservado",
+    estado: "en-uso",
   },
   {
     thumb: "50-icono-modalidad-clasica-webp.png",
@@ -1137,118 +1137,118 @@ const ITEMS = [
     estado: "en-uso",
   },
   // Lote 08: Academia (8 portadas 1200 × 1600 y 8 capitulares 512 × 512, WebP con alfa).
-  // Ocho portadas consumidas en la portada; ocho capitulares reservadas hasta fz-16.
+  // Portadas en Inicio y Academia; capitulares en la lectura de los ocho tratados.
   {
     rel: "academia/academia-01-encerrar-y-voltear-fichas.webp",
     consumo:
-      "Portada del tratado I «Encerrar y voltear fichas»: fichas de nogal que encierran una ficha de marfil en línea sobre el tablero, mostrando el volteo; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:8,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado I «Encerrar y voltear fichas»: fichas de nogal que encierran una ficha de marfil en línea sobre el tablero, mostrando el volteo; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:8,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-02-las-esquinas-y-las-fichas-estables.webp",
     consumo:
-      "Portada del tratado II «Las esquinas y las fichas estables»: esquina del tablero con una ficha asentada como piedra angular y una cadena estable en el borde; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:9,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado II «Las esquinas y las fichas estables»: esquina del tablero con una ficha asentada como piedra angular y una cadena estable en el borde; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:9,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-03-casillas-envenenadas.webp",
     consumo:
-      "Portada del tratado III «Casillas envenenadas: la X y la C»: casillas de la X y de la C trazadas con tinta sepia junto a una esquina; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:10,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado III «Casillas envenenadas: la X y la C»: casillas de la X y de la C trazadas con tinta sepia junto a una esquina; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:10,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-04-movilidad.webp",
     consumo:
-      "Portada del tratado IV «Movilidad: las opciones del rival»: casillas vacías iluminadas como una rosa de los vientos alrededor de las fichas rivales; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:11,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado IV «Movilidad: las opciones del rival»: casillas vacías iluminadas como una rosa de los vientos alrededor de las fichas rivales; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:11,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-05-la-frontera.webp",
     consumo:
-      "Portada del tratado V «La frontera: no exponer fichas»: línea de tinta que marca la frontera entre fichas propias y casillas vacías; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:12,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado V «La frontera: no exponer fichas»: línea de tinta que marca la frontera entre fichas propias y casillas vacías; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:12,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-06-paridad-y-final-de-partida.webp",
     consumo:
-      "Portada del tratado VI «Paridad y final de partida»: tablero casi lleno con pocas casillas libres y casillas pares contadas como cuentas de ábaco; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:13,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado VI «Paridad y final de partida»: tablero casi lleno con pocas casillas libres y casillas pares contadas como cuentas de ábaco; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:13,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-07-tempo-y-pases.webp",
     consumo:
-      "Portada del tratado VII «Tempo y pases»: reloj de arena renacentista junto a un tablero donde un bando cede el turno; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:14,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado VII «Tempo y pases»: reloj de arena renacentista junto a un tablero donde un bando cede el turno; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:14,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-08-apertura-y-plan.webp",
     consumo:
-      "Portada del tratado VIII «Apertura y plan de partida»: cuatro primeras jugadas trazadas con compás sobre el tablero y un plano de Florencia con el lirio; se muestra en la portada de Inicio como tarjeta del tratado, con el número romano y el título superpuestos.",
-    evid: "src/web/academiaArte.ts:15,30-40; src/web/App.vue:19,153,1380-1412",
+      "Portada del tratado VIII «Apertura y plan de partida»: cuatro primeras jugadas trazadas con compás sobre el tablero y un plano de Florencia con el lirio; tarjeta de Inicio y portada del índice y del tratado en Academia.",
+    evid: "src/web/academiaArte.ts:15,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-a.webp",
     consumo:
-      "Capitular ilustrada del tratado VIII «Apertura y plan de partida» con la letra mayúscula A como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada A del primer párrafo del tratado VIII «Apertura y plan de partida».",
+    evid: "src/web/academiaArte.ts:27,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-c.webp",
     consumo:
-      "Capitular ilustrada del tratado III «Casillas envenenadas: la X y la C» con la letra mayúscula C como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada C del primer párrafo del tratado III «Casillas envenenadas: la X y la C».",
+    evid: "src/web/academiaArte.ts:22,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-e.webp",
     consumo:
-      "Capitular ilustrada del tratado I «Encerrar y voltear fichas» con la letra mayúscula E como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada E del primer párrafo del tratado I «Encerrar y voltear fichas».",
+    evid: "src/web/academiaArte.ts:20,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-f.webp",
     consumo:
-      "Capitular ilustrada del tratado V «La frontera: no exponer fichas» con la letra mayúscula F como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada F del primer párrafo del tratado V «La frontera: no exponer fichas».",
+    evid: "src/web/academiaArte.ts:24,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-l.webp",
     consumo:
-      "Capitular ilustrada del tratado II «Las esquinas y las fichas estables» con la letra mayúscula L como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada L del primer párrafo del tratado II «Las esquinas y las fichas estables».",
+    evid: "src/web/academiaArte.ts:21,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-m.webp",
     consumo:
-      "Capitular ilustrada del tratado IV «Movilidad: las opciones del rival» con la letra mayúscula M como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada M del primer párrafo del tratado IV «Movilidad: las opciones del rival».",
+    evid: "src/web/academiaArte.ts:23,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-p.webp",
     consumo:
-      "Capitular ilustrada del tratado VI «Paridad y final de partida» con la letra mayúscula P como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada P del primer párrafo del tratado VI «Paridad y final de partida».",
+    evid: "src/web/academiaArte.ts:25,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   {
     rel: "academia/capitular-t.webp",
     consumo:
-      "Capitular ilustrada del tratado VII «Tempo y pases» con la letra mayúscula T como única letra de la pieza; reservada para la inicial del primer párrafo en la interfaz de la Academia (fz-16).",
-    evid: "public/sw.js:11-26",
-    estado: "reservado",
+      "Capitular ilustrada T del primer párrafo del tratado VII «Tempo y pases».",
+    evid: "src/web/academiaArte.ts:26,43-45; src/web/Academia.vue:95,487",
+    estado: "en-uso",
   },
   // Lote 09: Condecoraciones (8 tipos × conseguida y bloqueada, 800 × 960 px, WebP con alfa).
   {
@@ -2538,7 +2538,20 @@ const CHECKS = [
   },
   {
     file: "src/web/academiaArte.ts",
-    needles: ["PORTADAS_ACADEMIA", "portadasTratados", "rutaPortadaAcademia"],
+    needles: ["PORTADAS_ACADEMIA", "portadasTratados", "rutaPortadaAcademia", "CAPITULARES_ACADEMIA", "rutaCapitularAcademia"],
+  },
+  {
+    file: "src/web/Academia.vue",
+    needles: [
+      "rutaPortadaAcademia",
+      "rutaCapitularAcademia",
+      'class="libro-imagen"',
+      'class="academia-leccion-portada-imagen"',
+      'class="capitular"',
+      "iconos.reiniciar",
+      "iconos.comprobar",
+      "iconos.verSolucion",
+    ],
   },
   {
     file: "src/web/VitrinaHonores.vue",

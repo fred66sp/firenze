@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import Academia from './Academia.vue';
 import Board from './Board.vue';
 import DialogoConfirmacion from './DialogoConfirmacion.vue';
 import DialogoDesbloqueo from './DialogoDesbloqueo.vue';
@@ -153,13 +154,13 @@ const INDICADORES_PORTADA = [
 const tratadosPortada = portadasTratados(import.meta.env.BASE_URL);
 
 const ACENTOS_TRATADO: Readonly<Record<IdTratado, string>> = {
-  encerrar: 'centro',
-  esquinas: 'doble-amenaza',
+  encerrar: 'doble-amenaza',
+  esquinas: 'defensa',
   envenenadas: 'amenazas-superpuestas',
-  movilidad: 'paridad',
-  frontera: 'defensa',
+  movilidad: 'centro',
+  frontera: 'doble-amenaza',
   paridad: 'iniciativa',
-  tempo: 'finales',
+  tempo: 'defensa',
   apertura: 'analisis',
 };
 
@@ -385,10 +386,9 @@ const personajeProgreso = ref<Personalidad>(personaje.value);
 const filtroResultadoHistorial = ref<Resultado | 'todos'>('todos');
 const paginaHistorial = ref(1);
 const lessonOpen = ref(false);
-const lessonOrigin = ref<'jugar' | 'academia'>('jugar');
+const academiaTratado = ref<IdTratado | null>(null);
 const boardRef = ref<InstanceType<typeof Board> | null>(null);
 const jugarLessonButtonRef = ref<HTMLButtonElement | null>(null);
-const academiaLessonButtonRef = ref<HTMLButtonElement | null>(null);
 
 let gestorIa: GestorIa | null = null;
 let tokenTurno = 0;
@@ -673,7 +673,13 @@ function anchoAvance(avance: { readonly actual: number; readonly meta: number })
 }
 
 function irA(destino: Vista): void {
+  if (destino === 'academia') academiaTratado.value = null;
   vista.value = destino;
+}
+
+function abrirAcademia(id: IdTratado): void {
+  academiaTratado.value = id;
+  vista.value = 'academia';
 }
 
 /** Como en Connect IV y Jade VI: pulsar la cabecera rota el paisaje y vuelve a Inicio. */
@@ -1061,17 +1067,14 @@ watch([vista, resultadoHumano], ([vistaActual, resultado]) => {
   else detenerReloj();
 });
 
-function openLesson(origin: 'jugar' | 'academia'): void {
-  lessonOrigin.value = origin;
+function openLesson(): void {
   lessonOpen.value = true;
 }
 
 async function closeLesson(): Promise<void> {
   lessonOpen.value = false;
   await nextTick();
-  const target =
-    lessonOrigin.value === 'academia' ? academiaLessonButtonRef.value : jugarLessonButtonRef.value;
-  target?.focus();
+  jugarLessonButtonRef.value?.focus();
 }
 </script>
 
@@ -1376,7 +1379,6 @@ async function closeLesson(): Promise<void> {
                     <span>Entrar en la Academia.</span>
                   </button>
                 </div>
-                <!-- fz-16 abrirá el tratado concreto; hasta entonces el botón navega al índice. -->
                 <ul class="inicio-tratados" aria-label="Academia de Estrategia">
                   <li
                     v-for="tratado in tratadosPortada"
@@ -1389,7 +1391,7 @@ async function closeLesson(): Promise<void> {
                         type="button"
                         class="inicio-tratado-boton"
                         :aria-label="`Abrir el tratado ${tratado.numeroRomano}: ${tratado.titulo}`"
-                        @click="irA('academia')"
+                        @click="abrirAcademia(tratado.id)"
                       >
                         <span class="inicio-tratado-portada">
                           <img
@@ -1632,7 +1634,7 @@ async function closeLesson(): Promise<void> {
                           ref="jugarLessonButtonRef"
                           type="button"
                           class="boton secundario accion-ayuda"
-                          @click="openLesson('jugar')"
+                          @click="openLesson"
                         >
                           <img
                             class="boton-icono"
@@ -1745,37 +1747,12 @@ async function closeLesson(): Promise<void> {
           </div>
         </section>
 
-        <section
+        <Academia
           v-if="vista === 'academia'"
-          class="vista vista--academia"
-          aria-labelledby="academia-title"
+          :leccion-inicial="academiaTratado"
           :style="estiloEscena('academia')"
-        >
-          <div class="escena escena-academia">
-            <div class="panel pergamino vista-panel panel-ornamentado">
-              <EsquinasPanel />
-              <FiligranaCentral />
-              <h2 id="academia-title" class="vista-titulo">Academia de estrategia</h2>
-              <p class="lesson-text">Primer tratado disponible.</p>
-              <article class="tratado" aria-labelledby="tratado-titulo">
-                <h3 id="tratado-titulo">Encerrar y voltear fichas</h3>
-                <p class="lesson-text">
-                  Demostración guiada y ejercicio interactivo sobre cómo una ficha rival encerrada
-                  entre dos propias cambia de color.
-                </p>
-                <button
-                  ref="academiaLessonButtonRef"
-                  type="button"
-                  class="boton secundario lesson-action"
-                  @click="openLesson('academia')"
-                >
-                  <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true" />
-                  <span>Abrir lección: encerrar y voltear fichas</span>
-                </button>
-              </article>
-            </div>
-          </div>
-        </section>
+          @practicar="irA('configuracion')"
+        />
 
         <section
           v-if="vista === 'progreso'"
@@ -2081,10 +2058,7 @@ async function closeLesson(): Promise<void> {
       </template>
 
       <div v-else class="contenedor lesson-contenedor">
-        <Lesson
-          :volver-label="lessonOrigin === 'academia' ? 'Volver a la Academia' : 'Volver a Jugar'"
-          @close="closeLesson"
-        />
+        <Lesson volver-label="Volver a Jugar" @close="closeLesson" />
       </div>
     </main>
 

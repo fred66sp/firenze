@@ -1,11 +1,13 @@
 # Academia de Estrategia
 
-Propuesta de los ocho tratados en orden fijo, aprobada por Alfredo (PO) el 1 de
-enero de 2027. El estado de la Academia —tratado abierto, fase, paso de
-demostración e intentos del ejercicio— es local y efímero: no se persiste. Cada
-demostración y cada ejercicio se validan con el motor según
-[`rules.md`](rules.md); los intentos ilegales o insuficientes no alteran la
-posición del ejercicio.
+Ocho tratados en orden fijo, aprobados por Alfredo (PO) el 1 de enero de 2027.
+Los textos editoriales de cada tratado —resumen, conceptos, explicación,
+principio, pasos de demostración, enunciado, pista, acierto y conclusión— están
+en [`src/academia/contenidos.ts`](../src/academia/contenidos.ts). El estado de la
+Academia —tratado abierto, fase, paso de demostración e intentos del
+ejercicio— es local y efímero: no se persiste. Cada demostración y cada
+ejercicio se validan con el motor según [`rules.md`](rules.md); los intentos
+ilegales o insuficientes no alteran la posición del ejercicio.
 
 ## Índice de tratados
 
@@ -144,11 +146,14 @@ rival y conserva la jugada siguiente.
 **Inicial**: A
 
 **Contexto**: la posición inicial solo admite cuatro jugadas legales para las
-negras: `d3`, `c4`, `f5` y `e6`; la apertura fija el equilibrio de movilidad,
-frontera y paridad.
+negras: `d3`, `c4`, `f5` y `e6`; la apertura observa movilidad, frontera y
+equilibrio material. En este tratado, la diferencia de fichas en el marcador se
+nombra equilibrio material y no se confunde con la paridad de regiones del
+tratado VI, que cuenta casillas vacías y última jugada en el final.
 
 **Principio estratégico**: encadenar movilidad, frontera y paridad en un plan
-de partida coherente en cada jugada.
+de partida coherente en cada jugada (el criterio de marcador de este tratado
+corresponde al equilibrio material).
 
 **Demostración**: una secuencia de apertura legal en la que cada jugada se
 justifica por movilidad, frontera y paridad, con el motor comprobando cada paso.
@@ -168,5 +173,16 @@ movilidad rival, frontera propia, paridad y última jugada, pase forzado y plan 
 apertura— se comprueba con datos del propio motor. Los intentos ilegales o
 insuficientes no alteran la posición del ejercicio. El tratado I reutiliza la
 lección existente (`d3` que voltea `d4`; ejercicio `e3` que voltea `d4` y `e4`
-en dos direcciones). Esta capa es contenido validado; la interfaz de la Academia
-pertenece a `fz-16`.
+en dos direcciones).
+
+## Evaluación de los ejercicios
+
+[`src/academia/ejercicio.ts`](../src/academia/ejercicio.ts) define
+`evaluarEjercicio(tratado, jugada)`, que aplica la jugada con el motor sobre la
+posición inicial del ejercicio y devuelve `estado` (`ilegal`, `insuficiente` o
+`resuelto`), la `posicion` resultante, los `volteos` y la `jugada`. Solo se
+considera resuelta la solución canónica fijada en
+[`src/academia/tratados.ts`](../src/academia/tratados.ts) para cada tratado; una
+jugada legal distinta se rechaza como `insuficiente` aunque el motor la admita.
+Los intentos `ilegal` e `insuficiente` devuelven la posición inicial idéntica;
+no se promete validar soluciones alternativas arbitrarias.
