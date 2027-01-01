@@ -72,7 +72,10 @@ function elementos(
 }
 
 test('contrato de plantilla (estático, no mide layout): la práctica tiene título corto y el enunciado es un párrafo separado', () => {
-  const fuente = readFileSync(fileURLToPath(new URL('./Academia.vue', import.meta.url)), 'utf8');
+  const fuente = readFileSync(
+    fileURLToPath(new URL('./componentes/AcademiaPracticaPanel.vue', import.meta.url)),
+    'utf8',
+  );
   const ast = parse(fuente).descriptor.template?.ast;
   assert.ok(ast, 'plantilla SFC presente');
 

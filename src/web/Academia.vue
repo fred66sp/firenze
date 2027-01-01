@@ -4,6 +4,7 @@ import Board from './Board.vue';
 import AcademiaCabeceraLeccion from './componentes/AcademiaCabeceraLeccion.vue';
 import AcademiaDemoPanel from './componentes/AcademiaDemoPanel.vue';
 import AcademiaIndice from './componentes/AcademiaIndice.vue';
+import AcademiaPracticaPanel from './componentes/AcademiaPracticaPanel.vue';
 import AcademiaLectura from './componentes/AcademiaLectura.vue';
 import SeparadorOrnamental from './SeparadorOrnamental.vue';
 import { CONTENIDOS } from '../academia/contenidos.ts';
@@ -14,7 +15,6 @@ import { squareName } from '../motor/reversi.ts';
 import type { Color, Square } from '../motor/reversi.ts';
 import { rutaCapitularAcademia, rutaPortadaAcademia } from './academiaArte.ts';
 import type { IdTratado } from './academiaArte.ts';
-import { recursosIconos } from './iconos.ts';
 import { recursosMateriales } from './materiales.ts';
 
 type Fase = 'demostracion' | 'practica';
@@ -33,7 +33,6 @@ const emit = defineEmits<{
 }>();
 
 const base = import.meta.env.BASE_URL;
-const iconos = recursosIconos(base);
 const recursos = recursosMateriales(base);
 
 const ETIQUETAS_MENSAJE: Readonly<Record<TipoMensaje, string>> = {
@@ -429,78 +428,20 @@ onMounted(() => {
             @avanzar="avanzarDemo"
             @reiniciar="reiniciarDemo"
           />
-          <div
+          <AcademiaPracticaPanel
             v-else
             :key="fase"
-            id="panel-practica"
-            role="tabpanel"
-            aria-labelledby="tab-practica"
-            class="academia-fase-contenido"
-          >
-            <div class="academia-ejercicio-cabecera">
-              <h2 class="titulo-seccion">Ejercicio</h2>
-            </div>
-            <p class="academia-enunciado">{{ contenido.enunciado }}</p>
-            <p
-              class="academia-mensaje"
-              :class="`academia-mensaje-${tipoMensaje}`"
-              role="status"
-              aria-live="polite"
-            >
-              <span class="academia-mensaje-cuerpo" :key="`${tipoMensaje}-${mensaje}`">
-                <span class="academia-mensaje-etiqueta">{{ etiquetaMensaje }}</span>
-                {{ mensaje }}
-              </span>
-            </p>
-            <div class="academia-acciones">
-              <button
-                class="boton primario"
-                type="button"
-                :disabled="seleccion === null || resuelto"
-                @click="comprobar"
-              >
-                <img
-                  class="boton-icono"
-                  :src="iconos.comprobar"
-                  alt=""
-                  aria-hidden="true"
-                  width="24"
-                  height="24"
-                />
-                <span>Comprobar</span>
-              </button>
-              <button class="boton secundario" type="button" :disabled="resuelto" @click="pedirPista">
-                Pista
-              </button>
-              <button
-                class="boton secundario"
-                type="button"
-                :disabled="resuelto"
-                @click="verSolucion"
-              >
-                <img
-                  class="boton-icono"
-                  :src="iconos.verSolucion"
-                  alt=""
-                  aria-hidden="true"
-                  width="24"
-                  height="24"
-                />
-                <span>Ver solución</span>
-              </button>
-              <button class="boton fantasma" type="button" @click="reiniciarEjercicio">
-                <img
-                  class="boton-icono"
-                  :src="iconos.reiniciar"
-                  alt=""
-                  aria-hidden="true"
-                  width="24"
-                  height="24"
-                />
-                <span>Reiniciar</span>
-              </button>
-            </div>
-          </div>
+            :contenido="contenido"
+            :tipo-mensaje="tipoMensaje"
+            :mensaje="mensaje"
+            :etiqueta-mensaje="etiquetaMensaje"
+            :seleccion="seleccion"
+            :resuelto="resuelto"
+            @comprobar="comprobar"
+            @pista="pedirPista"
+            @solucion="verSolucion"
+            @reiniciar="reiniciarEjercicio"
+          />
         </section>
 
         <section
@@ -653,14 +594,10 @@ onMounted(() => {
 }
 /* En oscuro, el brillo de papel y los segmentos usan superficies oscuras existentes. */
 /* En oscuro, el texto de acento usa la tinta adaptativa; se conservan tintes y bordes. */
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-apariencia="claro"]) .academia-conclusion .titulo-seccion),
-  :global(:root:not([data-apariencia="claro"]) .academia-mensaje-info .academia-mensaje-etiqueta) {
-    color: var(--fz-text);
-  }
+:global(:root:not([data-apariencia="claro"]) .academia-conclusion .titulo-seccion) {
+  color: var(--fz-text);
 }
-:global(:root[data-apariencia="oscuro"] .academia-conclusion .titulo-seccion),
-:global(:root[data-apariencia="oscuro"] .academia-mensaje-info .academia-mensaje-etiqueta) {
+:global(:root[data-apariencia="oscuro"] .academia-conclusion .titulo-seccion) {
   color: var(--fz-text);
 }
 /* --- Taller: un tablero protagonista en dos fases --- */
@@ -776,88 +713,6 @@ onMounted(() => {
   container-name: academia-fase;
   animation: academia-entrada var(--fz-duracion-entrada) var(--fz-curva) both;
 }
-.academia-ejercicio-cabecera {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px 14px;
-  flex-wrap: wrap;
-}
-.academia-ejercicio-cabecera .titulo-seccion {
-  flex: 1 1 360px;
-  min-width: 0;
-}
-.academia-enunciado {
-  margin: 0;
-  color: var(--fz-text);
-  font-size: clamp(16px, 1.5vw, 17.5px);
-  line-height: 1.6;
-}
-.academia-mensaje {
-  min-height: 7.8em;
-  margin: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--fz-border);
-  border-left-width: 4px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--fz-surface-2) 32%, transparent);
-  font-size: 16px;
-  line-height: 1.55;
-  transition:
-    background-color var(--fz-duracion-micro) var(--fz-curva),
-    border-color var(--fz-duracion-micro) var(--fz-curva),
-    box-shadow var(--fz-duracion-micro) var(--fz-curva);
-}
-.academia-mensaje-etiqueta {
-  display: block;
-  margin-bottom: 4px;
-  font-family: var(--fz-fuente-titulo);
-  font-size: 11.5px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-.academia-mensaje-cuerpo {
-  display: block;
-}
-.academia-mensaje-info {
-  border-left-color: var(--academia-acento-papel, var(--fz-accent));
-}
-.academia-mensaje-info .academia-mensaje-etiqueta {
-  color: var(--academia-acento-papel, var(--fz-accent));
-}
-.academia-mensaje-acierto {
-  border-left-color: var(--fz-victory);
-  background: color-mix(in srgb, var(--fz-victory) 9%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fz-victory) 18%, transparent);
-}
-.academia-mensaje-acierto .academia-mensaje-etiqueta {
-  color: var(--fz-victory);
-}
-.academia-mensaje-acierto .academia-mensaje-cuerpo {
-  animation: academia-realce var(--fz-duracion-entrada) var(--fz-curva) both;
-}
-.academia-mensaje-error {
-  border-left-color: var(--fz-danger);
-  background: color-mix(in srgb, var(--fz-danger) 9%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fz-danger) 18%, transparent);
-}
-.academia-mensaje-error .academia-mensaje-etiqueta {
-  color: var(--fz-danger);
-}
-.academia-mensaje-error .academia-mensaje-cuerpo {
-  animation: academia-realce var(--fz-duracion-entrada) var(--fz-curva) both;
-}
-.academia-mensaje-pista {
-  border-left-color: var(--fz-gold);
-}
-.academia-mensaje-pista .academia-mensaje-etiqueta {
-  color: var(--fz-gold);
-}
-.academia-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
 .academia-ejercicio-conclusion {
   margin: 0;
   padding-top: 12px;
@@ -906,12 +761,6 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
 }
-@keyframes academia-realce {
-  from {
-    opacity: 0.5;
-  }
-}
-
 @media (max-width: 980px) {
   .academia-leccion {
     grid-template-columns: minmax(0, 1fr);
@@ -943,9 +792,6 @@ onMounted(() => {
   .academia-navegacion .boton {
     width: 100%;
   }
-  .academia-acciones .boton {
-    flex: 1 1 auto;
-  }
 }
 @media (max-width: 560px) {
   .academia-taller {
@@ -956,13 +802,11 @@ onMounted(() => {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .academia-fase,
-  .academia-mensaje {
+  .academia-fase {
     transition: none;
   }
   .academia-leccion,
-  .academia-fase-contenido,
-  .academia-mensaje-cuerpo {
+  .academia-fase-contenido {
     animation: none;
   }
 }
