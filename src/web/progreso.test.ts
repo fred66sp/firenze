@@ -27,6 +27,7 @@ import type { LogrosPersonaje } from '../progresion/logros.ts';
 import {
   duracionPartida,
   estadisticasDePersonaje,
+  evolucionProgreso,
   filtrarHistorial,
   formatearDuracionMs,
   formatearPorcentajeVictorias,
@@ -36,6 +37,7 @@ import {
   registrarInicioPartida,
   vitrinaLogros,
 } from './progreso.ts';
+
 import type { ResultadoFinPartida } from './progreso.ts';
 
 function tablero(negras: readonly string[], blancas: readonly string[]): Board {
@@ -546,7 +548,7 @@ test('estadísticasDePersonaje: vacío sin ceros engañosos y datos reales por p
   assert.equal(vacias.actividad.length, 14);
   assert.equal(formatearPorcentajeVictorias(vacias.porcentajeVictorias), 'Sin partidas');
   assert.notEqual(formatearPorcentajeVictorias(vacias.porcentajeVictorias), '0 %');
-  assert.equal(formatearDuracionMs(65000), '1 min 5 s');
+  assert.equal(formatearDuracionMs(65000), '1:05');
 
   const registros = [
     registro({
@@ -678,6 +680,37 @@ test('filtrarHistorial y paginarHistorial: filtros, orden, páginas y estado vac
   );
   assert.equal(sinCoincidencias.total, 0);
   assert.deepEqual(sinCoincidencias.registros, []);
+});
+
+test('evolucionProgreso: últimas partidas del personaje con fechas y resultados, de antiguo a reciente', () => {
+  const registros = [
+    registro({ id: 'e1', personaje: 'A', fecha: dia(1), resultado: 'victoria' }),
+    registro({ id: 'e2', personaje: 'A', fecha: dia(2), resultado: 'derrota' }),
+    registro({ id: 'e3', personaje: 'A', fecha: dia(3), resultado: 'empate' }),
+    registro({ id: 'e4', personaje: 'B', fecha: dia(4), resultado: 'victoria' }),
+    registro({ id: 'e5', personaje: 'A', fecha: dia(5), resultado: 'victoria' }),
+    registro({ id: 'e6', personaje: 'A', fecha: dia(6), resultado: 'victoria' }),
+  ];
+  const evolucion = evolucionProgreso(registros, 'A');
+  assert.deepEqual(evolucion.puntos, [1, 0, 0.5, 1, 1]);
+  assert.deepEqual(evolucion.resultados, ['victoria', 'derrota', 'empate', 'victoria', 'victoria']);
+  assert.deepEqual(evolucion.fechas, [dia(1), dia(2), dia(3), dia(5), dia(6)]);
+  assert.deepEqual(evolucionProgreso(registros, 'A', 3).puntos, [0.5, 1, 1]);
+  assert.deepEqual(evolucionProgreso(registros, 'A', 3).fechas, [dia(3), dia(5), dia(6)]);
+  assert.deepEqual(evolucionProgreso(registros, 'A', 0).puntos, []);
+  assert.deepEqual(evolucionProgreso(registros, 'sin-partidas').puntos, []);
+
+  const muchas = Array.from({ length: 15 }, (_, indice) =>
+    registro({
+      id: `m${indice}`,
+      personaje: 'A',
+      fecha: dia(indice + 1),
+      resultado: indice % 2 === 0 ? 'derrota' : 'victoria',
+    }),
+  );
+  const evo = evolucionProgreso(muchas, 'A');
+  assert.equal(evo.puntos.length, 12);
+  assert.deepEqual(evo.puntos, [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]);
 });
 
 test('vitrinaLogros: ocho condecoraciones con estado y avance real', () => {

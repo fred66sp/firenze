@@ -172,7 +172,41 @@ export function filtrarHistorial(
   );
 }
 
-export const TAMANO_PAGINA_HISTORIAL = 5;
+export const TAMANO_PAGINA_HISTORIAL = 8;
+export const PUNTOS_EVOLUCION = 12;
+
+function valorEvolucion(resultado: Resultado): number {
+  if (resultado === 'victoria') return 1;
+  if (resultado === 'empate') return 0.5;
+  return 0;
+}
+
+export interface EvolucionProgreso {
+  /** Valores de 0 a 1 (1 victoria, 0,5 empate, 0 derrota), de antiguo a reciente. */
+  readonly puntos: readonly number[];
+  readonly resultados: readonly Resultado[];
+  readonly fechas: readonly string[];
+}
+
+/**
+ * Últimas partidas de una personalidad, de la más antigua a la más reciente,
+ * para el gráfico de evolución (como en Jade VI y Connect IV).
+ */
+export function evolucionProgreso(
+  registros: readonly RegistroPartida[],
+  personaje: string,
+  limite: number = PUNTOS_EVOLUCION,
+): EvolucionProgreso {
+  const tope = Number.isFinite(limite) ? Math.max(0, Math.trunc(limite)) : PUNTOS_EVOLUCION;
+  const propios = filtrarHistorial(registros, { personaje })
+    .slice(0, tope)
+    .reverse();
+  return Object.freeze({
+    puntos: Object.freeze(propios.map((registro) => valorEvolucion(registro.resultado))),
+    resultados: Object.freeze(propios.map((registro) => registro.resultado)),
+    fechas: Object.freeze(propios.map((registro) => registro.fecha)),
+  });
+}
 
 export interface PaginaHistorial {
   readonly registros: readonly RegistroPartida[];
@@ -252,10 +286,7 @@ export function formatearPorcentajeVictorias(valor: number | null): string {
 
 export function formatearDuracionMs(ms: number): string {
   const totalSegundos = Math.max(0, Math.round(ms / 1000));
-  const horas = Math.floor(totalSegundos / 3600);
-  const minutos = Math.floor((totalSegundos % 3600) / 60);
+  const minutos = Math.floor(totalSegundos / 60);
   const segundos = totalSegundos % 60;
-  if (horas > 0) return `${horas} h ${minutos} min`;
-  if (minutos > 0) return `${minutos} min ${segundos} s`;
-  return `${segundos} s`;
+  return `${minutos}:${String(segundos).padStart(2, '0')}`;
 }

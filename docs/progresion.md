@@ -143,11 +143,18 @@ identificadores y criterios de `docs/condecoraciones.md`:
   `historialPaginado(registros, filtro, pagina?, tamano?)`: paginan el historial
   y acotan la página al rango válido; sin registros devuelven una página vacía
   (`total: 0`, `registros: []`) para que la interfaz muestre su estado vacío.
+  La página de la vista es de `TAMANO_PAGINA_HISTORIAL` = 8 entradas, como en
+  Connect IV.
+- `evolucionProgreso(registros, personaje, limite?)`: últimas `limite` (12)
+  partidas de la personalidad, de la más antigua a la más reciente, con `puntos`
+  (0 a 1: 1 victoria, 0,5 empate, 0 derrota), `resultados` y `fechas` para el
+  gráfico de evolución.
 - `vitrinaLogros(logros, personaje, registros)`: devuelve las ocho
   condecoraciones con su estado persistido y el avance real de la personalidad.
 - `formatearPorcentajeVictorias(valor)` y `formatearDuracionMs(ms)`: formato de
   apoyo para la vista; un porcentaje `null` se presenta como «Sin partidas», no
-  como «0 %».
+  como «0 %», y la duración se escribe en minutos y segundos (`m:ss`), como en
+  Connect IV.
 
 En `src/web/App.vue`:
 
@@ -159,13 +166,26 @@ En `src/web/App.vue`:
   diálogo modal accesible con `role="dialog"`, nombre y descripción asociados,
   foco inicial, trampa de foco, cierre con `Escape` y botón, y devolución del
   foco al cerrar. Cerrar no escribe datos ni modifica el almacén.
-- Progreso permite elegir entre las cinco personalidades del catálogo (por
-  defecto la activa) y muestra estadísticas reales de esa personalidad,
-  actividad de 14 días con texto accesible, historial filtrable por resultado y
-  paginado con estado vacío, y la vitrina de las ocho condecoraciones con estado
-  y avance distinguidos por texto además de por color. La duración media solo se
-  muestra cuando existen partidas cronometradas y los grupos por nivel y
-  modalidad solo incluyen combinaciones presentes.
+- La vista Progreso es el port de la de Connect IV adaptado a los datos de
+  Firenze: cabecera de sección con icono y descripción, estado vacío con acceso a
+  jugar cuando la personalidad activa no tiene partidas, fila de indicadores
+  (partidas, victorias, porcentaje, mejor racha, racha actual, duración media y
+  partidas con ayudas) y rejilla de paneles con Resultados
+  (`ProgresoDonut.vue`), Evolución (`ProgresoLinea.vue`, con los niveles
+  Victoria, Empate y Derrota, las fechas de la primera y la última partida y la
+  flecha del sentido antiguo → reciente), barras por dificultad y modalidad
+  (`ProgresoBarras.vue`, con `victorias/total · porcentaje` y escala 0–50–100 %),
+  Actividad de 14 días (`ProgresoActividad.vue`, con fechas cada tres días),
+  Condecoraciones e Historial reciente.
+- Las estadísticas y el historial son de la personalidad activa. El selector de
+  personalidad de las condecoraciones vive dentro de su panel, con botones
+  segmentados, y solo cambia la vitrina que se consulta, como en Connect IV.
+- La duración media solo se muestra cuando existen partidas cronometradas y los
+  grupos por nivel y modalidad solo incluyen combinaciones presentes.
+- El historial es una tabla con columnas de resultado, nivel, modo, fecha,
+  duración y movimientos, filtro segmentado por resultado, paginación con estado
+  vacío y, en anchos estrechos, filas en flujo con la etiqueta delante de la
+  duración y los movimientos.
 
 ## Pruebas
 

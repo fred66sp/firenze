@@ -546,7 +546,7 @@ button {
 .escena {
   position: relative;
   isolation: isolate;
-  padding-inline: max(clamp(14px, 3vw, 30px), calc((100% - 1180px) / 2));
+  padding-inline: max(1rem, calc((100% - 1180px) / 2));
 }
 
 .escena::before {
@@ -651,6 +651,26 @@ button {
   flex-direction: column;
   gap: clamp(20px, 3vw, 36px);
   padding-block: clamp(18px, 2.4vw, 32px) clamp(34px, 4.5vw, 56px);
+}
+/* Ritmo de la vista de Progreso, igual que Jade VI. */
+.escena-progreso {
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+  padding-block: clamp(1rem, 2.4vw, 2rem) clamp(2rem, 4vw, 3rem);
+}
+
+.escena-progreso .cabecera-seccion {
+  margin-bottom: 0;
+}
+
+/* La escena interior se ancla arriba y se limita a una pantalla: no se
+   redimensiona con el alto del contenido (como .escena-clara de Connect IV). */
+.escena-academia::before,
+.escena-progreso::before,
+.escena-configuracion::before {
+  inset: 0 0 auto 0;
+  height: 100%;
+  max-height: 100svh;
+  background-position: center top;
 }
 
 .escena-academia .vista-panel,
@@ -1208,6 +1228,39 @@ button {
   z-index: 1;
 }
 
+/* Adornos de esquina de los paneles, como Connect IV (.pergamino::before/::after). */
+.panel.pergamino::before,
+.panel.pergamino::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--art-esquina) left top / 190% auto no-repeat;
+  pointer-events: none;
+  opacity: 0.75;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent));
+}
+
+.panel.pergamino::before {
+  top: 4px;
+  left: 4px;
+}
+
+.panel.pergamino::after {
+  right: 4px;
+  bottom: 4px;
+  transform: rotate(180deg);
+}
+
+/* Los paneles que ya traen sus cuatro esquinas (EsquinasPanel) o que son
+   paneles de Academia con esquinas propias no las repiten. */
+.panel.pergamino:has(> .panel-esquina)::before,
+.panel.pergamino:has(> .panel-esquina)::after,
+.panel.pergamino.academia-panel::before,
+.panel.pergamino.academia-panel::after {
+  content: none;
+}
+
 .panel-ornamentado {
   position: relative;
   padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
@@ -1246,23 +1299,6 @@ button {
   background-size: auto, auto, auto, cover;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   background-blend-mode: soft-light, normal, normal, multiply;
-}
-
-.vista--progreso .vista-panel {
-  background-color: var(--fz-surface);
-  background-image:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--fz-surface) 92%, transparent),
-      color-mix(in srgb, var(--fz-surface) 92%, transparent)
-    ),
-    var(--art-textura-marmol);
-  background-position: center;
-  background-size: auto, auto, auto, cover;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
-  background-blend-mode: soft-light, normal, normal, soft-light;
 }
 
 .vista--configuracion .vista-panel {
@@ -1972,6 +2008,116 @@ button {
   font-style: italic;
 }
 
+/* --- Cabecera común de sección (copiada de Connect IV CabeceraSeccion.vue) --- */
+
+/* Cabecera común de sección: copiada de Connect IV CabeceraSeccion.vue. */
+.cabecera-seccion {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 20px);
+  width: 100%;
+  min-height: 120px;
+  margin: 0 auto 28px;
+  padding: 22px clamp(24px, 2.4vw, 32px);
+  color: var(--fz-texto-sobre-oscuro);
+  background:
+    var(--ui-grano),
+    radial-gradient(
+      ellipse 55% 90% at 24% 0%,
+      color-mix(in srgb, var(--fz-grupo-oro) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      166deg,
+      var(--fz-nogal) 0%,
+      var(--fz-nogal-profundo) 48%,
+      var(--fz-grupo-personalidad-fondo-2) 100%
+    );
+  background-blend-mode: soft-light, normal, normal;
+  border: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 85%, var(--fz-border-strong));
+  border-radius: var(--fz-radio-m);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 20%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent),
+    inset 0 0 0 4px var(--fz-nogal-profundo),
+    inset 0 0 0 5px color-mix(in srgb, var(--fz-grupo-oro) 48%, transparent),
+    0 18px 38px -26px color-mix(in srgb, var(--fz-nogal-profundo) 78%, transparent);
+}
+.cabecera-seccion::before,
+.cabecera-seccion::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 17px;
+  height: 17px;
+  background: var(--art-esquina) center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0.72;
+}
+.cabecera-seccion::before {
+  top: 4px;
+  left: 4px;
+}
+.cabecera-seccion::after {
+  right: 4px;
+  bottom: 4px;
+  transform: rotate(180deg);
+}
+.cabecera-seccion-icono {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.cabecera-seccion-texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  text-align: left;
+}
+.cabecera-seccion-titulo {
+  margin: 0;
+  color: var(--fz-grupo-oro);
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(24px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.cabecera-seccion-descripcion {
+  margin: 0;
+  max-width: 76ch;
+  color: var(--fz-texto-sobre-oscuro);
+  font-family: var(--fz-fuente);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .cabecera-seccion {
+    min-height: 0;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .cabecera-seccion-icono {
+    width: 56px;
+    height: 56px;
+  }
+  .cabecera-seccion-titulo {
+    font-size: clamp(20px, 5.5vw, 23px);
+  }
+  .cabecera-seccion-descripcion {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+
 /* --- Academia, Progreso y Configuración --- */
 
 .lesson-text {
@@ -1982,323 +2128,272 @@ button {
   color: var(--fz-text-soft);
 }
 
-.vitrina {
+/* --- Progreso (portado de Connect IV App.vue 5454-5680 con paleta Firenze) --- */
+
+.escena-progreso .vacio {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
-  gap: 0.75rem;
+  justify-items: center;
+  gap: 10px;
+  padding: 46px 20px;
+  text-align: center;
+}
+
+.vacio-icono {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.vacio h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.vacio p {
+  max-width: 44ch;
+  margin: 0 0 8px;
+  color: var(--fz-text-soft);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(0.65rem, 1.2vw, 0.9rem);
+  margin: 0;
+}
+
+.kpi {
+  padding: clamp(0.8rem, 1.4vw, 1.1rem) clamp(0.85rem, 1.5vw, 1.15rem);
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--fz-oro-ornamento) 12%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      170deg,
+      var(--fz-surface),
+      color-mix(in srgb, var(--fz-surface-2) 65%, var(--fz-surface))
+    );
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-l);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-oro-ornamento) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent),
+    var(--fz-sombra-1);
+}
+
+.kpi dt {
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.kpi dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--fz-fuente-titulo);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.progreso-rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1rem);
+}
+
+.escena-progreso .panel {
+  border-radius: var(--fz-radio-l);
+}
+
+.escena-progreso .panel:not(.vacio) {
+  /* La banda superior deja libre la esquina ornamentada, como en Connect IV. */
+  padding: clamp(2rem, 2.4vw, 2.25rem) clamp(0.9rem, 1.8vw, 1.3rem) clamp(0.9rem, 1.8vw, 1.3rem);
+}
+
+.escena-progreso .panel h2 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+}
+
+.progreso-rejilla .panel.donut,
+.progreso-rejilla .panel.linea,
+.progreso-rejilla .panel.dificultad,
+.progreso-rejilla .panel.actividad {
+  grid-column: span 6;
+}
+
+
+/* Panel principal: filigrana arriba y abajo y esquinas mayores (Connect IV). */
+.panel.logros {
+  background-image:
+    var(--art-filigrana),
+    var(--art-filigrana),
+    var(--ui-grano),
+    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
+    linear-gradient(
+      170deg,
+      var(--fz-surface) 0%,
+      color-mix(in srgb, var(--fz-surface-2) 78%, var(--fz-surface)) 56%,
+      var(--fz-surface-2) 100%
+    );
+  background-position:
+    top 9px center,
+    bottom 7px center,
+    center,
+    center,
+    center,
+    center;
+  background-size:
+    min(180px, 42%) auto,
+    min(180px, 42%) auto,
+    auto,
+    auto,
+    auto,
+    auto;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: normal, normal, soft-light, normal, normal, normal;
+}
+
+.panel.logros::before,
+.panel.logros::after {
+  width: 36px;
+  height: 36px;
+  opacity: 0.82;
+}
+
+.panel-descripcion {
+  margin: -0.2rem 0 0;
+  color: var(--fz-text-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.progreso-grupo-barras {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.progreso-grupo-barras + .progreso-grupo-barras {
+  margin-top: 6px;
+}
+
+.progreso-grupo-barras h3 {
+  margin: 0;
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fz-text-soft);
+  font-size: 0.84rem;
+}
+
+.leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muestra {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.muestra.victorias {
+  background: var(--fz-victory);
+}
+
+.muestra.derrotas {
+  background: var(--fz-defeat);
+}
+
+.muestra.empates {
+  background: var(--fz-draw);
+}
+
+.rejilla-logros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .honor {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
   min-width: 0;
-  padding: 0.75rem 0.85rem;
+  padding: 14px 12px;
+  text-align: center;
+  color: var(--fz-text);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--fz-gold) 10%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-surface) 93%, var(--fz-gold)),
+      var(--fz-surface)
+    );
   border: 1px solid var(--fz-border);
-  border-radius: var(--fz-radio-m);
-  background: var(--fz-surface-2);
-  box-shadow: var(--fz-sombra-1);
+  border-radius: var(--fz-radio-l);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
 }
 
-.honor h3,
-.honor h4 {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.3;
+.honor h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  line-height: 1.25;
 }
 
 .honor p {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--fz-text-soft);
-  overflow-wrap: anywhere;
-}
-
-/* --- Progreso --- */
-
-.progreso-selector {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem 1rem;
-  min-width: 0;
-}
-
-.progreso-campo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  min-width: min(100%, 15rem);
-  color: var(--fz-text);
-  font-size: 0.95rem;
-}
-
-.progreso-campo select {
-  width: 100%;
-  min-height: 2.5rem;
-  font-size: 1rem;
-}
-
-.progreso-selector .help {
-  flex: 1 1 20rem;
-  max-width: 55ch;
-}
-
-.progreso-seccion {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
-  padding-top: 0.85rem;
-  border-top: 1px solid color-mix(in srgb, var(--fz-border) 70%, transparent);
-}
-
-.estado-vacio {
-  margin: 0;
-  padding: 0.75rem 0.9rem;
-  border: 1px dashed var(--fz-border-strong);
-  border-radius: var(--fz-radio-m);
-  background: var(--fz-surface-2);
-  color: var(--fz-text-soft);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.estadisticas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
-  gap: 0.65rem;
-  margin: 0;
-}
-
-.estadistica {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  min-width: 0;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--fz-border);
-  border-radius: var(--fz-radio-m);
-  background: var(--fz-surface-2);
-  box-shadow: var(--fz-sombra-1);
-}
-
-.estadistica dt {
-  color: var(--fz-text-soft);
-  font-size: 0.8125rem;
-  line-height: 1.35;
-}
-
-.estadistica dd {
-  margin: 0;
-  color: var(--fz-text);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.progreso-grupos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 0.75rem;
-}
-
-.progreso-grupo {
-  min-width: 0;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--fz-border);
-  border-radius: var(--fz-radio-m);
-  background: color-mix(in srgb, var(--fz-surface) 88%, var(--fz-surface-2));
-}
-
-.progreso-grupo h4 {
-  margin: 0 0 0.4rem;
-  font-size: 1rem;
-}
-
-.lista-grupos {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lista-grupos li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  margin: 0 0 6px;
   color: var(--fz-text-soft);
   font-size: 0.875rem;
-  line-height: 1.45;
+  line-height: 1.48;
   overflow-wrap: anywhere;
-}
-
-.lista-grupos strong {
-  color: var(--fz-text);
-}
-
-.actividad-grafico {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  gap: 0.3rem;
-  align-items: end;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.actividad-dia {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  min-width: 0;
-  color: var(--fz-text-soft);
-  font-size: 0.8125rem;
-}
-
-.actividad-barra {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 100%;
-  height: 4.5rem;
-  overflow: hidden;
-  border: 1px solid var(--fz-border);
-  border-radius: var(--fz-radio-s);
-  background: color-mix(in srgb, var(--fz-surface-2) 85%, transparent);
-}
-
-.actividad-relleno {
-  display: block;
-  width: 100%;
-  background-color: var(--fz-accent-2);
-  background-image: repeating-linear-gradient(
-    45deg,
-    color-mix(in srgb, var(--fz-marfil) 28%, transparent) 0 3px,
-    transparent 3px 6px
-  );
-}
-
-.actividad-numero {
-  color: var(--fz-text);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.actividad-fecha {
-  line-height: 1.1;
-}
-
-.historial-cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.historial-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.historial-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--fz-border);
-  border-radius: var(--fz-radio-m);
-  background: var(--fz-surface-2);
-  box-shadow: var(--fz-sombra-1);
-}
-
-.historial-item-cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.4rem;
-  font-size: 0.95rem;
-}
-
-.historial-item-cabecera strong {
-  font-weight: 700;
-}
-
-.historial-resultado--victoria {
-  color: var(--fz-victory);
-}
-
-.historial-resultado--derrota {
-  color: var(--fz-defeat);
-}
-
-.historial-resultado--empate {
-  color: var(--fz-draw);
-}
-
-.historial-meta,
-.historial-datos {
-  margin: 0;
-  color: var(--fz-text-soft);
-  font-size: 0.85rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.historial-meta {
-  color: var(--fz-text);
-}
-
-.paginacion {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-}
-
-.paginacion p {
-  margin: 0;
 }
 
 .honor-cabecera {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--fz-text-soft);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.honor-imagen {
-  display: block;
-  align-self: center;
-  width: min(100%, 9rem);
-  height: auto;
-  aspect-ratio: 5 / 6;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 28%, transparent));
+  color: var(--fz-victory);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .honor--bloqueado {
+  color: var(--fz-text-soft);
+  background: color-mix(in srgb, var(--fz-surface) 72%, var(--fz-bg));
+  border-color: var(--fz-border);
   border-style: dashed;
 }
 
@@ -2306,23 +2401,40 @@ button {
   color: var(--fz-text-tenue);
 }
 
-.honor--conseguido {
-  border-color: color-mix(in srgb, var(--fz-victory) 55%, var(--fz-border-strong));
+.honor--bloqueado h3 {
+  color: var(--fz-text-soft);
 }
 
-.honor--conseguido .honor-cabecera {
-  color: var(--fz-victory);
+.honor--conseguido {
+  border-color: color-mix(in srgb, var(--fz-gold) 48%, var(--fz-border));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-gold) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent);
+}
+
+.honor-imagen {
+  display: block;
+  width: 96px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
+}
+
+.honor--bloqueado .honor-imagen {
+  opacity: 0.94;
 }
 
 .honor-avance {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 6px;
+  width: 100%;
   margin-top: auto;
 }
 
 .honor-barra {
-  height: 0.55rem;
+  height: 10px;
   overflow: hidden;
   border: 1px solid var(--fz-border);
   border-radius: 999px;
@@ -2342,12 +2454,246 @@ button {
 }
 
 .honor--bloqueado .honor-barra-relleno {
-  background-color: var(--fz-accent-2);
+  background-color: var(--fz-text-tenue);
 }
 
 .honor p.honor-texto-avance {
-  font-size: 0.8125rem;
+  margin: 0;
+  font-size: 13px;
   line-height: 1.4;
+}
+
+.logros-personajes {
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  min-inline-size: 0;
+}
+
+.historial-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.vista--progreso .segmentado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-nogal-profundo) 14%, transparent),
+      color-mix(in srgb, var(--fz-marfil) 22%, transparent)
+    ),
+    color-mix(in srgb, var(--fz-surface-2) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 72%, var(--fz-border-strong));
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 3px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent),
+    0 1px 0 color-mix(in srgb, var(--fz-marfil) 45%, transparent);
+}
+
+.vista--progreso .segmentado button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ui-papel-brillo) 67%, transparent),
+    color-mix(in srgb, var(--fz-border) 12%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--fz-border-strong) 45%, transparent);
+  border-radius: 4px;
+  color: var(--fz-text-soft);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-papel-brillo) 43%, transparent);
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.vista--progreso .segmentado button:hover {
+  color: var(--fz-text);
+  border-color: var(--fz-border-strong);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fz-surface) 85%, transparent),
+    color-mix(in srgb, var(--fz-border) 18%, transparent)
+  );
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 55%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 22%, transparent);
+}
+
+.vista--progreso .segmentado button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 25%, transparent);
+}
+
+.vista--progreso .segmentado button[aria-pressed="true"] {
+  color: var(--fz-surface);
+  background:
+    radial-gradient(
+      120% 85% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 20%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-accent) 78%, var(--fz-marfil)) 0%,
+      var(--fz-accent) 46%,
+      color-mix(in srgb, var(--fz-accent) 64%, var(--fz-nogal-profundo)) 100%
+    );
+  border-color: var(--fz-oro-ornamento);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 30%, transparent),
+    0 2px 3px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+}
+
+.vista--progreso .segmentado button[aria-pressed="true"]:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-grupo-oro) 45%, transparent);
+}
+
+.historial-filtro {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.historial-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.historial-pagina {
+  margin: 0;
+  min-width: 8em;
+  text-align: center;
+  color: var(--fz-text-soft);
+  font-family: var(--fz-fuente-numeros);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.historial-paginacion .boton {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
+.historial-cabecera,
+.historial-fila {
+  display: grid;
+  grid-template-columns: 110px minmax(84px, 0.8fr) minmax(104px, 1fr) minmax(96px, auto) 96px 96px;
+  align-items: center;
+  gap: 10px;
+}
+
+.historial-cabecera {
+  padding: 0 4px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fz-border) 70%, transparent);
+  color: var(--fz-text-tenue);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.historial-cabecera .historial-columna-numerica,
+.historial-duracion,
+.historial-movimientos {
+  text-align: right;
+}
+
+.historial-lista {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historial-fila {
+  padding: 8px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fz-border) 55%, transparent);
+  font-size: 14px;
+}
+
+.historial-fila:last-child {
+  border-bottom: 0;
+}
+
+.resultado-chip {
+  min-width: 80px;
+  padding: 3px 9px;
+  border: 1px solid var(--fz-border);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fz-surface) 40%, transparent),
+    color-mix(in srgb, var(--fz-oro-ornamento) 10%, transparent)
+  );
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
+}
+
+.chip-victoria {
+  color: var(--fz-victory);
+  border-color: color-mix(in srgb, var(--fz-victory) 45%, var(--fz-border));
+}
+
+.chip-derrota {
+  color: var(--fz-defeat);
+  border-color: color-mix(in srgb, var(--fz-defeat) 45%, var(--fz-border));
+}
+
+.chip-empate {
+  color: var(--fz-draw);
+  border-color: color-mix(in srgb, var(--fz-draw) 45%, var(--fz-border));
+}
+
+.historial-nivel {
+  font-weight: 700;
+}
+
+.historial-modo,
+.historial-fecha,
+.historial-duracion,
+.historial-movimientos {
+  color: var(--fz-text-soft);
+}
+
+.historial-duracion,
+.historial-movimientos {
+  font-family: var(--fz-fuente-numeros);
+  font-variant-numeric: tabular-nums;
+}
+
+.historial-vacio {
+  margin: 4px 0 0;
+  color: var(--fz-text-soft);
+  font-size: 0.9rem;
 }
 
 .config-apariencia {
@@ -2617,6 +2963,55 @@ button {
   }
   .pie-banda {
     width: min(100% - 1.5rem, 1000px);
+  }
+}
+
+@media (max-width: 960px) {
+  .progreso-rejilla .panel.donut,
+  .progreso-rejilla .panel.linea,
+  .progreso-rejilla .panel.dificultad,
+  .progreso-rejilla .panel.actividad {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 760px) {
+  .rejilla-logros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel.logros {
+    padding-inline: 8px;
+    overflow-wrap: anywhere;
+  }
+  .historial-cabecera {
+    display: none;
+  }
+  .historial-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .historial-paginacion {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .historial-duracion,
+  .historial-movimientos {
+    text-align: left;
+  }
+  .historial-duracion::before,
+  .historial-movimientos::before {
+    content: attr(data-etiqueta) ": ";
+    color: var(--fz-text-tenue);
+    font-family: var(--fz-fuente);
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

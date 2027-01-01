@@ -73,7 +73,7 @@ pendiente.
 | `--fz-focus` | `#1b4f7a` | Anillo de foco visible |
 | `--fz-victory` | `#286046` | Estado semántico de victoria |
 | `--fz-defeat` | `#8a2f2a` | Estado semántico de derrota |
-| `--fz-draw` | `#665335` | Estado semántico de empate |
+| `--fz-draw` | `#7a5216` | Estado semántico de empate |
 | `--fz-danger` | `#8a2f2a` | Error y acciones destructivas |
 
 ### 2.2 Tema oscuro
@@ -112,7 +112,7 @@ pendiente.
 | `--fz-gold` sobre `--fz-bg` | 5,78:1 | 9,40:1 | 4,5:1 |
 | `--fz-focus` sobre `--fz-surface` | 7,84:1 | 9,28:1 | 3:1 (componente) |
 | `--fz-border-strong` sobre `--fz-bg` | 4,39:1 | 4,97:1 | 3:1 |
-| `--fz-victory` / `--fz-defeat` / `--fz-draw` sobre `--fz-surface` | 6,73 / 7,61 / 6,72:1 | 8,95 / 7,11 / 8,48:1 | 4,5:1 |
+| `--fz-victory` / `--fz-defeat` / `--fz-draw` sobre `--fz-surface` | 6,73 / 7,61 / 6,30:1 | 8,95 / 7,11 / 8,48:1 | 4,5:1 |
 
 `--fz-border` es un borde decorativo de bajo énfasis y no se usa como único
 indicador de control ni como texto. `--fz-border-strong` se reserva para
@@ -512,21 +512,51 @@ vitrina de honores; pie.
 
 ### 5.6 Progreso y honores
 
-- Resumen de estadísticas reales: totales, resultados, porcentaje sin ceros
-  engañosos, rachas, duración media, grupos por nivel y modalidad y actividad
-  de 14 días.
-- Historial filtrable y paginado; un filtro sin coincidencias muestra un estado
-  vacío claro.
-- Selector de personalidad para consultar sus condecoraciones e historial.
+- La vista es el port de Progreso de Connect IV y Jade VI con la paleta y los
+  datos de Firenze: cabecera de sección con icono y descripción, estado vacío
+  con acceso a jugar, fila de indicadores y rejilla de doce columnas con
+  paneles de Resultados (donut de latón con los tres resultados y cifras
+  centrales), Evolución (polilínea de las últimas doce partidas con los niveles
+  Victoria, Empate y Derrota, fecha inicial y final y flecha del sentido
+  antiguo → reciente), barras de porcentaje de victorias por dificultad y por
+  modalidad con el detalle `victorias/total · porcentaje` y escala 0–50–100 %,
+  Actividad de 14 días con marca de nivel y fechas cada tres días,
+  Condecoraciones e Historial reciente. Los componentes `ProgresoDonut.vue`,
+  `ProgresoLinea.vue`, `ProgresoBarras.vue` y `ProgresoActividad.vue` viven en
+  `src/web/` y consumen solo tokens `--fz-*`.
+- Los márgenes laterales son los del contenedor de Jade VI
+  (`max(1rem, (100% - 1180px) / 2)`), y el ritmo de la vista, los indicadores,
+  los paneles y la rejilla usan las mismas medidas que Jade VI: separación entre
+  bloques de 1–1,6 rem (cabecera → indicadores → rejilla → condecoraciones →
+  historial, 26 px en 1440), rejilla de 0,75–1 rem, paneles con relleno lateral
+  e inferior de 0,9–1,3 rem, banda superior que deja libre la esquina
+  ornamentada y radio de 14 px, indicadores con relleno de 0,8–1,1 rem, título
+  de 0,72 rem y cifra de 1,35–1,9 rem.
+- La escena interior de Academia, Progreso y Configuración se ancla arriba y se
+  limita a una pantalla (`max-height: 100svh`), de modo que no se redimensiona
+  con el alto del contenido ni al filtrar o paginar, como `.escena-clara` de
+  Connect IV.
+- Estadísticas e historial son de la personalidad activa. El selector de
+  personalidad de las condecoraciones está dentro de su panel, con botones
+  segmentados, y solo cambia la vitrina consultada.
+- Historial en tabla con resultado, nivel, modo, fecha, duración (`m:ss`) y
+  movimientos; filtro segmentado por resultado, paginación de ocho entradas y
+  estado vacío propio del filtro. En anchos estrechos las filas pasan a flujo
+  con la etiqueta delante de la duración y los movimientos.
 - Vitrina de las ocho condecoraciones con estado conseguido o bloqueado, avance
-  real y nombre accesible; el contador muestra la personalidad activa. Progreso
-  conserva la lista detallada con la ilustración (conseguida o bloqueada) junto
-  al texto; la portada y la columna central del duelo usan el componente compartido
+  real y nombre accesible; el contador nombra la personalidad consultada. La
+  portada y la columna central del duelo usan el componente compartido
   `VitrinaHonores.vue` con medallones y tooltips. El diálogo de desbloqueo
   muestra la versión conseguida. Las portadas y las capitulares del lote 08
   están en uso en la portada y en la Academia.
 - Gráficos y barras usan los colores semánticos con etiqueta y patrón, no solo
-  color.
+  color; la barra de avance bloqueada usa el tono neutro `--fz-text-tenue`.
+- Los paneles de pergamino llevan adorno de esquina en la esquina superior
+  izquierda y en la inferior derecha (imagen de esquina al 190 %, 30 px, opacidad
+  0,75), como los `.pergamino` de Connect IV; el panel de Condecoraciones añade
+  la filigrana arriba y abajo con esquinas de 36 px, como `.pergamino.logros`.
+  Los paneles que ya montan `EsquinasPanel` o los de Academia con esquinas
+  propias no las repiten.
 
 ### 5.7 Fichas narrativas
 

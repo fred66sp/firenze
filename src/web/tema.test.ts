@@ -41,7 +41,7 @@ const COLORES_CLARO: Record<string, string> = {
   '--fz-focus': '#1b4f7a',
   '--fz-victory': '#286046',
   '--fz-defeat': '#8a2f2a',
-  '--fz-draw': '#665335',
+  '--fz-draw': '#7a5216',
   '--fz-danger': '#8a2f2a',
 };
 
