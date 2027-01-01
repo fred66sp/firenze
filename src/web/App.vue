@@ -8,6 +8,7 @@ import FichaPersonaje from './FichaPersonaje.vue';
 import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PieFirenze from './PieFirenze.vue';
+import DueloAcciones from './vistas/DueloAcciones.vue';
 import VistaAcademia from './vistas/VistaAcademia.vue';
 import VistaConfiguracion from './vistas/VistaConfiguracion.vue';
 import VistaInicio from './vistas/VistaInicio.vue';
@@ -320,7 +321,7 @@ const paginaHistorial = ref(1);
 const lessonOpen = ref(false);
 const academiaTratado = ref<IdTratado | null>(null);
 const boardRef = ref<InstanceType<typeof Board> | null>(null);
-const jugarLessonButtonRef = ref<HTMLButtonElement | null>(null);
+const dueloAccionesRef = ref<InstanceType<typeof DueloAcciones> | null>(null);
 
 let gestorIa: GestorIa | null = null;
 let tokenTurno = 0;
@@ -983,7 +984,7 @@ function openLesson(): void {
 async function closeLesson(): Promise<void> {
   lessonOpen.value = false;
   await nextTick();
-  jugarLessonButtonRef.value?.focus();
+  dueloAccionesRef.value?.jugarLessonButtonRef?.focus();
 }
 </script>
 
@@ -1290,110 +1291,22 @@ async function closeLesson(): Promise<void> {
                   @abrir="abrirFicha($event, false)"
                 >
                   <template #acciones>
-                    <section class="acciones-panel" aria-labelledby="titulo-acciones">
-                      <h4 id="titulo-acciones" class="acciones-titulo">Acciones</h4>
-                      <div class="juego-acciones">
-                        <button
-                          ref="jugarLessonButtonRef"
-                          type="button"
-                          class="boton secundario accion-ayuda"
-                          @click="openLesson"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="iconos.comoJugar"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>Encerrar y voltear fichas</span>
-                        </button>
-                        <button
-                          v-if="preferenciasActuales.ayudas.sugerencias"
-                          class="boton secundario accion-ayuda"
-                          type="button"
-                          :disabled="!sugerirDisponible"
-                          @click="pedirSugerencia"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="iconos.sugerencia"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>Sugerir jugada</span>
-                        </button>
-                        <button
-                          v-if="preferenciasActuales.ayudas.avisos"
-                          class="boton secundario accion-ayuda"
-                          type="button"
-                          :disabled="!avisoDisponible"
-                          @click="pedirAviso"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="iconos.aviso"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>Aviso</span>
-                        </button>
-                        <button
-                          v-if="partida.modo === 'entrenamiento' && puedeDeshacerVista"
-                          class="boton secundario accion-ayuda"
-                          type="button"
-                          @click="deshacerJugadaHumana"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="iconos.deshacer"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>Deshacer</span>
-                        </button>
-                        <hr class="acciones-divisor" aria-hidden="true" />
-                        <button
-                          v-if="partidaTerminada(partida)"
-                          class="boton primario accion-gestion"
-                          type="button"
-                          @click="accionResultado"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="serieAbierta ? iconos.siguiente : iconos.nuevaPartida"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>{{ serieAbierta ? 'Siguiente ronda' : 'Jugar de nuevo' }}</span>
-                        </button>
-                        <button
-                          class="boton secundario madera accion-gestion"
-                          type="button"
-                          @click="solicitarNuevaPartida"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="iconos.nuevaPartida"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>Nueva partida</span>
-                        </button>
-                        <button
-                          class="boton destructivo accion-gestion"
-                          type="button"
-                          @click="abandonarPartida"
-                        >
-                          <img
-                            class="boton-icono"
-                            :src="iconos.abandonar"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <span>Salir al inicio</span>
-                        </button>
-                      </div>
-                    </section>
+                    <DueloAcciones
+                      ref="dueloAccionesRef"
+                      :partida="partida"
+                      :ayudas="preferenciasActuales.ayudas"
+                      :serie-abierta="serieAbierta"
+                      :sugerir-disponible="sugerirDisponible"
+                      :aviso-disponible="avisoDisponible"
+                      :puede-deshacer-vista="puedeDeshacerVista"
+                      @abrir-leccion="openLesson"
+                      @sugerir="pedirSugerencia"
+                      @aviso="pedirAviso"
+                      @deshacer="deshacerJugadaHumana"
+                      @accion-resultado="accionResultado"
+                      @nueva-partida="solicitarNuevaPartida"
+                      @abandonar="abandonarPartida"
+                    />
                   </template>
                 </PanelDuelo>
 
@@ -2019,55 +1932,6 @@ async function closeLesson(): Promise<void> {
 
 .mesa-mensajes:empty {
   margin: 0;
-}
-
-.acciones-panel {
-  display: grid;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-}
-
-.acciones-titulo {
-  margin: 0;
-  color: var(--fz-grupo-oro);
-  font-family: var(--fz-fuente-titulo);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.juego-acciones {
-  display: grid;
-  gap: 7px;
-  width: 100%;
-  min-width: 0;
-}
-
-.juego-acciones .boton {
-  justify-content: flex-start;
-  width: 100%;
-  min-height: 44px;
-  margin: 0;
-  padding: 9px 13px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  text-align: left;
-}
-
-.juego-acciones .boton .boton-icono {
-  width: 20px;
-  height: 20px;
-}
-
-.acciones-divisor {
-  width: 100%;
-  margin: 2px 0;
-  border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--fz-grupo-oro) 38%, transparent);
 }
 
 .arena-vitrina {
