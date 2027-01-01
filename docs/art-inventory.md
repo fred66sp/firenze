@@ -9,13 +9,13 @@ y se regenera con `node tools/art-catalog/build.mjs`, siguiendo
 `tools/art-catalog/AGENTS.md`; el generador y la fuente LaTeX están versionados en
 `tools/art-catalog/`.
 
-Cifras vigentes: **126 recursos servidos**, **124 en uso visual**, **2 servidos
-reservados** para vistas pendientes sin consumo visual todavía, **127 originales
-conservados** (8 del lote 01, 8 del lote 02, 9 del lote 03, 33 del lote 04, 4
-del lote 05, 30 del lote 06, 2 del lote 07, 16 del lote 08 y 16 del lote 09, no
-servidos, más 1 original de colección `leather-original.png` de Connect IV) y
-**1 recurso sin consumidor** (`cartela-firenze.png`, original conservado y no
-servido).
+Cifras vigentes: **124 recursos servidos**, **124 en uso visual**, **0
+reservados**, **127 originales conservados** (8 del lote 01, 8 del lote 02, 9
+del lote 03, 33 del lote 04, 4 del lote 05, 30 del lote 06, 2 del lote 07, 16
+del lote 08 y 16 del lote 09, no servidos, más 1 original de colección
+`leather-original.png` de Connect IV) y **3 recursos sin consumidor**
+(`cartela-firenze.png`, `icono-candado.png` e `icono-estado-bloqueado.png`;
+estos dos últimos no se sirven pero conservan su original).
 
 Aceptaciones registradas en §7: los lotes 01 y 02 se aceptaron el 1 de enero de
 2027 tras revisar sus artefactos y el catálogo visual; los artefactos de los
@@ -49,17 +49,18 @@ Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 | Tablero, fichas y barras | 5 | 5 | 0 | WebP con alfa |
 | Materiales y manuscrito | 5 | 5 | 0 | WebP con alfa, WebP sin alfa |
 | Escenas ambientales día/noche | 8 | 8 | 0 | WebP sin alfa |
-| Iconografía | 35 | 33 | 2 | WebP con alfa |
+| Iconografía | 33 | 33 | 0 | WebP con alfa |
 | Ornamentos y pie | 4 | 4 | 0 | WebP con alfa |
 | Elenco | 30 | 30 | 0 | WebP con alfa, WebP sin alfa |
 | Academia | 16 | 16 | 0 | WebP con alfa |
 | Condecoraciones | 16 | 16 | 0 | WebP con alfa |
-| **Total** | **126** | **124** | **2** | |
+| **Total** | **124** | **124** | **0** | |
 
-Los 2 recursos sin uso visual de §1 están servidos en `public/art/iconos/`:
-`icono-estado-bloqueado.webp` e `icono-candado.webp`, reservados para vistas de
-bloqueo que aún no existen (§2.6); no son recursos sin consumidor (§4). Las ocho
-capitulares de Academia están consumidas en los tratados (§2.9).
+Los 124 recursos servidos tienen uso visual confirmado y no queda ningún recurso
+reservado. Los 3 recursos sin consumidor (§4) no se sirven: la cartela
+ornamental y los dos iconos retirados (`icono-estado-bloqueado.png` e
+`icono-candado.png`), cuyos originales se conservan. Las ocho capitulares de
+Academia están consumidas en los tratados (§2.9).
 
 ## 2. Arte servido por función
 
@@ -68,7 +69,7 @@ Los ficheros se sirven desde `public/art/`, `public/art/escenas/`,
 `public/art/ornamentos/`, `public/art/pie/`, `public/art/elenco/`,
 `public/art/academia/` y `public/art/condecoraciones/`. El peso es el tamaño
 real en disco en bytes y kibibytes (1 KiB = 1024 bytes); el total servido es
-16 065 690 bytes (15 689,2 KiB).
+16 024 500 bytes (15 648,9 KiB).
 
 ### 2.1 Identidad y favicon
 
@@ -192,9 +193,9 @@ por `src/web/escenas.test.ts` (3 pruebas).
 
 ### 2.6 Iconografía
 
-Treinta y cinco iconos: los 33 del lote 04 y los 2 del lote 07, todos de
+Treinta y tres iconos: los 31 del lote 04 y los 2 del lote 07, todos de
 256 × 256 px y WebP con alfa (4 bandas), sin reescalar desde sus originales. Se
-sirven desde `public/art/iconos/`. El módulo `src/web/iconos.ts` declara las 35
+sirven desde `public/art/iconos/`. El módulo `src/web/iconos.ts` declara las 33
 claves (`ICONOS`), la tabla `ICONO_APARIENCIA` y las utilidades `rutaIcono` y
 `recursosIconos`. La hoja `src/web/styles.css` define la base `.boton`
 (`src/web/styles.css:890-914`) y el icono `.boton-icono` de 22 px
@@ -203,9 +204,11 @@ claves (`ICONOS`), la tabla `ICONO_APARIENCIA` y las utilidades `rutaIcono` y
 (`.accion-cabecera`, `44 × 44 px` con `.boton-icono` de 24 px) usan
 `src/web/styles.css:413-488`.
 
-De los 35 iconos, **33 tienen consumo visual** hoy y **2 quedan reservados** en
-`src/web/iconos.ts` para vistas que aún no existen: `icono-estado-bloqueado` y
-`icono-candado`. En la Academia se consumen `icono-reiniciar`, `icono-comprobar`
+Los 33 iconos tienen consumo visual hoy. Los dos iconos de bloqueo del lote 04
+(`icono-estado-bloqueado` e `icono-candado`) carecían de consumidor visual y se
+retiraron de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
+`src/web/iconos.ts`; sus originales se conservan sin servir (§3 y §4). En la
+Academia se consumen `icono-reiniciar`, `icono-comprobar`
 e `icono-ver-solucion` en los controles de demostración y práctica
 (`src/web/Academia.vue:624,668,687,698`). En el duelo se consumen `icono-sugerencia`, `icono-aviso`,
 `icono-deshacer` y `icono-abandonar` en los botones de ayuda y gestión
@@ -222,7 +225,7 @@ el diálogo de ficha y en los paneles del elenco; los dos iconos del lote 07
 (`icono-personaje` e `icono-adversario`) identifican los paneles de
 personalidades y adversarios en portada y Configuración.
 
-_35 recursos; 33 en uso, 2 sin uso visual todavía._
+_33 recursos; 33 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
@@ -257,16 +260,14 @@ _35 recursos; 33 en uso, 2 sin uso visual todavía._
 | `iconos/icono-estado-victoria.webp` | Resultado de victoria. | 256 × 256 px | WebP con alfa (4 bandas) | 18 836 | 18,4 | `docs/art/originals/lote-04/icono-estado-victoria.png` | Sí | `src/web/App.vue:575-590` (`iconoResultado`, `victoria` en 400-401) y `src/web/App.vue:1530-1539` (icono del estado en la barra de turno); el jugador juega negras por defecto (`src/persistencia/preferencias.ts:34`) |
 | `iconos/icono-estado-derrota.webp` | Resultado de derrota. | 256 × 256 px | WebP con alfa (4 bandas) | 18 040 | 17,6 | `docs/art/originals/lote-04/icono-estado-derrota.png` | Sí | `src/web/App.vue:575-590` (`iconoResultado`, `derrota` en 402-403) y `src/web/App.vue:1530-1539` (icono del estado en la barra de turno) |
 | `iconos/icono-estado-empate.webp` | Resultado de empate. | 256 × 256 px | WebP con alfa (4 bandas) | 21 850 | 21,3 | `docs/art/originals/lote-04/icono-estado-empate.png` | Sí | `src/web/App.vue:575-590` (`iconoResultado`, `empate` en 404-405) y `src/web/App.vue:1530-1539` (icono del estado en la barra de turno) |
-| `iconos/icono-estado-bloqueado.webp` | Contenido o función aún no disponible. | 256 × 256 px | WebP con alfa (4 bandas) | 23 606 | 23,1 | `docs/art/originals/lote-04/icono-estado-bloqueado.png` | No | Sin consumo todavía: reservado para estados bloqueados de condecoraciones y Academia (vistas pendientes) |
-| `iconos/icono-candado.webp` | Candado genérico de bloqueo. | 256 × 256 px | WebP con alfa (4 bandas) | 17 584 | 17,2 | `docs/art/originals/lote-04/icono-candado.png` | No | Sin consumo todavía: reservado para el bloqueo de contenidos y condecoraciones (vistas pendientes) |
 | `iconos/icono-personaje.webp` | Personalidades del elenco: cabecera de su panel y botón «Elegir personalidad». | 256 × 256 px | WebP con alfa (4 bandas) | 14 642 | 14,3 | `docs/art/originals/lote-07/icono-personaje.png` | Sí | `src/web/iconos.ts:37,90` (`ICONOS.personaje` y `recursosIconos`), `src/web/PanelElenco.vue:50-52,84-94,147-157` (`iconoGrupo` en cabecera y botón) y `src/web/App.vue:1342-1355; src/web/PreparacionPartida.vue:228-244` (portada y Configuración) |
 | `iconos/icono-adversario.webp` | Adversarios del elenco: cabecera de su panel y botón «Elegir adversario». | 256 × 256 px | WebP con alfa (4 bandas) | 15 470 | 15,1 | `docs/art/originals/lote-07/icono-adversario.png` | Sí | `src/web/iconos.ts:38,91` (`ICONOS.adversario` y `recursosIconos`), `src/web/PanelElenco.vue:50-52,84-94,147-157` (`iconoGrupo` en cabecera y botón) y `src/web/App.vue:1342-1355; src/web/PreparacionPartida.vue:228-244` (portada y Configuración) |
 
-Suma de los 35 recursos: 647 144 bytes (632,0 KiB). `src/web/iconos.test.ts`
-(3 pruebas) verifica las 35 claves de `ICONOS`, la existencia de los 35 ficheros
+Suma de los 33 recursos: 605 954 bytes (591,8 KiB). `src/web/iconos.test.ts`
+(3 pruebas) verifica las 33 claves de `ICONOS`, la existencia de los 33 ficheros
 en `public/art/iconos/` y la coincidencia de nombres con las tablas de
-`docs/art-requests/04-iconografia.md` (33) y
-`docs/art-requests/07-iconos-elenco.md` (2).
+`docs/art-requests/04-iconografia.md` (33 solicitados menos los dos retirados)
+y `docs/art-requests/07-iconos-elenco.md` (2).
 
 ### 2.7 Ornamentos y pie
 
@@ -396,7 +397,7 @@ tienen consumo visual como inicial del primer párrafo de su tratado:
 `img.capitular` cuando la inicial del párrafo coincide (`src/web/Academia.vue:89-95,478-496`).
 `src/web/styles.css` aplica los acentos por tratado con los tokens
 `--fz-academia-*` de `src/web/tema.css` y las tarjetas sin marcos; el precache
-PWA (`public/sw.js:11-26`) incluye las dieciséis piezas entre los 126 recursos
+PWA (`public/sw.js:11-26`) incluye las dieciséis piezas entre los 124 recursos
 servidos.
 
 _16 recursos; 16 en uso, 0 sin uso visual._
@@ -574,7 +575,7 @@ coinciden por SHA-256 con las entradas del ZIP.
 | `docs/art/originals/lote-04/icono-academia.png` | 256 × 256 px | PNG RGBA (4 bandas) | 70 030 | 68,4 | `163f5026ec1889b4d30e29029e8759228538afa985758f5f49c9a014d63e076b` | Origen de `public/art/iconos/icono-academia.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-anterior.png` | 256 × 256 px | PNG RGBA (4 bandas) | 50 209 | 49,0 | `6e2658d427a7bf61efb823a8a8df3bff17e03113209857601ed19cdcd754beff` | Origen de `public/art/iconos/icono-anterior.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-aviso.png` | 256 × 256 px | PNG RGBA (4 bandas) | 62 669 | 61,2 | `91102be494289562b164944ddeb1f10cc21f3913ad2119a00eae8848b87436ec` | Origen de `public/art/iconos/icono-aviso.webp`; no se sirve |
-| `docs/art/originals/lote-04/icono-candado.png` | 256 × 256 px | PNG RGBA (4 bandas) | 73 721 | 72,0 | `8a0566634299d1146b8090ad89bf718a8787c4d1de6aae68e3bac2dc2b765e6d` | Origen de `public/art/iconos/icono-candado.webp`; no se sirve |
+| `docs/art/originals/lote-04/icono-candado.png` | 256 × 256 px | PNG RGBA (4 bandas) | 73 721 | 72,0 | `8a0566634299d1146b8090ad89bf718a8787c4d1de6aae68e3bac2dc2b765e6d` | Sin consumidor; no se sirve (ver §4) |
 | `docs/art/originals/lote-04/icono-cerrar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 87 954 | 85,9 | `6772949bff46df2b2aca4d7b0f02c17e7224b1ec96dc12d41edd05441541e333` | Origen de `public/art/iconos/icono-cerrar.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-como-jugar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 96 882 | 94,6 | `c4b5ae11562ab4783a06f4c4c8dceac8796136d6fb0e8d0c0a3232e54cd49c33` | Origen de `public/art/iconos/icono-como-jugar.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-comprobar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 76 138 | 74,4 | `e14f08f95fa4c491f874fb20425f58719ce3a30972e22f97d3724d6add39a7c8` | Origen de `public/art/iconos/icono-comprobar.webp`; no se sirve |
@@ -582,7 +583,7 @@ coinciden por SHA-256 con las entradas del ZIP.
 | `docs/art/originals/lote-04/icono-confirmar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 49 572 | 48,4 | `7ee2b1b08e0770ea0b761657e8b596c06dca8564035be0684dfb52b1c5d2b64f` | Origen de `public/art/iconos/icono-confirmar.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-continuar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 76 327 | 74,5 | `a35a370fd9d41830a256851f4f0cfe5abf5639700576431dce961fb10c4e66d5` | Origen de `public/art/iconos/icono-continuar.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-deshacer.png` | 256 × 256 px | PNG RGBA (4 bandas) | 56 145 | 54,8 | `123d8126de4efedb92296954944be0a203e50f2bef280b4aa08cfcd50294b536` | Origen de `public/art/iconos/icono-deshacer.webp`; no se sirve |
-| `docs/art/originals/lote-04/icono-estado-bloqueado.png` | 256 × 256 px | PNG RGBA (4 bandas) | 82 379 | 80,4 | `fbc895c2431b02dfd1bac87b98518f8cf0e1ee30a1fc1ddc004524de3c4604b3` | Origen de `public/art/iconos/icono-estado-bloqueado.webp`; no se sirve |
+| `docs/art/originals/lote-04/icono-estado-bloqueado.png` | 256 × 256 px | PNG RGBA (4 bandas) | 82 379 | 80,4 | `fbc895c2431b02dfd1bac87b98518f8cf0e1ee30a1fc1ddc004524de3c4604b3` | Sin consumidor; no se sirve (ver §4) |
 | `docs/art/originals/lote-04/icono-estado-derrota.png` | 256 × 256 px | PNG RGBA (4 bandas) | 76 820 | 75,0 | `b5bb472d38d86b5ff670096c03e2707cc6de8676350af90a6ae7262fc9fd064a` | Origen de `public/art/iconos/icono-estado-derrota.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-estado-empate.png` | 256 × 256 px | PNG RGBA (4 bandas) | 64 381 | 62,9 | `faf052cf975c51bdfa0deb09003734c64abfc8440b805e2445c6cd750e12d94d` | Origen de `public/art/iconos/icono-estado-empate.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-estado-victoria.png` | 256 × 256 px | PNG RGBA (4 bandas) | 64 700 | 63,2 | `1db815641010c4be2887bf1865eb4d53deb89bb8977c754b141ebfe6b7edf0d7` | Origen de `public/art/iconos/icono-estado-victoria.webp`; no se sirve |
@@ -845,15 +846,17 @@ es el origen de la textura de cuero teñido compartida.
   vista futura necesita una cartela propia con consumidor real y Alfredo lo
   aprueba. Entonces pasará a `public/art/`, figurará en §2 con su evidencia de
   consumo y se regenerará el catálogo.
-- **Servidos sin uso visual**: 2. Son los iconos reservados de §2.6,
-  `icono-estado-bloqueado.webp` e `icono-candado.webp`, servidos en
-  `public/art/iconos/` y declarados en `src/web/iconos.ts`, sin consumo visual
-  todavía porque sus vistas de bloqueo aún no existen. Los otros 124 recursos
-  servidos en `public/art/`, `public/art/escenas/`,
-  `public/art/tablero/`, `public/art/materiales/`, `public/art/iconos/`,
-  `public/art/ornamentos/`, `public/art/pie/`, `public/art/elenco/`,
-  `public/art/academia/` y `public/art/condecoraciones/` tienen consumo visual
-  comprobado en el código.
+- **`icono-estado-bloqueado.png`** (`docs/art/originals/lote-04/icono-estado-bloqueado.png`):
+  original conservado, no servido en `public/art/` y sin consumidor visual. Se
+  retiró de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
+  `src/web/iconos.ts` por no existir vistas de bloqueo que lo consuman.
+- **`icono-candado.png`** (`docs/art/originals/lote-04/icono-candado.png`):
+  original conservado, no servido en `public/art/` y sin consumidor visual. Se
+  retiró de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
+  `src/web/iconos.ts` por no existir vistas de bloqueo que lo consuman. El
+  candado no se usa en la vitrina de honores (las tarjetas bloqueadas se
+  distinguen por estado y tooltip). Ninguno de los 124 recursos servidos carece
+  de consumo visual comprobado en el código.
 
 ## 5. Procedencia y transformaciones reproducibles
 
@@ -923,8 +926,8 @@ vips webpsave /tmp/textura-cuero-512.png public/art/materiales/textura-cuero.web
 vips webpsave docs/art/originals/lote-03/manuscrito-base.png public/art/materiales/manuscrito-base.webp --Q 85 --effort 6 --smart-subsample --preset picture --keep none
 
 # Lote 04: iconografía (WebP con alfa, 256 × 256, sin reescalar)
-# Transformación ejecutada para cada uno de los 33 iconos:
-for n in inicio jugar academia progreso configuracion sonido-activo sonido-silenciado tema-automatico tema-claro tema-oscuro continuar cerrar anterior siguiente confirmar sugerencia aviso deshacer abandonar nueva-partida como-jugar reiniciar comprobar ver-solucion modalidad-clasica modalidad-rapida modalidad-mejor-de-tres modalidad-entrenamiento estado-victoria estado-derrota estado-empate estado-bloqueado candado; do
+# Transformación ejecutada para cada uno de los 31 iconos servidos:
+for n in inicio jugar academia progreso configuracion sonido-activo sonido-silenciado tema-automatico tema-claro tema-oscuro continuar cerrar anterior siguiente confirmar sugerencia aviso deshacer abandonar nueva-partida como-jugar reiniciar comprobar ver-solucion modalidad-clasica modalidad-rapida modalidad-mejor-de-tres modalidad-entrenamiento estado-victoria estado-derrota estado-empate; do
   vips webpsave "docs/art/originals/lote-04/icono-$n.png" "public/art/iconos/icono-$n.webp" --Q 90 --alpha-q 100 --effort 6 --smart-subsample --keep none
 done
 
@@ -999,7 +1002,6 @@ SHA-256 de los recursos servidos:
 | `public/art/iconos/icono-academia.webp` | `88c4c53649d0f8394e57db92a22561c89d0f8add72aa964472e5a80dc8a732e1` |
 | `public/art/iconos/icono-anterior.webp` | `61479c05bdbd792df8440e3f5f59f6863d94795203b8e5a2ca8030dd665fce66` |
 | `public/art/iconos/icono-aviso.webp` | `e34312e71d8e5a0301bb14f159dfb2d57a2be0deb3afbe0872901ff9d482c615` |
-| `public/art/iconos/icono-candado.webp` | `0d756ffaf6b69b49680bc91d7a0311e04942b7a7e9ba4b09b0b5ca9e49560bd7` |
 | `public/art/iconos/icono-cerrar.webp` | `89104e94c7a93324bcc1b880421695c27395a0370fff027ea3c3afc03500bb63` |
 | `public/art/iconos/icono-como-jugar.webp` | `e0a22f553f10554e2f45632990c0899c6f73970d6479f2977ae83fc8c6ac1298` |
 | `public/art/iconos/icono-comprobar.webp` | `b8e754192bfec36a7ed8d7706489a30b47760a3141c122527a36ec156e6828cf` |
@@ -1007,7 +1009,6 @@ SHA-256 de los recursos servidos:
 | `public/art/iconos/icono-confirmar.webp` | `9eda0680a6868760e4a4c1a3bad1064d39cb1f102f0fef9bfd34d1e07e33e695` |
 | `public/art/iconos/icono-continuar.webp` | `8784d6bccfe34c8c32299f0183a316ec5c66cf08cd07bf23b851f2c712f602a0` |
 | `public/art/iconos/icono-deshacer.webp` | `5519bb535eeb7ef89e8c4dc098706e646cb38a33c4b69e1dfb56a8ff0ae76cc3` |
-| `public/art/iconos/icono-estado-bloqueado.webp` | `41a4aa5b6217d7e903414adf0dce3d5649f508abdd96b316237e1dd6131312b1` |
 | `public/art/iconos/icono-estado-derrota.webp` | `c2fb9bd922529ef88f62fd587dc8f12897f7fb1925e8688b8cde270826bb86cd` |
 | `public/art/iconos/icono-estado-empate.webp` | `be1a958996b9fcb6d7beeadef4257c3f265b3d36b8a63cc60a77cc327386ca63` |
 | `public/art/iconos/icono-estado-victoria.webp` | `9d46e39ed3f5aa55e61560f74a0ec57b14900c05f38db6adb9a6dcfc47c2226f` |
@@ -1255,13 +1256,13 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
   `src/web/FiligranaCentral.vue`, `src/web/PieFirenze.vue`,
   `src/web/apariencia.ts`, `src/web/tema.css` y `src/web/styles.css`); no mide
   la descarga real en ejecución ni las peticiones de red.
-- **Precache PWA**: el service worker precachea los 126 recursos servidos desde
-  `public/art/` (incluidos los 35 iconos, los 3 ornamentos, la banda del pie, el
+- **Precache PWA**: el service worker precachea los 124 recursos servidos desde
+  `public/art/` (incluidos los 33 iconos, los 3 ornamentos, la banda del pie, el
   cuero teñido, las 30 piezas del elenco, las 16 piezas de Academia y las 16
   condecoraciones) y los assets del build (descubiertos del `index.html`
   construido y de las importaciones de sus chunks); el array `ARTE` de
-  `public/sw.js` tiene 126 entradas y `src/web/pwa.test.ts` exige que coincida
-  con los 126 recursos de `public/art/`, por lo que un recurso nuevo o retirado
+  `public/sw.js` tiene 124 entradas y `src/web/pwa.test.ts` exige que coincida
+  con los 124 recursos de `public/art/`, por lo que un recurso nuevo o retirado
   obliga a actualizarlo. El nombre de la caché se deriva de la lista.
   Además precachea las fuentes locales (`fonts/fuentes.css`,
   `fonts/alegreya-latin.woff2`, `fonts/cinzel-latin.woff2` y
@@ -1280,8 +1281,9 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
     navegador está registrada en `fz-16`, en el tablero local).
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node tools/art-catalog/build.mjs` y debe reflejar este
-  inventario: los 126 recursos servidos, los 124 en uso, los 2 reservados, los
-  127 originales conservados y la cartela sin consumidor. Las instrucciones de actualización están en
+  inventario: los 124 recursos servidos, los 124 en uso, los 0 reservados, los
+  127 originales conservados y los 3 recursos sin consumidor (la cartela y los dos
+  iconos retirados). Las instrucciones de actualización están en
   `tools/art-catalog/AGENTS.md` (versionado, junto con el generador y la fuente
   LaTeX) y el procedimiento en §6; `.explanations/art-catalog/` es salida local
   ignorada por Git, reproducible desde un clon limpio. Con el lote 07,
@@ -1312,9 +1314,15 @@ revisado y ok»). Al recibir el siguiente lote, aplicar este procedimiento.
   originales, 33 páginas y 127 miniaturas, 9 653 297 bytes, `Overfull: 0`
   (`Underfull: 53`) y `.tex` idempotente
   (`f4582e7a8b333f14522447c141ac12b3bdbccd856bcf1b7a5dd3c04c05c91a39`).
-  Recuento vigente del inventario: 126 recursos servidos, 124 en uso visual, 2
-  reservados (`icono-estado-bloqueado` y `icono-candado`), 127 originales y 1
-  recurso sin consumidor; la interfaz de la Academia consume las ocho portadas y
+  Tras retirar de `public/art/` los dos iconos sin consumidor
+  (`icono-estado-bloqueado.webp` e `icono-candado.webp`) se regeneró de nuevo el
+  1 de enero de 2027: 124 recursos servidos, 124 en uso, 0 reservados, 127
+  originales conservados y 3 recursos sin consumidor (la cartela y los dos
+  iconos retirados, conservados solo como originales); el catálogo mantiene las
+  125 miniaturas (124 recursos y la cartela) y el `.tex` es idempotente.
+  Recuento vigente del inventario: 124 recursos servidos, 124 en uso visual, 0
+  reservados, 127 originales y 3 recursos sin consumidor; la interfaz de la
+  Academia consume las ocho portadas y
   las ocho capitulares y los iconos `reiniciar`, `comprobar` y `ver-solucion`.
   La revisión en navegador de la interfaz de Academia está registrada en `fz-16`
   (tablero local); Alfredo revisó y aceptó visualmente la interfaz el 1 de
@@ -1779,3 +1787,40 @@ Comprobaciones del refinamiento visual del duelo y del inventario (ejecutadas el
 - Revisión visual del duelo: no se abrió navegador con sesión visible; la
   estimación de Alfredo del 1 de enero de 2027 da por buena la iteración con
   una vuelta de acabado pendiente.
+
+Comprobaciones del retiro de los dos iconos sin consumidor (ejecutadas el 1 de enero de 2027):
+
+- Se retiraron `public/art/iconos/icono-candado.webp` y
+  `public/art/iconos/icono-estado-bloqueado.webp`, sus entradas de
+  `public/sw.js` (`ARTE`), `src/web/iconos.ts` y `src/web/iconos.test.ts`, y sus
+  miniaturas `57-icono-estado-bloqueado-webp.png` y
+  `58-icono-candado-webp.png`. Se conservan los originales
+  `docs/art/originals/lote-04/icono-candado.png` e
+  `docs/art/originals/lote-04/icono-estado-bloqueado.png`.
+- `find public/art -type f | wc -l` → 124;
+  `du -cb public/art/*.webp public/art/*.png public/art/*/*.webp | tail -1`
+  → 16 024 500 bytes; `ls .explanations/art-catalog/thumbs | wc -l` → 125
+  miniaturas.
+- `node tools/art-catalog/build.mjs` → salida 0, dos pasadas de `pdflatex`,
+  `Overfull: 0; Underfull: 67`, 0 miniaturas regeneradas y 125 reutilizadas;
+  PDF regenerado con 124 recursos y 3 recursos sin consumidor.
+- `node tools/art-catalog/build.mjs` (reejecución) → `Sin cambios en el
+  catálogo: 124 recursos, 0 miniaturas regeneradas, 125 reutilizadas; PDF al
+  día.` y mismo SHA-256 del `.tex`.
+- `sha256sum tools/art-catalog/firenze-asset-catalog.tex` →
+  `390187705da3228a9641ff7807135184c16fa8da69ee7634edf872aa04b24b34` en las
+  dos ejecuciones (idempotente).
+- `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` → título
+  «Catálogo de arte servido de Firenze», 34 páginas, 9 522 725 bytes, PDF 1.7.
+- `pdftotext .explanations/art-catalog/firenze-asset-catalog.pdf - | grep -c -E
+  'icono-(candado|estado-bloqueado)'` → 6 (solo menciones de los originales
+  conservados y de los recursos sin consumidor; ninguna fila de recurso servido).
+- Páginas renderizadas con `pdftoppm -png -r 110` e inspeccionadas: 1
+  (portada: 124 servidos, 124 en uso, 0 sin consumo, 127 originales, 3 sin
+  consumidor), 3-4 (método, resumen por familia con Iconografía 33/33/0 y
+  hallazgos), 10-11 (tabla de iconografía sin los dos iconos retirados), 27
+  (originales del lote 04 conservados con estado «Sin consumidor; no servido»),
+  33 (recursos sin consumidor con la cartela y los dos iconos) y 34 (resultado
+  de la verificación y conclusión con 124/124, 127 originales y 3 sin
+  consumidor); sin desbordes en columna.
+- `npm test` → 225 tests, 225 pass, 0 fail.

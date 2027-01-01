@@ -377,8 +377,8 @@ vitrina de honores; pie.
   compartido `src/web/VitrinaHonores.vue` (copia de VitrinaLogros de Connect IV):
   medallones de las ocho condecoraciones, estado conseguido o bloqueado,
   contador real de la personalidad activa, subtítulo con su nombre y **tooltip
-  en hover y foco** con nombre, descripción, estado y avance. No muestra
-  candado; las tarjetas bloqueadas se distinguen por estado y tooltip. Incluye
+  en hover y foco** con nombre, descripción, estado y avance. Las tarjetas
+  bloqueadas se distinguen por estado y tooltip, sin icono superpuesto. Incluye
   el enlace «Consultar mi progreso.» que abre Progreso.
 - El pie conserva la jerarquía de identidad, lema y ornamento.
 
@@ -728,12 +728,13 @@ citas. Ninguna figura es histórica real.
 256 × 256 px con transparencia, servidos en WebP con alfa. **Recibido** también
 el lote artístico 07 el 1 de enero de 2027: 2 iconos de 256 × 256 px con alfa
 (el busto para personalidades y las espadas cruzadas para adversarios),
-servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`, que pasa
-a 35 claves. En total, 33 iconos tienen consumo actual —incluidos reiniciar,
-comprobar y ver solución en la Academia— y 2 quedan reservados para vistas de
-bloqueo aún no existentes: estado bloqueado y candado
-(`docs/art-requests/04-iconografia.md`, `docs/art-requests/07-iconos-elenco.md`,
-`docs/art-inventory.md` §2.6).
+servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`. El
+1 de enero de 2027 se retiraron de `public/art/iconos/` los dos iconos del
+lote 04 sin consumidor visual (estado bloqueado y candado), que se conservan
+como originales sin servir; `src/web/iconos.ts` queda con 33 claves, todas con
+consumo visual actual —incluidos reiniciar, comprobar y ver solución en la
+Academia— (`docs/art-requests/04-iconografia.md`,
+`docs/art-requests/07-iconos-elenco.md`, `docs/art-inventory.md` §2.6 y §4).
 
 Un solo estilo para navegación, modos, acciones y estados, con margen homogéneo
 y misma lectura en tema claro y oscuro.
@@ -742,7 +743,7 @@ y misma lectura en tema claro y oscuro.
 |---|---:|---|---|---|
 | Iconos de navegación y acciones | 18–24 | 256 × 256 px (con alfa) | PNG | Inicio, jugar, academia, progreso/configuración, sonido, tema, continuar, cerrar, anterior, siguiente, confirmar, sugerencia, aviso, deshacer, abandonar, nueva partida |
 | Iconos de modalidad | 4 | 256 × 256 px (con alfa) | PNG | Clásica, rápida, mejor de tres, entrenamiento |
-| Iconos de estado | 3–5 | 256 × 256 px (con alfa) | PNG | Victoria, derrota, empate, bloqueado, candado |
+| Iconos de estado | 3 | 256 × 256 px (con alfa) | PNG | Victoria, derrota, empate |
 | Iconos del elenco (lote 07) | 2 | 256 × 256 px (con alfa) | PNG | Cabecera de paneles de grupo y botones de elegir personalidad o adversario |
 
 ### Lote 6 — Academia
