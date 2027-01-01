@@ -57,6 +57,23 @@
   --fz-grupo-adversario-fondo-2: #3f1311;
   --fz-grupo-texto-suave: #dcc9a8;
   --fz-grupo-oro: #e2c183;
+  /* Acentos de los tratados de la Academia (Connect IV, adaptados a Firenze). */
+  --fz-academia-centro: #134e45;
+  --fz-academia-doble-amenaza: #7d2a25;
+  --fz-academia-superpuestas: #164a5c;
+  --fz-academia-paridad: #6b4226;
+  --fz-academia-defensa: #3f6b1f;
+  --fz-academia-iniciativa: #4f3a80;
+  --fz-academia-finales: #8a4a26;
+  --fz-academia-analisis: #1f4c6b;
+  --fz-academia-centro-papel: #0d3b34;
+  --fz-academia-doble-amenaza-papel: #641d19;
+  --fz-academia-superpuestas-papel: #0f3445;
+  --fz-academia-paridad-papel: #4a2c15;
+  --fz-academia-defensa-papel: #2f4f16;
+  --fz-academia-iniciativa-papel: #3a2a61;
+  --fz-academia-finales-papel: #6b371a;
+  --fz-academia-analisis-papel: #163a53;
   --fz-grupo-cuero-tamano: 300px;
   --fz-grupo-cuero-luz: radial-gradient(
     ellipse 85% 100% at 50% 0%,
@@ -70,7 +87,9 @@
   --fz-radio-l: 14px;
   --fz-foco-ancho: 3px;
   --fz-duracion-micro: 140ms;
+  --fz-duracion-entrada: 220ms;
   --fz-duracion-panel: 340ms;
+  --fz-duracion-celebracion: 1100ms;
   --fz-curva: cubic-bezier(0.22, 1, 0.36, 1);
   /* Velo del paisaje de cabecera: claro y oscuro, como en Connect IV. */
   --fz-cielo-filtro: sepia(0.3) saturate(0.85);
@@ -97,6 +116,22 @@
   --fz-defeat: #e0958a;
   --fz-draw: #d9b26c;
   --fz-danger: #e0958a;
+  --fz-academia-centro: #7fc8bb;
+  --fz-academia-doble-amenaza: #d98b78;
+  --fz-academia-superpuestas: #8bc5d6;
+  --fz-academia-paridad: #d9ad78;
+  --fz-academia-defensa: #a8cf7f;
+  --fz-academia-iniciativa: #c5a8ea;
+  --fz-academia-finales: #e3a47a;
+  --fz-academia-analisis: #8fb8d8;
+  --fz-academia-centro-papel: #0d3b34;
+  --fz-academia-doble-amenaza-papel: #641d19;
+  --fz-academia-superpuestas-papel: #0f3445;
+  --fz-academia-paridad-papel: #4a2c15;
+  --fz-academia-defensa-papel: #2f4f16;
+  --fz-academia-iniciativa-papel: #3a2a61;
+  --fz-academia-finales-papel: #6b371a;
+  --fz-academia-analisis-papel: #163a53;
   --fz-cielo-filtro: sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08);
 }
 
@@ -121,6 +156,22 @@
     --fz-defeat: #e0958a;
     --fz-draw: #d9b26c;
     --fz-danger: #e0958a;
+    --fz-academia-centro: #7fc8bb;
+    --fz-academia-doble-amenaza: #d98b78;
+    --fz-academia-superpuestas: #8bc5d6;
+    --fz-academia-paridad: #d9ad78;
+    --fz-academia-defensa: #a8cf7f;
+    --fz-academia-iniciativa: #c5a8ea;
+    --fz-academia-finales: #e3a47a;
+    --fz-academia-analisis: #8fb8d8;
+    --fz-academia-centro-papel: #0d3b34;
+    --fz-academia-doble-amenaza-papel: #641d19;
+    --fz-academia-superpuestas-papel: #0f3445;
+    --fz-academia-paridad-papel: #4a2c15;
+    --fz-academia-defensa-papel: #2f4f16;
+    --fz-academia-iniciativa-papel: #3a2a61;
+    --fz-academia-finales-papel: #6b371a;
+    --fz-academia-analisis-papel: #163a53;
     --fz-cielo-filtro: sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08);
   }
 }

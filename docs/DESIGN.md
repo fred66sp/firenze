@@ -152,7 +152,9 @@ ambos temas; la luz del tema lo baña sin cambiar su identidad.
 | `--fz-radio-l` | `14px` | Diálogos y vitrina |
 | `--fz-foco-ancho` | `3px` | Anillo de foco con desplazamiento de 2 px |
 | `--fz-duracion-micro` | `140ms` | Hover, foco y pulsación |
+| `--fz-duracion-entrada` | `220ms` | Entrada de la vista al montar |
 | `--fz-duracion-panel` | `340ms` | Entrada de contenido y paneles |
+| `--fz-duracion-celebracion` | `1100ms` | Resplandor de la vitrina de honores y otros realces |
 | `--fz-curva` | `cubic-bezier(0.22, 1, 0.36, 1)` | Curva de movimiento |
 | `--fz-cielo-filtro` | `sepia(0.3) saturate(0.85)` en claro; `sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08)` en oscuro | Velo del paisaje de cabecera, como en Connect IV y Jade VI |
 
@@ -168,6 +170,26 @@ El cuero teñido compartido con Connect IV (`public/art/materiales/textura-cuero
 a `--fz-grupo-cuero-tamano` en los paneles de grupo y en la columna de
 ilustración de la ficha narrativa, bajo la luz cenital de `--fz-grupo-cuero-luz`
 y con fusión `multiply`.
+
+**Acentos de los tratados de la Academia.** Ocho pares de tokens
+`--fz-academia-<tratado>` y `--fz-academia-<tratado>-papel`, adaptados de
+Connect IV a la paleta de Firenze, en `src/web/tema.css` (tema claro, oscuro y
+media noche):
+
+| Token | Claro | Oscuro |
+|---|---|---|
+| `--fz-academia-centro` / `...-papel` | `#134e45` / `#0d3b34` | `#7fc8bb` / `#0d3b34` |
+| `--fz-academia-doble-amenaza` / `...-papel` | `#7d2a25` / `#641d19` | `#d98b78` / `#641d19` |
+| `--fz-academia-superpuestas` / `...-papel` | `#164a5c` / `#0f3445` | `#8bc5d6` / `#0f3445` |
+| `--fz-academia-paridad` / `...-papel` | `#6b4226` / `#4a2c15` | `#d9ad78` / `#4a2c15` |
+| `--fz-academia-defensa` / `...-papel` | `#3f6b1f` / `#2f4f16` | `#a8cf7f` / `#2f4f16` |
+| `--fz-academia-iniciativa` / `...-papel` | `#4f3a80` / `#3a2a61` | `#c5a8ea` / `#3a2a61` |
+| `--fz-academia-finales` / `...-papel` | `#8a4a26` / `#6b371a` | `#e3a47a` / `#6b371a` |
+| `--fz-academia-analisis` / `...-papel` | `#1f4c6b` / `#163a53` | `#8fb8d8` / `#163a53` |
+
+La portada de Academia de Estrategia usa esos acentos en el filete y el numeral
+de cada portada de tratado y en la cabecera del panel; `src/web/styles.css`
+conserva el token de grupo como respaldo.
 
 ### 2.5 Reglas de color
 
@@ -296,28 +318,60 @@ este apartado fija el comportamiento visual esperado.
 
 ### 5.2 Portada (Inicio)
 
-Sigue el orden definido en el PRD: cabecera; hero con escena día/noche de
-composición idéntica, antetítulo, título, descripción y acciones; bloque de
-modos con acceso a las cuatro modalidades y ayuda breve de cómo se juega;
-tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
+Sigue el orden del PRD y toma Connect IV como referencia principal (y Jade VI
+como secundaria): se copian su estructura, medidas, interacción y sistema de
+color, adaptando solo los datos, los recursos y la paleta de Firenze. Orden:
+cabecera; hero con escena día/noche de composición idéntica, antetítulo, título,
+descripción, enfrentamiento de medallones, tira de indicadores y acciones;
+sección «Elige cómo jugar» con las cuatro modalidades y el panel «La mesa en
+juego / Así se juega una partida.»; protagonistas; Academia de Estrategia;
+vitrina de honores; pie.
 
-- El hero usa una columna de texto legible con velo localizado cuando hay
-  imagen de fondo; en ambos temas el texto mantiene el contraste AA.
-- Las tarjetas de modo muestran nombre, resumen breve y acceso; no inventan
-  reglas ni cambian las de Reversi.
-- El tablero de presentación es ilustrativo y determinista, derivado de una
+- El hero usa una columna de texto legible con velo localizado y, junto a ella,
+  el **enfrentamiento de medallones** de la personalidad y el adversario activos
+  (`medallonPersonajeActivo` y `medallonAdversarioActivo`, servidos por
+  `src/web/elenco.ts`) separados por «vs», con sus nombres. Debajo, la **tira de
+  indicadores** resume la colección: 5 personalidades, 5 adversarios, 4 modos,
+  8 tratados y 8 condecoraciones (`INDICADORES_PORTADA`, derivado de los datos,
+  no escrito a mano).
+- **Acciones del hero**: botones «Jugar ahora» (`iconos.jugar`, abre Jugar),
+  «Configurar partida» (`iconos.configuracion`, abre Configuración) y «Entrar en
+  la Academia.» (`iconos.academia`, abre Academia). Si hay una partida
+  recuperable en curso aparece además el botón «Continuar partida» con el
+  resumen del duelo y el icono de continuar; abre Jugar y mantiene el contrato
+  de reanudación.
+- **Elige cómo jugar**: cuatro tarjetas de modalidad con **emblema circular**
+  (`icono-modalidad-clasica`, `icono-modalidad-rapida`,
+  `icono-modalidad-mejor-de-tres` y `icono-modalidad-entrenamiento`), nombre y
+  la descripción del PRD §6, sin inventar reglas ni alterar las de Reversi. Las
+  tarjetas son informativas (no son botones de inicio de partida); la partida se
+  inicia desde «Jugar ahora» o Configuración. La ayuda breve **«Cómo se juega»**
+  se presenta en el panel editorial de la sección «La mesa en juego / Así se
+  juega una partida.» junto al tablero de presentación.
+- El **tablero de presentación** es ilustrativo y determinista, derivado de una
   secuencia legal; si se anima, se detiene al salir de la vista, con la pestaña
   oculta o con movimiento reducido.
-- Los protagonistas se presentan en dos paneles (personalidades y adversarios)
-  con retrato, nombre, icono de grupo (`icono-personaje` / `icono-adversario`)
-  y selección visible mediante distintivo y texto accesible; cada panel usa su
-  código de color —verde inglés para personalidades y burdeos para
-  adversarios— con el mosaico de cuero teñido; abrir una ficha narrativa no
-  cambia la selección hasta confirmarla.
-- La Academia muestra los ocho tratados con sus portadas y numeración; cada uno
-  abre su tratado.
-- La vitrina de honores reutiliza el mismo componente que el duelo, con
-  contador real y acceso al progreso.
+- Los **protagonistas** se presentan en dos paneles (personalidades y
+  adversarios, `PanelElenco`) con retrato, nombre, icono de grupo
+  (`icono-personaje` / `icono-adversario`) y selección visible mediante
+  distintivo y texto accesible; cada panel usa su código de color —verde inglés
+  para personalidades y burdeos para adversarios— con el mosaico de cuero teñido;
+  abrir una ficha narrativa no cambia la selección hasta confirmarla.
+- La **Academia de Estrategia** ocupa un panel de color con esquinas y
+  separador ornamental, etiqueta «Academia de Estrategia», titular «El
+  conocimiento es tu ventaja.», descripción breve y botón «Entrar en la
+  Academia.». A su derecha muestra las **ocho portadas del lote 08** (1200 ×
+  1600 px, sin marcos) en rejilla de cuatro columnas, cada una con su número
+  romano y título y acentos por tratado (`--fz-academia-*`); cada portada es un
+  botón que abre la vista Academia (el tratado concreto es de `fz-16`). Las
+  ocho capitulares del lote 08 siguen reservadas hasta esa interfaz.
+- La **vitrina de honores** «La vitrina de honores.» usa el componente
+  compartido `src/web/VitrinaHonores.vue` (copia de VitrinaLogros de Connect IV):
+  medallones de las ocho condecoraciones, estado conseguido o bloqueado,
+  contador real de la personalidad activa, subtítulo con su nombre y **tooltip
+  en hover y foco** con nombre, descripción, estado y avance. No muestra
+  candado; las tarjetas bloqueadas se distinguen por estado y tooltip. Incluye
+  el enlace «Consultar mi progreso.» que abre Progreso.
 - El pie conserva la jerarquía de identidad, lema y ornamento.
 
 ### 5.3 Configuración y preparación de partida
@@ -364,11 +418,13 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 - **Acciones**: nueva partida, abandonar o volver, ayuda de cómo se juega,
   sugerencia, aviso y deshacer (solo entrenamiento), y acceso a la ficha del
   rival; en partida de varias rondas se muestra la ronda y el marcador de serie.
-- **Vitrina de honores**: la misma pieza de la portada, adaptada al ancho del
-  panel, con estado real, la ilustración de la condecoración —conseguida o
-  bloqueada— junto al texto y sin tapar el tablero. Las portadas y capitulares
-  de la Academia (lote 08) quedan servidas y reservadas hasta la interfaz de la
-  Academia (`fz-16`).
+- **Vitrina de honores**: en el lateral del duelo se muestra la misma pieza
+  compacta de Connect IV (`VitrinaHonores.vue`, clase `vitrina-arena`): título
+  «La vitrina de honores.», medallones de las ocho condecoraciones con su estado
+  real y **tooltip en hover y foco**, sin tapar el tablero ni generar
+  desbordamiento. Las ocho portadas del lote 08 están en uso en la portada;
+  solo las capitulares siguen reservadas hasta la interfaz de la Academia
+  (`fz-16`).
 - **Mesa y marco**: el tablero es el objeto central; el resto de paneles no
   compite por atención. Las ayudas y avisos se muestran en un área propia que no
   provoca saltos ni desplaza el tablero.
@@ -386,6 +442,9 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 - Los controles de demostración y práctica no se cortan en móvil ni generan
   desbordamiento; el estado es efímero y no se persiste.
 - Portada de respaldo tipográfica con el número romano si faltara una imagen.
+- Las ocho portadas del lote 08 ya se consumen en la portada de Inicio con sus
+  acentos por tratado y abren esta vista; las ocho capitulares siguen servidas
+  y reservadas hasta que el índice y los tratados las consuman en `fz-16`.
 
 ### 5.6 Progreso y honores
 
@@ -396,11 +455,12 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
   vacío claro.
 - Selector de personalidad para consultar sus condecoraciones e historial.
 - Vitrina de las ocho condecoraciones con estado conseguido o bloqueado, avance
-  real y nombre accesible; el contador muestra la personalidad activa. La
-  vitrina muestra la ilustración de la condecoración (conseguida o bloqueada)
-  junto al texto, y el diálogo de desbloqueo muestra la versión conseguida. Las
-  portadas y capitulares de la Academia (lote 08) quedan reservadas hasta
-  `fz-16`.
+  real y nombre accesible; el contador muestra la personalidad activa. Progreso
+  conserva la lista detallada con la ilustración (conseguida o bloqueada) junto
+  al texto; la portada y el lateral del duelo usan el componente compartido
+  `VitrinaHonores.vue` con medallones y tooltips. El diálogo de desbloqueo
+  muestra la versión conseguida. Las portadas del lote 08 están en uso en la
+  portada; las capitulares siguen reservadas hasta `fz-16`.
 - Gráficos y barras usan los colores semánticos con etiqueta y patrón, no solo
   color.
 
@@ -432,7 +492,7 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
   arte de cambiar el destino» y ornamento, integrada con el fondo del tema y
   legible en ambos.
 - La banda se muestra a ancho completo con tope de 1000 px
-  (`src/web/styles.css:786-812`).
+  (`src/web/styles.css:2081-2107`).
 - En anchos estrechos la ilustración y la leyenda se apilan sin solaparse ni
   generar desbordamiento horizontal; la composición no desborda a 320 px
   (comprobación visual en navegador pendiente).
@@ -560,7 +620,7 @@ citas. Ninguna figura es histórica real.
 el lote artístico 07 el 1 de enero de 2027: 2 iconos de 256 × 256 px con alfa
 (el busto para personalidades y las espadas cruzadas para adversarios),
 servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`, que pasa
-a 35 claves. En total, 20 iconos tienen consumo actual y 15 quedan reservados
+a 35 claves. En total, 26 iconos tienen consumo actual y 9 quedan reservados
 para vistas y controles pendientes (`docs/art-requests/04-iconografia.md`,
 `docs/art-requests/07-iconos-elenco.md`, `docs/art-inventory.md` §2.6).
 
@@ -583,10 +643,12 @@ y solicitud en [`art-requests/08-academia.md`](art-requests/08-academia.md).
 transparencia real servidos como WebP con alfa sin reescalar en
 `public/art/academia/` (8 portadas de tratado de 1200 × 1600 px y 8 capitulares
 de 512 × 512 px), con originales en `docs/art/originals/lote-08/` y el ZIP
-`firenze-arte-lote-08-academia.zip`. Las portadas y capitulares quedan servidas
-y reservadas sin consumo visual hasta la interfaz de la Academia (`fz-16`)
-(`docs/art-requests/08-academia.md`, `docs/art-inventory.md` §2.9). La
-aceptación visual de Alfredo del lote 08 está pendiente y no se declara.
+`firenze-arte-lote-08-academia.zip`. Las 8 portadas tienen consumo visual en la
+portada de Inicio con acentos por tratado; las 8 capitulares siguen reservadas
+sin consumo visual hasta la interfaz de la Academia (`fz-16`)
+(`docs/art-requests/08-academia.md`, `docs/art-inventory.md` §2.9). Alfredo
+registró la aceptación visual del lote 08 y de la portada el 1 de enero de 2027
+(«ya está todo revisado y ok»).
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
@@ -604,11 +666,12 @@ producen cuarenta ilustraciones distintas. Aprobado por el PO el 1 de enero de
 transparencia real de 800 × 960 px servidos como WebP con alfa sin reescalar en
 `public/art/condecoraciones/` (8 tipos × versión conseguida y bloqueada), con
 originales en `docs/art/originals/lote-09/` y el ZIP
-`firenze-arte-lote-09-condecoraciones.zip`. Las conseguidas se muestran en la
-vitrina de honores de Progreso y en el diálogo de desbloqueo; las bloqueadas, en
-la vitrina (`docs/art-requests/09-condecoraciones.md`, `docs/art-inventory.md`
-§2.10). La aceptación visual de Alfredo del lote 09 está pendiente y no se
-declara.
+`firenze-arte-lote-09-condecoraciones.zip`. La vitrina de honores compartida
+(`VitrinaHonores.vue`) muestra la versión conseguida o bloqueada en la portada y
+en el lateral del duelo, y Progreso conserva su vitrina detallada; el diálogo
+de desbloqueo muestra las conseguidas (`docs/art-requests/09-condecoraciones.md`,
+`docs/art-inventory.md` §2.10). Alfredo registró la aceptación visual del lote
+09 el 1 de enero de 2027 («ya está todo revisado y ok»).
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|
@@ -622,7 +685,8 @@ transparencia servidos como WebP con alfa sin reescalar; el separador y la
 filigrana se muestran en la cabecera de los paneles principales, la esquina en
 las cuatro esquinerías espejadas y la banda en el pie común con el separador
 encima (`docs/art-requests/05-ornamentos-y-pie.md`, `docs/art-inventory.md`
-§2.7). Aceptación visual del artefacto pendiente de Alfredo.
+§2.7). Alfredo registró la aceptación visual del lote 05 el 1 de enero de 2027
+(«ya está todo revisado y ok»).
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|

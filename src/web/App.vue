@@ -9,6 +9,11 @@ import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PanelElenco from './PanelElenco.vue';
 import PieFirenze from './PieFirenze.vue';
+import SeparadorOrnamental from './SeparadorOrnamental.vue';
+import VitrinaHonores from './VitrinaHonores.vue';
+import { portadasTratados } from './academiaArte.ts';
+import type { IdTratado } from './academiaArte.ts';
+import { TRATADOS } from '../academia/tratados.ts';
 import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
 import type { Vista } from './escenas.ts';
 import {
@@ -20,17 +25,20 @@ import {
 } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { recursosMateriales } from './materiales.ts';
+import { recursosOrnamentos } from './ornamentos.ts';
 import { crearReproductorSonido } from './sonido.ts';
 import type { EventoSonido } from './sonido.ts';
 import { ICONO_APARIENCIA, recursosIconos } from './iconos.ts';
 import type { ClaveIcono } from './iconos.ts';
 import { recursosCondecoraciones } from './condecoraciones.ts';
 import {
+  ADVERSARIOS,
   PERSONALIDADES,
   adversarioParaNivel,
   esPersonalidad,
   figuraElenco,
   normalizarPersonalidad,
+  recursosElenco,
 } from './elenco.ts';
 import type { Personalidad } from './elenco.ts';
 import { fichaDeNivel, fichaDePersonalidad } from './fichas.ts';
@@ -48,6 +56,7 @@ import {
 } from './progreso.ts';
 import type { InicioPartidaSesion } from './progreso.ts';
 import {
+  MODOS_JUEGO,
   aplicarJugadaHumana,
   partidaTerminada,
   puntuacion,
@@ -99,6 +108,8 @@ const emblemaUrl = rutaArte('emblema-firenze.webp');
 const recursos = recursosMateriales(import.meta.env.BASE_URL);
 const iconos = recursosIconos(import.meta.env.BASE_URL);
 const condecoraciones = recursosCondecoraciones(import.meta.env.BASE_URL);
+const elenco = recursosElenco(import.meta.env.BASE_URL);
+const ornamentos = recursosOrnamentos(import.meta.env.BASE_URL);
 const estiloRecursos: Record<string, string> = {
   '--art-barra-turno': `url("${recursos.barraTurno}")`,
   '--art-barra-marcador': `url("${recursos.barraMarcador}")`,
@@ -107,6 +118,7 @@ const estiloRecursos: Record<string, string> = {
   '--art-textura-cuero': `url("${recursos.texturaCuero}")`,
   '--art-cuero-tenido': `url("${recursos.texturaCueroTenido}")`,
   '--art-manuscrito': `url("${recursos.manuscritoBase}")`,
+  '--art-esquina': `url("${ornamentos.esquina}")`,
 };
 
 function estiloEscena(vista: Vista): Record<string, string> {
@@ -122,6 +134,57 @@ const NOMBRES_MODO: Readonly<Record<ModoJuego, string>> = {
   rapida: 'Rápida',
   mejor_de_tres: 'Mejor de tres',
   entrenamiento: 'Entrenamiento',
+};
+
+const MODOS_PORTADA: readonly {
+  readonly id: ModoJuego;
+  readonly icono: ClaveIcono;
+  readonly descripcion: string;
+}[] = [
+  {
+    id: 'clasica',
+    icono: 'modalidadClasica',
+    descripcion:
+      'Partida única con las reglas de Reversi, el nivel de rival y la configuración elegidos.',
+  },
+  {
+    id: 'rapida',
+    icono: 'modalidadRapida',
+    descripcion: 'Partida única pensada para una sesión breve; las reglas no cambian.',
+  },
+  {
+    id: 'mejor_de_tres',
+    icono: 'modalidadMejorDeTres',
+    descripcion:
+      'Serie de hasta tres rondas; dos victorias o dos derrotas cierran la serie antes del límite. El empate cuenta como ronda jugada y no suma victoria.',
+  },
+  {
+    id: 'entrenamiento',
+    icono: 'modalidadEntrenamiento',
+    descripcion:
+      'Permite deshacer la última jugada humana y todo lo posterior, incluida la respuesta de la máquina, y contabiliza cada deshacer.',
+  },
+];
+
+const INDICADORES_PORTADA = [
+  { clave: 'personalidades', valor: PERSONALIDADES.length, etiqueta: 'Personalidades' },
+  { clave: 'adversarios', valor: ADVERSARIOS.length, etiqueta: 'Adversarios' },
+  { clave: 'modos', valor: MODOS_JUEGO.length, etiqueta: 'Modos' },
+  { clave: 'tratados', valor: TRATADOS.length, etiqueta: 'Tratados' },
+  { clave: 'condecoraciones', valor: LOGROS.length, etiqueta: 'Condecoraciones' },
+] as const;
+
+const tratadosPortada = portadasTratados(import.meta.env.BASE_URL);
+
+const ACENTOS_TRATADO: Readonly<Record<IdTratado, string>> = {
+  encerrar: 'centro',
+  esquinas: 'doble-amenaza',
+  envenenadas: 'amenazas-superpuestas',
+  movilidad: 'paridad',
+  frontera: 'defensa',
+  paridad: 'iniciativa',
+  tempo: 'finales',
+  apertura: 'analisis',
 };
 
 const PASS_TEXT: Record<Color, string> = {
@@ -286,6 +349,13 @@ const metaDuelo = computed(() => {
   return `Modalidad: ${NOMBRES_MODO[partida.value.modo]} · Rival: ${nivelActual.nombre} · ${adversario} · Juegas ${nombreColorHumano.value}`;
 });
 const etiquetaAdversario = computed(() => `Adversario · ${nivelIa(partida.value.nivel).nombre}`);
+const adversarioActivo = computed(() => adversarioParaNivel(nivel.value));
+const medallonPersonajeActivo = computed(() => elenco.medallon[personaje.value]);
+const medallonAdversarioActivo = computed(() => elenco.medallon[adversarioActivo.value]);
+const nombreAdversarioActivo = computed(() => figuraElenco(adversarioActivo.value).nombre);
+const puedeContinuarPartida = computed(
+  () => partida.value.historial.length > 0 && !partidaTerminada(partida.value),
+);
 const fichaPersonalidadPartida = computed(() =>
   fichaDePersonalidad(normalizarPersonalidad(partida.value.personaje)),
 );
@@ -306,7 +376,13 @@ const paginaHistorialProgreso = computed(() =>
 const vitrinaProgreso = computed(() =>
   vitrinaLogros(logros.value, personajeProgreso.value, historial.value),
 );
-const honoresConseguidos = computed(
+const vitrinaActiva = computed(() =>
+  vitrinaLogros(logros.value, personaje.value, historial.value),
+);
+const honoresActivosConseguidos = computed(
+  () => vitrinaActiva.value.filter((logro) => logro.conseguido).length,
+);
+const honoresProgresoConseguidos = computed(
   () => vitrinaProgreso.value.filter((logro) => logro.conseguido).length,
 );
 const maxActividad = computed(() => {
@@ -760,25 +836,98 @@ async function closeLesson(): Promise<void> {
                   Reversi 8×8 en la Florencia del Renacimiento. Juega partidas locales sin cuentas
                   ni servidor.
                 </p>
+                <div class="hero-duelo" aria-hidden="true">
+                  <figure class="hero-jugador">
+                    <img
+                      class="hero-medallon"
+                      :src="medallonPersonajeActivo"
+                      alt=""
+                      width="448"
+                      height="448"
+                    />
+                    <figcaption>{{ nombrePersonalidad(personaje) }}</figcaption>
+                  </figure>
+                  <span class="versus">vs</span>
+                  <figure class="hero-jugador">
+                    <img
+                      class="hero-medallon"
+                      :src="medallonAdversarioActivo"
+                      alt=""
+                      width="448"
+                      height="448"
+                    />
+                    <figcaption>{{ nombreAdversarioActivo }}</figcaption>
+                  </figure>
+                </div>
+                <ul class="hero-indicadores" aria-label="La colección en cifras">
+                  <li
+                    v-for="indicador in INDICADORES_PORTADA"
+                    :key="indicador.clave"
+                    class="hero-indicador"
+                  >
+                    <span class="hero-indicador-cifra">{{ indicador.valor }}</span>
+                    <span class="hero-indicador-etiqueta">{{ indicador.etiqueta }}</span>
+                  </li>
+                </ul>
                 <div class="hero-acciones">
                   <button type="button" class="boton primario restart" @click="irA('jugar')">
                     <img class="boton-icono" :src="iconos.jugar" alt="" aria-hidden="true" />
                     <span>Jugar ahora</span>
                   </button>
-                  <button
-                    type="button"
-                    class="boton secundario lesson-action"
-                    @click="irA('academia')"
-                  >
+                  <button type="button" class="boton secundario" @click="irA('configuracion')">
+                    <img class="boton-icono" :src="iconos.configuracion" alt="" aria-hidden="true" />
+                    <span>Configurar partida</span>
+                  </button>
+                  <button type="button" class="boton secundario" @click="irA('academia')">
                     <img class="boton-icono" :src="iconos.academia" alt="" aria-hidden="true" />
-                    <span>Academia de estrategia</span>
+                    <span>Entrar en la Academia.</span>
                   </button>
                 </div>
+                <button
+                  v-if="puedeContinuarPartida"
+                  type="button"
+                  class="continuar"
+                  @click="irA('jugar')"
+                >
+                  <span class="continuar-titulo">Continuar partida</span>
+                  <span class="continuar-detalle">{{ metaDuelo }}</span>
+                  <img
+                    class="boton-icono"
+                    :src="iconos.continuar"
+                    alt=""
+                    aria-hidden="true"
+                    width="256"
+                    height="256"
+                  />
+                </button>
               </div>
             </div>
           </div>
 
           <div class="inicio-cuerpo">
+            <section class="inicio-seccion inicio-modos" aria-labelledby="titulo-modos">
+              <h2 id="titulo-modos" class="titulo-seccion">Elige cómo jugar</h2>
+              <ul class="rejilla-modos">
+                <li v-for="modo in MODOS_PORTADA" :key="modo.id" class="tarjeta modo">
+                  <span class="modo-cabecera">
+                    <span class="modo-emblema" aria-hidden="true">
+                      <img
+                        class="boton-icono"
+                        :src="iconos[modo.icono]"
+                        alt=""
+                        width="256"
+                        height="256"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class="modo-nombre">{{ NOMBRES_MODO[modo.id] }}</span>
+                  </span>
+                  <span class="modo-descripcion">{{ modo.descripcion }}</span>
+                </li>
+              </ul>
+            </section>
+
             <section
               class="inicio-seccion inicio-presentacion"
               aria-labelledby="titulo-presentacion"
@@ -787,13 +936,30 @@ async function closeLesson(): Promise<void> {
               <div class="inicio-previa panel pergamino">
                 <EsquinasPanel />
                 <div class="inicio-previa-texto">
-                  <p class="etiqueta">Reversi</p>
-                  <h3>Un duelo de visión y adaptación.</h3>
+                  <p class="etiqueta">La mesa en juego</p>
+                  <h3>Así se juega una partida.</h3>
                   <p>
                     En cada turno colocas una ficha, capturas las del rival al flanquearlas y
                     cambias el equilibrio del tablero. La partida termina cuando no quedan
                     movimientos, y vence quien controle más casillas.
                   </p>
+                  <section class="como-jugar" aria-labelledby="titulo-como-jugar">
+                    <h4 id="titulo-como-jugar" class="como-jugar-titulo">Cómo se juega</h4>
+                    <ol>
+                      <li>
+                        Coloca una ficha en una casilla vacía para encerrar en línea una o más
+                        fichas rivales entre la nueva y otra ficha propia.
+                      </li>
+                      <li>
+                        Las fichas encerradas en cualquier dirección se voltean y pasan a ser
+                        tuyas.
+                      </li>
+                      <li>
+                        Si un bando no tiene jugada legal, pasa el turno; la partida termina cuando
+                        ninguno puede jugar y gana quien tenga más fichas.
+                      </li>
+                    </ol>
+                  </section>
                 </div>
                 <div class="hero-tablero tablero-previa">
                   <Board
@@ -830,13 +996,92 @@ async function closeLesson(): Promise<void> {
               </div>
             </section>
 
-            <!--
-              Contenedores documentados para las secciones pendientes, sin tarjetas ni imágenes
-              ficticias:
-              .inicio-seccion.inicio-modos > .rejilla-modos
-              .inicio-seccion.inicio-academia > .rejilla-academia
-              .inicio-seccion.inicio-honores > .rejilla-honores
-            -->
+            <section
+              class="inicio-seccion inicio-academia-seccion"
+              aria-labelledby="titulo-inicio-academia"
+            >
+              <div class="inicio-academia">
+                <div class="inicio-academia-texto">
+                  <p class="inicio-academia-etiqueta">Academia de Estrategia</p>
+                  <h2 id="titulo-inicio-academia">El conocimiento es tu ventaja.</h2>
+                  <SeparadorOrnamental class="inicio-academia-separador" />
+                  <p class="inicio-academia-desc">
+                    Descubre los principios fundamentales de la estrategia mediante ocho tratados,
+                    demostraciones interactivas y ejercicios prácticos.
+                  </p>
+                  <button type="button" class="boton primario" @click="irA('academia')">
+                    <img class="boton-icono" :src="iconos.academia" alt="" aria-hidden="true" />
+                    <span>Entrar en la Academia.</span>
+                  </button>
+                </div>
+                <!-- fz-16 abrirá el tratado concreto; hasta entonces el botón navega al índice. -->
+                <ul class="inicio-tratados" aria-label="Academia de Estrategia">
+                  <li
+                    v-for="tratado in tratadosPortada"
+                    :key="tratado.id"
+                    class="inicio-tratado"
+                    :class="`inicio-tratado-${ACENTOS_TRATADO[tratado.id]}`"
+                  >
+                    <figure class="inicio-tratado-figura">
+                      <button
+                        type="button"
+                        class="inicio-tratado-boton"
+                        :aria-label="`Abrir el tratado ${tratado.numeroRomano}: ${tratado.titulo}`"
+                        @click="irA('academia')"
+                      >
+                        <span class="inicio-tratado-portada">
+                          <img
+                            :src="tratado.portada"
+                            alt=""
+                            width="600"
+                            height="800"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </span>
+                        <span class="inicio-tratado-cartela">
+                          <span class="inicio-tratado-numero">{{ tratado.numeroRomano }}</span>
+                          <span class="inicio-tratado-titulo">{{ tratado.titulo }}</span>
+                        </span>
+                      </button>
+                    </figure>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="inicio-seccion inicio-honores" aria-label="La vitrina de honores.">
+              <VitrinaHonores
+                class="vitrina-inicio"
+                :logros="vitrinaActiva"
+                :desbloqueados="honoresActivosConseguidos"
+                titulo="La vitrina de honores."
+                :subtitulo="`Cada victoria de ${nombrePersonalidad(personaje)} escribe una página de tu historia.`"
+              >
+                <template #pie>
+                  <div class="inicio-honores-pie">
+                    <p class="inicio-honores-contador">
+                      {{ nombrePersonalidad(personaje) }}: {{ honoresActivosConseguidos }} de
+                      {{ vitrinaActiva.length }} condecoraciones conseguidas.
+                    </p>
+                    <button
+                      type="button"
+                      class="boton secundario"
+                      @click="irA('progreso')"
+                    >
+                      <img
+                        class="boton-icono"
+                        :src="iconos.progreso"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <span>Consultar mi progreso.</span>
+                    </button>
+                  </div>
+                </template>
+              </VitrinaHonores>
+            </section>
           </div>
         </section>
 
@@ -939,6 +1184,14 @@ async function closeLesson(): Promise<void> {
                   Coloca una ficha en las casillas marcadas. Con teclado: flechas para moverte por el
                   tablero e Intro para jugar. El rival responde en cuanto calcula su jugada.
                 </p>
+
+                <VitrinaHonores
+                  class="vitrina-arena"
+                  :logros="vitrinaActiva"
+                  :desbloqueados="honoresActivosConseguidos"
+                  titulo="La vitrina de honores."
+                  :subtitulo="`Cada victoria de ${nombrePersonalidad(personaje)} escribe una página de tu historia.`"
+                />
               </aside>
             </div>
           </div>
@@ -1200,8 +1453,8 @@ async function closeLesson(): Promise<void> {
 
               <section class="progreso-seccion" aria-labelledby="progreso-honores-title">
                 <h3 id="progreso-honores-title" class="vitrina-titulo">
-                  Honores de {{ nombrePersonalidad(personajeProgreso) }} · {{ honoresConseguidos }} de
-                  8
+                  Honores de {{ nombrePersonalidad(personajeProgreso) }} ·
+                  {{ honoresProgresoConseguidos }} de 8
                 </h3>
                 <p class="lesson-text">
                   Ocho tipos de condecoración compartidos por las personalidades. Cada uno se
@@ -1212,9 +1465,7 @@ async function closeLesson(): Promise<void> {
                     v-for="logro in vitrinaProgreso"
                     :key="logro.id"
                     class="honor"
-                    :class="
-                      logro.conseguido ? 'honor--conseguido' : 'honor--bloqueado'
-                    "
+                    :class="logro.conseguido ? 'honor--conseguido' : 'honor--bloqueado'"
                   >
                     <img
                       class="honor-imagen"
