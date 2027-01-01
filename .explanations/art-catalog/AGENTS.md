@@ -33,7 +33,7 @@ commit ni a otra tarea:
 |---|---|
 | `firenze-asset-catalog.pdf` | PDF compilado. No se edita directamente. |
 | `firenze-asset-catalog.tex` | Fuente LaTeX: portada, método, resumen por familia, una `longtable` por familia (una línea por recurso), tabla de originales no servidos, cartela sin consumidor y resultado de verificación. |
-| `thumbs/` | Miniaturas PNG RGB (`3 bands`, sin alfa) de **440 × 280 px** sobre fondo blanco `#FFFFFF`, con la imagen escalada uniformemente (sin deformar) a un lado mayor de **232 px** y centrada. Nombres: `01-emblema-firenze-webp.png`, `02-favicon-firenze-png.png`, `03-cabecera-01-arno-webp.png`, `04-cabecera-02-duomo-webp.png`, `05-cabecera-03-palazzo-webp.png`, `06-cabecera-04-jardin-webp.png`, `07-cabecera-05-colinas-webp.png`, `08-cartela-firenze-original-png.png`, `09-escenas-portada-dia-webp.png`, `10-escenas-portada-noche-webp.png`, `11-escenas-duelo-dia-webp.png`, `12-escenas-duelo-noche-webp.png`, `13-escenas-academia-dia-webp.png`, `14-escenas-academia-noche-webp.png`, `15-escenas-honores-dia-webp.png` y `16-escenas-honores-noche-webp.png`. |
+| `thumbs/` | Miniaturas PNG RGB (`3 bands`, sin alfa) de **440 × 280 px** sobre fondo blanco `#FFFFFF`, con la imagen escalada uniformemente (sin deformar) a un lado mayor de **232 px** y centrada. Nombres: `01-emblema-firenze-webp.png`, `02-favicon-firenze-png.png`, `03-cabecera-01-arno-webp.png`, `04-cabecera-02-duomo-webp.png`, `05-cabecera-03-palazzo-webp.png`, `06-cabecera-04-jardin-webp.png`, `07-cabecera-05-colinas-webp.png`, `08-cartela-firenze-original-png.png`, `09-escenas-portada-dia-webp.png`, `10-escenas-portada-noche-webp.png`, `11-escenas-duelo-dia-webp.png`, `12-escenas-duelo-noche-webp.png`, `13-escenas-academia-dia-webp.png`, `14-escenas-academia-noche-webp.png`, `15-escenas-honores-dia-webp.png`, `16-escenas-honores-noche-webp.png`, `17-marco-tablero-webp.png`, `18-ficha-clara-webp.png`, `19-ficha-oscura-webp.png`, `20-barra-turno-webp.png`, `21-barra-marcador-webp.png`, `22-textura-nogal-webp.png`, `23-textura-marmol-webp.png`, `24-textura-cuero-webp.png` y `25-manuscrito-base-webp.png`. |
 | `build.mjs` | Script Node.js sin dependencias npm: usa `node:fs`, `node:child_process`, `node:path`, el CLI `vips` y `pdflatex`. |
 
 ## Requisitos
@@ -51,8 +51,8 @@ commit ni a otra tarea:
 
 ## Qué automatiza `build.mjs` y qué exige edición manual
 
-`build.mjs` automatiza los objetos de los arrays `ITEMS` (los quince recursos servidos) y
-`ORIGINALS` (los dieciséis PNG originales), más la miniatura de la cartela:
+`build.mjs` automatiza los objetos de los arrays `ITEMS` (los veinticuatro recursos
+servidos) y `ORIGINALS` (los veinticinco PNG originales), más la miniatura de la cartela:
 
 - Comprueba recursivamente que el conjunto de ficheros de `public/art/` coincide
   exactamente con las rutas declaradas en `ITEMS`; falla si sobra un fichero no declarado
@@ -61,18 +61,23 @@ commit ni a otra tarea:
   cada original coinciden con lo esperado; falla si no coinciden.
 - Comprueba que los ficheros y agujas de evidencia existen en el código (`src/web/App.vue`
   contiene los cinco nombres de cabecera, `'emblema-firenze.webp'`, `cabeceraUrl`,
-  `emblemaUrl`, `header-art`, `estiloEscena('inicio')`, `estiloEscena('duelo')`,
-  `estiloEscena('academia')`, `estiloEscena('progreso')` y `LOGROS`;
-  `src/web/escenas.ts` contiene las ocho rutas de escena y `VISTA_ESCENA`;
-  `index.html` contiene `./art/favicon-firenze.png`; `src/web/styles.css` contiene
-  `.header-art`, `.header-paisaje` y `.header-emblema`). Falla si falta cualquier
-  fichero o aguja.
-- Regenera las dieciséis miniaturas 440 × 280 px RGB sobre blanco y verifica sus bandas.
+  `emblemaUrl`, `header-art`, `estiloEscena('inicio')`, `estiloEscena('jugar')`,
+  `estiloEscena('academia')`, `estiloEscena('progreso')`,
+  `estiloEscena('configuracion')`, `LOGROS`, `barra--turno`, `barra--marcador`,
+  `art-textura-nogal`, `art-textura-marmol`, `art-textura-cuero`, `art-manuscrito` y
+  `:recursos="recursos"`; `src/web/materiales.ts` contiene las nueve rutas de
+  materiales y `MARGEN_HUECO_TABLERO`; `src/web/Board.vue` contiene `board-marco`,
+  `--marco-tablero`, `--ficha-clara`, `--ficha-oscura` y
+  `recursos?: RecursosMateriales`; `src/web/escenas.ts` contiene las ocho rutas de
+  escena y `VISTA_ESCENA`; `index.html` contiene `./art/favicon-firenze.png`;
+  `src/web/styles.css` contiene `.header-art`, `.header-paisaje` y `.header-emblema`).
+  Falla si falta cualquier fichero o aguja.
+- Regenera las veinticinco miniaturas 440 × 280 px RGB sobre blanco y verifica sus bandas.
 - Reescribe de forma idempotente cada fila servida anclada en
   `\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/<thumb>}` y cada fila de original
   anclada en `\texttt{\footnotesize docs/\allowbreak{}art/\allowbreak{}originals/\allowbreak{}<lote>/\allowbreak{}<fichero>}`
-  con `<lote>` `lote-01` o `lote-02`. Cada ancla debe existir exactamente una vez; falla
-  si aparece 0 o más de 1 vez.
+  con `<lote>` `lote-01`, `lote-02` o `lote-03`. Cada ancla debe existir exactamente una
+  vez; falla si aparece 0 o más de 1 vez.
 - Escribe ruta servida, `Origen`, `Consumo`, `Evidencia`, dimensiones, formato
   (`WebP con alfa` / `WebP sin alfa` / `PNG con alfa`), bytes con `\,` y KiB con coma
   decimal; el estado servido es siempre «En uso» con caja verde.

@@ -8,10 +8,10 @@ visual hermano se publica en `.explanations/art-catalog/firenze-asset-catalog.pd
 y se regenera con `node .explanations/art-catalog/build.mjs`, siguiendo
 `.explanations/art-catalog/AGENTS.md`.
 
-Cifras vigentes: **15 recursos servidos**, **15 en uso visual**, **0 servidos
-sin uso visual**, **16 originales conservados** (8 del lote 01 y 8 del lote 02,
-no servidos) y **1 recurso sin consumidor** (`cartela-firenze.png`, original
-conservado y no servido).
+Cifras vigentes: **24 recursos servidos**, **24 en uso visual**, **0 servidos
+sin uso visual**, **25 originales conservados** (8 del lote 01, 8 del lote 02 y
+9 del lote 03, no servidos) y **1 recurso sin consumidor** (`cartela-firenze.png`,
+original conservado y no servido).
 
 Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 (`../jade-vi/.explanations/art-catalog/`, `../jade-vi/docs/art-inventory.md`) y
@@ -24,14 +24,17 @@ Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 |---|---:|---:|---:|---|
 | Identidad y favicon | 2 | 2 | 0 | WebP con alfa, PNG con alfa |
 | Cabeceras exteriores | 5 | 5 | 0 | WebP sin alfa |
+| Tablero, fichas y barras | 5 | 5 | 0 | WebP con alfa |
+| Materiales y manuscrito | 4 | 4 | 0 | WebP con alfa, WebP sin alfa |
 | Escenas ambientales día/noche | 8 | 8 | 0 | WebP sin alfa |
-| **Total** | **15** | **15** | **0** | |
+| **Total** | **24** | **24** | **0** | |
 
 ## 2. Arte servido por función
 
-Los ficheros se sirven desde `public/art/` y `public/art/escenas/`. El peso es
-el tamaño real en disco en bytes y kibibytes (1 KiB = 1024 bytes); el total
-servido es 4 970 562 bytes (4 854,1 KiB).
+Los ficheros se sirven desde `public/art/`, `public/art/escenas/`,
+`public/art/tablero/` y `public/art/materiales/`. El peso es el tamaño real en
+disco en bytes y kibibytes (1 KiB = 1024 bytes); el total servido es
+5 727 094 bytes (5 592,9 KiB).
 
 ### 2.1 Identidad y favicon
 
@@ -66,7 +69,56 @@ La composición de cabecera está definida en `src/web/styles.css:46-77`:
 `.header-paisaje` (`object-fit: cover`) y `.header-emblema` (superpuesto y
 centrado).
 
-### 2.3 Escenas ambientales día/noche
+### 2.3 Tablero, fichas y barras
+
+Cinco recursos del lote 03 para el tablero de Reversi 8×8 y las barras
+ornamentales de Jugar. El marco de 800 × 800 px con alfa deja un hueco interior
+transparente de 620 × 620 px (margen del 11,25 % y hueco del 77,5 %) donde se
+dibuja la cuadrícula; las fichas clara y oscura miden 256 × 256 px con alfa; y
+las barras de turno (1200 × 207 px, burdeos) y marcador (1200 × 209 px, azul
+ultramar) se recortan de los márgenes transparentes de sus originales. El
+módulo `src/web/materiales.ts` define las nueve rutas de materiales y la
+geometría del hueco (11,25 % + 77,5 % + 11,25 % = 100 %), y el componente
+`Board` se reutiliza en Jugar y en Academia (`src/web/Lesson.vue`).
+
+_5 recursos; 5 en uso, 0 sin uso visual._
+
+| Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
+|---|---|---|---|---|---|---|---|---|
+| `tablero/marco-tablero.webp` | Marco o mesa del tablero 8×8; hueco interior transparente de 620 × 620 px donde se dibuja la cuadrícula. | 800 × 800 px | WebP con alfa (4 bandas) | 107 474 | 105,0 | `docs/art/originals/lote-03/marco-tablero.png` | Sí | `src/web/Board.vue:28,153` (`--marco-tablero` en `estiloTablero` y `.board-marco`), `src/web/styles.css:327-337` (`.board-marco` y `.board` con el hueco) y `src/web/materiales.ts:2` (`MATERIALES.marcoTablero`) |
+| `tablero/ficha-clara.webp` | Ficha clara de marfil con aro interior grabado; piezas blancas. | 256 × 256 px | WebP con alfa (4 bandas) | 18 056 | 17,6 | `docs/art/originals/lote-03/ficha-clara.png` | Sí | `src/web/Board.vue:29` (`--ficha-clara`) y `src/web/styles.css:408-423` (`.piece` y `.piece--white`) |
+| `tablero/ficha-oscura.webp` | Ficha oscura de nogal con lirio estilizado; piezas negras. | 256 × 256 px | WebP con alfa (4 bandas) | 16 136 | 15,8 | `docs/art/originals/lote-03/ficha-oscura.png` | Sí | `src/web/Board.vue:30` (`--ficha-oscura`) y `src/web/styles.css:417-419` (`.piece--black`) |
+| `tablero/barra-turno.webp` | Barra burdeos ornamental del turno en Jugar, con texto HTML superpuesto. | 1200 × 207 px | WebP con alfa (4 bandas) | 61 792 | 60,3 | `docs/art/originals/lote-03/barra-turno.png` | Sí | `src/web/App.vue:44,265` (`--art-barra-turno` y `.barra--turno`) y `src/web/styles.css:151-162` |
+| `tablero/barra-marcador.webp` | Barra azul ultramar ornamental del marcador en Jugar, con texto HTML superpuesto. | 1200 × 209 px | WebP con alfa (4 bandas) | 56 312 | 55,0 | `docs/art/originals/lote-03/barra-marcador.png` | Sí | `src/web/App.vue:45,257` (`--art-barra-marcador` y `.barra--marcador`) y `src/web/styles.css:155-166` |
+
+Suma de los 5 recursos: 259 770 bytes (253,7 KiB). `src/web/materiales.test.ts`
+(3 pruebas) verifica las nueve claves de `MATERIALES`, la existencia de los
+nueve ficheros en `public/art/` y la geometría 11,25 + 77,5 + 11,25 = 100.
+
+### 2.4 Materiales y manuscrito
+
+Cuatro recursos del lote 03 para los paneles de lectura: tres texturas
+aplicadas bajo un velo de color de superficie y el fondo editorial de
+Academia. Las texturas de nogal (1024 × 1024 px, sin alfa) y mármol
+(1024 × 1024 px, sin alfa) cubren el panel con `background-size: cover` bajo un
+velo del 92 % en Jugar y del 94 % en Progreso; la textura de cuero
+(512 × 512 px, con alfa) cubre Configuración bajo un velo del 92 %. El
+manuscrito base (1086 × 1448 px, sin alfa) es el fondo editorial del panel de
+Academia, con el contenido en HTML y un velo del 88 % (82 % en tema oscuro).
+
+_4 recursos; 4 en uso, 0 sin uso visual._
+
+| Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
+|---|---|---|---|---|---|---|---|---|
+| `materiales/textura-nogal.webp` | Textura de nogal bajo velo del 92 % en el panel de cabecera de Jugar. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 169 114 | 165,2 | `docs/art/originals/lote-03/textura-nogal.png` | Sí | `src/web/App.vue:46` (`--art-textura-nogal`) y `src/web/styles.css:532-539` (`.vista--jugar .vista-cabecera`) |
+| `materiales/textura-marmol.webp` | Textura de mármol bajo velo del 94 % en el panel de Progreso. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 28 876 | 28,2 | `docs/art/originals/lote-03/textura-marmol.png` | Sí | `src/web/App.vue:47` (`--art-textura-marmol`) y `src/web/styles.css:544-551` (`.vista--progreso .vista-panel`) |
+| `materiales/textura-cuero.webp` | Textura de cuero bajo velo del 92 % en el panel de Configuración. | 512 × 512 px | WebP con alfa (4 bandas) | 71 928 | 70,2 | `docs/art/originals/lote-03/textura-cuero.png` | Sí | `src/web/App.vue:48` (`--art-textura-cuero`) y `src/web/styles.css:556-563` (`.vista--configuracion .vista-panel`) |
+| `materiales/manuscrito-base.webp` | Fondo editorial del panel de Academia, con el contenido en HTML. | 1086 × 1448 px | WebP sin alfa (3 bandas) | 226 844 | 221,5 | `docs/art/originals/lote-03/manuscrito-base.png` | Sí | `src/web/App.vue:49` (`--art-manuscrito`) y `src/web/styles.css:568-603` (`.vista--academia .vista-panel`, con variante oscura) |
+
+Suma de los 4 recursos: 496 762 bytes (485,1 KiB). La suma del lote 03
+completo servido es 756 532 bytes (738,8 KiB).
+
+### 2.5 Escenas ambientales día/noche
 
 Ocho escenas interiores en cuatro parejas de día y noche de composición
 idéntica, opacas, de 1672 × 941 px. La interfaz muestra cada pareja como fondo
@@ -100,8 +152,8 @@ por `src/web/escenas.test.ts` (3 pruebas).
 
 ## 3. Originales conservados fuera del directorio servido
 
-Se conservan dos paquetes, con 16 PNG en total (8 del lote 01 y 8 del lote 02),
-todos fuera del directorio servido en `docs/art/originals/`.
+Se conservan tres paquetes, con 25 PNG en total (8 del lote 01, 8 del lote 02 y
+9 del lote 03), todos fuera del directorio servido en `docs/art/originals/`.
 
 El paquete recibido del lote 01 es
 `docs/art/originals/firenze-arte-lote-01-identidad.zip` (24 155 207 bytes,
@@ -166,6 +218,41 @@ Notas de correspondencia con la solicitud 02
 - Los protagonistas de la portada no forman parte de este lote: se producirán
   posteriormente como recursos independientes.
 
+El paquete recibido del lote 03 es
+`docs/art/originals/firenze-arte-lote-03-tablero-materiales.zip` (19 140 017
+bytes, 18 691,4 KiB, SHA-256
+`e9dbc5469da3fa32edf122686d4d8d89a96217b059b7ec995c6bbca1caea4e1b`).
+Contiene 9 PNG (19 138 539 bytes sin comprimir, 18 690,0 KiB), extraídos y
+conservados sin modificar en `docs/art/originals/lote-03/`, fuera del
+directorio servido. Los 9 PNG coinciden por SHA-256 con las entradas del ZIP.
+
+| Original | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | SHA-256 | Destino / estado respecto al recurso servido |
+|---|---|---|---:|---:|---|---|
+| `docs/art/originals/lote-03/marco-tablero.png` | 1254 × 1254 px | PNG RGBA (4 bandas) | 1 275 677 | 1 245,8 | `0653f6d0f637442cf4219114e6eef7bad24e8f40c6ddfa66e0aa9325c7c1838b` | Origen de `public/art/tablero/marco-tablero.webp`; no se sirve |
+| `docs/art/originals/lote-03/ficha-clara.png` | 1254 × 1254 px | PNG RGBA (4 bandas) | 2 076 179 | 2 027,5 | `ab3f7aba0c1beb2c0803098fc1946e8889205e26de10a2e5c1c75c60bd7e6f26` | Origen de `public/art/tablero/ficha-clara.webp`; no se sirve |
+| `docs/art/originals/lote-03/ficha-oscura.png` | 1254 × 1254 px | PNG RGBA (4 bandas) | 1 900 390 | 1 855,9 | `8c18805c3d5710ade9ebbc2c1ec99b34659d53fcd1e9ec1eb0679d3d16c0a6e7` | Origen de `public/art/tablero/ficha-oscura.webp`; no se sirve |
+| `docs/art/originals/lote-03/barra-turno.png` | 2172 × 724 px | PNG RGBA (4 bandas) | 1 618 940 | 1 581,0 | `3584f13672916da8a241ef3bf34f14ad574310e226c450ed650ef89c67cafd8d` | Origen de `public/art/tablero/barra-turno.webp`; no se sirve |
+| `docs/art/originals/lote-03/barra-marcador.png` | 2172 × 724 px | PNG RGBA (4 bandas) | 1 446 932 | 1 413,0 | `e426442e35482b8a93b69fd8a637f99ac0f10ed28ce9cd227e13e2d954884e1f` | Origen de `public/art/tablero/barra-marcador.webp`; no se sirve |
+| `docs/art/originals/lote-03/textura-nogal.png` | 1254 × 1254 px | PNG RGB (3 bandas) | 2 485 085 | 2 426,8 | `a1a5f2177af40b3ce9749e66478e83d1c34023cedc587ad0e2de871b17eed2be` | Origen de `public/art/materiales/textura-nogal.webp`; no se sirve |
+| `docs/art/originals/lote-03/textura-marmol.png` | 1254 × 1254 px | PNG RGB (3 bandas) | 2 038 661 | 1 990,9 | `0e4bfd976beb8a549aca68b895bce35e7a6170391ee691336e75138060d144d0` | Origen de `public/art/materiales/textura-marmol.webp`; no se sirve |
+| `docs/art/originals/lote-03/textura-cuero.png` | 1254 × 1254 px | PNG RGBA (4 bandas) | 3 503 977 | 3 421,9 | `fe6d67564aa157099c1c27d0413d75e9e49931c371f14d5321284a3fbc6b7b2a` | Origen de `public/art/materiales/textura-cuero.webp`; no se sirve |
+| `docs/art/originals/lote-03/manuscrito-base.png` | 1086 × 1448 px | PNG RGB (3 bandas) | 2 792 698 | 2 727,2 | `f39dabf8b2932185bc740b12ff9796806847dcb819d660dee3e77d6991c7fcae` | Origen de `public/art/materiales/manuscrito-base.webp`; no se sirve |
+
+Notas de correspondencia con la solicitud 03
+(`docs/art-requests/03-tablero-fichas-y-materiales.md`):
+
+- Los 9 archivos recibidos tienen los nombres exactos. ChatGPT entregó los PNG
+  a resoluciones distintas de las solicitadas (1254 × 1254 px para marco,
+  fichas y texturas; 2172 × 724 px para las barras; 1086 × 1448 px para el
+  manuscrito) y se conservan íntegros sin modificar.
+- Las dos barras y la textura de cuero se recortaron de sus márgenes
+  transparentes antes de escalar: barra de turno `12,174,2148,371`, barra de
+  marcador `8,170,2159,376` y textura de cuero `14,14,1226,1226`.
+- El marco conserva el hueco interior transparente de 620 × 620 px, que a
+  800 × 800 px corresponde a un margen del 11,25 % y un hueco del 77,5 %.
+- La aceptación visual del lote 03 queda pendiente de revisión en navegador y
+  no se declara en este inventario.
+
 ## 4. Recursos sin consumidor
 
 - **`cartela-firenze.png`** (`docs/art/originals/lote-01/cartela-firenze.png`):
@@ -178,14 +265,16 @@ Notas de correspondencia con la solicitud 02
   vista futura necesita una cartela propia con consumidor real y Alfredo lo
   aprueba. Entonces pasará a `public/art/`, figurará en §2 con su evidencia de
   consumo y se regenerará el catálogo.
-- **Servidos sin uso visual**: 0. Los 15 recursos servidos en `public/art/` y
-  `public/art/escenas/` tienen consumo visual comprobado en el código.
+- **Servidos sin uso visual**: 0. Los 24 recursos servidos en `public/art/`,
+  `public/art/escenas/`, `public/art/tablero/` y `public/art/materiales/` tienen
+  consumo visual comprobado en el código.
 
 ## 5. Procedencia y transformaciones reproducibles
 
-Los recursos servidos se obtuvieron de los originales de los lotes 01 y 02
-(`docs/art/originals/lote-01/` y `docs/art/originals/lote-02/`) con vips 8.18.0,
-ejecutando desde la raíz del proyecto:
+Los recursos servidos se obtuvieron de los originales de los lotes 01, 02 y 03
+(`docs/art/originals/lote-01/`, `docs/art/originals/lote-02/` y
+`docs/art/originals/lote-03/`) con vips 8.18.0, ejecutando desde la raíz del
+proyecto:
 
 ```sh
 # Emblema (WebP con alfa, 1280 × 640)
@@ -213,6 +302,34 @@ vips webpsave /tmp/cartela-trim.png /tmp/opencode/cartela-firenze.webp --Q 90 --
 for n in academia-dia academia-noche duelo-dia duelo-noche honores-dia honores-noche portada-dia portada-noche; do
   vips webpsave "docs/art/originals/lote-02/$n.png" "public/art/escenas/$n.webp" --Q 85 --effort 6 --smart-subsample --preset picture --keep none
 done
+
+# Lote 03: marco y fichas (WebP con alfa)
+vips resize docs/art/originals/lote-03/marco-tablero.png /tmp/marco-tablero-800.png 0.6379585326953748 --kernel lanczos3
+vips webpsave /tmp/marco-tablero-800.png public/art/tablero/marco-tablero.webp --Q 90 --alpha-q 100 --effort 6 --smart-subsample --preset picture --keep none
+for n in ficha-clara ficha-oscura; do
+  vips resize "docs/art/originals/lote-03/$n.png" "/tmp/$n-256.png" 0.20414673046251994 --kernel lanczos3
+  vips webpsave "/tmp/$n-256.png" "public/art/tablero/$n.webp" --Q 90 --alpha-q 100 --effort 6 --smart-subsample --preset picture --keep none
+done
+
+# Lote 03: barras (recorte de márgenes transparentes y escala a 1200 px de ancho)
+vips crop docs/art/originals/lote-03/barra-turno.png /tmp/barra-turno-crop.png 12 174 2148 371
+vips resize /tmp/barra-turno-crop.png /tmp/barra-turno-1200.png 0.5586592178770949 --kernel lanczos3
+vips webpsave /tmp/barra-turno-1200.png public/art/tablero/barra-turno.webp --Q 90 --alpha-q 100 --effort 6 --smart-subsample --preset picture --keep none
+vips crop docs/art/originals/lote-03/barra-marcador.png /tmp/barra-marcador-crop.png 8 170 2159 376
+vips resize /tmp/barra-marcador-crop.png /tmp/barra-marcador-1200.png 0.5558128763316351 --kernel lanczos3
+vips webpsave /tmp/barra-marcador-1200.png public/art/tablero/barra-marcador.webp --Q 90 --alpha-q 100 --effort 6 --smart-subsample --preset picture --keep none
+
+# Lote 03: texturas (nogal y mármol opacos a 1024 px; cuero con alfa a 512 px)
+for n in textura-nogal textura-marmol; do
+  vips resize "docs/art/originals/lote-03/$n.png" "/tmp/$n-1024.png" 0.8165876399043062 --kernel lanczos3
+  vips webpsave "/tmp/$n-1024.png" "public/art/materiales/$n.webp" --Q 85 --effort 6 --smart-subsample --preset picture --keep none
+done
+vips crop docs/art/originals/lote-03/textura-cuero.png /tmp/textura-cuero-crop.png 14 14 1226 1226
+vips resize /tmp/textura-cuero-crop.png /tmp/textura-cuero-512.png 0.4176182707993475 --kernel lanczos3
+vips webpsave /tmp/textura-cuero-512.png public/art/materiales/textura-cuero.webp --Q 90 --alpha-q 100 --effort 6 --smart-subsample --preset picture --keep none
+
+# Lote 03: manuscrito base (WebP opaco, 1086 × 1448, sin reescalar)
+vips webpsave docs/art/originals/lote-03/manuscrito-base.png public/art/materiales/manuscrito-base.webp --Q 85 --effort 6 --smart-subsample --preset picture --keep none
 ```
 
 SHA-256 de los recursos servidos:
@@ -234,6 +351,15 @@ SHA-256 de los recursos servidos:
 | `public/art/escenas/honores-noche.webp` | `4300f4ed5518486898eb390fd7fe56472a282f4d08051b7b6186af89b21e5310` |
 | `public/art/escenas/portada-dia.webp` | `8947439c353a51202ae3f0edd795b241be8ff02ad3ac5a13b687c998d0312e64` |
 | `public/art/escenas/portada-noche.webp` | `64877418303b065f157abd05352c84f4fb89d65c8c077fdd55ed196d361c276b` |
+| `public/art/tablero/marco-tablero.webp` | `6c859e8ebc29867136cbb52ce3f1f0e30cddb43fff36440e786d584737bf263e` |
+| `public/art/tablero/ficha-clara.webp` | `3d3b35bc230d52aff61312d7b7e458919b25823e27ef7077a8ede49d32c418dc` |
+| `public/art/tablero/ficha-oscura.webp` | `f28107e24a3f69bc20da2e095a62f8af7cff5519a4d3a0f6e48008f129ef3575` |
+| `public/art/tablero/barra-turno.webp` | `e0ef0634c889fc7f32d4ee045757d6921886f29f7181851104de07b682b25b70` |
+| `public/art/tablero/barra-marcador.webp` | `9c47e0544c63b9713ccf0797997c9786d4544f3a11c8e35b23834dbcc6b3bb64` |
+| `public/art/materiales/textura-nogal.webp` | `644e8bb4bc1e02f2328fe32d97eaa5b549ba623559d5250fc9fe8c5bdd62699f` |
+| `public/art/materiales/textura-marmol.webp` | `145c63ba83a3de281629b9173ae397143d1860f74739d17550d4aaad0ee59c35` |
+| `public/art/materiales/textura-cuero.webp` | `791d72f9a0b70f9be3cfb399c9c93b6a60a96969998e58fd535554ee198d614c` |
+| `public/art/materiales/manuscrito-base.webp` | `5e585c17317699562725c0e055e251f53f153a41e1932d5baddba3de94daba1a` |
 
 ## 6. Actualización con cada nuevo lote
 
@@ -258,33 +384,39 @@ Procedimiento obligatorio al recibir un lote nuevo:
 6. **No declarar aceptación visual sin revisión en navegador**: la revisión
    visual de Alfredo y la comprobación del render real son requisitos previos.
 
-La solicitud del siguiente lote previsto está en
-`docs/art-requests/03-tablero-fichas-y-materiales.md` (9 imágenes: marco del
-tablero, fichas clara y oscura, barras de turno y marcador, texturas de nogal,
-mármol y cuero, y manuscrito base). Los protagonistas de la portada serán
-recursos independientes posteriores. Al recibirlo, aplicar este procedimiento.
+La solicitud del siguiente lote solicitado está en
+`docs/art-requests/04-iconografia.md` (33 iconos de 256 × 256 px con
+transparencia para navegación, acciones, ayudas, modalidades y estados). Los
+protagonistas de la portada serán recursos independientes posteriores. Al
+recibirlo, aplicar este procedimiento.
 
 ## 7. Límites y estado
 
-- La **aceptación visual de Alfredo** de los lotes 01 y 02 queda pendiente
-  hasta revisar en navegador.
-- No se ha comprobado el **render real en navegador** de cabecera, emblema,
-  favicon ni escenas ambientales; las pruebas automáticas y la compilación no
-  sustituyen la revisión visual.
+- La **aceptación visual de Alfredo** de los lotes 01 y 02 se registró el
+  1 de enero de 2027 tras revisar `.explanations/lote-01-identidad.html`,
+  `.explanations/lote-02-escenas.html` y
+  `.explanations/art-catalog/firenze-asset-catalog.pdf`.
+- La **aceptación visual del lote 03** está pendiente de revisión en navegador
+  y no se declara.
+- No se ha comprobado el **render real de la aplicación en navegador** de
+  cabecera, emblema, favicon, escenas ambientales, tablero, fichas, barras,
+  texturas ni manuscrito; las pruebas automáticas y la compilación no sustituyen
+  la revisión visual.
 - Las escenas del lote 02 miden 1672 × 941 px frente a los 1920 × 1080 px
   solicitados; Alfredo indicó conservar la resolución original de 1672 × 941 px.
   Se integran con `background-size: cover` sin deformar, por lo que en pantallas
   de proporción distinta se recorta parte del encuadre.
 - La verificación del consumo en este inventario es **estática** (referencias
-  en `index.html`, `src/web/App.vue`, `src/web/escenas.ts`,
-  `src/web/apariencia.ts` y `src/web/styles.css`); no mide la descarga real en
-  ejecución ni las peticiones de red.
+  en `index.html`, `src/web/App.vue`, `src/web/Board.vue`, `src/web/Lesson.vue`,
+  `src/web/escenas.ts`, `src/web/materiales.ts`, `src/web/apariencia.ts` y
+  `src/web/styles.css`); no mide la descarga real en ejecución ni las peticiones
+  de red.
 - **No existe precache PWA**: los recursos se sirven desde `public/art/` sin
   service worker ni caché offline, por lo que la comprobación de carga local en
   ejecución queda pendiente de revisión en navegador.
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node .explanations/art-catalog/build.mjs` y refleja este
-  inventario: los 15 recursos servidos, los 16 originales conservados y la
+  inventario: los 24 recursos servidos, los 25 originales conservados y la
   cartela sin consumidor. Las instrucciones de actualización están en
   `.explanations/art-catalog/AGENTS.md` y el procedimiento en §6.
 
@@ -305,10 +437,12 @@ recursos independientes posteriores. Al recibirlo, aplicar este procedimiento.
   ficheros, 24 153 835 bytes.
 - `du -cb docs/art/originals/lote-01/*.png | tail -1` → 24 153 835 bytes.
 - `du -cb docs/art/originals/lote-02/*.png | tail -1` → 21 919 399 bytes.
-- `du -cb docs/art/originals/lote-01/*.png docs/art/originals/lote-02/*.png | tail -1`
-  → 46 073 234 bytes.
+- `du -cb docs/art/originals/lote-03/*.png | tail -1` → 19 138 539 bytes.
+- `du -cb docs/art/originals/lote-01/*.png docs/art/originals/lote-02/*.png docs/art/originals/lote-03/*.png | tail -1`
+  → 65 211 773 bytes.
 - `du -cb public/art/escenas/*.webp | tail -1` → 2 436 696 bytes.
-- `du -cb public/art/* | tail -1` → 4 970 562 bytes.
+- `du -cb public/art/tablero/*.webp public/art/materiales/*.webp | tail -1` → 756 532 bytes.
+- `du -cb public/art/* | tail -1` → 5 727 094 bytes.
 - `stat -c '%n %s'` sobre `public/art/*`, `public/art/escenas/*.webp` y los
   originales → pesos de §2 y §3.
 - `vipsheader public/art/escenas/*.webp` → ocho escenas de 1672 × 941 px RGB
@@ -322,20 +456,40 @@ recursos independientes posteriores. Al recibirlo, aplicar este procedimiento.
   `f3015322550a5f312b678cf963e057d7e611622baf43a78654eb6ccc431358b0`.
 - `unzip -l docs/art/originals/firenze-arte-lote-02-escenas.zip` → 8 ficheros,
   21 919 399 bytes.
+- `vipsheader docs/art/originals/lote-03/*.png` → 1254 × 1254 RGBA para marco,
+  fichas y textura de cuero; 1254 × 1254 RGB para nogal y mármol; 2172 × 724
+  RGBA para las dos barras; 1086 × 1448 RGB para el manuscrito.
+- `vipsheader public/art/tablero/*.webp public/art/materiales/*.webp` →
+  800 × 800 RGBA (marco), 256 × 256 RGBA (fichas), 1200 × 207 y 1200 × 209
+  RGBA (barras), 1024 × 1024 RGB (nogal y mármol), 512 × 512 RGBA (cuero) y
+  1086 × 1448 RGB (manuscrito).
+- `sha256sum docs/art/originals/lote-03/*.png` → hashes de §3.
+- Comparación por SHA-256 de los 9 PNG del lote 03 con las entradas del ZIP
+  (`unzip -p ... | sha256sum`) → los 9 coinciden.
+- `sha256sum docs/art/originals/firenze-arte-lote-03-tablero-materiales.zip` →
+  `e9dbc5469da3fa32edf122686d4d8d89a96217b059b7ec995c6bbca1caea4e1b`.
+- `unzip -l docs/art/originals/firenze-arte-lote-03-tablero-materiales.zip` → 9
+  ficheros, 19 138 539 bytes.
 - `sha256sum public/art/escenas/*.webp` → hashes de §5.
+- `sha256sum public/art/tablero/*.webp public/art/materiales/*.webp` → hashes
+  de §5.
 - `ls dist/art/escenas | wc -l` → 8.
-- `npm test` → 109 tests, 109 pass, 0 fail.
+- `ls dist/art/tablero dist/art/materiales` → 5 y 4 ficheros (9 en total).
+- `npm test` → 112 tests, 112 pass, 0 fail (incluye 3 pruebas en
+  `src/web/materiales.test.ts`).
 - `npm run typecheck` → salida 0.
 - `npm run build` → salida 0 (sitio estático generado en `dist/`).
 - `node .explanations/art-catalog/build.mjs` → 2 pasadas de `pdflatex` OK,
   `Overfull: 0; Underfull: 0`, PDF regenerado (salida 0).
 - `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` → título
-  «Catálogo de arte servido de Firenze», 9 páginas, 1 474 071 bytes, PDF 1.7.
+  «Catálogo de arte servido de Firenze», 12 páginas, 2 115 863 bytes, PDF 1.7.
 - `pdftotext ... | grep -c -E 'portada-(dia|noche)|duelo-(dia|noche)|academia-(dia|noche)|honores-(dia|noche)'`
   → 32 coincidencias en el PDF.
+- `pdftotext ... | grep -c -E 'marco-tablero|ficha-clara|ficha-oscura|barra-turno|barra-marcador|textura-nogal|textura-marmol|textura-cuero|manuscrito-base'`
+  → 36 coincidencias en el PDF.
 - `sha256sum .explanations/art-catalog/firenze-asset-catalog.tex` antes y
   después de reejecutar `build.mjs` →
-  `370b4c40919066d7dfb2398fcd19f49b4288a77ebaf1ee1e31193668ef7ef6e8`
+  `fb18aa5925b5ac7dfdf579818584e0b039398b418ff9cc17e7a8ba2969e03214`
   (idempotente).
 - `python3 /home/alfredo/PROJECTS/SKILLS-AGP/src/explain-html/scripts/check-artifact.py
   .explanations/lote-01-identidad.html` → OK, artefacto autocontenido, bien

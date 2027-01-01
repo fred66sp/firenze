@@ -10,6 +10,7 @@ import {
 import type { ExerciseResult, SequenceStep } from '../leccion/lesson.ts';
 import { squareName } from '../motor/reversi.ts';
 import type { Position, Square } from '../motor/reversi.ts';
+import { recursosMateriales } from './materiales.ts';
 
 const props = withDefaults(
   defineProps<{
@@ -24,6 +25,7 @@ const emit = defineEmits<{
   (event: 'close'): void;
 }>();
 
+const recursos = recursosMateriales(import.meta.env.BASE_URL);
 const titleRef = ref<HTMLElement | null>(null);
 const demoIndex = ref(-1);
 const attempt = ref<ExerciseResult | null>(null);
@@ -110,6 +112,7 @@ onMounted(() => {
       <h3 id="demo-title">Demostración</h3>
       <Board
         :position="demoPosition"
+        :recursos="recursos"
         label="Tablero de la demostración, juegan negras"
         :interactive="false"
         :show-legal="false"
@@ -136,6 +139,7 @@ onMounted(() => {
       </p>
       <Board
         :position="exercisePosition"
+        :recursos="recursos"
         label="Tablero de Reversi del ejercicio, juegan las blancas"
         :interactive="true"
         :show-legal="!solved"

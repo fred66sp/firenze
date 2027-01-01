@@ -11,6 +11,7 @@ import {
   guardarApariencia,
 } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
+import { recursosMateriales } from './materiales.ts';
 import { playHumanTurn } from '../duelo/duel.ts';
 import { browserStorage, restoreDuel, saveDuel } from '../duelo/save.ts';
 import { initialPosition, score, squareName } from '../motor/reversi.ts';
@@ -38,6 +39,15 @@ const cabeceraUrl = rutaArte(
   CABECERAS[Math.floor(Math.random() * CABECERAS.length)] ?? CABECERAS[0],
 );
 const emblemaUrl = rutaArte('emblema-firenze.webp');
+const recursos = recursosMateriales(import.meta.env.BASE_URL);
+const estiloRecursos: Record<string, string> = {
+  '--art-barra-turno': `url("${recursos.barraTurno}")`,
+  '--art-barra-marcador': `url("${recursos.barraMarcador}")`,
+  '--art-textura-nogal': `url("${recursos.texturaNogal}")`,
+  '--art-textura-marmol': `url("${recursos.texturaMarmol}")`,
+  '--art-textura-cuero': `url("${recursos.texturaCuero}")`,
+  '--art-manuscrito': `url("${recursos.manuscritoBase}")`,
+};
 
 function estiloEscena(vista: Vista): Record<string, string> {
   const escena = ESCENAS[VISTA_ESCENA[vista]];
@@ -167,7 +177,7 @@ async function closeLesson(): Promise<void> {
 </script>
 
 <template>
-  <main class="app">
+  <main class="app" :style="estiloRecursos">
     <template v-if="!lessonOpen">
       <header class="header">
         <div class="header-art">
@@ -244,13 +254,17 @@ async function closeLesson(): Promise<void> {
         </div>
 
         <section class="panel" aria-label="Marcador y estado">
-          <p class="score">
-            <span>Negras <strong class="number">{{ finalScore.black }}</strong></span>
-            <span aria-hidden="true">·</span>
-            <span>Blancas <strong class="number">{{ finalScore.white }}</strong></span>
-          </p>
+          <div class="barra barra--marcador">
+            <p class="score">
+              <span>Negras <strong class="number">{{ finalScore.black }}</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Blancas <strong class="number">{{ finalScore.white }}</strong></span>
+            </p>
+          </div>
           <div class="status" role="status" aria-live="polite" aria-atomic="true">
-            <p class="turn">{{ statusText }}</p>
+            <div class="barra barra--turno">
+              <p class="turn">{{ statusText }}</p>
+            </div>
             <ul v-if="passMessages.length > 0" class="passes">
               <li v-for="(message, index) in passMessages" :key="index">{{ message }}</li>
             </ul>
@@ -265,6 +279,7 @@ async function closeLesson(): Promise<void> {
         <Board
           ref="boardRef"
           :position="position"
+          :recursos="recursos"
           label="Tablero de Reversi, juegas negras"
           @select="playAt"
         />

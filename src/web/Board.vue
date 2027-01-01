@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue';
 import { legalMoves, squareName } from '../motor/reversi.ts';
 import type { Color, Position, Square } from '../motor/reversi.ts';
+import { HUECO_TABLERO, MARGEN_HUECO_TABLERO } from './materiales.ts';
+import type { RecursosMateriales } from './materiales.ts';
 
 const props = withDefaults(
   defineProps<{
@@ -10,6 +12,7 @@ const props = withDefaults(
     interactive?: boolean;
     showLegal?: boolean;
     flipped?: readonly Square[];
+    recursos?: RecursosMateriales;
   }>(),
   {
     interactive: true,
@@ -17,6 +20,16 @@ const props = withDefaults(
     flipped: () => [],
   },
 );
+
+const estiloTablero = computed<Record<string, string>>(() => {
+  const recursos = props.recursos;
+  if (recursos === undefined) return {};
+  return {
+    '--marco-tablero': `url("${recursos.marcoTablero}")`,
+    '--ficha-clara': `url("${recursos.fichaClara}")`,
+    '--ficha-oscura': `url("${recursos.fichaOscura}")`,
+  };
+});
 
 const emit = defineEmits<{
   (event: 'select', index: number): void;
@@ -56,8 +69,8 @@ function squareLabel(index: number): string {
   if (square === undefined) return '';
   const cell = cellAt(index);
   let label: string;
-  if (cell === 'black') label = `${square}, ficha negra`;
-  else if (cell === 'white') label = `${square}, ficha blanca`;
+  if (cell === 'black') label = `${square}, ficha negra, símbolo N`;
+  else if (cell === 'white') label = `${square}, ficha blanca, símbolo B`;
   else if (!props.showLegal) label = `${square}, vacía`;
   else label = isLegal(index) ? `${square}, vacía, jugada legal` : `${square}, vacía, no legal`;
   return flippedSet.value.has(square) ? `${label}, volteada` : label;
@@ -122,55 +135,63 @@ defineExpose({ focusCell });
 </script>
 
 <template>
-  <section class="board-area" aria-label="Tablero">
+  <section
+    class="board-area"
+    aria-label="Tablero"
+    :style="{
+      ...estiloTablero,
+      '--margen-hueco-tablero': `${MARGEN_HUECO_TABLERO}%`,
+      '--hueco-tablero': `${HUECO_TABLERO}%`,
+    }"
+  >
     <div class="files" aria-hidden="true">
       <span v-for="file in FILES" :key="file">{{ file }}</span>
     </div>
     <div class="ranks" aria-hidden="true">
       <span v-for="rank in RANKS" :key="rank">{{ rank }}</span>
     </div>
-    <div
-      ref="boardRef"
-      class="board"
-      role="grid"
-      :aria-label="label"
-      @keydown="onBoardKeydown"
-    >
+    <div class="board-marco">
       <div
-        v-for="rowIndex in ROW_INDICES"
-        :key="rowIndex"
-        class="board-row"
-        role="row"
+        ref="boardRef"
+        class="board"
+        role="grid"
+        :aria-label="label"
+        @keydown="onBoardKeydown"
       >
-        <button
-          v-for="colIndex in COL_INDICES"
-          :key="colIndex"
-          type="button"
-          role="gridcell"
-          class="cell"
-          :class="cellClass(rowIndex * 8 + colIndex)"
-          :data-index="rowIndex * 8 + colIndex"
-          :tabindex="interactive ? (focusIndex === rowIndex * 8 + colIndex ? 0 : -1) : undefined"
-          :aria-label="squareLabel(rowIndex * 8 + colIndex)"
-          :aria-disabled="isLegal(rowIndex * 8 + colIndex) ? undefined : 'true'"
-          :disabled="!interactive"
-          @focus="onCellFocus(rowIndex * 8 + colIndex)"
-          @click="onSelect(rowIndex * 8 + colIndex)"
+        <div
+          v-for="rowIndex in ROW_INDICES"
+          :key="rowIndex"
+          class="board-row"
+          role="row"
         >
-          <span
-            v-if="cellAt(rowIndex * 8 + colIndex) !== null"
-            class="piece"
-            :class="cellAt(rowIndex * 8 + colIndex) === 'black' ? 'piece--black' : 'piece--white'"
-            aria-hidden="true"
+          <button
+            v-for="colIndex in COL_INDICES"
+            :key="colIndex"
+            type="button"
+            role="gridcell"
+            class="cell"
+            :class="cellClass(rowIndex * 8 + colIndex)"
+            :data-index="rowIndex * 8 + colIndex"
+            :tabindex="interactive ? (focusIndex === rowIndex * 8 + colIndex ? 0 : -1) : undefined"
+            :aria-label="squareLabel(rowIndex * 8 + colIndex)"
+            :aria-disabled="isLegal(rowIndex * 8 + colIndex) ? undefined : 'true'"
+            :disabled="!interactive"
+            @focus="onCellFocus(rowIndex * 8 + colIndex)"
+            @click="onSelect(rowIndex * 8 + colIndex)"
           >
-            {{ cellAt(rowIndex * 8 + colIndex) === 'black' ? 'N' : 'B' }}
-          </span>
-          <span
-            v-else-if="isLegal(rowIndex * 8 + colIndex)"
-            class="legal-mark"
-            aria-hidden="true"
-          ></span>
-        </button>
+            <span
+              v-if="cellAt(rowIndex * 8 + colIndex) !== null"
+              class="piece"
+              :class="cellAt(rowIndex * 8 + colIndex) === 'black' ? 'piece--black' : 'piece--white'"
+              aria-hidden="true"
+            ></span>
+            <span
+              v-else-if="isLegal(rowIndex * 8 + colIndex)"
+              class="legal-mark"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
