@@ -48,6 +48,21 @@
   --fz-casilla-clara: #e8d8b8;
   --fz-casilla-oscura: #5a3a22;
   --fz-texto-sobre-oscuro: #f6efe0;
+  /* Grupos del elenco: fondo propio para personalidades y adversarios. */
+  --fz-grupo-personalidad-claro: #235a4f;
+  --fz-grupo-personalidad-fondo: #1b443c;
+  --fz-grupo-personalidad-fondo-2: #0f2823;
+  --fz-grupo-adversario-claro: #7c2d28;
+  --fz-grupo-adversario-fondo: #6a2521;
+  --fz-grupo-adversario-fondo-2: #3f1311;
+  --fz-grupo-texto-suave: #dcc9a8;
+  --fz-grupo-oro: #e2c183;
+  --fz-grupo-cuero-tamano: 300px;
+  --fz-grupo-cuero-luz: radial-gradient(
+    ellipse 85% 100% at 50% 0%,
+    rgb(255 240 214 / 0.05),
+    rgb(255 240 214 / 0) 72%
+  );
   --fz-sombra-1: 0 1px 2px rgb(20 12 8 / 0.18);
   --fz-sombra-2: 0 10px 28px rgb(20 12 8 / 0.28);
   --fz-radio-s: 4px;
