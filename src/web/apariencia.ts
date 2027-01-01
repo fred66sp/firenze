@@ -27,6 +27,21 @@ export function guardarApariencia(almacen: Almacen, apariencia: Apariencia): boo
   return guardarPreferencias(almacen, { ...actuales, apariencia });
 }
 
+export function siguienteApariencia(actual: Apariencia): Apariencia {
+  switch (actual) {
+    case '':
+      return 'oscuro';
+    case 'oscuro':
+      return 'claro';
+    case 'claro':
+      return '';
+    default: {
+      const exhaustivo: never = actual;
+      return exhaustivo;
+    }
+  }
+}
+
 export function aplicarApariencia(apariencia: Apariencia, raiz: RaizApariencia | null): void {
   if (raiz === null) return;
   if (apariencia === '') {

@@ -79,6 +79,15 @@ test('el bloque oscuro del atributo y el de prefers-color-scheme no divergen', (
   assert.deepEqual(oscuroMedia, oscuroAtributo);
 });
 
+test('el paisaje de cabecera cambia de velo entre tema claro y oscuro', () => {
+  assert.equal(claro['--fz-cielo-filtro'], 'sepia(0.3) saturate(0.85)');
+  assert.equal(
+    oscuroAtributo['--fz-cielo-filtro'],
+    'sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08)',
+  );
+  assert.equal(oscuroMedia['--fz-cielo-filtro'], oscuroAtributo['--fz-cielo-filtro']);
+});
+
 test('los tokens de materiales y forma están en el tema claro compartido', () => {
   assert.equal(claro['--fz-marfil'], '#f3e7cf');
   assert.equal(claro['--fz-marfil-ficha'], '#f6efe0');

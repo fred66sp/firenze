@@ -189,7 +189,6 @@ button {
   background: linear-gradient(180deg, var(--fz-surface-2), var(--fz-surface));
   color: inherit;
   font: inherit;
-  text-align: inherit;
   cursor: pointer;
 }
 
@@ -198,9 +197,6 @@ button {
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: clamp(150px, 19vw, 255px);
-  padding-block: clamp(0.5rem, 1.2vw, 0.95rem);
-  overflow: hidden;
 }
 
 .header-paisaje {
@@ -243,9 +239,9 @@ button {
   z-index: 2;
   display: grid;
   place-items: center;
-  width: min(440px, 68vw, 34vh);
-  max-width: 86%;
-  aspect-ratio: 2 / 1;
+  width: min(430px, 70vw, 36vh);
+  aspect-ratio: 442 / 236;
+  margin: 0 auto;
   padding-block: clamp(0.5rem, 1vw, 0.85rem);
 }
 
@@ -253,7 +249,8 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  aspect-ratio: 1280 / 640;
+  aspect-ratio: 442 / 236;
+  transform: scale(1.06);
   object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent));
@@ -290,7 +287,6 @@ button {
   background-position: center;
   background-size: cover;
   border-top: 2px solid var(--fz-oro-ornamento);
-  border-bottom: 2px solid var(--fz-oro-ornamento);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--fz-nogal-profundo) 45%, transparent);
@@ -303,7 +299,7 @@ button {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem 1rem;
+  gap: 0;
   width: min(100% - 2rem, 1180px);
   min-height: 54px;
   padding-block: 5px;
@@ -414,41 +410,81 @@ button {
     inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 16%, transparent);
 }
 
-/* Acciones de cabecera: selector de apariencia como placa de latón. */
+/* Acciones de cabecera: botones de icono como placas de latón y cuero. */
 .acciones-cabecera {
   position: absolute;
   right: 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  min-width: 0;
 }
 
-.apariencia-campo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.5rem;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 5px 8px;
-  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 75%, var(--fz-border-strong));
+.accion-cabecera {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 75%, var(--fz-nogal-profundo));
   border-radius: var(--fz-radio-m);
-  color: var(--fz-nogal-profundo);
+  color: var(--fz-texto-sobre-oscuro);
   background:
     radial-gradient(circle at 35% 24%, color-mix(in srgb, var(--fz-marfil) 18%, transparent), transparent 62%),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--fz-marfil) 70%, var(--fz-oro-ornamento)),
-      color-mix(in srgb, var(--fz-oro-ornamento) 62%, var(--fz-border-strong))
+      color-mix(in srgb, var(--fz-cuero) 88%, var(--fz-marfil)),
+      var(--fz-cuero) 52%,
+      color-mix(in srgb, var(--fz-nogal-profundo) 82%, var(--fz-cuero))
     );
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 58%, transparent),
-    inset 0 0 0 2px color-mix(in srgb, var(--fz-oro-ornamento) 45%, transparent),
-    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 35%, transparent);
-  font-size: 0.86rem;
-  font-weight: 700;
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-oro-ornamento) 34%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 18%, transparent),
+    0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 32%, transparent);
+  cursor: pointer;
+  transition:
+    transform var(--fz-duracion-micro) var(--fz-curva),
+    filter var(--fz-duracion-micro) var(--fz-curva),
+    background var(--fz-duracion-micro) var(--fz-curva),
+    border-color var(--fz-duracion-micro) var(--fz-curva),
+    box-shadow var(--fz-duracion-micro) var(--fz-curva);
+}
+
+.accion-cabecera .boton-icono {
+  width: 24px;
+  height: 24px;
+}
+
+.accion-cabecera:hover {
+  border-color: var(--fz-oro-ornamento);
+  background:
+    radial-gradient(circle at 35% 24%, color-mix(in srgb, var(--fz-marfil) 22%, transparent), transparent 62%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-cuero) 78%, var(--fz-oro-ornamento)),
+      color-mix(in srgb, var(--fz-cuero) 92%, var(--fz-nogal-profundo)) 52%,
+      var(--fz-nogal-profundo)
+    );
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 70%, transparent),
+    inset 0 0 0 2px color-mix(in srgb, var(--fz-oro-ornamento) 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--fz-marfil) 24%, transparent),
+    0 3px 7px color-mix(in srgb, var(--fz-nogal-profundo) 42%, transparent);
+}
+
+.accion-cabecera:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-nogal-profundo) 55%, transparent),
+    0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
+}
+
+.accion-cabecera:focus-visible {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 2px;
 }
 
 .apariencia-etiqueta {
@@ -465,7 +501,6 @@ button {
   height: 20px;
 }
 
-.apariencia-campo select,
 .config-apariencia select {
   min-height: 34px;
   max-width: 100%;
@@ -482,16 +517,10 @@ button {
     box-shadow var(--fz-duracion-micro) var(--fz-curva);
 }
 
-.apariencia-campo select {
-  border-color: color-mix(in srgb, var(--fz-oro-ornamento) 65%, var(--fz-border-strong));
-}
-
-.apariencia-campo select:hover,
 .config-apariencia select:hover {
   border-color: var(--fz-border-strong);
 }
 
-.apariencia-campo select:focus-visible,
 .config-apariencia select:focus-visible {
   outline: var(--fz-foco-ancho) solid var(--fz-focus);
   outline-offset: 2px;
@@ -2106,13 +2135,6 @@ button {
 }
 
 @media (max-width: 1024px) {
-  .nav-barra .contenedor {
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-  .acciones-cabecera {
-    position: static;
-  }
   .rejilla-protagonistas,
   .rejilla-academia {
     grid-template-columns: 1fr;
@@ -2165,16 +2187,12 @@ button {
 @media (max-width: 760px) {
   .nav-barra .contenedor {
     flex-direction: column;
-    align-items: stretch;
     gap: 6px;
     padding-block: 6px;
   }
   .acciones-cabecera {
     position: static;
     order: -1;
-    justify-content: center;
-  }
-  .apariencia-campo {
     justify-content: center;
   }
   .nav {
@@ -2187,21 +2205,9 @@ button {
     flex: 1 1 auto;
     flex-direction: column;
     gap: 2px;
-    min-height: 52px;
+    min-height: 0;
     padding: 0.3rem 0.2rem;
     font-size: 0.68rem;
-    line-height: 1.1;
-    white-space: normal;
-  }
-  .nav-boton .boton-icono {
-    width: 24px;
-    height: 24px;
-  }
-  .header-art {
-    min-height: clamp(130px, 34vw, 210px);
-  }
-  .marca-cartela {
-    width: min(310px, 78vw);
   }
   .hero-acciones {
     gap: 8px;
@@ -2225,9 +2231,14 @@ button {
   .marca-cartela {
     width: min(310px, 78vw);
   }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
   .nav-boton {
-    font-size: 0.64rem;
-    padding-inline: 0.1rem;
+    flex: 1 1 30%;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.84rem;
   }
   .actividad-grafico {
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -2247,31 +2258,6 @@ button {
 }
 
 @media (max-width: 420px) {
-  .nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
-  }
-  .nav-boton {
-    flex-direction: row;
-    gap: 0.4rem;
-    min-height: 44px;
-    padding: 0.35rem 0.4rem;
-    font-size: 0.8rem;
-  }
-  .nav-boton:last-child {
-    grid-column: span 2;
-  }
-  .apariencia-campo {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .header-art {
-    min-height: clamp(120px, 40vw, 180px);
-  }
-  .marca-cartela {
-    width: min(280px, 84vw);
-  }
   .escena-inicio .hero {
     padding-top: calc(clamp(120px, 40vw, 180px) - 12px);
     padding-bottom: 26px;
@@ -2318,6 +2304,7 @@ button {
     animation: none;
   }
   .nav-boton,
+  .accion-cabecera,
   .boton,
   .marca,
   .header-emblema {
@@ -2326,6 +2313,8 @@ button {
   .nav-boton:hover,
   .nav-boton:active,
   .nav-boton[aria-current="page"]:active,
+  .accion-cabecera:hover,
+  .accion-cabecera:active,
   .boton:hover:not(:disabled),
   .boton:active:not(:disabled),
   .boton.primario:hover:not(:disabled),
@@ -2337,5 +2326,17 @@ button {
   .boton.lesson-action:hover:not(:disabled),
   .boton.lesson-action:active:not(:disabled) {
     transform: none;
+  }
+}
+
+/* Filtro de tema en el paisaje de cabecera, como en Connect IV y Jade VI. */
+.header-paisaje {
+  filter: var(--fz-cielo-filtro);
+  transition: filter var(--fz-duracion-panel) var(--fz-curva);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-paisaje {
+    transition: none;
   }
 }

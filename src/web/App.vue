@@ -16,9 +16,12 @@ import {
   aplicarApariencia,
   cargarApariencia,
   guardarApariencia,
+  siguienteApariencia,
 } from './apariencia.ts';
 import { crearAlmacenNavegador } from './almacenNavegador.ts';
 import { recursosMateriales } from './materiales.ts';
+import { crearReproductorSonido } from './sonido.ts';
+import type { EventoSonido } from './sonido.ts';
 import { ICONO_APARIENCIA, recursosIconos } from './iconos.ts';
 import type { ClaveIcono } from './iconos.ts';
 import { recursosCondecoraciones } from './condecoraciones.ts';
@@ -90,9 +93,8 @@ const VISTAS: readonly { id: Vista; etiqueta: string; icono: ClaveIcono }[] = [
 ];
 
 const rutaArte = (archivo: string): string => `${import.meta.env.BASE_URL}art/${archivo}`;
-const cabeceraUrl = rutaArte(
-  CABECERAS[Math.floor(Math.random() * CABECERAS.length)] ?? CABECERAS[0],
-);
+const indiceCabecera = ref(Math.floor(Math.random() * CABECERAS.length));
+const cabeceraUrl = computed(() => rutaArte(CABECERAS[indiceCabecera.value] ?? CABECERAS[0]));
 const emblemaUrl = rutaArte('emblema-firenze.webp');
 const recursos = recursosMateriales(import.meta.env.BASE_URL);
 const iconos = recursosIconos(import.meta.env.BASE_URL);
@@ -176,6 +178,14 @@ migrarLegado(almacen);
 const historial = ref<readonly RegistroPartida[]>(cargarHistorial(almacen));
 const logros = ref<LogrosPersonaje>(cargarLogros(almacen));
 const preferenciasIniciales = cargarPreferencias(almacen);
+const sonido = ref(preferenciasIniciales.sonido);
+watch(sonido, (valor) => {
+  guardarPreferencias(almacen, { ...cargarPreferencias(almacen), sonido: valor });
+});
+const reproductor = crearReproductorSonido({ activo: () => sonido.value });
+function reproducir(evento: EventoSonido): void {
+  reproductor.reproducir(evento);
+}
 const personaje = ref<Personalidad>(normalizarPersonalidad(preferenciasIniciales.personaje));
 const nivel = ref<NivelIa>(preferenciasIniciales.nivel);
 let secuenciaId = 0;
@@ -412,6 +422,21 @@ function irA(destino: Vista): void {
   vista.value = destino;
 }
 
+/** Como en Connect IV y Jade VI: pulsar la cabecera rota el paisaje y vuelve a Inicio. */
+function irAInicio(): void {
+  indiceCabecera.value = (indiceCabecera.value + 1) % CABECERAS.length;
+  irA('inicio');
+}
+
+function alternarSonido(): void {
+  sonido.value = !sonido.value;
+  if (sonido.value) reproducir('jugada');
+}
+
+function ciclarApariencia(): void {
+  apariencia.value = siguienteApariencia(apariencia.value);
+}
+
 function abrirFicha(ficha: FichaReferencia, puedeElegir: boolean): void {
   fichaPuedeElegir.value = puedeElegir;
   fichaAbierta.value = ficha;
@@ -487,6 +512,7 @@ async function jugarMaquina(inicial: Partida, token: number): Promise<void> {
           if (token !== tokenTurno) return;
           partida.value = actual;
           persistirPartida(actual);
+          reproducir('rival');
         },
       },
     );
@@ -514,6 +540,7 @@ function playAt(index: number): void {
   partida.value = resultado.partida;
   illegalNotice.value = null;
   avisoMaquina.value = null;
+  reproducir('jugada');
   persistirPartida(resultado.partida);
   if (turnoMaquina(resultado.partida) && !partidaTerminada(resultado.partida)) {
     iniciarTurnoMaquina();
@@ -569,6 +596,15 @@ watch(
   { immediate: true },
 );
 
+watch(resultadoHumano, (resultado) => {
+  if (resultado === null) return;
+  reproducir(resultado);
+});
+
+watch(desbloqueoActual, (logro) => {
+  if (logro !== null) reproducir('desbloqueo');
+});
+
 watch(vista, (nueva) => {
   if (nueva === 'jugar') iniciarTurnoMaquina();
   if (nueva === 'progreso') {
@@ -622,7 +658,7 @@ async function closeLesson(): Promise<void> {
         type="button"
         class="marca"
         aria-label="Firenze. El arte de la estrategia. Volver a Inicio"
-        @click="irA('inicio')"
+        @click="irAInicio"
       >
         <span class="header-art">
           <img
@@ -666,21 +702,38 @@ async function closeLesson(): Promise<void> {
             </button>
           </nav>
           <div class="acciones-cabecera">
-            <label class="apariencia-campo">
-              <span class="apariencia-etiqueta">
-                <img class="boton-icono" :src="iconoApariencia" alt="" aria-hidden="true" />
-                <span>Apariencia</span>
-              </span>
-              <select v-model="apariencia">
-                <option
-                  v-for="opcion in OPCIONES_APARIENCIA"
-                  :key="opcion.valor"
-                  :value="opcion.valor"
-                >
-                  {{ opcion.etiqueta }}
-                </option>
-              </select>
-            </label>
+            <button
+              type="button"
+              class="accion-cabecera"
+              aria-label="Sonido"
+              :aria-pressed="sonido"
+              :title="sonido ? 'Desactivar sonido' : 'Activar sonido'"
+              @click="alternarSonido"
+            >
+              <img
+                class="boton-icono"
+                :src="sonido ? iconos.sonidoActivo : iconos.sonidoSilenciado"
+                alt=""
+                aria-hidden="true"
+                width="24"
+                height="24"
+              />
+            </button>
+            <button
+              type="button"
+              class="accion-cabecera"
+              aria-label="Cambiar apariencia"
+              @click="ciclarApariencia"
+            >
+              <img
+                class="boton-icono"
+                :src="iconoApariencia"
+                alt=""
+                aria-hidden="true"
+                width="24"
+                height="24"
+              />
+            </button>
           </div>
         </div>
       </div>

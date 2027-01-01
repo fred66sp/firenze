@@ -72,6 +72,8 @@
   --fz-duracion-micro: 140ms;
   --fz-duracion-panel: 340ms;
   --fz-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Velo del paisaje de cabecera: claro y oscuro, como en Connect IV. */
+  --fz-cielo-filtro: sepia(0.3) saturate(0.85);
 }
 
 /* Tema oscuro: noche de estudio. */
@@ -95,6 +97,7 @@
   --fz-defeat: #e0958a;
   --fz-draw: #d9b26c;
   --fz-danger: #e0958a;
+  --fz-cielo-filtro: sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -118,5 +121,6 @@
     --fz-defeat: #e0958a;
     --fz-draw: #d9b26c;
     --fz-danger: #e0958a;
+    --fz-cielo-filtro: sepia(0.32) saturate(1.08) brightness(0.86) contrast(1.08);
   }
 }

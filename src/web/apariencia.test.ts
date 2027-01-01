@@ -8,6 +8,7 @@ import {
   aplicarApariencia,
   cargarApariencia,
   guardarApariencia,
+  siguienteApariencia,
 } from './apariencia.ts';
 
 test('las opciones de apariencia son Automático, Claro y Oscuro', () => {
@@ -33,6 +34,12 @@ test('guardarApariencia conserva el resto de preferencias y cargarApariencia las
   assert.equal(cargarApariencia(almacen), 'claro');
   assert.equal(guardarApariencia(almacen, ''), true);
   assert.equal(cargarApariencia(almacen), '');
+});
+
+test('siguienteApariencia cicla automático, oscuro, claro y vuelve a automático', () => {
+  assert.equal(siguienteApariencia(''), 'oscuro');
+  assert.equal(siguienteApariencia('oscuro'), 'claro');
+  assert.equal(siguienteApariencia('claro'), '');
 });
 
 test('aplicarApariencia escribe o retira el atributo data-apariencia', () => {
