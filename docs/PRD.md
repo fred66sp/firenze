@@ -14,9 +14,9 @@ con Alfredo el 31 de diciembre de 2026, lo heredado de la prueba de concepto
 | Descripción | Reversi 8×8 local contra la máquina en la Florencia renacentista, sin cuentas, servidor de juego ni recursos externos en ejecución |
 | Colección | El arte de la estrategia |
 | Lema | El arte de cambiar el destino |
-| Versión del documento | 0.1 |
+| Versión del documento | 0.2 |
 | Estado | Documento de definición de producto; recoge acuerdos y señala de forma explícita lo pendiente de concretar con el PO |
-| Fecha | 31 de diciembre de 2026 |
+| Fecha | 1 de enero de 2027 |
 | Idioma | Español (castellano), idioma único de la interfaz |
 | Fuentes normativas | [`rules.md`](rules.md) para las reglas; [`poc-acceptance.md`](poc-acceptance.md) para la aceptación de la PoC; Estándar de los juegos de la colección para las garantías y evidencias |
 | Dirección visual | [`DESIGN.md`](DESIGN.md) y el boceto aprobado `docs/Firenze_ Reversi en la Florencia renacentista.png` |
@@ -76,6 +76,7 @@ tampoco de una forma amena de entender por qué una jugada es buena.
 - Sistema de diseño y arte local, con inventario en [`DESIGN.md`](DESIGN.md).
 - Accesibilidad WCAG 2.2 AA, idioma castellano único y sonido sintetizado
   opcional.
+- PWA instalable con funcionamiento sin red tras la primera carga con red.
 
 ### 3.2 No-objetivos
 
@@ -137,7 +138,7 @@ encuadre de la partida o las ayudas permitidas.
 | Modalidad | Comportamiento definido |
 |---|---|
 | Clásica | Partida única con las reglas de [`rules.md`](rules.md), el nivel de rival y la configuración elegidos |
-| Rápida | Partida única pensada para una sesión breve; las reglas no cambian. Su diferencia concreta respecto de la clásica (si la hay, además de la configuración inicial) queda por concretar con el PO |
+| Rápida | Partida única pensada para una sesión breve; las reglas no cambian y no añade reglas propias; en la implementación no tiene diferencia mecánica respecto de la clásica. Cualquier diferencia futura queda por concretar con el PO |
 | Mejor de tres | Serie de hasta tres rondas; dos victorias o dos derrotas cierran la serie antes del límite. El empate cuenta como ronda jugada y no suma victoria |
 | Entrenamiento | Permite deshacer la última jugada humana y todo lo posterior, incluida la respuesta de la máquina si ya se produjo; devuelve el turno a la persona y contabiliza cada deshacer |
 
@@ -428,6 +429,7 @@ documento para el producto.
 | RF-28 | Diccionario único de textos en castellano con claves tipadas | Producto |
 | RF-29 | Sonido sintetizado con Web Audio, opcional, creación perezosa y sin ficheros externos | Producto |
 | RF-30 | Identidad FIRENZE con dos temas equivalentes, escenas día/noche de idéntica composición y arte local | Producto |
+| RF-31 | PWA offline: manifiesto válido y service worker con caché propia `firenze-*` que precarga documento, manifiesto, fuentes locales, arte servido y assets hasheados, incluido el Worker de la IA; la recarga y el duelo completo funcionan sin red tras la primera carga con red; respaldo síncrono de la IA si el Worker falla | Producto |
 
 ## 18. Requisitos no funcionales
 
@@ -485,6 +487,12 @@ ejecutados.
    verificación (pruebas, análisis estático, comprobación de tipos y
    compilación aplicables); se registra el alcance de la revisión en navegador y
    lo que quede sin comprobar.
+9. **PWA offline**: el manifiesto es válido y está enlazado; tras la primera
+   carga con red el service worker se activa y controla la página, y su caché
+   propia (`firenze-*`) precarga documento, manifiesto, fuentes locales, arte
+   servido y assets hasheados, incluido el Worker de la IA; la recarga y un
+   duelo completo funcionan sin red con respuestas 200 del origen local, sin 404
+   ni peticiones externas; la primera carga requiere red.
 
 ## 20. Decisiones pendientes de concretar con el PO
 
@@ -494,16 +502,16 @@ Antes de implementar o solicitar los lotes gráficos correspondientes:
 |---|---|---|
 | Nombres, perfiles, indumentarias, ambientaciones y citas de las cinco personalidades humanas | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
 | Nombres, perfiles, indumentarias, ambientaciones y citas de los cinco adversarios, uno por nivel | Aprobado por el PO | Solicitud gráfica en `docs/art-requests/06-elenco.md` |
-| Nombres, temario y orden definitivos de los ocho tratados | Aprobado por el PO (`docs/academia.md`) | Solicitud aprobada en `docs/art-requests/08-academia.md`; pendiente de recepción de portadas y capitulares |
-| Nombres, descripciones y criterios de los ocho tipos de condecoración | Aprobado por el PO (`docs/condecoraciones.md`) | Solicitud aprobada en `docs/art-requests/09-condecoraciones.md`; pendientes las dieciséis ilustraciones |
-| Diferencia concreta de la modalidad rápida respecto de la clásica | Por concretar con el PO | No cambia las reglas de Reversi |
-| Valores hexadecimales de la paleta y tokens propuestos en `DESIGN.md` | Propuesta pendiente de aprobación | No cambia la paleta nombrada ya aprobada |
-| Fuentes definitivas con licencia libre servidas localmente | Propuesta pendiente de confirmar | Bloquea el paquete tipográfico |
-| Cartela ornamental independiente | Resuelto: no se solicita en el lote 1; el emblema principal asume su función. Solo se valoraría si una vista futura necesita una cartela propia con consumidor real | No bloquea el lote 1 |
-| Parámetros numéricos de los cinco niveles del rival (profundidad, presupuestos, semilla) | Por concretar en diseño técnico y revisar con el PO | Deben respetar los perfiles y garantías de §7 |
-| Paleta y efectos concretos del sonido sintetizado | Propuesta inicial | No bloquea el juego |
-| Aprobación de muestras de arte y de los lotes antes de producir el inventario completo | Pendiente de revisión de Alfredo | Requisito del estándar de identidad y arte |
-| Progreso académico persistido | No previsto salvo decisión posterior del PO | La Academia mantiene estado efímero |
+| Nombres, temario y orden definitivos de los ocho tratados | Aprobado por el PO (`docs/academia.md`) e implementado | Lote 08 integrado y con aceptación visual registrada en `docs/art-inventory.md` §7 |
+| Nombres, descripciones y criterios de los ocho tipos de condecoración | Aprobado por el PO (`docs/condecoraciones.md`) e implementado | Lote 09 integrado y con aceptación visual registrada en `docs/art-inventory.md` §7 |
+| Diferencia concreta de la modalidad rápida respecto de la clásica | Resuelto en la implementación: partida única con las reglas de Reversi, sin reglas propias ni diferencia mecánica respecto de la clásica; el encuadre de sesión breve es descriptivo | Documentado en `src/web/modalidades.ts` y en el README |
+| Valores hexadecimales de la paleta y tokens propuestos en `DESIGN.md` | Implementados en `src/web/tema.css` y contrastados con `DESIGN.md` §2; aceptación visual pendiente de Alfredo | No cambia la paleta nombrada ya aprobada |
+| Fuentes definitivas con licencia libre servidas localmente | Resuelto: Alegreya, Cinzel e Inconsolata en `public/fonts/` con licencias OFL | Implementadas, precacheadas por el service worker y con prueba; aceptación visual pendiente de Alfredo |
+| Cartela ornamental independiente | Resuelto: no se solicita ni se sirve; el emblema principal asume su función y el original `cartela-firenze.png` se conserva sin consumidor en `docs/art/originals/` | Solo se valoraría si una vista futura necesita una cartela propia con consumidor real |
+| Parámetros numéricos de los cinco niveles del rival (profundidad, presupuestos, semilla) | Resueltos en `docs/ia.md`: profundidad máxima, presupuesto de nodos, tiempo máximo y probabilidad de azar por nivel; azar inyectable | Deben respetar los perfiles y garantías de §7; revisión de la conformidad con el PO pendiente |
+| Paleta y efectos concretos del sonido sintetizado | Implementados los nueve eventos con tonos sintéticos en `src/web/sonido.ts`; conformidad de la paleta sonora pendiente de revisión del PO | No bloquea el juego |
+| Aprobación de muestras de arte y de los lotes antes de producir el inventario completo | Aceptación visual de Alfredo registrada el 1 de enero de 2027 para los lotes 01–09 y la portada (`docs/art-inventory.md` §7) | El render en navegador de los lotes fuera del alcance revisado sigue pendiente; requisito del estándar de identidad y arte |
+| Progreso académico persistido | Resuelto: no se persiste mientras no se decida lo contrario con el PO | La Academia mantiene estado efímero |
 | Cualquier detalle de producto no recogido en este documento | Por concretar con el PO | Se documentará antes de implementarlo |
 
 ## 21. Fuentes y límites
@@ -515,8 +523,12 @@ Antes de implementar o solicitar los lotes gráficos correspondientes:
 | Estándar de los juegos de la colección | Garantías exigidas y evidencias esperadas | Los umbrales propios del título se concretan aquí |
 | Boceto `docs/Firenze_ Reversi en la Florencia renacentista.png` | Referencia aprobada de composición y dirección artística | Es una referencia de diseño, no una captura de producto terminado |
 | Documento [`DESIGN.md`](DESIGN.md) | Sistema visual, tokens propuestos, componentes e inventario de arte por lotes | Sus valores concretos son propuesta hasta implementación y aprobación |
+| [`verificacion.md`](verificacion.md) | Estado de verificación por fecha, comandos ejecutados, resultados observados y límites | No sustituye la aceptación de producto ni las comprobaciones pendientes |
+| [`aceptacion.md`](aceptacion.md) | Evidencia de aceptación por criterio, alcance y límites | Registra la aceptación de producto de Alfredo del 1 de enero de 2027 y sus límites vigentes |
+| [`art-inventory.md`](art-inventory.md) | Inventario canónico del arte servido, originales y catálogo visual | La verificación de consumo es estática; el catálogo PDF es salida local ignorada por Git |
 
 No se declaran verificaciones de producto que no se hayan ejecutado. Las
 comprobaciones de la PoC y sus límites son los que constan en
-[`poc-acceptance.md`](poc-acceptance.md); las del producto se irán registrando
-conforme se ejecuten.
+[`poc-acceptance.md`](poc-acceptance.md); el estado de verificación del producto
+está en [`verificacion.md`](verificacion.md) y la evidencia de aceptación en
+[`aceptacion.md`](aceptacion.md).
