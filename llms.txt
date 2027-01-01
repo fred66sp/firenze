@@ -16,6 +16,7 @@
 - [Condecoraciones](docs/condecoraciones.md)
 - [Academia de Estrategia](docs/academia.md)
 - [Inventario de arte](docs/art-inventory.md)
+- [Guía de escritorio](docs/desktop.md)
 - [Verificación](docs/verificacion.md)
 - [Evidencia de aceptación del producto](docs/aceptacion.md)
 - [Evidencia de aceptación de la PoC](docs/poc-acceptance.md)

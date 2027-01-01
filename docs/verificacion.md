@@ -27,6 +27,12 @@ y registra los comandos con sus resultados observados. La aceptación de product
   («revisado visualmente y todo ok»).
 - La comprobación de accesibilidad y adaptación de `fz-18` se ejecutó en Chromium headless;
   la medición de contraste AA es parcial (sección 4).
+- La edición de escritorio portable para Windows (`fz-39`) está implementada y compilada desde
+  WSL: `bash desktop/build.sh` generó `desktop/bin/Firenze.exe` (PE32+ AMD64 de subsistema GUI)
+  y pasaron `go vet` para Windows, las pruebas de perfil y tamaño inicial y `go mod verify`
+  (sección 12). El binario no se ha ejecutado desde Linux; Alfredo comunicó el 1 de enero de
+  2027 que lo ejecutó y comprobó visualmente con resultado correcto. Detalle en
+  [`desktop.md`](desktop.md).
 - No hay linter configurado: `package.json` no define `npm run lint`. El análisis estático
   aplicable es `npm run typecheck` (`vue-tsc --noEmit`).
 - La aceptación de producto de Alfredo se registró el 1 de enero de 2027 (tarea `fz-19`).
@@ -140,6 +146,11 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 | `npm test` | 236 pruebas, 236 pass, 0 fail; salida 0 |
 | `npm run typecheck` | sin errores; salida 0 |
 | `npm run build` | correcto; salida 0 |
+| `bash desktop/build.sh` (escritorio, `fz-39`) | «Validación OK: 141 ficheros, 3 assets, 137 públicos; entrada=index-CgXBJ3hZ.js, css=assets/index-C0HWObiX.css,fonts/fuentes.css, worker=ia.worker-HJVB6nqd.js, fuentes=3»; icono 144 168 bytes con tamaños [16,24,32,48,64,128,256]; manifiesto DPI por monitor validado; salida 0; «Generado desktop/bin/Firenze.exe (44721152 bytes)» |
+| `file desktop/bin/Firenze.exe` | PE32+ executable for MS Windows 10.00 (GUI), x86-64, 17 sections |
+| `(cd desktop && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go vet .)` | sin salida; salida 0 |
+| `(cd desktop && go test profile.go profile_test.go sizing.go sizing_test.go)` | `ok command-line-arguments 0.003s` |
+| `(cd desktop && go mod verify)` | `all modules verified` |
 | `node tools/art-catalog/build.mjs` | salida 0; reejecución: `Sin cambios en el catálogo: 128 recursos, 0 miniaturas regeneradas, 129 reutilizadas; PDF al día`; `Overfull: 0`; PDF de 36 páginas y 9 850 554 bytes |
 | `sha256sum tools/art-catalog/firenze-asset-catalog.tex` | `edef7c29c1096a49d282ef5c91805adc85d1d0212b9608c2d7b185ea88e92fc2`, idéntico en dos ejecuciones |
 | `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` | 36 páginas, 9 850 554 bytes, PDF 1.7 |
@@ -173,6 +184,10 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 - Publicación real en Netlify: `netlify.toml` está preparado, pero el sitio
   `https://firenze-reverse.netlify.app/` no está creado o conectado todavía y no se ha
   publicado ni verificado allí. GitHub Pages sí está publicado y verificado (sección 10).
+- Edición de escritorio (`fz-39`): el `.exe` no se ha ejecutado desde Linux; la comprobación
+  planificada en Chromium headless de `desktop/dist` servido en la raíz no se ejecutó; no se
+  registraron versión de Windows 11, versión de WebView2, resolución ni DPI de la comprobación
+  manual del PO.
 
 ## 10. Despliegue
 
@@ -243,7 +258,43 @@ vídeos; WebM VP9 y MP4 H.264 (`avc1`, 288 muestras de 512 ticks a 24 fps).
 - **No verificado**: reproducción de los MP4 alternativos en un navegador sin WebM
   (Safari/iOS); instalación real de la PWA y dispositivo físico.
 
-## 12. Fuentes y referencias
+## 12. Edición de escritorio para Windows (`fz-39`)
+
+Compilación cruzada desde la raíz en WSL el 1 de enero de 2027 con Node v26.13.1, npm 11.20.0,
+Go 1.27.3 y Python 3.14.4. No se ha ejecutado el binario desde Linux.
+
+- **Puerta web.** `npm run typecheck` correcto; `npm test` 236 pruebas y 0 fallos;
+  `npx --no-install vite build --base=/firenze/` correcto (built in 2.02s); `npm run build`
+  correcto (built in 1.82s).
+- **Compilación de escritorio.** `bash desktop/build.sh` validó el build de escritorio («Validación
+  OK: 141 ficheros, 3 assets, 137 públicos; entrada=index-CgXBJ3hZ.js,
+  css=assets/index-C0HWObiX.css,fonts/fuentes.css, worker=ia.worker-HJVB6nqd.js, fuentes=3»),
+  el icono (144 168 bytes, tamaños 16, 24, 32, 48, 64, 128 y 256) y el manifiesto de DPI por
+  monitor, y generó `desktop/bin/Firenze.exe` (44 721 152 bytes).
+  `file desktop/bin/Firenze.exe` informa de PE32+ executable for MS Windows 10.00 (GUI), x86-64,
+  17 sections.
+- **Pruebas y estática de Go.** `(cd desktop && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go vet
+  .)` sin salida; `(cd desktop && go test profile.go profile_test.go sizing.go sizing_test.go)`
+  `ok command-line-arguments 0.003s`; `(cd desktop && go mod verify)` `all modules verified`.
+- **Ignorados por Git.** `desktop/dist/index.html` (`dist/` ya existente), `desktop/bin/Firenze.exe`
+  (`/desktop/bin/`), `desktop/*.syso` y `desktop/assets/windows/firenze.ico`.
+- **Componentes del contenedor.** `desktop/main.go` con `appName` Firenze, ventana «Firenze · El
+  arte de la estrategia», color de fondo oscuro `0x16,0x11,0x0e`, ventana maximizada centrada,
+  diálogo de error y registro; `desktop/profile.go` y `desktop/sizing.go` con sus pruebas;
+  `desktop/make-icon.py` (deriva el ICO del PNG con libcairo); `desktop/verify-dist.mjs` (valida
+  título, punto de montaje, referencias `./` y `/`, entrada `index-*.js` y CSS, Worker
+  `ia.worker-*.js`, fuentes locales, copia exacta de `public` sin service worker en los JS de
+  assets); `desktop/assets/windows/winres.json` y `wails.exe.manifest`; `desktop/build.sh` y el
+  script npm `build:desktop` en `package.json`. El detalle está en [`desktop.md`](desktop.md).
+- **Aceptación del PO.** Alfredo comunicó el 1 de enero de 2027 que ejecutó y comprobó
+  visualmente el escritorio con resultado correcto («ya lo he ejecutado y comprobado
+  visualmente, todo correcto»). Es comprobación manual del PO, sin detalles de versión de
+  Windows, WebView2, resolución ni DPI.
+- **No verificado.** El `.exe` no se ha ejecutado desde Linux; la comprobación planificada en
+  Chromium headless de `desktop/dist` servido en raíz no se ejecutó; no se registraron versión de
+  Windows 11 ni de WebView2.
+
+## 13. Fuentes y referencias
 
 - Producto y requisitos: [`PRD.md`](PRD.md).
 - Evidencia de aceptación: [`aceptacion.md`](aceptacion.md).

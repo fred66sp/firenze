@@ -4,6 +4,9 @@
 
 node_modules/
 dist/
+/desktop/bin/
+/desktop/*.syso
+/desktop/assets/windows/firenze.ico
 .agent-memory/
 .run/
 .explanations/

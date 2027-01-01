@@ -57,5 +57,9 @@ producto.
   [`art-inventory.md`](art-inventory.md) §7.
 - La portada animada diurna y nocturna (lote 10) fue revisada y aceptada visualmente por
   Alfredo el 1 de enero de 2027 («revisado visualmente y todo ok»).
+- La edición de escritorio portable para Windows (`fz-39`) fue ejecutada y comprobada
+  visualmente por Alfredo el 1 de enero de 2027 con resultado correcto («ya lo he ejecutado y
+  comprobado visualmente, todo correcto»), sin detalles registrados de versión de Windows 11,
+  WebView2, resolución ni DPI.
 - No hay linter configurado; `npm run lint` no existe y el análisis estático aplicable es
   `npm run typecheck`.

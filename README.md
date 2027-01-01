@@ -9,6 +9,7 @@ Firenze es un juego de Reversi ambientado en el Renacimiento italiano. Es el pri
 - [Evidencia de aceptación del producto](docs/aceptacion.md): criterios comprobados y límites de las comprobaciones.
 - [Reglas de la PoC](docs/rules.md): posición inicial, turnos y casos reproducibles.
 - [Evidencia de aceptación de la PoC](docs/poc-acceptance.md): criterios comprobados y límites de las comprobaciones.
+- [Escritorio portable para Windows 11](docs/desktop.md): compilación desde WSL, qué comparte con la web y lista de aceptación.
 - [Estándar de la colección](https://github.com/fred66sp/art-strategy-framework/blob/main/docs/game-standard.md): consulta vigente.
 - [Tablero local](.tasks-ai/AGENTS.md): la tarea `fz-1` sigue la revisión de las reglas.
 - [Catálogo enlazable para agentes](llms.txt).
@@ -33,6 +34,18 @@ El sitio estático de `dist/` es una PWA con manifiesto (`public/manifest.webman
 
 Límites reales: una única partida en curso guardada por navegador (sin partidas simultáneas ni perfiles separados), datos solo en el `localStorage` de ese navegador, sin servidor de juego, cuentas, sincronización remota ni clasificación en línea, evaluación de ejercicios circunscrita a la solución canónica fijada para cada tratado y estado de la Academia sin persistencia, deshacer solo en entrenamiento y modalidad Rápida sin reglas propias. El uso sin red exige una primera carga con red. La interfaz respeta la apariencia elegida (automático, claro u oscuro) y ambos temas mantienen la misma composición. La verificación en navegador de la Academia está registrada en la tarea `fz-16` del tablero local y la interfaz fue revisada y aceptada visualmente por Alfredo el 1 de enero de 2027 («revisado y ok»). La aceptación de producto de Alfredo (tarea `fz-19`) se registró el 1 de enero de 2027. La comprobación en navegador headless no sustituye la revisión visual ni una auditoría de accesibilidad global; la medición de contraste AA es parcial (solo 1440 px en claro y oscuro) y quedan sin verificar la instalación real de la PWA, otros navegadores, dispositivo físico, perfiles persistentes, servidor con cabeceras distintas y la invalidación de la caché ante un build nuevo sin cambio de arte. No hay linter configurado: el análisis estático aplicable es `npm run typecheck` (`vue-tsc --noEmit`). El detalle está en [docs/verificacion.md](docs/verificacion.md) y [docs/aceptacion.md](docs/aceptacion.md).
 
+## Escritorio portable para Windows 11
+
+Firenze se puede ejecutar como aplicación de escritorio Windows 11 AMD64: un único
+`desktop/bin/Firenze.exe` que embebe el build de escritorio (`desktop/dist`) con Wails v3.2.0 y lo
+sirve a WebView2 desde `http://wails.localhost`, sin servidor TCP independiente, instalador, firma
+ni actualización automática. Comparte interfaz, motor, IA en Worker y sonido con la web; el
+service worker se omite con `MODE=desktop` y las claves `firenze.*` de `localStorage` son las
+mismas, dentro del perfil WebView2 en `%LOCALAPPDATA%\Firenze`. La compilación cruzada desde WSL
+exige Go 1.27.3 o posterior, Python 3 y `libcairo2`; el destino exige Microsoft Edge WebView2
+Runtime. El detalle de compilación, datos y lista de aceptación está en
+[docs/desktop.md](docs/desktop.md).
+
 ## Despliegue
 
 Firenze queda preparada para publicarse como sitio estático en dos destinos independientes que construyen por separado (si un build falla en uno, el otro sigue sirviendo su última entrega buena), como Connect IV:
@@ -53,6 +66,8 @@ npm test
 npm run typecheck
 npm run build
 npm run preview
+npm run build:desktop
+bash desktop/build.sh
 ```
 
-`npm run build` genera el sitio estático en `dist/` con rutas relativas, utilizable desde una subruta. `npm test` ejecuta las suites del motor, del rival, del dominio, de la persistencia, de la progresión, de la coordinación del duelo, de las ayudas, de la interfaz web y la PWA, de la Academia y de la lección con `node --test`.
+`npm run build` genera el sitio estático en `dist/` con rutas relativas, utilizable desde una subruta. `npm run build:desktop` compila el frontend con base `/` en `desktop/dist/` y `bash desktop/build.sh` valida ese build y genera `desktop/bin/Firenze.exe` (ver [docs/desktop.md](docs/desktop.md)). `npm test` ejecuta las suites del motor, del rival, del dominio, de la persistencia, de la progresión, de la coordinación del duelo, de las ayudas, de la interfaz web y la PWA, de la Academia y de la lección con `node --test`.
