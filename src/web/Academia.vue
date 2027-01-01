@@ -5,9 +5,9 @@ import AcademiaCabeceraLeccion from './componentes/AcademiaCabeceraLeccion.vue';
 import AcademiaConclusion from './componentes/AcademiaConclusion.vue';
 import AcademiaDemoPanel from './componentes/AcademiaDemoPanel.vue';
 import AcademiaIndice from './componentes/AcademiaIndice.vue';
+import AcademiaNavegacion from './componentes/AcademiaNavegacion.vue';
 import AcademiaPracticaPanel from './componentes/AcademiaPracticaPanel.vue';
 import AcademiaLectura from './componentes/AcademiaLectura.vue';
-import SeparadorOrnamental from './SeparadorOrnamental.vue';
 import { CONTENIDOS } from '../academia/contenidos.ts';
 import { evaluarEjercicio } from '../academia/ejercicio.ts';
 import { TRATADOS } from '../academia/tratados.ts';
@@ -447,24 +447,12 @@ onMounted(() => {
 
         <AcademiaConclusion :contenido="contenido" />
 
-        <nav class="academia-navegacion" aria-label="Navegación entre tratados">
-          <button
-            class="boton secundario"
-            type="button"
-            :disabled="!hayAnterior"
-            @click="tratadoAnterior"
-          >
-            Tratado anterior
-          </button>
-          <button
-            class="boton secundario"
-            type="button"
-            :disabled="!haySiguiente"
-            @click="tratadoSiguiente"
-          >
-            Siguiente tratado
-          </button>
-        </nav>
+        <AcademiaNavegacion
+          :hay-anterior="hayAnterior"
+          :hay-siguiente="haySiguiente"
+          @anterior="tratadoAnterior"
+          @siguiente="tratadoSiguiente"
+        />
       </div>
     </template>
   </section>
@@ -710,12 +698,6 @@ onMounted(() => {
   font-style: italic;
   line-height: 1.6;
 }
-.academia-navegacion {
-  grid-area: navegacion;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
 @media (max-width: 980px) {
   .academia-leccion {
     grid-template-columns: minmax(0, 1fr);
@@ -740,12 +722,6 @@ onMounted(() => {
   }
   .academia-fase {
     flex: 1 1 130px;
-  }
-  .academia-navegacion {
-    flex-direction: column-reverse;
-  }
-  .academia-navegacion .boton {
-    width: 100%;
   }
 }
 @media (max-width: 560px) {
