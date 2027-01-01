@@ -10,13 +10,13 @@ import Lesson from './Lesson.vue';
 import PanelDuelo from './PanelDuelo.vue';
 import PanelElenco from './PanelElenco.vue';
 import PieFirenze from './PieFirenze.vue';
-import PreparacionPartida from './PreparacionPartida.vue';
 import ProgresoActividad from './ProgresoActividad.vue';
 import ProgresoBarras from './ProgresoBarras.vue';
 import ProgresoDonut from './ProgresoDonut.vue';
 import ProgresoLinea from './ProgresoLinea.vue';
 import SeparadorOrnamental from './SeparadorOrnamental.vue';
 import VistaAcademia from './vistas/VistaAcademia.vue';
+import VistaConfiguracion from './vistas/VistaConfiguracion.vue';
 import VitrinaHonores from './VitrinaHonores.vue';
 import { MODALIDADES, NOMBRES_MODO } from './modalidades.ts';
 import { avisoDePosicion } from './ayudas.ts';
@@ -2084,40 +2084,15 @@ async function closeLesson(): Promise<void> {
           </div>
         </section>
 
-        <section
+        <VistaConfiguracion
           v-if="vista === 'configuracion'"
-          class="vista vista--configuracion"
-          aria-labelledby="configuracion-title"
+          :iconos="iconos"
+          :preferencias="preferenciasActuales"
           :style="estiloEscena('configuracion')"
-        >
-          <div class="escena escena-configuracion">
-            <header class="cabecera-seccion">
-              <img
-                class="cabecera-seccion-icono"
-                :src="iconos.configuracion"
-                alt=""
-                aria-hidden="true"
-                width="256"
-                height="256"
-              />
-              <div class="cabecera-seccion-texto">
-                <h1 id="configuracion-title" class="cabecera-seccion-titulo">
-                  Prepara la partida
-                </h1>
-                <p class="cabecera-seccion-descripcion">
-                  Elige tu personaje, adversario, modalidad y ayudas de juego.
-                </p>
-              </div>
-            </header>
-
-            <PreparacionPartida
-              :preferencias="preferenciasActuales"
-              @cambiar="cambiarPreferencias"
-              @empezar="empezarPartida"
-              @abrir-ficha="abrirFicha($event, true)"
-            />
-          </div>
-        </section>
+          @cambiar="cambiarPreferencias"
+          @empezar="empezarPartida"
+          @abrir-ficha="abrirFicha($event, true)"
+        />
       </template>
 
       <div v-else class="contenedor lesson-contenedor">
