@@ -274,7 +274,7 @@ Roles:
   lenguaje en navegación, acciones, modos y estados.
 - **Botones con icono**: base común `.boton` (alto mínimo de 2,5 rem, borde de
   2 px y radio de 6 px) e icono `.boton-icono` de 1.25em, que acompaña siempre a
-  la etiqueta en texto y nunca la sustituye (`src/web/styles.css`).
+  la etiqueta en texto y nunca la sustituye (`src/web/estilos/08-buttons.css`).
 - **Sin materiales ajenos**: nada de vidrio esmerilado, neón, plástico ni
   estéticas de otras ambientaciones de la colección.
 
@@ -371,7 +371,8 @@ vitrina de honores; pie.
   Academia.». A su derecha muestra las **ocho portadas del lote 08** (1200 ×
   1600 px, sin marcos) en rejilla de cuatro columnas, cada una con su número
   romano y título y acentos por tratado (`--fz-academia-*`); cada portada es un
-  botón que abre su tratado en la vista Academia (`src/web/App.vue:682-685,1399`).
+  botón que abre su tratado en la vista Academia (`src/web/vistas/VistaInicio.vue` y
+  `src/web/App.vue`).
   Las ocho capitulares del lote 08 se consumen en los tratados de la Academia.
 - La **vitrina de honores** «La vitrina de honores.» usa el componente
   compartido `src/web/VitrinaHonores.vue` (copia de VitrinaLogros de Connect IV):
@@ -389,7 +390,7 @@ vitrina de honores; pie.
   personaje, adversario, modalidad y ayudas de juego.»), como Progreso y
   Academia; comparte con Progreso el ritmo de la escena (hueco de 26 px a 1440)
   y la escena interior limitada a `max-height: 100svh`
-  (`src/web/App.vue:2087-2120`).
+  (`src/web/estilos/04-content-scenes.css`).
 - Rejilla de dos columnas `.config-rejilla` (formulario a la izquierda y
   `aside.config-previa` a la derecha) con grupos
   `fieldset.grupo.panel.pergamino`:
@@ -490,27 +491,28 @@ vitrina de honores; pie.
 
 - Índice con los ocho tratados en orden fijo, con portada, número romano, título
   y resumen; cada portada abre su tratado. Incluye el acceso «Practicar en una
-  partida» que lleva a Configuración (`src/web/Academia.vue:350-415`).
+  partida» que lleva a Configuración (`src/web/componentes/AcademiaIndice.vue`).
 - Vista de tratado con cabecera editorial, portada, contexto, ficha didáctica
   con conceptos clave, explicación con la capitular ilustrada como inicial del
-  primer párrafo y principio estratégico (`src/web/Academia.vue:416-505`).
+  primer párrafo y principio estratégico (`src/web/componentes/AcademiaLectura.vue`).
 - Pestañas **Demostración** y **Práctica** con el tablero de la misma escala
-  que el duelo (`src/web/Academia.vue:507-575`). La demostración avanza paso a
+  que el duelo (`src/web/Academia.vue`). La demostración avanza paso a
   paso con controles de anterior, siguiente, indicador de paso y reinicio
-  (`src/web/Academia.vue:576-634`).
+  (`src/web/componentes/AcademiaDemoPanel.vue`).
 - Ejercicio interactivo con selección de casilla, pista, comprobar, ver solución
   y reinicio; los aciertos, errores y la pista se anuncian en una región viva.
   La cabecera usa el título breve «Ejercicio» y el enunciado completo se muestra
   debajo como párrafo de lectura, siguiendo la separación de Jade VI.
   La evaluación solo acepta la solución canónica fijada para cada tratado; los
   intentos ilegales o insuficientes no alteran la posición
-  (`src/web/Academia.vue:636-707`).
+  (`src/web/componentes/AcademiaPracticaPanel.vue`).
 - El taller tiene relleno lateral propio para separar el tablero del borde del
   panel, sin cambiar el componente `Board`. La conclusión usa una columna
   contraíble y altura natural, alineada arriba, en lugar de estirarse al alto
   de la lectura; sus elementos de texto permiten contraer el ancho intrínseco.
 - Navegación al tratado anterior y siguiente y vuelta al índice
-  (`src/web/Academia.vue:709-740`). Los controles de demostración y práctica
+  (`src/web/componentes/AcademiaNavegacion.vue` y `src/web/componentes/AcademiaCabeceraLeccion.vue`).
+  Los controles de demostración y práctica
   deben caber en móvil sin recortes ni desbordamiento; el estado es efímero y
   no se persiste ni escribe en las claves del duelo.
 - Portada de respaldo tipográfica con el número romano si faltara una imagen.
@@ -601,7 +603,7 @@ vitrina de honores; pie.
   arte de cambiar el destino» y ornamento, integrada con el fondo del tema y
   legible en ambos.
 - La banda se muestra a ancho completo con tope de 1000 px
-  (`src/web/styles.css:2081-2107`).
+  (`src/web/estilos/17-footer.css`).
 - En anchos estrechos la ilustración y la leyenda se apilan sin solaparse ni
   generar desbordamiento horizontal; la composición no desborda a 320 px
   (comprobación visual en navegador pendiente).
