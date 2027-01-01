@@ -32,8 +32,6 @@ export const ICONOS = {
   estadoVictoria: 'iconos/icono-estado-victoria.webp',
   estadoDerrota: 'iconos/icono-estado-derrota.webp',
   estadoEmpate: 'iconos/icono-estado-empate.webp',
-  estadoBloqueado: 'iconos/icono-estado-bloqueado.webp',
-  candado: 'iconos/icono-candado.webp',
   personaje: 'iconos/icono-personaje.webp',
   adversario: 'iconos/icono-adversario.webp',
 } as const;
@@ -85,8 +83,6 @@ export function recursosIconos(base: string): RecursosIconos {
     estadoVictoria: rutaIcono(base, 'estadoVictoria'),
     estadoDerrota: rutaIcono(base, 'estadoDerrota'),
     estadoEmpate: rutaIcono(base, 'estadoEmpate'),
-    estadoBloqueado: rutaIcono(base, 'estadoBloqueado'),
-    candado: rutaIcono(base, 'candado'),
     personaje: rutaIcono(base, 'personaje'),
     adversario: rutaIcono(base, 'adversario'),
   };

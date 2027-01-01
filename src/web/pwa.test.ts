@@ -185,9 +185,9 @@ test('el manifiesto es JSON válido con icono any y los campos requeridos', () =
   assert.ok(existsSync(resolve(raiz, 'public', 'art', 'favicon-firenze.png')));
 });
 
-test('ARTE coincide exactamente con los 126 recursos de public/art/', () => {
+test('ARTE coincide exactamente con los 124 recursos de public/art/', () => {
   const arte = listarArte(resolve(raiz, 'public', 'art'));
-  assert.equal(arte.length, 126);
+  assert.equal(arte.length, 124);
   const declarados = arteDeSw(serviceWorker);
   assert.equal(new Set(declarados).size, declarados.length);
   assert.deepEqual([...declarados].sort(), arte);
@@ -228,8 +228,10 @@ test('install precachea shell, arte y assets del índice, incluidos chunks impor
   const entorno = ejecutarServiceWorker(serviceWorker, {
     archivos: {
       '/index.html': html,
-      '/assets/index-1.js': 'import "./chunk-1.js";',
+      '/assets/index-1.js':
+        'import "./chunk-1.js"; new Worker(new URL("ia.worker-1.js", import.meta.url), { type: "module" });',
       '/assets/chunk-1.js': 'export const x = 1;',
+      '/assets/ia.worker-1.js': 'self.onmessage = () => {};',
     },
     fallar: ['/art/emblema-firenze.webp'],
   });
@@ -244,6 +246,7 @@ test('install precachea shell, arte y assets del índice, incluidos chunks impor
   assert.ok(entorno.datos.has('/assets/index-1.js'));
   assert.ok(entorno.datos.has('/assets/index-1.css'));
   assert.ok(entorno.datos.has('/assets/chunk-1.js'));
+  assert.ok(entorno.datos.has('/assets/ia.worker-1.js'));
 });
 
 test('la navegación con red devuelve el índice nuevo y poda los assets del build anterior', async () => {

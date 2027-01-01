@@ -83,6 +83,7 @@ function opcionesFijas(azar: () => number = () => 1) {
 class TrabajadorFalso implements TrabajadorIa {
   readonly mensajes: SolicitudTrabajoIa[] = [];
   private oyente: ((respuesta: unknown) => void) | null = null;
+  private oyenteError: (() => void) | null = null;
   private terminado = false;
 
   get estaTerminado(): boolean {
@@ -98,13 +99,19 @@ class TrabajadorFalso implements TrabajadorIa {
     this.terminado = true;
   }
 
-  escuchar(oyente: (respuesta: unknown) => void): void {
+  escuchar(oyente: (respuesta: unknown) => void, oyenteError: () => void): void {
     this.oyente = oyente;
+    this.oyenteError = oyenteError;
   }
 
   responder(id: number, resultado: ResultadoIa | null): void {
     if (this.terminado) return;
     this.oyente?.({ id, resultado });
+  }
+
+  fallar(): void {
+    if (this.terminado) return;
+    this.oyenteError?.();
   }
 }
 
@@ -298,6 +305,29 @@ test('Gestor con doble de Worker descarta la respuesta obsoleta', async () => {
 
   gestor.cerrar();
   assert.equal(await gestor.solicitarJugada(posicion, 'normal'), null);
+});
+
+test('Gestor: un error del Worker resuelve con respaldo síncrono y lo desmonta', async () => {
+  const trabajadores: TrabajadorFalso[] = [];
+  const gestor = crearGestorIa({
+    crearTrabajador: () => {
+      const trabajador = new TrabajadorFalso();
+      trabajadores.push(trabajador);
+      return trabajador;
+    },
+  });
+  const posicion = initialPosition();
+  const solicitud = gestor.solicitarJugada(posicion, 'facil');
+  const primero = trabajadores[0];
+  assert.ok(primero);
+  primero?.fallar();
+  const resultado = await solicitud;
+  assert.notEqual(resultado, null);
+  if (resultado !== null) {
+    assert.ok(legalMoves(posicion).includes(resultado.jugada));
+  }
+  assert.equal(primero?.estaTerminado, true);
+  gestor.cerrar();
 });
 
 test('Gestor sin Worker usa respaldo síncrono y cerrar resuelve pendientes', async () => {

@@ -7,7 +7,7 @@ import type { RespuestaTrabajoIa, SolicitudTrabajoIa } from './ia.worker.ts';
 export interface TrabajadorIa {
   postMessage(mensaje: SolicitudTrabajoIa): void;
   terminate(): void;
-  escuchar(oyente: (respuesta: unknown) => void): void;
+  escuchar(oyente: (respuesta: unknown) => void, oyenteError: () => void): void;
 }
 
 export interface OpcionesGestorIa {
@@ -22,6 +22,8 @@ export interface GestorIa {
 
 interface Pendiente {
   readonly id: number;
+  readonly position: Position;
+  readonly nivel: NivelIa;
   readonly resolver: (resultado: ResultadoIa | null) => void;
 }
 
@@ -34,8 +36,11 @@ function crearTrabajadorNavegador(): TrabajadorIa | null {
     return {
       postMessage: (mensaje) => nativo.postMessage(mensaje),
       terminate: () => nativo.terminate(),
-      escuchar: (oyente) => {
+      escuchar: (oyente, oyenteError) => {
         nativo.onmessage = (evento) => oyente(evento.data);
+        // Sin Worker cargado (p. ej. offline sin precache) el mensaje no llega nunca.
+        nativo.onerror = () => oyenteError();
+        nativo.onmessageerror = () => oyenteError();
       },
     };
   } catch {
@@ -81,12 +86,20 @@ export function crearGestorIa(opciones?: OpcionesGestorIa): GestorIa {
     actual.resolver(datos.resultado);
   };
 
+  const fallar = (): void => {
+    desmontarTrabajador();
+    const actual = pendiente;
+    if (actual === null) return;
+    pendiente = null;
+    actual.resolver(buscarJugada(actual.position, actual.nivel));
+  };
+
   const asegurarTrabajador = (): TrabajadorIa | null => {
     if (trabajador !== null) return trabajador;
     const creado = crearTrabajador();
     if (creado === null) return null;
     trabajador = creado;
-    creado.escuchar(recibir);
+    creado.escuchar(recibir, fallar);
     return creado;
   };
 
@@ -98,7 +111,7 @@ export function crearGestorIa(opciones?: OpcionesGestorIa): GestorIa {
     secuencia = id;
 
     return new Promise<ResultadoIa | null>((resolver) => {
-      const nuevoPendiente: Pendiente = { id, resolver };
+      const nuevoPendiente: Pendiente = { id, position, nivel, resolver };
       pendiente = nuevoPendiente;
 
       const activo = asegurarTrabajador();

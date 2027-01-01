@@ -90,7 +90,6 @@ const ARTE = [
   "art/iconos/icono-adversario.webp",
   "art/iconos/icono-anterior.webp",
   "art/iconos/icono-aviso.webp",
-  "art/iconos/icono-candado.webp",
   "art/iconos/icono-cerrar.webp",
   "art/iconos/icono-como-jugar.webp",
   "art/iconos/icono-comprobar.webp",
@@ -98,7 +97,6 @@ const ARTE = [
   "art/iconos/icono-confirmar.webp",
   "art/iconos/icono-continuar.webp",
   "art/iconos/icono-deshacer.webp",
-  "art/iconos/icono-estado-bloqueado.webp",
   "art/iconos/icono-estado-derrota.webp",
   "art/iconos/icono-estado-empate.webp",
   "art/iconos/icono-estado-victoria.webp",
@@ -197,6 +195,15 @@ async function descubrirAssets(html) {
         if (assets.has(ruta)) continue;
         assets.add(ruta);
         if (ruta.endsWith(".js")) pendientes.push(ruta);
+      }
+      // El Worker de IA se emite como hermano del chunk: new URL("ia.worker-X.js", import.meta.url).
+      for (const coincidencia of texto.matchAll(
+        /new URL\(\s*["']([A-Za-z0-9._-]+\.js)["']\s*,\s*import\.meta\.url\s*\)/g,
+      )) {
+        const ruta = `${PREFIJO_ASSETS}${coincidencia[1]}`;
+        if (assets.has(ruta)) continue;
+        assets.add(ruta);
+        pendientes.push(ruta);
       }
     } catch {
       // Si un chunk no se puede leer, se cacheará bajo demanda.
