@@ -16,15 +16,16 @@ const CLAVES = [
   'manuscritoBase',
   'marcoTablero',
   'texturaCuero',
+  'texturaCueroTenido',
   'texturaMarmol',
   'texturaNogal',
 ] as const;
 
-test('MATERIALES define las nueve claves esperadas con rutas únicas', () => {
+test('MATERIALES define las diez claves esperadas con rutas únicas', () => {
   assert.deepEqual(Object.keys(MATERIALES).sort(), [...CLAVES].sort());
   const rutas = Object.values(MATERIALES);
-  assert.equal(rutas.length, 9);
-  assert.equal(new Set(rutas).size, 9);
+  assert.equal(rutas.length, 10);
+  assert.equal(new Set(rutas).size, 10);
   for (const ruta of rutas) {
     assert.match(ruta, /^(tablero|materiales)\/[a-z-]+\.webp$/);
   }

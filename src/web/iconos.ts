@@ -34,6 +34,8 @@ export const ICONOS = {
   estadoEmpate: 'iconos/icono-estado-empate.webp',
   estadoBloqueado: 'iconos/icono-estado-bloqueado.webp',
   candado: 'iconos/icono-candado.webp',
+  personaje: 'iconos/icono-personaje.webp',
+  adversario: 'iconos/icono-adversario.webp',
 } as const;
 
 export type ClaveIcono = keyof typeof ICONOS;
@@ -85,5 +87,7 @@ export function recursosIconos(base: string): RecursosIconos {
     estadoEmpate: rutaIcono(base, 'estadoEmpate'),
     estadoBloqueado: rutaIcono(base, 'estadoBloqueado'),
     candado: rutaIcono(base, 'candado'),
+    personaje: rutaIcono(base, 'personaje'),
+    adversario: rutaIcono(base, 'adversario'),
   };
 }

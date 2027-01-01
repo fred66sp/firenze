@@ -38,15 +38,17 @@ const CLAVES = [
   'estadoEmpate',
   'estadoBloqueado',
   'candado',
+  'personaje',
+  'adversario',
 ] as const;
 
 const DIRECTORIO_ICONOS = resolve(process.cwd(), 'public', 'art', 'iconos');
 
-test('ICONOS define las 33 claves esperadas con rutas únicas', () => {
+test('ICONOS define las 35 claves esperadas con rutas únicas', () => {
   assert.deepEqual(Object.keys(ICONOS).sort(), [...CLAVES].sort());
   const rutas = Object.values(ICONOS);
-  assert.equal(rutas.length, 33);
-  assert.equal(new Set(rutas).size, 33);
+  assert.equal(rutas.length, 35);
+  assert.equal(new Set(rutas).size, 35);
   for (const ruta of rutas) {
     assert.match(ruta, /^iconos\/icono-[a-z-]+\.webp$/);
   }
@@ -62,15 +64,19 @@ test('cada icono existe en public/art/iconos/ y el directorio coincide con ICONO
   assert.deepEqual(enDisco, declarados);
 });
 
-test('los nombres de ICONOS coinciden con la tabla de 04-iconografia.md', () => {
-  const doc = readFileSync(
-    resolve(process.cwd(), 'docs', 'art-requests', '04-iconografia.md'),
-    'utf8',
-  );
-  const nombresDoc = [...doc.matchAll(/^\|\s*`(icono-[a-z-]+\.png)`\s*\|/gm)]
-    .map((match) => match[1]?.replace(/\.png$/, '.webp'))
-    .sort();
-  assert.equal(nombresDoc.length, 33);
+test('los nombres de ICONOS coinciden con las tablas de 04-iconografia.md y 07-iconos-elenco.md', () => {
+  const leerTabla = (archivo: string): string[] => {
+    const doc = readFileSync(resolve(process.cwd(), 'docs', 'art-requests', archivo), 'utf8');
+    return [...doc.matchAll(/^\|\s*`(icono-[a-z-]+\.png)`\s*\|/gm)].map((match) =>
+      (match[1] ?? '').replace(/\.png$/, '.webp'),
+    );
+  };
+  const base = leerTabla('04-iconografia.md');
+  const elenco = leerTabla('07-iconos-elenco.md');
+  assert.equal(base.length, 33);
+  assert.equal(elenco.length, 2);
+  const nombresDoc = [...base, ...elenco].sort();
+  assert.equal(nombresDoc.length, 35);
   const declarados = Object.values(ICONOS).map((ruta) => basename(ruta)).sort();
   assert.deepEqual(nombresDoc, declarados);
 });

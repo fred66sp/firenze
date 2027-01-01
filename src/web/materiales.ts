@@ -7,6 +7,7 @@ export const MATERIALES = {
   texturaNogal: 'materiales/textura-nogal.webp',
   texturaMarmol: 'materiales/textura-marmol.webp',
   texturaCuero: 'materiales/textura-cuero.webp',
+  texturaCueroTenido: 'materiales/textura-cuero-tenido.webp',
   manuscritoBase: 'materiales/manuscrito-base.webp',
 } as const;
 
@@ -31,6 +32,7 @@ export function recursosMateriales(base: string): RecursosMateriales {
     texturaNogal: rutaMaterial(base, 'texturaNogal'),
     texturaMarmol: rutaMaterial(base, 'texturaMarmol'),
     texturaCuero: rutaMaterial(base, 'texturaCuero'),
+    texturaCueroTenido: rutaMaterial(base, 'texturaCueroTenido'),
     manuscritoBase: rutaMaterial(base, 'manuscritoBase'),
   };
 }
