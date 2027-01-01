@@ -216,8 +216,10 @@ Roles:
   panel), filo claro superior y esquinas de radio moderado. Se evita el exceso
   de marcos y el ornamento por el ornamento.
 - **Filigranas y esquinas**: las piezas ornamentales se reservan a paneles
-  principales (portada, vitrina, diálogos y tablero); los paneles secundarios
-  conservan un filete fino.
+  principales (cabecera de Jugar y paneles de Academia, Progreso y
+  Configuración); los paneles secundarios conservan un filete fino. La esquina
+  ornamental se repite en las cuatro esquinerías, espejada según la esquina, y
+  la filigrana central remata el panel por arriba.
 - **Cartela ornamental**: solo si tiene función visual diferenciada y un
   consumidor real; no se añade como decoración sin uso.
 - **Iconografía**: estilo coherente de grabado y color contenido, con el mismo
@@ -361,10 +363,15 @@ tablero de presentación; protagonistas; Academia; vitrina de honores; pie.
 
 ### 5.8 Pie
 
-- Banda ilustrada con identidad FIRENZE, lema «El arte de cambiar el destino» y
-  ornamento, integrada con el fondo del tema y legible en ambos.
+- Pie común en las cinco secciones, oculto durante la lección: separador
+  ornamental centrado sobre la banda ilustrada con identidad FIRENZE, lema «El
+  arte de cambiar el destino» y ornamento, integrada con el fondo del tema y
+  legible en ambos.
+- La banda se muestra a ancho completo con tope de 1000 px
+  (`src/web/styles.css:786-812`).
 - En anchos estrechos la ilustración y la leyenda se apilan sin solaparse ni
-  generar desbordamiento horizontal.
+  generar desbordamiento horizontal; la composición no desborda a 320 px
+  (comprobación visual en navegador pendiente).
 - El pie no tapa controles ni compite con el contenido; no incluye enlaces
   externos ni recursos remotos.
 
@@ -509,8 +516,12 @@ producen cuarenta ilustraciones distintas.
 
 ### Lote 8 — Ornamentos y pie
 
-**Solicitado** el 1 de enero de 2027 en
-`docs/art-requests/05-ornamentos-y-pie.md`.
+**Recibido** como lote artístico 05 el 1 de enero de 2027: 4 PNG RGBA con
+transparencia servidos como WebP con alfa sin reescalar; el separador y la
+filigrana se muestran en la cabecera de los paneles principales, la esquina en
+las cuatro esquinerías espejadas y la banda en el pie común con el separador
+encima (`docs/art-requests/05-ornamentos-y-pie.md`, `docs/art-inventory.md`
+§2.7). Aceptación visual del artefacto pendiente de Alfredo.
 
 | Pieza | Cantidad | Dimensiones objetivo | Formato | Uso |
 |---|---:|---|---|---|

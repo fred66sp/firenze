@@ -655,9 +655,58 @@ const ITEMS = [
     alpha: true,
     estado: "reservado",
   },
+  // Lote 05: ornamentos y pie (4 recursos WebP con alfa).
+  {
+    thumb: "59-separador-ornamental-webp.png",
+    rel: "ornamentos/separador-ornamental.webp",
+    origen: "docs/art/originals/lote-05/separador-ornamental.png (1200 × 120 px, PNG con alfa)",
+    consumo:
+      "Separador ornamental horizontal entre secciones y filetes; se muestra centrado sobre el pie común de todas las vistas.",
+    evid: "src/web/ornamentos.ts:2; src/web/SeparadorOrnamental.vue:4,9-10; src/web/PieFirenze.vue:10; src/web/App.vue:435",
+    w: 1200,
+    h: 120,
+    alpha: true,
+    estado: "en-uso",
+  },
+  {
+    thumb: "60-esquina-ornamental-webp.png",
+    rel: "ornamentos/esquina-ornamental.webp",
+    origen: "docs/art/originals/lote-05/esquina-ornamental.png (240 × 240 px, PNG con alfa)",
+    consumo:
+      "Esquina ornamental de los paneles principales (Jugar, Academia, Progreso y Configuración), repetida en las cuatro esquinerías y espejada según la esquina.",
+    evid: "src/web/ornamentos.ts:3; src/web/EsquinasPanel.vue:9-18; src/web/App.vue:4,276,356,386,409; src/web/styles.css:768-772",
+    w: 240,
+    h: 240,
+    alpha: true,
+    estado: "en-uso",
+  },
+  {
+    thumb: "61-filigrana-central-webp.png",
+    rel: "ornamentos/filigrana-central.webp",
+    origen: "docs/art/originals/lote-05/filigrana-central.png (640 × 72 px, PNG con alfa)",
+    consumo:
+      "Filigrana ornamental centrada como remate superior de los paneles principales.",
+    evid: "src/web/ornamentos.ts:4; src/web/FiligranaCentral.vue:4,9-10; src/web/App.vue:5,277,357,387,410; src/web/styles.css:739-746",
+    w: 640,
+    h: 72,
+    alpha: true,
+    estado: "en-uso",
+  },
+  {
+    thumb: "62-banda-pie-webp.png",
+    rel: "pie/banda-pie.webp",
+    origen: "docs/art/originals/lote-05/banda-pie.png (1920 × 640 px, PNG con alfa)",
+    consumo:
+      "Banda ilustrada del pie común con identidad FIRENZE, lirio florentino y lema «El arte de cambiar el destino».",
+    evid: "src/web/ornamentos.ts:5; src/web/PieFirenze.vue:5,13; src/web/App.vue:7,435; src/web/styles.css:806-812",
+    w: 1920,
+    h: 640,
+    alpha: true,
+    estado: "en-uso",
+  },
 ];
 
-// Originales PNG conservados en docs/art/originals/ (lotes 01, 02, 03 y 04; no servidos).
+// Originales PNG conservados en docs/art/originals/ (lotes 01, 02, 03, 04 y 05; no servidos).
 const ORIGINALS = [
   {
     lote: "lote-01",
@@ -1123,6 +1172,38 @@ const ORIGINALS = [
     alpha: true,
     estado: "Origen de public/art/iconos/icono-candado.webp (256 × 256 px)",
   },
+  {
+    lote: "lote-05",
+    name: "separador-ornamental.png",
+    w: 1200,
+    h: 120,
+    alpha: true,
+    estado: "Origen de public/art/ornamentos/separador-ornamental.webp (1200 × 120 px)",
+  },
+  {
+    lote: "lote-05",
+    name: "esquina-ornamental.png",
+    w: 240,
+    h: 240,
+    alpha: true,
+    estado: "Origen de public/art/ornamentos/esquina-ornamental.webp (240 × 240 px)",
+  },
+  {
+    lote: "lote-05",
+    name: "filigrana-central.png",
+    w: 640,
+    h: 72,
+    alpha: true,
+    estado: "Origen de public/art/ornamentos/filigrana-central.webp (640 × 72 px)",
+  },
+  {
+    lote: "lote-05",
+    name: "banda-pie.png",
+    w: 1920,
+    h: 640,
+    alpha: true,
+    estado: "Origen de public/art/pie/banda-pie.webp (1920 × 640 px)",
+  },
 ];
 
 // Miniatura de la cartela original sin consumidor (no servida).
@@ -1163,6 +1244,10 @@ const CHECKS = [
       ':recursos="recursos"',
       "recursosIconos",
       "boton-icono",
+      "PieFirenze",
+      "panel-ornamentado",
+      "EsquinasPanel",
+      "FiligranaCentral",
     ],
   },
   {
@@ -1227,7 +1312,40 @@ const CHECKS = [
   },
   {
     file: "src/web/styles.css",
-    needles: [".header-art", ".header-paisaje", ".header-emblema", ".boton", ".boton-icono"],
+    needles: [
+      ".header-art",
+      ".header-paisaje",
+      ".header-emblema",
+      ".boton",
+      ".boton-icono",
+      ".panel-esquina--sd",
+      "scaleX(-1)",
+      ".pie-banda",
+    ],
+  },
+  {
+    file: "src/web/ornamentos.ts",
+    needles: [
+      "'ornamentos/separador-ornamental.webp'",
+      "'pie/banda-pie.webp'",
+      "ORNAMENTOS",
+    ],
+  },
+  {
+    file: "src/web/SeparadorOrnamental.vue",
+    needles: ["separador-ornamental"],
+  },
+  {
+    file: "src/web/EsquinasPanel.vue",
+    needles: ["panel-esquina--si", "panel-esquina--id", "ornamentos.esquina"],
+  },
+  {
+    file: "src/web/FiligranaCentral.vue",
+    needles: ["filigrana-central"],
+  },
+  {
+    file: "src/web/PieFirenze.vue",
+    needles: ["bandaPie", "pie-banda"],
   },
 ];
 for (const check of CHECKS) {

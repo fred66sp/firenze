@@ -8,17 +8,19 @@ visual hermano se publica en `.explanations/art-catalog/firenze-asset-catalog.pd
 y se regenera con `node .explanations/art-catalog/build.mjs`, siguiendo
 `.explanations/art-catalog/AGENTS.md`.
 
-Cifras vigentes: **57 recursos servidos**, **40 en uso visual**, **17 servidos
-reservados** para vistas pendientes sin consumo visual todavía, **58 originales
-conservados** (8 del lote 01, 8 del lote 02, 9 del lote 03 y 33 del lote 04, no
-servidos) y **1 recurso sin consumidor** (`cartela-firenze.png`, original
-conservado y no servido).
+Cifras vigentes: **61 recursos servidos**, **44 en uso visual**, **17 servidos
+reservados** para vistas pendientes sin consumo visual todavía, **62 originales
+conservados** (8 del lote 01, 8 del lote 02, 9 del lote 03, 33 del lote 04 y 4
+del lote 05, no servidos) y **1 recurso sin consumidor** (`cartela-firenze.png`,
+original conservado y no servido).
 
 Aceptaciones registradas en §7: los lotes 01 y 02 se aceptaron el 1 de enero de
 2027 tras revisar sus artefactos y el catálogo visual; los artefactos de los
 lotes 03 y 04 (`.explanations/lote-04-iconografia.html`) se aceptaron el 1 de
-enero de 2027 tras revisión de Alfredo; el render de la aplicación en navegador
-de ambos lotes sigue pendiente de verificación final.
+enero de 2027 tras revisión de Alfredo; el artefacto del lote 05
+(`.explanations/lote-05-ornamentos-y-pie.html`) está pendiente de revisión visual
+de Alfredo y el render de la aplicación en navegador de ambos lotes sigue
+pendiente de verificación final.
 
 Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 (`../jade-vi/.explanations/art-catalog/`, `../jade-vi/docs/art-inventory.md`) y
@@ -35,7 +37,8 @@ Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 | Materiales y manuscrito | 4 | 4 | 0 | WebP con alfa, WebP sin alfa |
 | Escenas ambientales día/noche | 8 | 8 | 0 | WebP sin alfa |
 | Iconografía | 33 | 16 | 17 | WebP con alfa |
-| **Total** | **57** | **40** | **17** | |
+| Ornamentos y pie | 4 | 4 | 0 | WebP con alfa |
+| **Total** | **61** | **44** | **17** | |
 
 Los 17 recursos sin uso visual de Iconografía están servidos en
 `public/art/iconos/` y reservados para vistas y controles que aún no existen
@@ -44,9 +47,10 @@ Los 17 recursos sin uso visual de Iconografía están servidos en
 ## 2. Arte servido por función
 
 Los ficheros se sirven desde `public/art/`, `public/art/escenas/`,
-`public/art/tablero/`, `public/art/materiales/` y `public/art/iconos/`. El peso
-es el tamaño real en disco en bytes y kibibytes (1 KiB = 1024 bytes); el total
-servido es 6 344 126 bytes (6 195,4 KiB).
+`public/art/tablero/`, `public/art/materiales/`, `public/art/iconos/`,
+`public/art/ornamentos/` y `public/art/pie/`. El peso es el tamaño real en disco
+en bytes y kibibytes (1 KiB = 1024 bytes); el total servido es 6 820 554 bytes
+(6 660,7 KiB).
 
 ### 2.1 Identidad y favicon
 
@@ -221,11 +225,43 @@ Suma de los 33 recursos: 617 032 bytes (602,6 KiB). `src/web/iconos.test.ts`
 en `public/art/iconos/` y la coincidencia de nombres con la tabla de
 `docs/art-requests/04-iconografia.md`.
 
+### 2.7 Ornamentos y pie
+
+Cuatro recursos del lote 05, todos WebP con alfa (4 bandas), sin reescalar desde
+sus originales: tres ornamentos en `public/art/ornamentos/` y la banda ilustrada
+en `public/art/pie/`. El módulo `src/web/ornamentos.ts` declara las cuatro claves
+(`ORNAMENTOS`), la ruta `rutaOrnamento` y `recursosOrnamentos`.
+
+El **pie común** (`src/web/PieFirenze.vue`) muestra el separador sobre la banda y
+se monta en `src/web/App.vue` al pie de las cinco secciones, oculto cuando la
+lección está abierta (`v-if="!lessonOpen"`, `src/web/App.vue:205`); la banda mide
+el ancho completo con tope de 1000 px (`src/web/styles.css:786-812`). Los
+**paneles ornamentados** (`.panel-ornamentado`) son la cabecera de Jugar
+(`.vista-cabecera`) y el panel de Academia, Progreso y Configuración
+(`.vista-panel`): llevan la misma esquina en las cuatro esquinerías, espejadas
+por CSS (`scaleX(-1)`, `scaleY(-1)` y `rotate(180deg)`), y la filigrana como
+remate superior.
+
+_4 recursos; 4 en uso, 0 sin uso visual._
+
+| Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
+|---|---|---|---:|---:|---:|---|---|---|
+| `ornamentos/separador-ornamental.webp` | Separador ornamental horizontal entre secciones y filetes; se muestra centrado sobre la banda del pie común. | 1200 × 120 px | WebP con alfa (4 bandas) | 32 088 | 31,3 | `docs/art/originals/lote-05/separador-ornamental.png` | Sí | `src/web/ornamentos.ts:2` (`ORNAMENTOS.separador`), `src/web/SeparadorOrnamental.vue:4,9-10`, `src/web/PieFirenze.vue:2,10`, `src/web/App.vue:205,435` y `src/web/styles.css:796-804` (`.separador-ornamental`) |
+| `ornamentos/esquina-ornamental.webp` | Esquina ornamental de paneles principales, repetida en las cuatro esquinerías y espejada según la esquina. | 240 × 240 px | WebP con alfa (4 bandas) | 7 922 | 7,7 | `docs/art/originals/lote-05/esquina-ornamental.png` | Sí | `src/web/ornamentos.ts:3` (`ORNAMENTOS.esquina`), `src/web/EsquinasPanel.vue:8-18` (cuatro imágenes espejadas), `src/web/App.vue:4,275-276,355-356,385-386,408-409` (Jugar, Academia, Progreso y Configuración) y `src/web/styles.css:748-784` (`.panel-esquina--si/sd/ii/id` con `scaleX(-1)`, `scaleY(-1)` y `rotate(180deg)`) |
+| `ornamentos/filigrana-central.webp` | Filigrana ornamental centrada como remate superior de los paneles principales. | 640 × 72 px | WebP con alfa (4 bandas) | 18 448 | 18,0 | `docs/art/originals/lote-05/filigrana-central.png` | Sí | `src/web/ornamentos.ts:4` (`ORNAMENTOS.filigrana`), `src/web/FiligranaCentral.vue:4,9-10`, `src/web/App.vue:5,277,357,387,410` y `src/web/styles.css:739-746` (`.filigrana-central`) |
+| `pie/banda-pie.webp` | Banda ilustrada del pie común con identidad FIRENZE, lirio florentino y lema «El arte de cambiar el destino». | 1920 × 640 px | WebP con alfa (4 bandas) | 417 970 | 408,2 | `docs/art/originals/lote-05/banda-pie.png` | Sí | `src/web/ornamentos.ts:5` (`ORNAMENTOS.bandaPie`), `src/web/PieFirenze.vue:5,11-19` (banda en 13, `alt` «Firenze — El arte de cambiar el destino» en 14), `src/web/App.vue:7,205,435` y `src/web/styles.css:786-812` (`.pie`, `.pie-banda`) |
+
+Suma de los 4 recursos: 476 428 bytes (465,3 KiB). `src/web/ornamentos.test.ts`
+(4 pruebas) verifica las cuatro claves de `ORNAMENTOS`, la existencia de los
+cuatro ficheros en `public/art/ornamentos/` y `public/art/pie/` y la
+coincidencia de nombres con la tabla de
+`docs/art-requests/05-ornamentos-y-pie.md`.
+
 ## 3. Originales conservados fuera del directorio servido
 
-Se conservan cuatro paquetes, con 58 PNG en total (8 del lote 01, 8 del lote 02,
-9 del lote 03 y 33 del lote 04), todos fuera del directorio servido en
-`docs/art/originals/`.
+Se conservan cinco paquetes, con 62 PNG en total (8 del lote 01, 8 del lote 02,
+9 del lote 03, 33 del lote 04 y 4 del lote 05), todos fuera del directorio
+servido en `docs/art/originals/`.
 
 El paquete recibido del lote 01 es
 `docs/art/originals/firenze-arte-lote-01-identidad.zip` (24 155 207 bytes,
@@ -383,6 +419,35 @@ Notas de correspondencia con la solicitud 04
   la del lote 04 en la aplicación renderizada en navegador sigue pendiente y no
   se declara en este inventario.
 
+El paquete recibido del lote 05 es
+`docs/art/originals/firenze-arte-lote-05-ornamentos-y-pie.zip` (1 585 079
+bytes, 1 547,9 KiB, SHA-256
+`e7f64c4eb9a1d8cca1743cc136759df74ef86b0ef1816f487f31727e345021f6`).
+Contiene 4 PNG RGBA (4 bandas) (1 584 593 bytes sin comprimir, 1 547,5 KiB),
+extraídos y conservados sin modificar en `docs/art/originals/lote-05/`, fuera
+del directorio servido. Los 4 PNG coinciden por SHA-256 con las entradas del
+ZIP.
+
+| Original | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | SHA-256 | Destino / estado respecto al recurso servido |
+|---|---|---|---:|---:|---|---|
+| `docs/art/originals/lote-05/separador-ornamental.png` | 1200 × 120 px | PNG RGBA (4 bandas) | 95 043 | 92,8 | `f20fbaddb06ab3b2bc302ecff8b68ce14584260dacbb0797bf50580ca4bf4c10` | Origen de `public/art/ornamentos/separador-ornamental.webp`; no se sirve |
+| `docs/art/originals/lote-05/esquina-ornamental.png` | 240 × 240 px | PNG RGBA (4 bandas) | 21 698 | 21,2 | `1625c2637c744ab912f36de0857462f5c5f61a2f28a31362d988cc2bc9e17ea8` | Origen de `public/art/ornamentos/esquina-ornamental.webp`; no se sirve |
+| `docs/art/originals/lote-05/filigrana-central.png` | 640 × 72 px | PNG RGBA (4 bandas) | 46 732 | 45,6 | `245c5ad9862b29f5dafc9b8dfabbaa5535a0cd0633544ddcd61887a256b8bdc6` | Origen de `public/art/ornamentos/filigrana-central.webp`; no se sirve |
+| `docs/art/originals/lote-05/banda-pie.png` | 1920 × 640 px | PNG RGBA (4 bandas) | 1 421 120 | 1 387,8 | `c64f5c021521eb0e9590aae9d2d92348e3594c8f30d7b1e2187e842871ed9de4` | Origen de `public/art/pie/banda-pie.webp`; no se sirve |
+
+Notas de correspondencia con la solicitud 05
+(`docs/art-requests/05-ornamentos-y-pie.md`):
+
+- Los 4 archivos recibidos tienen los nombres exactos y las dimensiones
+  objetivo, en PNG RGBA (4 bandas) con transparencia real.
+- Se conservan íntegros y se sirven sin reescalar: la conversión a WebP con
+  alfa mantiene dimensiones y las 4 bandas.
+- Solo `banda-pie.png` lleva texto («FIRENZE» y el lema «El arte de cambiar el
+  destino»), integrado en la pieza.
+- La revisión visual del artefacto del lote 05
+  (`.explanations/lote-05-ornamentos-y-pie.html`) está pendiente de Alfredo y no
+  se declara aceptada en este inventario.
+
 ## 4. Recursos sin consumidor
 
 - **`cartela-firenze.png`** (`docs/art/originals/lote-01/cartela-firenze.png`):
@@ -398,16 +463,18 @@ Notas de correspondencia con la solicitud 04
 - **Servidos sin uso visual**: 17. Son los 17 iconos reservados de §2.6,
   servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`, sin
   consumo visual todavía porque sus controles o vistas aún no existen. Los otros
-  40 recursos servidos en `public/art/`, `public/art/escenas/`,
-  `public/art/tablero/`, `public/art/materiales/` y `public/art/iconos/` tienen
-  consumo visual comprobado en el código.
+  44 recursos servidos en `public/art/`, `public/art/escenas/`,
+  `public/art/tablero/`, `public/art/materiales/`, `public/art/iconos/`,
+  `public/art/ornamentos/` y `public/art/pie/` tienen consumo visual comprobado
+  en el código.
 
 ## 5. Procedencia y transformaciones reproducibles
 
-Los recursos servidos se obtuvieron de los originales de los lotes 01, 02, 03
-y 04 (`docs/art/originals/lote-01/`, `docs/art/originals/lote-02/`,
-`docs/art/originals/lote-03/` y `docs/art/originals/lote-04/`) con vips 8.18.0,
-ejecutando desde la raíz del proyecto:
+Los recursos servidos se obtuvieron de los originales de los lotes 01, 02, 03,
+04 y 05 (`docs/art/originals/lote-01/`, `docs/art/originals/lote-02/`,
+`docs/art/originals/lote-03/`, `docs/art/originals/lote-04/` y
+`docs/art/originals/lote-05/`) con vips 8.18.0, ejecutando desde la raíz del
+proyecto:
 
 ```sh
 # Emblema (WebP con alfa, 1280 × 640)
@@ -469,6 +536,12 @@ vips webpsave docs/art/originals/lote-03/manuscrito-base.png public/art/material
 for n in inicio jugar academia progreso configuracion sonido-activo sonido-silenciado tema-automatico tema-claro tema-oscuro continuar cerrar anterior siguiente confirmar sugerencia aviso deshacer abandonar nueva-partida como-jugar reiniciar comprobar ver-solucion modalidad-clasica modalidad-rapida modalidad-mejor-de-tres modalidad-entrenamiento estado-victoria estado-derrota estado-empate estado-bloqueado candado; do
   vips webpsave "docs/art/originals/lote-04/icono-$n.png" "public/art/iconos/icono-$n.webp" --Q 90 --alpha-q 100 --effort 6 --smart-subsample --keep none
 done
+
+# Lote 05: ornamentos y pie (WebP con alfa, sin reescalar)
+for n in separador-ornamental esquina-ornamental filigrana-central; do
+  vips webpsave "docs/art/originals/lote-05/$n.png" "public/art/ornamentos/$n.webp" --Q 90 --alpha-q 100 --effort 6 --smart-subsample --keep none
+done
+vips webpsave docs/art/originals/lote-05/banda-pie.png public/art/pie/banda-pie.webp --Q 90 --alpha-q 100 --effort 6 --smart-subsample --keep none
 ```
 
 SHA-256 de los recursos servidos:
@@ -532,10 +605,18 @@ SHA-256 de los recursos servidos:
 | `public/art/iconos/icono-tema-claro.webp` | `3f299f067da2f795ef637d270ac1c9278bc28e89a67211d91bce0682be1c8ad6` |
 | `public/art/iconos/icono-tema-oscuro.webp` | `44b0a231ebdf199efc71bc4e9618c9cdd8dcc85d2c4183f456d091b355d88371` |
 | `public/art/iconos/icono-ver-solucion.webp` | `350847fdf483ec86dd148392947721016905ec6e1e95da6de976bb5de70d66f0` |
+| `public/art/ornamentos/separador-ornamental.webp` | `eee17b9b7d7e85f448d4740c3f691c0172c29d52be91b3d596039251139da44a` |
+| `public/art/ornamentos/esquina-ornamental.webp` | `9bf90056f383b79a37843fa30f0c9d7663e21c1fc077182722dea80ad87a7bff` |
+| `public/art/ornamentos/filigrana-central.webp` | `3b7378286f156c21479885edcfc829c98c4bf7430929c6aed85b992c85d353f5` |
+| `public/art/pie/banda-pie.webp` | `915ad7064162c9d16537d8f04e13bbfafcf915a835697a8a00ce2bf492c99019` |
 
 SHA-256 del paquete recibido del lote 04:
 `docs/art/originals/firenze-arte-lote-04-iconografia.zip` →
 `de29f1113d2f1fc9d2b6c1c77d4bc175d8c6ed7a8355e8f1b23daeae80a6bdc0`.
+
+SHA-256 del paquete recibido del lote 05:
+`docs/art/originals/firenze-arte-lote-05-ornamentos-y-pie.zip` →
+`e7f64c4eb9a1d8cca1743cc136759df74ef86b0ef1816f487f31727e345021f6`.
 
 ## 6. Actualización con cada nuevo lote
 
@@ -560,14 +641,18 @@ Procedimiento obligatorio al recibir un lote nuevo:
 6. **No declarar aceptación visual sin revisión en navegador**: la revisión
    visual de Alfredo y la comprobación del render real son requisitos previos.
 
-La solicitud del siguiente lote solicitado está en
-`docs/art-requests/05-ornamentos-y-pie.md` (separador ornamental, esquina
-ornamental, filigrana central y banda ilustrada del pie; corresponde al «Lote 8
-— Ornamentos y pie» de `docs/DESIGN.md` §8). Los lotes 4 (elenco), 6 (Academia)
-y 7 (condecoraciones) siguen **bloqueados** hasta que el PO apruebe nombres,
-perfiles, temario y tipos; los protagonistas de la portada pertenecen al elenco
-y tampoco forman parte de este lote. Al recibir el lote, aplicar este
-procedimiento.
+El lote 05 (ornamentos y pie, «Lote 8 — Ornamentos y pie» de `docs/DESIGN.md` §8)
+ya está recibido e integrado, según la solicitud
+`docs/art-requests/05-ornamentos-y-pie.md`.
+
+El siguiente lote previsto es el **Lote 4 — Elenco** (10 retratos de 512 × 512 px
+PNG, 10 medallones de 512 × 512 px PNG con alfa y 10 fichas de cuerpo entero de
+1024 × 1536 px PNG con alfa), pero queda **bloqueado** hasta que el PO apruebe la
+propuesta del elenco (nombres, perfiles y citas); los protagonistas de la
+portada pertenecen al elenco. Los lotes 6 (Academia) y 7 (condecoraciones)
+siguen **bloqueados** hasta que el PO apruebe nombres, temario y tipos. No hay
+solicitud redactada todavía para el Lote 4. Al recibir el siguiente lote, aplicar
+este procedimiento.
 
 ## 7. Límites y estado
 
@@ -580,15 +665,23 @@ procedimiento.
 - La **aceptación visual del artefacto del lote 04** se registró el 1 de enero
   de 2027 tras revisar `.explanations/lote-04-iconografia.html` («revisado y
   ok»).
-- Ambos registros (lotes 03 y 04) corresponden a la revisión de los artefactos
-  visuales, no al render de la aplicación: la comprobación del **render de la
-  aplicación en navegador** de ambos lotes (ambos temas, service worker e
-  instalación) sigue figurando como verificación final pendiente y no se
-  declara.
+- La **revisión visual del artefacto del lote 05**
+  (`.explanations/lote-05-ornamentos-y-pie.html`, 4 imágenes incrustadas,
+  `check-artifact.py` OK, enlazado en `.explanations/index.html`) está
+  **pendiente** de Alfredo; no se declara aceptada.
+- Los registros de los lotes 03, 04 y 05 corresponden a la revisión de los
+  artefactos visuales, no al render de la aplicación: la comprobación del
+  **render de la aplicación en navegador** de esos lotes (ambos temas, service
+  worker e instalación) sigue figurando como verificación final pendiente y no
+  se declara.
 - No se ha comprobado el **render real de la aplicación en navegador** de
   cabecera, emblema, favicon, escenas ambientales, tablero, fichas, barras,
-  texturas, manuscrito ni iconografía; las pruebas automáticas y la compilación
-  no sustituyen la revisión visual.
+  texturas, manuscrito, iconografía, ornamentos ni pie común; las pruebas
+  automáticas y la compilación no sustituyen la revisión visual. La banda del pie
+  se sirve a ancho completo con tope de 1000 px
+  (`src/web/styles.css:786-812`); la ausencia de desbordamiento en 320 px y la
+  lectura en ambos temas quedan cubiertas por la verificación en navegador
+  pendiente.
 - Las escenas del lote 02 miden 1672 × 941 px frente a los 1920 × 1080 px
   solicitados; Alfredo indicó conservar la resolución original de 1672 × 941 px.
   Se integran con `background-size: cover` sin deformar, por lo que en pantallas
@@ -596,16 +689,18 @@ procedimiento.
 - La verificación del consumo en este inventario es **estática** (referencias
   en `index.html`, `src/web/App.vue`, `src/web/Board.vue`, `src/web/Lesson.vue`,
   `src/web/escenas.ts`, `src/web/materiales.ts`, `src/web/iconos.ts`,
-  `src/web/apariencia.ts` y `src/web/styles.css`); no mide la descarga real en
-  ejecución ni las peticiones de red.
-- **Precache PWA**: el service worker precachea los 57 recursos servidos desde
-  `public/art/` (incluidos los 33 iconos) y los assets del build (descubiertos
-  del `index.html` construido y de las importaciones de sus chunks); el array
-  `ARTE` de `public/sw.js` tiene 57 entradas y `src/web/pwa.test.ts` exige que
-  coincida con los 57 recursos de `public/art/`, por lo que un recurso nuevo o
-  retirado obliga a actualizarlo. El nombre de la caché se deriva de la lista
-  (`public/sw.js:81`). La comprobación de carga offline en navegador sigue
-  pendiente de revisión.
+  `src/web/ornamentos.ts`, `src/web/SeparadorOrnamental.vue`,
+  `src/web/EsquinasPanel.vue`, `src/web/FiligranaCentral.vue`,
+  `src/web/PieFirenze.vue`, `src/web/apariencia.ts` y `src/web/styles.css`); no
+  mide la descarga real en ejecución ni las peticiones de red.
+- **Precache PWA**: el service worker precachea los 61 recursos servidos desde
+  `public/art/` (incluidos los 33 iconos, los 3 ornamentos y la banda del pie) y
+  los assets del build (descubiertos del `index.html` construido y de las
+  importaciones de sus chunks); el array `ARTE` de `public/sw.js` tiene 61
+  entradas y `src/web/pwa.test.ts` exige que coincida con los 61 recursos de
+  `public/art/`, por lo que un recurso nuevo o retirado obliga a actualizarlo.
+  El nombre de la caché se deriva de la lista (`public/sw.js:85`). La
+  comprobación de carga offline en navegador sigue pendiente de revisión.
 - **Comprobaciones pendientes para la verificación final**:
   - (a) invalidación de la caché del service worker cuando cambia el código de
     la aplicación sin cambiar los recursos artísticos (el nombre de caché solo
@@ -616,11 +711,15 @@ procedimiento.
   - (c) instalación y funcionamiento reales de la PWA en navegador.
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node .explanations/art-catalog/build.mjs` y debe reflejar este
-  inventario: los 57 recursos servidos, los 58 originales conservados y la
+  inventario: los 61 recursos servidos, los 62 originales conservados y la
   cartela sin consumidor. Las instrucciones de actualización están en
-  `.explanations/art-catalog/AGENTS.md` y el procedimiento en §6. Con el lote 04
-  se regeneró: 18 páginas, 4 119 309 bytes, 58 miniaturas, `Overfull: 0` y
-  `.tex` idempotente (`1e061078f58bc65acf8827734cd6faa7bfd925b813806edc196a938bf4dca9fb`).
+  `.explanations/art-catalog/AGENTS.md` y el procedimiento en §6. Con el lote 05
+  se regeneró: 19 páginas, 4 179 100 bytes, 62 miniaturas, `Overfull: 0`
+  (`Underfull: 3`) y `.tex` idempotente
+  (`28604638d23cd7d36e55fd992a523ffab3d1b9f1553d294e7d65dffb87d8d13b`); incluye
+  la sección Ornamentos y pie con los 4 recursos en uso. Siguen **pendientes** la
+  aceptación visual del catálogo con el lote 04, la del artefacto del lote 05 y
+  la del render en navegador de ambos temas.
 
 ## 8. Comandos de comprobación ejecutados
 
@@ -728,3 +827,57 @@ Comprobaciones del lote 04 (iconografía, ejecutadas el 1 de enero de 2027):
 - `npm run typecheck` → salida 0.
 - `npm run build` → salida 0 (sitio estático generado en `dist/`).
 - `ls dist/art/iconos | wc -l` → 33.
+
+Comprobaciones del lote 05 (ornamentos y pie, ejecutadas el 1 de enero de 2027):
+
+- `vipsheader public/art/ornamentos/*.webp public/art/pie/*.webp` → 4 WebP RGBA
+  (4 bandas): separador 1200 × 120, esquina 240 × 240, filigrana 640 × 72 y
+  banda 1920 × 640, `webpload`.
+- `vipsheader docs/art/originals/lote-05/*.png` → 4 PNG RGBA (4 bandas):
+  separador 1200 × 120, esquina 240 × 240, filigrana 640 × 72 y banda
+  1920 × 640, `pngload`.
+- `stat -c '%s %n' docs/art/originals/lote-05/*.png` → 95 043
+  (`separador-ornamental.png`), 21 698 (`esquina-ornamental.png`), 46 732
+  (`filigrana-central.png`) y 1 421 120 (`banda-pie.png`).
+- `stat -c '%s %n' public/art/ornamentos/*.webp public/art/pie/*.webp` → 32 088
+  (`separador-ornamental.webp`), 7 922 (`esquina-ornamental.webp`), 18 448
+  (`filigrana-central.webp`) y 417 970 (`banda-pie.webp`).
+- `du -cb docs/art/originals/lote-05/*.png | tail -1` → 1 584 593 bytes.
+- `du -cb public/art/ornamentos/*.webp public/art/pie/*.webp | tail -1` →
+  476 428 bytes.
+- `du -cb docs/art/originals/lote-01/*.png docs/art/originals/lote-02/*.png docs/art/originals/lote-03/*.png docs/art/originals/lote-04/*.png docs/art/originals/lote-05/*.png | tail -1`
+  → 69 146 891 bytes (62 originales conservados).
+- `du -cb public/art/* public/art/escenas/* public/art/tablero/* public/art/materiales/* public/art/iconos/* public/art/ornamentos/* public/art/pie/* | tail -1`
+  → 6 820 554 bytes.
+- `find public/art -type f | wc -l` → 61.
+- `unzip -l docs/art/originals/firenze-arte-lote-05-ornamentos-y-pie.zip` → 4
+  ficheros, 1 584 593 bytes.
+- `sha256sum docs/art/originals/lote-05/*.png` → hashes de §3.
+- Comparación por SHA-256 de los 4 PNG del lote 05 con las entradas del ZIP
+  (`unzip -p ... | sha256sum`) → los 4 coinciden.
+- `sha256sum docs/art/originals/firenze-arte-lote-05-ornamentos-y-pie.zip` →
+  `e7f64c4eb9a1d8cca1743cc136759df74ef86b0ef1816f487f31727e345021f6`.
+- `stat -c '%s %n' docs/art/originals/firenze-arte-lote-05-ornamentos-y-pie.zip`
+  → 1 585 079 bytes.
+- `sha256sum public/art/ornamentos/*.webp public/art/pie/*.webp` → hashes de §5.
+- `grep -c '"art/' public/sw.js` → 61 entradas en `ARTE`;
+  `grep -c 'art/ornamentos/' public/sw.js` → 3 y `grep -c 'art/pie/' public/sw.js`
+  → 1; `src/web/pwa.test.ts:188-190` comprueba `arte.length === 61`.
+- `npm test` → 132 tests, 132 pass, 0 fail (incluye 4 pruebas en
+  `src/web/ornamentos.test.ts` y la comprobación de que `ARTE` coincide con los
+  61 recursos de `public/art/`).
+- `npm run typecheck` → salida 0.
+- `npm run build` → salida 0 (sitio estático generado en `dist/`).
+- `ls dist/art/ornamentos dist/art/pie` → 3 ficheros (esquina, filigrana,
+  separador) y 1 fichero (`banda-pie.webp`).
+- `node .explanations/art-catalog/build.mjs` → PDF regenerado con el lote 05
+  (salida 0).
+- `pdfinfo .explanations/art-catalog/firenze-asset-catalog.pdf` → 19 páginas,
+  4 179 100 bytes.
+- `ls .explanations/art-catalog/thumbs | wc -l` → 62 miniaturas.
+- `sha256sum .explanations/art-catalog/firenze-asset-catalog.tex` →
+  `28604638d23cd7d36e55fd992a523ffab3d1b9f1553d294e7d65dffb87d8d13b`
+  (idempotente); compilación con `Overfull: 0` y `Underfull: 3`.
+- `python3 /home/alfredo/PROJECTS/SKILLS-AGP/src/explain-html/scripts/check-artifact.py
+  .explanations/lote-05-ornamentos-y-pie.html` → OK (4 imágenes incrustadas);
+  enlazado en `.explanations/index.html` (recuento 5).

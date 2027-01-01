@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import Board from './Board.vue';
+import EsquinasPanel from './EsquinasPanel.vue';
+import FiligranaCentral from './FiligranaCentral.vue';
 import Lesson from './Lesson.vue';
+import PieFirenze from './PieFirenze.vue';
 import { ESCENAS, VISTA_ESCENA } from './escenas.ts';
 import type { Vista } from './escenas.ts';
 import {
@@ -269,7 +272,9 @@ async function closeLesson(): Promise<void> {
         aria-labelledby="jugar-title"
         :style="estiloEscena('jugar')"
       >
-        <div class="panel vista-cabecera">
+        <div class="panel vista-cabecera panel-ornamentado">
+          <EsquinasPanel />
+          <FiligranaCentral />
           <h2 id="jugar-title" class="vista-titulo">Jugar</h2>
           <p class="meta">Modalidad: Reversi 8×8 · Nivel: Rival básico · Juegas negras</p>
           <button
@@ -347,7 +352,9 @@ async function closeLesson(): Promise<void> {
         aria-labelledby="academia-title"
         :style="estiloEscena('academia')"
       >
-        <div class="panel vista-panel">
+        <div class="panel vista-panel panel-ornamentado">
+          <EsquinasPanel />
+          <FiligranaCentral />
           <h2 id="academia-title" class="vista-titulo">Academia de estrategia</h2>
           <p class="lesson-text">Primer tratado disponible.</p>
           <article class="tratado" aria-labelledby="tratado-titulo">
@@ -375,7 +382,9 @@ async function closeLesson(): Promise<void> {
         aria-labelledby="progreso-title"
         :style="estiloEscena('progreso')"
       >
-        <div class="panel vista-panel">
+        <div class="panel vista-panel panel-ornamentado">
+          <EsquinasPanel />
+          <FiligranaCentral />
           <h2 id="progreso-title" class="vista-titulo">Progreso</h2>
           <h3 class="vitrina-titulo">Honores</h3>
           <p class="lesson-text">
@@ -396,7 +405,9 @@ async function closeLesson(): Promise<void> {
         aria-labelledby="configuracion-title"
         :style="estiloEscena('configuracion')"
       >
-        <div class="panel vista-panel">
+        <div class="panel vista-panel panel-ornamentado">
+          <EsquinasPanel />
+          <FiligranaCentral />
           <h2 id="configuracion-title" class="vista-titulo">Configuración</h2>
           <h3 class="vitrina-titulo">Apariencia</h3>
           <p class="lesson-text">
@@ -420,6 +431,8 @@ async function closeLesson(): Promise<void> {
           </label>
         </div>
       </section>
+
+      <PieFirenze />
     </template>
 
     <Lesson
