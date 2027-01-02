@@ -16,6 +16,7 @@ import { PREFERENCIAS_POR_DEFECTO } from "../persistencia/preferencias.ts";
 import { CLAVES, VERSION_ESQUEMA } from "../persistencia/registro.ts";
 import type { RegistroPartida } from "../progresion/historial.ts";
 import type { IdLogro, LogrosPersonaje } from "../progresion/logros.ts";
+import { suscribirSincronizacionPestanas } from "./comun/sincronizacionPestanas.ts";
 import type { EventoSonido } from "./comun/sonido.ts";
 import type { OpcionesSesionDuelo, SesionDuelo } from "./duelo/useSesionDuelo.ts";
 import { useSesionDuelo } from "./duelo/useSesionDuelo.ts";
@@ -845,4 +846,175 @@ test("bloquearGuardado impide nuevas instantáneas y avisa", (t) => {
   sesion.playAt(indiceDe(jugada));
   assert.equal(almacen.obtener(CLAVES.instantanea), null);
   assert.equal(sesion.saveNotice.value, "Otra pestaña ha modificado la partida guardada.");
+});
+
+test("con bloqueo de otra pestaña, una partida nueva avisa, cancelar no sobrescribe y confirmar reanuda el guardado", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  const guardada = crearPartida({
+    id: "p-otra",
+    modo: "clasica",
+    nivel: "normal",
+    color: "negras",
+    personaje: "estratega",
+  });
+  assert.equal(guardarInstantanea(almacen, guardada, null), true);
+  const semilla = almacen.obtener(CLAVES.instantanea);
+  assert.ok(semilla !== null);
+  const { scope, sesion } = montar(almacen, {
+    crearGestor: () => ({
+      solicitarJugada: () => Promise.resolve(null),
+      cancelar: () => undefined,
+      cerrar: () => undefined,
+    }),
+  });
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.hayPartidaEnCurso.value, false);
+  sesion.bloquearGuardado(
+    "Otra pestaña ha modificado la partida guardada; no se sobrescribirá ni se guardará esta.",
+  );
+  sesion.solicitarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+  assert.equal(sesion.reemplazaGuardado.value, true);
+  assert.equal(sesion.partida.value.id, "p-otra");
+  assert.equal(almacen.obtener(CLAVES.instantanea), semilla);
+
+  sesion.cancelarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, false);
+  assert.equal(sesion.reemplazaGuardado.value, false);
+  assert.equal(almacen.obtener(CLAVES.instantanea), semilla);
+
+  await sesion.empezarPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+  assert.equal(sesion.reemplazaGuardado.value, true);
+  assert.equal(sesion.partida.value.id, "p-otra");
+  assert.equal(almacen.obtener(CLAVES.instantanea), semilla);
+
+  await sesion.confirmarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, false);
+  assert.equal(sesion.reemplazaGuardado.value, false);
+  assert.notEqual(sesion.partida.value.id, "p-otra");
+  assert.equal(sesion.saveNotice.value, null);
+  const trasConfirmar = cargarInstantanea(almacen);
+  assert.equal(trasConfirmar.estado, "restaurada");
+  if (trasConfirmar.estado === "restaurada") {
+    assert.equal(trasConfirmar.partida.id, sesion.partida.value.id);
+  }
+
+  const jugada = legalMoves(sesion.partida.value.posicion)[0];
+  assert.ok(jugada !== undefined);
+  sesion.playAt(indiceDe(jugada));
+  await nextTick();
+  assert.equal(sesion.saveNotice.value, null);
+  const trasJugada = cargarInstantanea(almacen);
+  assert.equal(trasJugada.estado, "restaurada");
+  if (trasJugada.estado === "restaurada") {
+    assert.equal(trasJugada.partida.id, sesion.partida.value.id);
+    assert.equal(trasJugada.partida.historial.length, 1);
+  }
+});
+
+test("con una instantánea incompatible, pedir o confirmar una partida nueva no levanta el bloqueo", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  const semilla = JSON.stringify({ version: VERSION_ESQUEMA + 1, datos: { futura: true } });
+  almacen.poner(CLAVES.instantanea, semilla);
+  const { scope, sesion } = montar(almacen, {
+    crearGestor: () => ({
+      solicitarJugada: () => Promise.resolve(null),
+      cancelar: () => undefined,
+      cerrar: () => undefined,
+    }),
+  });
+  t.after(() => scope.stop());
+
+  const jugada = legalMoves(sesion.partida.value.posicion)[0];
+  assert.ok(jugada !== undefined);
+  sesion.playAt(indiceDe(jugada));
+  await nextTick();
+  assert.equal(sesion.hayPartidaEnCurso.value, true);
+
+  sesion.solicitarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+  assert.equal(sesion.reemplazaGuardado.value, false);
+  assert.equal(almacen.obtener(CLAVES.instantanea), semilla);
+
+  await sesion.confirmarNuevaPartida();
+  await sesion.empezarPartida();
+  const otraJugada = legalMoves(sesion.partida.value.posicion)[0];
+  assert.ok(otraJugada !== undefined);
+  sesion.playAt(indiceDe(otraJugada));
+  await nextTick();
+
+  assert.equal(almacen.obtener(CLAVES.instantanea), semilla);
+  assert.match(sesion.saveNotice.value ?? "", /versión no admitida/);
+});
+
+test("la pestaña A recibe el evento storage de B, avisa y no sobrescribe lo guardado por B", async () => {
+  const anterior = Object.getOwnPropertyDescriptor(globalThis, "window");
+  type Oyente = (evento: { readonly key: string | null }) => void;
+  const oyentes: Oyente[] = [];
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    writable: true,
+    value: {
+      addEventListener: (_tipo: string, oyente: Oyente) => {
+        oyentes.push(oyente);
+      },
+      removeEventListener: (_tipo: string, oyente: Oyente) => {
+        const indice = oyentes.indexOf(oyente);
+        if (indice >= 0) oyentes.splice(indice, 1);
+      },
+    },
+  });
+  const almacen = crearAlmacenMemoria();
+  const crearGestor = (): GestorIa => ({
+    solicitarJugada: () => Promise.resolve(null),
+    cancelar: () => undefined,
+    cerrar: () => undefined,
+  });
+  const a = montar(almacen, { crearGestor });
+  const b = montar(almacen, { crearGestor });
+  let detener: (() => void) | null = null;
+  try {
+    detener = suscribirSincronizacionPestanas({
+      recargarHistorial: () => undefined,
+      recargarLogros: () => undefined,
+      bloquearInstantanea: () => {
+        a.sesion.bloquearGuardado(
+          "Otra pestaña ha modificado la partida guardada; no se sobrescribirá ni se guardará esta.",
+        );
+      },
+    });
+
+    const jugadaB = legalMoves(b.sesion.partida.value.posicion)[0];
+    assert.ok(jugadaB !== undefined);
+    b.sesion.playAt(indiceDe(jugadaB));
+    await nextTick();
+    const guardadoB = almacen.obtener(CLAVES.instantanea);
+    assert.ok(guardadoB !== null);
+    const idB = b.sesion.partida.value.id;
+
+    const oyente = oyentes[0];
+    assert.ok(oyente !== undefined);
+    oyente({ key: CLAVES.instantanea });
+    assert.match(a.sesion.saveNotice.value ?? "", /Otra pestaña/);
+
+    const jugadaA = legalMoves(a.sesion.partida.value.posicion)[0];
+    assert.ok(jugadaA !== undefined);
+    a.sesion.playAt(indiceDe(jugadaA));
+    await nextTick();
+
+    assert.equal(almacen.obtener(CLAVES.instantanea), guardadoB);
+    const restaurada = cargarInstantanea(almacen);
+    assert.equal(restaurada.estado, "restaurada");
+    if (restaurada.estado === "restaurada") {
+      assert.equal(restaurada.partida.id, idB);
+    }
+  } finally {
+    detener?.();
+    a.scope.stop();
+    b.scope.stop();
+    if (anterior !== undefined) Object.defineProperty(globalThis, "window", anterior);
+    else delete (globalThis as { window?: unknown }).window;
+  }
 });

@@ -165,6 +165,7 @@ const {
   avisoMaquina,
   sugerenciaCasilla,
   confirmacionNueva,
+  reemplazaGuardado,
   resultadoPendiente,
   saveNotice,
   resultadoHumano,
@@ -752,8 +753,12 @@ watch([vista, resultadoHumano], ([vistaActual, resultado]) => {
 
     <DialogoConfirmacion
       v-if="confirmacionNueva"
-      titulo="¿Empezar una partida nueva?"
-      descripcion="Se perderá la partida o serie en curso."
+      :titulo="reemplazaGuardado ? '¿Sustituir la partida guardada?' : '¿Empezar una partida nueva?'"
+      :descripcion="
+        reemplazaGuardado
+          ? 'Se sustituirá la partida guardada por la de esta pestaña; la partida o serie en curso se perderá.'
+          : 'Se perderá la partida o serie en curso.'
+      "
       texto-confirmar="Sí, empezar"
       texto-cancelar="Seguir jugando"
       @confirmar="confirmarNuevaPartida"

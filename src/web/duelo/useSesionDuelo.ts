@@ -64,6 +64,7 @@ export interface SesionDuelo {
   readonly sugerenciaCasilla: Ref<Square | null>;
   readonly sugerenciaPensando: Ref<boolean>;
   readonly confirmacionNueva: Ref<boolean>;
+  readonly reemplazaGuardado: ComputedRef<boolean>;
   readonly resultadoPendiente: Ref<boolean>;
   readonly saveNotice: Ref<string | null>;
   readonly resultadoHumano: ComputedRef<Resultado | null>;
@@ -101,7 +102,9 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   }
 
   const instantaneaInicial = cargarInstantanea(almacen);
-  let noSobrescribir = instantaneaInicial.estado === "incompatible";
+  const bloqueoGuardado = ref<"ninguno" | "incompatible" | "otra-pestana">(
+    instantaneaInicial.estado === "incompatible" ? "incompatible" : "ninguno",
+  );
   const almacenNoDisponible = instantaneaInicial.estado === "no-disponible";
   const restaurada =
     instantaneaInicial.estado === "restaurada"
@@ -122,6 +125,9 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   const sugerenciaPensando = ref(false);
   let tokenSugerencia = 0;
   const confirmacionNueva = ref(false);
+  const reemplazaGuardado = computed(
+    () => confirmacionNueva.value && bloqueoGuardado.value === "otra-pestana",
+  );
   const resultadoPendiente = ref(false);
   const saveNotice = ref<string | null>(
     instantaneaInicial.estado === "incompatible"
@@ -153,7 +159,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   });
 
   function persistirPartida(actual: Partida, serieActual: Serie | null = serie.value): void {
-    if (noSobrescribir || almacenNoDisponible) return;
+    if (bloqueoGuardado.value !== "ninguno" || almacenNoDisponible) return;
     if (guardarInstantanea(almacen, actual, serieActual)) {
       saveNotice.value = null;
     } else {
@@ -162,7 +168,8 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   }
 
   function bloquearGuardado(aviso: string): void {
-    noSobrescribir = true;
+    if (bloqueoGuardado.value === "incompatible") return;
+    bloqueoGuardado.value = "otra-pestana";
     saveNotice.value = aviso;
   }
 
@@ -293,7 +300,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   }
 
   function solicitarNuevaPartida(): void {
-    if (hayPartidaEnCurso.value) {
+    if (hayPartidaEnCurso.value || bloqueoGuardado.value === "otra-pestana") {
       confirmacionNueva.value = true;
       return;
     }
@@ -302,6 +309,10 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
 
   async function confirmarNuevaPartida(): Promise<void> {
     confirmacionNueva.value = false;
+    if (bloqueoGuardado.value === "otra-pestana") {
+      bloqueoGuardado.value = "ninguno";
+      saveNotice.value = null;
+    }
     opciones.irA("jugar");
     await reiniciarPartida();
   }
@@ -311,7 +322,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   }
 
   async function empezarPartida(): Promise<void> {
-    if (hayPartidaEnCurso.value) {
+    if (hayPartidaEnCurso.value || bloqueoGuardado.value === "otra-pestana") {
       confirmacionNueva.value = true;
       return;
     }
@@ -469,6 +480,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
     sugerenciaCasilla,
     sugerenciaPensando,
     confirmacionNueva,
+    reemplazaGuardado,
     resultadoPendiente,
     saveNotice,
     resultadoHumano,
