@@ -229,6 +229,13 @@ async function podarAssets(cache, vigentes) {
   );
 }
 
+function esIndice(request, respuesta) {
+  const ruta = new URL(request.url).pathname;
+  if (ruta !== BASE && ruta !== RUTA_INDICE) return false;
+  const tipo = respuesta.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  return tipo === "text/html";
+}
+
 async function actualizarIndice(cache, respuesta) {
   const html = await respuesta.clone().text();
   const anterior = await cache.match(RUTA_INDICE, { ignoreVary: true });
@@ -324,7 +331,9 @@ self.addEventListener("fetch", (evento) => {
       if (request.mode === "navigate") {
         try {
           const respuesta = await fetch(request);
-          if (respuesta.ok) await actualizarIndice(cache, respuesta);
+          if (respuesta.ok && esIndice(request, respuesta)) {
+            await actualizarIndice(cache, respuesta);
+          }
           return respuesta;
         } catch {
           return (await cache.match(RUTA_INDICE, { ignoreVary: true })) ?? Response.error();

@@ -410,10 +410,15 @@ test("la navegación con red devuelve el índice nuevo y poda los assets del bui
   const entorno = ejecutarServiceWorker(serviceWorker, {
     datos,
     archivos: {
-      "/": nuevoHtml,
       "/index.html": nuevoHtml,
       "/assets/nuevo.js": "console.log(1);",
       "/assets/nuevo.css": "body{}",
+    },
+    respuestas: {
+      "/": new Response(nuevoHtml, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
     },
   });
   const respuesta = (await esperarEvento(
@@ -430,6 +435,107 @@ test("la navegación con red devuelve el índice nuevo y poda los assets del bui
   const guardado = entorno.datos.get("/index.html");
   assert.ok(guardado);
   assert.equal(await guardado.text(), nuevoHtml);
+});
+
+test("una navegación a un recurso no HTML no sustituye ni poda el índice cacheado", async () => {
+  const html = '<script type="module" src="./assets/juego.js"></script>';
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response(html, { status: 200, headers: { "Content-Type": "text/html" } })],
+    ["/assets/juego.js", new Response("juego", { status: 200 })],
+  ]);
+  const manifiesto = '{"name":"Firenze"}';
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    respuestas: {
+      "/manifest.webmanifest": new Response(manifiesto, {
+        status: 200,
+        headers: { "Content-Type": "application/manifest+json" },
+      }),
+    },
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    "fetch",
+    {
+      request: {
+        method: "GET",
+        mode: "navigate",
+        url: "https://firenze.test/manifest.webmanifest",
+      },
+    },
+    "respondWith",
+  )) as Response;
+  assert.equal(await respuesta.text(), manifiesto);
+
+  const sinRed = ejecutarServiceWorker(serviceWorker, { datos, sinRed: true });
+  const offline = (await esperarEvento(
+    sinRed,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  )) as Response;
+  assert.equal(offline.ok, true);
+  assert.equal(await offline.text(), html);
+
+  const guardado = entorno.datos.get("/index.html");
+  assert.ok(guardado);
+  assert.equal(await guardado.text(), html);
+  assert.ok(entorno.datos.has("/assets/juego.js"));
+});
+
+test("la actualización del índice respeta BASE y la ruta index.html", async () => {
+  const original = "<p>original</p>";
+  const fuera = "<p>fuera de base</p>";
+  const nuevo = "<p>nuevo</p>";
+  const datos = new Map<string, Response>([
+    [
+      "/firenze/index.html",
+      new Response(original, { status: 200, headers: { "Content-Type": "text/html" } }),
+    ],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    baseUrl: "https://firenze.test/firenze/",
+    datos,
+    respuestas: {
+      "/index.html": new Response(fuera, {
+        status: 200,
+        headers: { "Content-Type": "text/html" },
+      }),
+      "/firenze/index.html": new Response(nuevo, {
+        status: 200,
+        headers: { "Content-Type": "text/html" },
+      }),
+    },
+  });
+
+  const navegar = async (url: string) =>
+    (await esperarEvento(
+      entorno,
+      "fetch",
+      { request: { method: "GET", mode: "navigate", url } },
+      "respondWith",
+    )) as Response;
+
+  assert.equal(await (await navegar("https://firenze.test/index.html")).text(), fuera);
+  const sinRed = ejecutarServiceWorker(serviceWorker, {
+    baseUrl: "https://firenze.test/firenze/",
+    datos,
+    sinRed: true,
+  });
+  const offline = (await esperarEvento(
+    sinRed,
+    "fetch",
+    {
+      request: { method: "GET", mode: "navigate", url: "https://firenze.test/firenze/" },
+    },
+    "respondWith",
+  )) as Response;
+  assert.equal(await offline.text(), original);
+
+  assert.equal(await (await navegar("https://firenze.test/firenze/index.html")).text(), nuevo);
+  const guardado = entorno.datos.get("/firenze/index.html");
+  assert.ok(guardado);
+  assert.equal(await guardado.text(), nuevo);
 });
 
 test("sin red, la navegación responde con el índice cacheado", async () => {
