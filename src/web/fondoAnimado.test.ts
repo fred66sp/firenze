@@ -43,6 +43,17 @@ test("FondoAnimado prioriza el primer pintado, silencia y respeta la visibilidad
   assert.match(fondo, /\.load\(\)/);
 });
 
+test("FondoAnimado no programa ni monta el vídeo con ahorro de datos activo", () => {
+  assert.match(fondo, /navigator\.connection\?\.saveData/);
+  const programar = fondo.match(/function programarMontaje\(\)[\s\S]*?\n}/)?.[0];
+  assert.ok(programar, "No se encontró programarMontaje");
+  assert.match(programar, /ahorroDatos\(\)/);
+  const visibilidad = fondo.match(/function alCambiarVisibilidad\(\)[\s\S]*?\n}/)?.[0];
+  assert.ok(visibilidad, "No se encontró alCambiarVisibilidad");
+  assert.match(visibilidad, /programarMontaje\(\)/);
+  assert.doesNotMatch(visibilidad, /montar\.value\s*=\s*true/);
+});
+
 test("VistaInicio solo renderiza FondoAnimado cuando hay vídeo de portada", () => {
   assert.match(inicio, /videoPortada:\s*VideoEscena \| null/);
   assert.match(

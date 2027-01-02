@@ -2,6 +2,12 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { VideoEscena } from "../contenido/escenas.ts";
 
+declare global {
+  interface Navigator {
+    readonly connection?: { readonly saveData?: boolean };
+  }
+}
+
 defineProps<{
   video: VideoEscena;
 }>();
@@ -11,8 +17,13 @@ const montar = ref(false);
 const visible = ref(false);
 let cancelarMontaje: (() => void) | null = null;
 
+function ahorroDatos(): boolean {
+  return typeof navigator !== "undefined" && navigator.connection?.saveData === true;
+}
+
 function programarMontaje(): void {
   if (montar.value || cancelarMontaje !== null) return;
+  if (ahorroDatos()) return;
   if (typeof window === "undefined") return;
   if (typeof window.requestIdleCallback === "function") {
     const id = window.requestIdleCallback(

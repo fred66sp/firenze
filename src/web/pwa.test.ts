@@ -237,7 +237,9 @@ test("VIDEO declara solo los WebM de la portada, existen y no incluye los MP4", 
     videos.some((ruta) => ruta.endsWith(".mp4")),
     false,
   );
-  assert.match(serviceWorker, /\.\.\.VIDEO/);
+  const fijos = serviceWorker.match(/const FIJOS = \[([\s\S]*?)\];/);
+  assert.ok(fijos, "No se encontró el array FIJOS en public/sw.js");
+  assert.doesNotMatch(fijos[0], /VIDEO/, "install no debe precargar los WebM");
 });
 
 test("sw.js no contiene URLs externas", () => {
@@ -262,7 +264,7 @@ test("todas las búsquedas en caché ignoran Vary", () => {
   for (const linea of lineas) assert.match(linea, /ignoreVary: true/);
 });
 
-test("install precachea shell, arte y assets del índice, incluidos chunks importados, y tolera fallos de arte", async () => {
+test("install precachea shell, arte y assets del índice, incluidos chunks importados, sin descargar los WebM", async () => {
   const html =
     '<script type="module" crossorigin src="./assets/index-1.js"></script>' +
     '<link rel="stylesheet" crossorigin href="./assets/index-1.css">';
@@ -288,8 +290,8 @@ test("install precachea shell, arte y assets del índice, incluidos chunks impor
   assert.ok(entorno.datos.has("/assets/index-1.css"));
   assert.ok(entorno.datos.has("/assets/chunk-1.js"));
   assert.ok(entorno.datos.has("/assets/ia.worker-1.js"));
-  assert.ok(entorno.datos.has("/art/escenas/portada-dia-v1.webm"));
-  assert.ok(entorno.datos.has("/art/escenas/portada-noche-v2.webm"));
+  assert.equal(entorno.datos.has("/art/escenas/portada-dia-v1.webm"), false);
+  assert.equal(entorno.datos.has("/art/escenas/portada-noche-v2.webm"), false);
   assert.equal(entorno.datos.has("/art/escenas/portada-dia-v1.mp4"), false);
   assert.equal(entorno.datos.has("/art/escenas/portada-noche-v2.mp4"), false);
 });
@@ -365,6 +367,56 @@ test("un Range sobre un recurso cacheado responde 206 con el tramo pedido", asyn
   const insatisfacible = await pedir("bytes=20-30");
   assert.equal(insatisfacible.status, 200);
   assert.equal(await insatisfacible.text(), "0123456789");
+});
+
+test("una petición de red 200 de un WebM lo cachea y después se sirve offline y por rangos 206", async () => {
+  const ruta = "/art/escenas/portada-dia-v1.webm";
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    archivos: { [ruta]: "0123456789" },
+  });
+  const descargado = (await esperarEvento(
+    entorno,
+    "fetch",
+    {
+      request: { method: "GET", mode: "cors", url: `https://firenze.test${ruta}` },
+    },
+    "respondWith",
+  )) as Response;
+  assert.equal(descargado.status, 200);
+  assert.equal(await descargado.text(), "0123456789");
+  assert.equal(entorno.llamadas.fetch, 1);
+  const guardado = entorno.datos.get(ruta);
+  assert.ok(guardado, "El WebM descargado debe quedar en caché");
+  assert.equal(guardado.status, 200);
+
+  const sinRed = ejecutarServiceWorker(serviceWorker, { datos: entorno.datos, sinRed: true });
+  const offline = (await esperarEvento(
+    sinRed,
+    "fetch",
+    {
+      request: { method: "GET", mode: "cors", url: `https://firenze.test${ruta}` },
+    },
+    "respondWith",
+  )) as Response;
+  assert.equal(offline.status, 200);
+  assert.equal(await offline.text(), "0123456789");
+
+  const parcial = (await esperarEvento(
+    sinRed,
+    "fetch",
+    {
+      request: {
+        method: "GET",
+        mode: "cors",
+        url: `https://firenze.test${ruta}`,
+        headers: { get: (nombre: string) => (nombre.toLowerCase() === "range" ? "bytes=2-5" : null) },
+      },
+    },
+    "respondWith",
+  )) as Response;
+  assert.equal(parcial.status, 206);
+  assert.equal(await parcial.text(), "2345");
+  assert.equal(parcial.headers.get("content-range"), "bytes 2-5/10");
 });
 
 test("una respuesta parcial 206 se devuelve a la red sin cachearse", async () => {
@@ -821,6 +873,25 @@ test("activate elimina las cachés firenze- antiguas y conserva las ajenas", asy
   await esperarEvento(entorno, "activate", {}, "waitUntil");
   assert.deepEqual(entorno.cachesEliminadas.sort(), ["firenze-otra", "firenze-vieja"]);
   assert.equal(entorno.llamadas.claim, 1);
+});
+
+test("el nombre de la caché cambia si cambia la lista VIDEO", async () => {
+  const original = ejecutarServiceWorker(serviceWorker, {
+    archivos: { "/index.html": "<p>hola</p>" },
+  });
+  await esperarEvento(original, "install", {}, "waitUntil");
+  const nombreOriginal = original.llamadas.abiertas[0];
+
+  const modificado = ejecutarServiceWorker(
+    serviceWorker.replace("art/escenas/portada-dia-v1.webm", "art/escenas/portada-dia-v2.webm"),
+    { archivos: { "/index.html": "<p>hola</p>" } },
+  );
+  await esperarEvento(modificado, "install", {}, "waitUntil");
+  const nombreModificado = modificado.llamadas.abiertas[0];
+
+  assert.ok(nombreOriginal && nombreModificado);
+  assert.notEqual(nombreOriginal, nombreModificado);
+  assert.match(nombreOriginal, /^firenze-[a-z0-9]+$/);
 });
 
 test("el nombre de la caché cambia si cambia la lista ARTE", async () => {

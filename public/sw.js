@@ -1,7 +1,8 @@
 /*
  * Firenze — service worker. Offline tras la primera carga: en `install` se
  * precargan el shell, el manifiesto, los recursos de arte de `ARTE` y los assets
- * construidos que referencia el index.html del build. Las navegaciones van
+ * construidos que referencia el index.html del build. Los vídeos de `VIDEO` se
+ * cachean bajo demanda al pedirse. Las navegaciones van
  * primero a la red (un build nuevo llega sin esperar al SW) y caen al índice
  * cacheado sin red; los assets con hash son inmutables y se sirven cache-first.
  * Las búsquedas ignoran `Vary` para que el offline no quede en blanco. Sin
@@ -158,12 +159,7 @@ const FUENTES = [
   "/fonts/cinzel-latin.woff2",
   "/fonts/inconsolata-var.woff2",
 ];
-const FIJOS = [
-  "/manifest.webmanifest",
-  ...FUENTES,
-  ...ARTE.map((ruta) => `/${ruta}`),
-  ...VIDEO.map((ruta) => `/${ruta}`),
-];
+const FIJOS = ["/manifest.webmanifest", ...FUENTES, ...ARTE.map((ruta) => `/${ruta}`)];
 const OBLIGATORIOS = ["/", "/index.html"];
 
 function resolverRuta(ruta) {
