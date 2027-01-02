@@ -332,7 +332,8 @@ self.addEventListener("fetch", (evento) => {
         try {
           const respuesta = await fetch(request);
           if (respuesta.ok && esIndice(request, respuesta)) {
-            await actualizarIndice(cache, respuesta);
+            const copia = respuesta.clone();
+            evento.waitUntil(actualizarIndice(cache, copia).catch(() => undefined));
           }
           return respuesta;
         } catch {

@@ -25,6 +25,7 @@ interface Entorno {
   readonly datos: Map<string, Response>;
   readonly llamadas: Llamadas;
   readonly cachesEliminadas: string[];
+  readonly trabajo: Promise<unknown>[];
 }
 
 interface OpcionesEntorno {
@@ -36,6 +37,8 @@ interface OpcionesEntorno {
   readonly clavesCache?: readonly string[];
   readonly respuestas?: Readonly<Record<string, Response>>;
   readonly fallarPut?: readonly string[];
+  readonly esperarPut?: Promise<unknown>;
+  readonly alIniciarPut?: () => void;
 }
 
 function ejecutarServiceWorker(fuente: string, opciones: OpcionesEntorno = {}): Entorno {
@@ -47,6 +50,7 @@ function ejecutarServiceWorker(fuente: string, opciones: OpcionesEntorno = {}): 
   const fallarPut = new Set(opciones.fallarPut ?? []);
   const manejadores = new Map<string, (evento: Record<string, unknown>) => void>();
   const cachesEliminadas: string[] = [];
+  const trabajo: Promise<unknown>[] = [];
   const llamadas: Llamadas = { skipWaiting: 0, claim: 0, fetch: 0, abiertas: [] };
 
   const rutaDe = (clave: unknown): string => {
@@ -65,6 +69,8 @@ function ejecutarServiceWorker(fuente: string, opciones: OpcionesEntorno = {}): 
       const ruta = rutaDe(clave);
       if (valor.status === 206) throw new TypeError(`Respuesta parcial no cacheable: ${ruta}`);
       if (fallarPut.has(ruta)) throw new Error(`Fallo simulado al guardar: ${ruta}`);
+      opciones.alIniciarPut?.();
+      if (opciones.esperarPut) await opciones.esperarPut;
       datos.set(ruta, valor);
     },
     match: async (clave: unknown) => {
@@ -123,7 +129,7 @@ function ejecutarServiceWorker(fuente: string, opciones: OpcionesEntorno = {}): 
     Promise,
   });
 
-  return { manejadores, datos, llamadas, cachesEliminadas };
+  return { manejadores, datos, llamadas, cachesEliminadas, trabajo };
 }
 
 async function esperarEvento(
@@ -137,11 +143,21 @@ async function esperarEvento(
   return new Promise((resolver, rechazar) => {
     manejador({
       ...evento,
-      [campo]: (promesa: Promise<unknown>) => {
-        Promise.resolve(promesa).then(resolver, rechazar);
+      waitUntil: (promesa: Promise<unknown>) => {
+        const observada = Promise.resolve(promesa);
+        observada.catch(() => undefined);
+        entorno.trabajo.push(observada);
+        if (campo === "waitUntil") observada.then(resolver, rechazar);
+      },
+      respondWith: (promesa: Promise<unknown>) => {
+        if (campo === "respondWith") Promise.resolve(promesa).then(resolver, rechazar);
       },
     });
   });
+}
+
+async function esperarTrabajo(entorno: Entorno): Promise<void> {
+  await Promise.all(entorno.trabajo);
 }
 
 function listarArte(dir: string): string[] {
@@ -429,12 +445,118 @@ test("la navegación con red devuelve el índice nuevo y poda los assets del bui
   )) as Response;
   assert.equal(respuesta.ok, true);
   assert.equal(await respuesta.text(), nuevoHtml);
+  await esperarTrabajo(entorno);
   assert.equal(entorno.datos.has("/assets/viejo.js"), false);
   assert.equal(entorno.datos.has("/assets/viejo.css"), false);
   assert.ok(entorno.datos.has("/art/emblema-firenze.webp"));
   const guardado = entorno.datos.get("/index.html");
   assert.ok(guardado);
   assert.equal(await guardado.text(), nuevoHtml);
+});
+
+test("si falla el guardado del índice, la navegación devuelve el HTML nuevo de red y no el antiguo", async () => {
+  const viejo = "<p>índice antiguo</p>";
+  const nuevo = "<p>índice nuevo</p>";
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response(viejo, { status: 200, headers: { "Content-Type": "text/html" } })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    respuestas: {
+      "/": new Response(nuevo, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
+    },
+    fallarPut: ["/index.html"],
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  )) as Response;
+  assert.equal(await respuesta.text(), nuevo);
+  await esperarTrabajo(entorno);
+  const guardado = entorno.datos.get("/index.html");
+  assert.ok(guardado);
+  assert.equal(await guardado.text(), viejo);
+});
+
+test("la navegación entrega la respuesta sin esperar a que termine la actualización de la caché", async () => {
+  const viejo = "<p>índice antiguo</p>";
+  const nuevo = "<p>índice nuevo</p>";
+  let soltar!: () => void;
+  let avisarInicio!: () => void;
+  const esperarPut = new Promise<void>((resolver) => {
+    soltar = resolver;
+  });
+  const putIniciado = new Promise<void>((resolver) => {
+    avisarInicio = resolver;
+  });
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response(viejo, { status: 200, headers: { "Content-Type": "text/html" } })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    respuestas: {
+      "/": new Response(nuevo, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
+    },
+    esperarPut,
+    alIniciarPut: avisarInicio,
+  });
+  const promesaRespuesta = esperarEvento(
+    entorno,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  ) as Promise<Response>;
+  const respondioAntesDeGuardar = await Promise.race([
+    promesaRespuesta.then(() => true),
+    putIniciado.then(() => new Promise<boolean>((resolver) => setImmediate(() => resolver(false)))),
+  ]);
+  soltar();
+  const respuesta = await promesaRespuesta;
+  assert.equal(respondioAntesDeGuardar, true);
+  assert.equal(await respuesta.text(), nuevo);
+  await esperarTrabajo(entorno);
+  const guardado = entorno.datos.get("/index.html");
+  assert.ok(guardado);
+  assert.equal(await guardado.text(), nuevo);
+});
+
+test("la actualización del índice se registra en waitUntil y sus errores no rechazan la promesa", async () => {
+  const viejo = "<p>índice antiguo</p>";
+  const nuevo = "<p>índice nuevo</p>";
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response(viejo, { status: 200, headers: { "Content-Type": "text/html" } })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    respuestas: {
+      "/": new Response(nuevo, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
+    },
+    fallarPut: ["/index.html"],
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  )) as Response;
+  assert.equal(await respuesta.text(), nuevo);
+  assert.equal(entorno.trabajo.length, 1);
+  const resultados = await Promise.allSettled(entorno.trabajo);
+  assert.deepEqual(
+    resultados.map((resultado) => resultado.status),
+    ["fulfilled"],
+  );
 });
 
 test("una navegación a un recurso no HTML no sustituye ni poda el índice cacheado", async () => {
@@ -533,6 +655,7 @@ test("la actualización del índice respeta BASE y la ruta index.html", async ()
   assert.equal(await offline.text(), original);
 
   assert.equal(await (await navegar("https://firenze.test/firenze/index.html")).text(), nuevo);
+  await esperarTrabajo(entorno);
   const guardado = entorno.datos.get("/firenze/index.html");
   assert.ok(guardado);
   assert.equal(await guardado.text(), nuevo);
