@@ -21,10 +21,12 @@ import { squareName } from "../../motor/reversi.ts";
 import type { Almacen } from "../../persistencia/almacen.ts";
 import { cargarInstantanea, crearInstantanea, guardarInstantanea } from "../../persistencia/instantanea.ts";
 import type { Preferencias } from "../../persistencia/preferencias.ts";
+import { cargarPreferencias } from "../../persistencia/preferencias.ts";
 import type { RegistroPartida } from "../../progresion/historial.ts";
 import { cargarHistorial } from "../../progresion/historial.ts";
 import type { IdLogro, LogrosPersonaje } from "../../progresion/logros.ts";
 import { cargarLogros } from "../../progresion/logros.ts";
+import { mismasPreferencias } from "../comun/sincronizacionPestanas.ts";
 import type { EventoSonido } from "../comun/sonido.ts";
 import type { Vista } from "../contenido/escenas.ts";
 import type { InicioPartidaSesion } from "../progreso/progreso.ts";
@@ -169,6 +171,14 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
 
   function bloquearGuardado(aviso: string): void {
     if (bloqueoGuardado.value === "incompatible") return;
+    const guardada = cargarInstantanea(almacen);
+    const localConJugadas = partida.value.historial.length > 0;
+    const localConSerie = serie.value !== null && !serieTerminada(serie.value);
+    const guardadaProtegida = guardada.estado === "incompatible" || guardada.estado === "no-disponible";
+    const guardadaConActividad =
+      guardada.estado === "restaurada" &&
+      (guardada.partida.historial.length > 0 || (guardada.serie !== null && !serieTerminada(guardada.serie)));
+    if (!localConJugadas && !localConSerie && !guardadaProtegida && !guardadaConActividad) return;
     bloqueoGuardado.value = "otra-pestana";
     saveNotice.value = aviso;
   }
@@ -432,7 +442,9 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   }
 
   watch(opciones.preferencias, (actualizadas, anteriores) => {
-    opciones.alActualizarPreferencias(actualizadas);
+    // Si ya están guardadas vienen de otra pestaña: se aplican sin escribir ni rebotar el evento.
+    const remotas = mismasPreferencias(actualizadas, cargarPreferencias(almacen));
+    if (!remotas) opciones.alActualizarPreferencias(actualizadas);
     const cambioJuego =
       actualizadas.personaje !== anteriores.personaje ||
       actualizadas.nivel !== anteriores.nivel ||
@@ -452,7 +464,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
       partida.value = nueva.partida;
       serie.value = nueva.serie;
       inicioSesion.value = registrarInicioPartida(nueva.partida);
-      persistirPartida(nueva.partida);
+      if (!remotas) persistirPartida(nueva.partida);
     }
   });
 
