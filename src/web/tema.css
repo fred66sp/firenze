@@ -12,8 +12,7 @@
 
   /* Familias locales: prosa, titulares y números. */
   --fz-fuente:
-    "Alegreya", Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
-    "Times New Roman", serif;
+    "Alegreya", Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
   --fz-fuente-titulo: "Cinzel", Georgia, serif;
   --fz-fuente-numeros: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 

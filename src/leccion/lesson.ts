@@ -1,24 +1,23 @@
-import { initialPosition, parseSquare, play, squareName } from '../motor/reversi.ts';
-import type {
-  Board,
-  Color,
-  PlayOutcome,
-  Position,
-  Square,
-} from '../motor/reversi.ts';
+import type { Board, Color, PlayOutcome, Position, Square } from "../motor/reversi.ts";
+import { initialPosition, parseSquare, play, squareName } from "../motor/reversi.ts";
 
-export const DEMO_MOVES: readonly Square[] = ['d3'];
-export const EXERCISE_MOVES: readonly Square[] = ['d3', 'c5', 'c6'];
+export const DEMO_MOVES: readonly Square[] = ["d3"];
+export const EXERCISE_MOVES: readonly Square[] = ["d3", "c5", "c6"];
 export const REQUIRED_DIRECTIONS = 2;
 
 const SIZE = 8;
 const DIRECTIONS: readonly (readonly [number, number])[] = [
-  [-1, -1], [-1, 0], [-1, 1],
-  [0, -1],           [0, 1],
-  [1, -1],  [1, 0],  [1, 1],
+  [-1, -1],
+  [-1, 0],
+  [-1, 1],
+  [0, -1],
+  [0, 1],
+  [1, -1],
+  [1, 0],
+  [1, 1],
 ];
 
-export type InvalidMoveReason = Extract<PlayOutcome, { readonly ok: false }>['reason'];
+export type InvalidMoveReason = Extract<PlayOutcome, { readonly ok: false }>["reason"];
 
 export interface SequenceStep {
   readonly move: Square;
@@ -29,20 +28,20 @@ export interface SequenceStep {
 
 export type ExerciseResult =
   | {
-      readonly status: 'illegal';
+      readonly status: "illegal";
       readonly move: string;
       readonly reason: InvalidMoveReason;
       readonly position: Position;
     }
   | {
-      readonly status: 'retry';
+      readonly status: "retry";
       readonly move: Square;
       readonly flips: readonly Square[];
       readonly directions: number;
       readonly position: Position;
     }
   | {
-      readonly status: 'solved';
+      readonly status: "solved";
       readonly move: Square;
       readonly flips: readonly Square[];
       readonly directions: number;
@@ -115,7 +114,7 @@ export const EXERCISE_START: Position = EXERCISE_STEPS.at(-1)?.position ?? initi
 export function evaluateExercise(start: Position, move: string): ExerciseResult {
   const outcome = play(start, move);
   if (!outcome.ok) {
-    return { status: 'illegal', move, reason: outcome.reason, position: start };
+    return { status: "illegal", move, reason: outcome.reason, position: start };
   }
   const placed = parseSquare(move);
   if (placed === null) {
@@ -125,7 +124,7 @@ export function evaluateExercise(start: Position, move: string): ExerciseResult 
   const directions = countFlippedDirections(placed, indices);
   const flips = indices.map(nameOf);
   if (directions < REQUIRED_DIRECTIONS) {
-    return { status: 'retry', move, flips, directions, position: start };
+    return { status: "retry", move, flips, directions, position: start };
   }
-  return { status: 'solved', move, flips, directions, position: outcome.position };
+  return { status: "solved", move, flips, directions, position: outcome.position };
 }

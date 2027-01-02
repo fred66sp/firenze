@@ -118,9 +118,9 @@ identificadores y criterios de `docs/condecoraciones.md`:
 | `diez_partidas` | Veterano del tablero | Termina diez partidas. |
 | `serie_ganada` | Serie ganada | Gana una serie al mejor de tres. |
 
-## Integración con la interfaz (`src/web/progreso.ts`)
+## Integración con la interfaz (`src/web/progreso/progreso.ts`)
 
-`src/web/progreso.ts` es pura, sin Vue ni DOM, y se prueba en Node. Expone:
+`src/web/progreso/progreso.ts` es pura, sin Vue ni DOM, y se prueba en Node. Expone:
 
 - `registrarFinDePartida(almacen, partida, opciones?)`: llama a
   `registrarPartida` y, solo si la partida se registra por primera vez, a
@@ -156,13 +156,13 @@ identificadores y criterios de `docs/condecoraciones.md`:
   como «0 %», y la duración se escribe en minutos y segundos (`m:ss`), como en
   Connect IV.
 
-En `src/web/App.vue`:
+En `src/web/app/App.vue`:
 
 - Al pasar una partida a resultado no nulo se llama una sola vez por
   identificador a `registrarFinDePartida`, con la duración de sesión calculada
   por `duracionPartida`. Si hay desbloqueos nuevos se encolan y refrescan las
   vistas desde el almacén.
-- Los desbloqueos se presentan en cola con `src/web/DialogoDesbloqueo.vue`,
+- Los desbloqueos se presentan en cola con `src/web/progreso/DialogoDesbloqueo.vue`,
   diálogo modal accesible con `role="dialog"`, nombre y descripción asociados,
   foco inicial, trampa de foco, cierre con `Escape` y botón, y devolución del
   foco al cerrar. Cerrar no escribe datos ni modifica el almacén.
@@ -171,11 +171,11 @@ En `src/web/App.vue`:
   jugar cuando la personalidad activa no tiene partidas, fila de indicadores
   (partidas, victorias, porcentaje, mejor racha, racha actual, duración media y
   partidas con ayudas) y rejilla de paneles con Resultados
-  (`ProgresoDonut.vue`), Evolución (`ProgresoLinea.vue`, con los niveles
+  (`src/web/progreso/ProgresoDonut.vue`), Evolución (`src/web/progreso/ProgresoLinea.vue`, con los niveles
   Victoria, Empate y Derrota, las fechas de la primera y la última partida y la
   flecha del sentido antiguo → reciente), barras por dificultad y modalidad
-  (`ProgresoBarras.vue`, con `victorias/total · porcentaje` y escala 0–50–100 %),
-  Actividad de 14 días (`ProgresoActividad.vue`, con fechas cada tres días),
+  (`src/web/progreso/ProgresoBarras.vue`, con `victorias/total · porcentaje` y escala 0–50–100 %),
+  Actividad de 14 días (`src/web/progreso/ProgresoActividad.vue`, con fechas cada tres días),
   Condecoraciones e Historial reciente.
 - Las estadísticas y el historial son de la personalidad activa. El selector de
   personalidad de las condecoraciones vive dentro de su panel, con botones

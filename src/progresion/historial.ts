@@ -1,10 +1,10 @@
-import { esModoJuego, partidaTerminada, puntuacion, resultadoParaHumano } from '../dominio/partida.ts';
-import type { AyudasPartida, ModoJuego, Partida, Resultado } from '../dominio/partida.ts';
-import type { ResultadoSerie } from '../dominio/serie.ts';
-import { esNivelIa } from '../ia/niveles.ts';
-import type { NivelIa } from '../ia/niveles.ts';
-import type { Almacen } from '../persistencia/almacen.ts';
-import { CLAVES, cargarRegistro, guardarRegistro } from '../persistencia/registro.ts';
+import type { AyudasPartida, ModoJuego, Partida, Resultado } from "../dominio/partida.ts";
+import { esModoJuego, partidaTerminada, puntuacion, resultadoParaHumano } from "../dominio/partida.ts";
+import type { ResultadoSerie } from "../dominio/serie.ts";
+import type { NivelIa } from "../ia/niveles.ts";
+import { esNivelIa } from "../ia/niveles.ts";
+import type { Almacen } from "../persistencia/almacen.ts";
+import { CLAVES, cargarRegistro, guardarRegistro } from "../persistencia/registro.ts";
 
 export interface RegistroPartida {
   readonly id: string;
@@ -28,23 +28,23 @@ export interface OpcionesRegistro {
 }
 
 export type ResultadoRegistroPartida =
-  | { readonly estado: 'registrada'; readonly registro: RegistroPartida }
-  | { readonly estado: 'duplicada'; readonly registro: RegistroPartida }
-  | { readonly estado: 'no-terminada' }
-  | { readonly estado: 'no-guardada'; readonly registro: RegistroPartida };
+  | { readonly estado: "registrada"; readonly registro: RegistroPartida }
+  | { readonly estado: "duplicada"; readonly registro: RegistroPartida }
+  | { readonly estado: "no-terminada" }
+  | { readonly estado: "no-guardada"; readonly registro: RegistroPartida };
 
 const VACIO: readonly RegistroPartida[] = Object.freeze([]);
 
 function esObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === 'object' && valor !== null && !Array.isArray(valor);
+  return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
 
 function esEnteroNoNegativo(valor: unknown): valor is number {
-  return typeof valor === 'number' && Number.isInteger(valor) && valor >= 0;
+  return typeof valor === "number" && Number.isInteger(valor) && valor >= 0;
 }
 
 function esFechaUtc(valor: unknown): valor is string {
-  if (typeof valor !== 'string') return false;
+  if (typeof valor !== "string") return false;
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(valor)) return false;
   const ms = Date.parse(valor);
   if (Number.isNaN(ms)) return false;
@@ -52,41 +52,41 @@ function esFechaUtc(valor: unknown): valor is string {
 }
 
 function esResultado(valor: unknown): valor is Resultado {
-  return valor === 'victoria' || valor === 'derrota' || valor === 'empate';
+  return valor === "victoria" || valor === "derrota" || valor === "empate";
 }
 
 function esResultadoSerie(valor: unknown): valor is ResultadoSerie {
-  return valor === 'ganada' || valor === 'perdida' || valor === 'empate';
+  return valor === "ganada" || valor === "perdida" || valor === "empate";
 }
 
 function esAyudas(valor: unknown): valor is AyudasPartida {
   if (!esObjeto(valor)) return false;
   return (
-    esEnteroNoNegativo(valor['sugerencias']) &&
-    esEnteroNoNegativo(valor['avisos']) &&
-    esEnteroNoNegativo(valor['deshaceres'])
+    esEnteroNoNegativo(valor["sugerencias"]) &&
+    esEnteroNoNegativo(valor["avisos"]) &&
+    esEnteroNoNegativo(valor["deshaceres"])
   );
 }
 
 export function esRegistroPartida(valor: unknown): valor is RegistroPartida {
   if (!esObjeto(valor)) return false;
-  const id = valor['id'];
-  if (typeof id !== 'string' || id.trim().length === 0) return false;
-  if (!esFechaUtc(valor['fecha'])) return false;
-  if (!esModoJuego(valor['modo'])) return false;
-  if (!esNivelIa(valor['nivel'])) return false;
-  if (!esResultado(valor['resultado'])) return false;
-  const personaje = valor['personaje'];
-  if (typeof personaje !== 'string' || personaje.trim().length === 0) return false;
-  if (!esEnteroNoNegativo(valor['movimientos'])) return false;
-  if (!esAyudas(valor['ayudas'])) return false;
-  const duracionMs = valor['duracionMs'];
-  if (typeof duracionMs !== 'number' || !Number.isFinite(duracionMs) || duracionMs < 0) {
+  const id = valor["id"];
+  if (typeof id !== "string" || id.trim().length === 0) return false;
+  if (!esFechaUtc(valor["fecha"])) return false;
+  if (!esModoJuego(valor["modo"])) return false;
+  if (!esNivelIa(valor["nivel"])) return false;
+  if (!esResultado(valor["resultado"])) return false;
+  const personaje = valor["personaje"];
+  if (typeof personaje !== "string" || personaje.trim().length === 0) return false;
+  if (!esEnteroNoNegativo(valor["movimientos"])) return false;
+  if (!esAyudas(valor["ayudas"])) return false;
+  const duracionMs = valor["duracionMs"];
+  if (typeof duracionMs !== "number" || !Number.isFinite(duracionMs) || duracionMs < 0) {
     return false;
   }
-  if (!esEnteroNoNegativo(valor['fichasNegras'])) return false;
-  if (!esEnteroNoNegativo(valor['fichasBlancas'])) return false;
-  if (valor['resultadoSerie'] !== undefined && !esResultadoSerie(valor['resultadoSerie'])) {
+  if (!esEnteroNoNegativo(valor["fichasNegras"])) return false;
+  if (!esEnteroNoNegativo(valor["fichasBlancas"])) return false;
+  if (valor["resultadoSerie"] !== undefined && !esResultadoSerie(valor["resultadoSerie"])) {
     return false;
   }
   return true;
@@ -104,17 +104,14 @@ function esHistorial(valor: unknown): valor is readonly RegistroPartida[] {
 }
 
 /** Deriva la entrada de historial de una partida terminada; `null` si sigue en curso. */
-export function crearRegistro(
-  partida: Partida,
-  opciones: OpcionesRegistro = {},
-): RegistroPartida | null {
+export function crearRegistro(partida: Partida, opciones: OpcionesRegistro = {}): RegistroPartida | null {
   if (!partidaTerminada(partida)) return null;
   const resultado = resultadoParaHumano(partida);
   if (resultado === null) return null;
   const marcador = puntuacion(partida);
   const duracionMs = opciones.duracionMs ?? 0;
   if (!Number.isFinite(duracionMs) || duracionMs < 0) {
-    throw new Error('La duración de la partida debe ser un número no negativo');
+    throw new Error("La duración de la partida debe ser un número no negativo");
   }
   const fecha = (opciones.ahora ?? (() => new Date()))().toISOString();
   const ayudas: AyudasPartida = Object.freeze({
@@ -141,13 +138,10 @@ export function crearRegistro(
 
 export function cargarHistorial(almacen: Almacen): readonly RegistroPartida[] {
   const resultado = cargarRegistro(almacen, CLAVES.historial, esHistorial);
-  return resultado.estado === 'valida' ? resultado.datos : VACIO;
+  return resultado.estado === "valida" ? resultado.datos : VACIO;
 }
 
-export function guardarHistorial(
-  almacen: Almacen,
-  registros: readonly RegistroPartida[],
-): boolean {
+export function guardarHistorial(almacen: Almacen, registros: readonly RegistroPartida[]): boolean {
   if (!esHistorial(registros)) return false;
   return guardarRegistro(almacen, CLAVES.historial, registros);
 }
@@ -159,17 +153,17 @@ export function registrarPartida(
   opciones: OpcionesRegistro = {},
 ): ResultadoRegistroPartida {
   const registro = crearRegistro(partida, opciones);
-  if (registro === null) return { estado: 'no-terminada' };
+  if (registro === null) return { estado: "no-terminada" };
   const historial = cargarHistorial(almacen);
   const existente = historial.find((item) => item.id === registro.id);
   if (existente !== undefined) {
-    return { estado: 'duplicada', registro: existente };
+    return { estado: "duplicada", registro: existente };
   }
   const actualizado = Object.freeze([...historial, registro]);
   if (!guardarHistorial(almacen, actualizado)) {
-    return { estado: 'no-guardada', registro };
+    return { estado: "no-guardada", registro };
   }
-  return { estado: 'registrada', registro };
+  return { estado: "registrada", registro };
 }
 
 /** Filtra por personalidad sin mutar la lista de entrada. */

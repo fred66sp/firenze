@@ -1,5 +1,15 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  applySequence,
+  DEMO_MOVES,
+  DEMO_START,
+  DEMO_STEPS,
+  EXERCISE_MOVES,
+  EXERCISE_START,
+  evaluateExercise,
+} from "../leccion/lesson.ts";
+import type { AppliedMove, Board, Color, Position, Square } from "../motor/reversi.ts";
 import {
   applyMove,
   initialPosition,
@@ -8,28 +18,18 @@ import {
   parseSquare,
   score,
   squareName,
-} from '../motor/reversi.ts';
-import type { AppliedMove, Board, Color, Position, Square } from '../motor/reversi.ts';
-import {
-  DEMO_MOVES,
-  DEMO_START,
-  DEMO_STEPS,
-  EXERCISE_MOVES,
-  EXERCISE_START,
-  applySequence,
-  evaluateExercise,
-} from '../leccion/lesson.ts';
-import { TRATADOS } from './tratados.ts';
-import type { Justificacion, Tratado } from './tratados.ts';
+} from "../motor/reversi.ts";
+import type { Justificacion, Tratado } from "./tratados.ts";
+import { TRATADOS } from "./tratados.ts";
 
-const CORNERS = ['a1', 'h1', 'a8', 'h8'] as const;
+const CORNERS = ["a1", "h1", "a8", "h8"] as const;
 type Corner = (typeof CORNERS)[number];
-const X_DE: Record<Corner, Square> = { a1: 'b2', h1: 'g2', a8: 'b7', h8: 'g7' };
+const X_DE: Record<Corner, Square> = { a1: "b2", h1: "g2", a8: "b7", h8: "g7" };
 const C_DE: Record<Corner, readonly Square[]> = {
-  a1: ['a2', 'b1'],
-  h1: ['h2', 'g1'],
-  a8: ['a7', 'b8'],
-  h8: ['h7', 'g8'],
+  a1: ["a2", "b1"],
+  h1: ["h2", "g1"],
+  a8: ["a7", "b8"],
+  h8: ["h7", "g8"],
 };
 
 function indice(nombre: string): number {
@@ -40,7 +40,7 @@ function indice(nombre: string): number {
 }
 
 function otro(color: Color): Color {
-  return color === 'black' ? 'white' : 'black';
+  return color === "black" ? "white" : "black";
 }
 
 function snapshot(posicion: Position) {
@@ -112,13 +112,7 @@ function frontera(board: Board, color: Color): number {
         if (dr === 0 && dc === 0) continue;
         const nf = fila + dr;
         const nc = columna + dc;
-        if (
-          nf >= 0 &&
-          nf < 8 &&
-          nc >= 0 &&
-          nc < 8 &&
-          board[nf * 8 + nc] === null
-        ) {
+        if (nf >= 0 && nf < 8 && nc >= 0 && nc < 8 && board[nf * 8 + nc] === null) {
           expuesta = true;
           break;
         }
@@ -151,10 +145,7 @@ function metricasTras(posicion: Position, jugada: string): Metricas {
   return {
     movilidad: legalMovesFor(resultado.position.board, otro(posicion.turn)).length,
     frontera: frontera(resultado.position.board, posicion.turn),
-    paridad:
-      posicion.turn === 'black'
-        ? marcador.black - marcador.white
-        : marcador.white - marcador.black,
+    paridad: posicion.turn === "black" ? marcador.black - marcador.white : marcador.white - marcador.black,
   };
 }
 
@@ -168,10 +159,7 @@ interface Linea {
   readonly final: Position;
 }
 
-function continuaciones(
-  posicion: Position,
-  historial: readonly FichaHistorial[],
-): Linea[] {
+function continuaciones(posicion: Position, historial: readonly FichaHistorial[]): Linea[] {
   const legales = legalMoves(posicion);
   if (legales.length === 0) return [{ historial, final: posicion }];
   const lineas: Linea[] = [];
@@ -179,12 +167,7 @@ function continuaciones(
     const resultado = applyMove(posicion, move);
     assert.equal(resultado.ok, true, `continuación no legal: ${move}`);
     if (!resultado.ok) continue;
-    lineas.push(
-      ...continuaciones(resultado.position, [
-        ...historial,
-        { move, color: posicion.turn },
-      ]),
-    );
+    lineas.push(...continuaciones(resultado.position, [...historial, { move, color: posicion.turn }]));
   }
   return lineas;
 }
@@ -215,24 +198,22 @@ function cumpleParidad(
   });
 }
 
-function obtener<Id extends Tratado['id']>(
-  id: Id,
-): Extract<Tratado, { readonly id: Id }> {
+function obtener<Id extends Tratado["id"]>(id: Id): Extract<Tratado, { readonly id: Id }> {
   const encontrado = TRATADOS.find((tratado) => tratado.id === id);
   assert.ok(encontrado, `tratado no encontrado: ${id}`);
   return encontrado as Extract<Tratado, { readonly id: Id }>;
 }
 
-test('Los ocho tratados están en orden con número, título e inicial aprobados', () => {
+test("Los ocho tratados están en orden con número, título e inicial aprobados", () => {
   const esperados = [
-    ['encerrar', 1, 'I', 'Encerrar y voltear fichas', 'E'],
-    ['esquinas', 2, 'II', 'Las esquinas y las fichas estables', 'L'],
-    ['envenenadas', 3, 'III', 'Casillas envenenadas: la X y la C', 'C'],
-    ['movilidad', 4, 'IV', 'Movilidad: las opciones del rival', 'M'],
-    ['frontera', 5, 'V', 'La frontera: no exponer fichas', 'F'],
-    ['paridad', 6, 'VI', 'Paridad y final de partida', 'P'],
-    ['tempo', 7, 'VII', 'Tempo y pases', 'T'],
-    ['apertura', 8, 'VIII', 'Apertura y plan de partida', 'A'],
+    ["encerrar", 1, "I", "Encerrar y voltear fichas", "E"],
+    ["esquinas", 2, "II", "Las esquinas y las fichas estables", "L"],
+    ["envenenadas", 3, "III", "Casillas envenenadas: la X y la C", "C"],
+    ["movilidad", 4, "IV", "Movilidad: las opciones del rival", "M"],
+    ["frontera", 5, "V", "La frontera: no exponer fichas", "F"],
+    ["paridad", 6, "VI", "Paridad y final de partida", "P"],
+    ["tempo", 7, "VII", "Tempo y pases", "T"],
+    ["apertura", 8, "VIII", "Apertura y plan de partida", "A"],
   ] as const;
   assert.equal(TRATADOS.length, esperados.length);
   esperados.forEach(([id, numero, numeroRomano, titulo, inicial], i) => {
@@ -246,7 +227,7 @@ test('Los ocho tratados están en orden con número, título e inicial aprobados
   });
 });
 
-test('Cada semilla deriva su inicio y cada demostración aplica jugadas legales', () => {
+test("Cada semilla deriva su inicio y cada demostración aplica jugadas legales", () => {
   for (const tratado of TRATADOS) {
     const inicioDemo = replay(tratado.demo.semilla);
     assert.deepEqual(tratado.demo.inicio, inicioDemo, `${tratado.id}: inicio demo`);
@@ -259,11 +240,7 @@ test('Cada semilla deriva su inicio y cada demostración aplica jugadas legales'
     );
 
     const inicioEjercicio = replay(tratado.ejercicio.semilla);
-    assert.deepEqual(
-      tratado.ejercicio.inicio,
-      inicioEjercicio,
-      `${tratado.id}: inicio ejercicio`,
-    );
+    assert.deepEqual(tratado.ejercicio.inicio, inicioEjercicio, `${tratado.id}: inicio ejercicio`);
     assert.equal(
       applyMove(inicioEjercicio, tratado.ejercicio.solucion).ok,
       true,
@@ -272,20 +249,20 @@ test('Cada semilla deriva su inicio y cada demostración aplica jugadas legales'
   }
 });
 
-test('Los intentos mal formados no alteran la posición del ejercicio', () => {
+test("Los intentos mal formados no alteran la posición del ejercicio", () => {
   for (const tratado of TRATADOS) {
     const antes = snapshot(tratado.ejercicio.inicio);
-    const resultado = applyMove(tratado.ejercicio.inicio, 'z9');
+    const resultado = applyMove(tratado.ejercicio.inicio, "z9");
     assert.equal(resultado.ok, false);
     if (resultado.ok) continue;
-    assert.equal(resultado.reason, 'invalid-move');
+    assert.equal(resultado.reason, "invalid-move");
     assert.equal(resultado.position, tratado.ejercicio.inicio);
     assert.deepEqual(snapshot(tratado.ejercicio.inicio), antes);
   }
 });
 
-test('Tratado I reutiliza la lección: d3 y e3 con sus volteos y direcciones', () => {
-  const tratado = obtener('encerrar');
+test("Tratado I reutiliza la lección: d3 y e3 con sus volteos y direcciones", () => {
+  const tratado = obtener("encerrar");
   assert.equal(tratado.demo.pasos, DEMO_STEPS);
   assert.equal(tratado.demo.inicio, DEMO_START);
   assert.deepEqual(tratado.demo.jugadas, DEMO_MOVES);
@@ -295,43 +272,43 @@ test('Tratado I reutiliza la lección: d3 y e3 con sus volteos y direcciones', (
   const pasoDemo = tratado.demo.pasos[0];
   assert.ok(pasoDemo);
   assert.deepEqual(pasoDemo.flips, tratado.demo.volteos);
-  assert.deepEqual(tratado.demo.volteos, ['d4']);
+  assert.deepEqual(tratado.demo.volteos, ["d4"]);
 
   const resultado = evaluateExercise(EXERCISE_START, tratado.ejercicio.solucion);
-  assert.equal(resultado.status, 'solved');
-  if (resultado.status !== 'solved') return;
+  assert.equal(resultado.status, "solved");
+  if (resultado.status !== "solved") return;
   assert.equal(resultado.directions, tratado.ejercicio.direcciones);
   assert.equal(tratado.ejercicio.direcciones, 2);
-  assert.deepEqual([...resultado.flips].sort(), ['d4', 'e4']);
-  assert.deepEqual(
-    [...resultado.flips].sort(),
-    [...tratado.ejercicio.volteos].sort(),
-  );
+  assert.deepEqual([...resultado.flips].sort(), ["d4", "e4"]);
+  assert.deepEqual([...resultado.flips].sort(), [...tratado.ejercicio.volteos].sort());
 
   const antes = snapshot(EXERCISE_START);
   for (const alternativa of tratado.ejercicio.alternativasRechazadas) {
     const intento = evaluateExercise(EXERCISE_START, alternativa);
-    assert.notEqual(intento.status, 'solved', alternativa);
+    assert.notEqual(intento.status, "solved", alternativa);
     assert.equal(intento.position, EXERCISE_START, alternativa);
-    if (intento.status === 'retry') {
+    if (intento.status === "retry") {
       assert.equal(intento.directions, 1, alternativa);
     }
-    if (intento.status === 'illegal') {
-      assert.equal(intento.reason, 'not-legal', alternativa);
+    if (intento.status === "illegal") {
+      assert.equal(intento.reason, "not-legal", alternativa);
     }
     assert.deepEqual(snapshot(EXERCISE_START), antes, alternativa);
   }
 });
 
-test('Tratado II: la esquina y la cadena estables no se voltean; el ejercicio asegura la esquina', () => {
-  const tratado = obtener('esquinas');
+test("Tratado II: la esquina y la cadena estables no se voltean; el ejercicio asegura la esquina", () => {
+  const tratado = obtener("esquinas");
   const inicio = tratado.demo.inicio;
   const estable = tratado.demo.estable;
   assert.ok(estable.length >= 2);
-  assert.equal(estable.some((casilla) => esCorner(casilla)), true);
-  const esquina = cornerDe(estable.find((casilla) => esCorner(casilla)) ?? '');
+  assert.equal(
+    estable.some((casilla) => esCorner(casilla)),
+    true,
+  );
+  const esquina = cornerDe(estable.find((casilla) => esCorner(casilla)) ?? "");
   const color = inicio.board[indice(esquina)] ?? null;
-  assert.ok(color === 'black' || color === 'white');
+  assert.ok(color === "black" || color === "white");
   for (const casilla of estable) {
     assert.equal(inicio.board[indice(casilla)], color, casilla);
   }
@@ -342,11 +319,7 @@ test('Tratado II: la esquina y la cadena estables no se voltean; el ejercicio as
   for (const jugada of legalesRival) {
     const resultado = jugarLegal(inicio, jugada);
     for (const casilla of estable) {
-      assert.equal(
-        resultado.flips.includes(casilla),
-        false,
-        `${jugada} no debe voltear ${casilla}`,
-      );
+      assert.equal(resultado.flips.includes(casilla), false, `${jugada} no debe voltear ${casilla}`);
     }
   }
   const ultimo = tratado.demo.pasos.at(-1);
@@ -388,8 +361,8 @@ test('Tratado II: la esquina y la cadena estables no se voltean; el ejercicio as
   }
 });
 
-test('Tratado III: una casilla envenenada entrega la esquina; el ejercicio la conserva', () => {
-  const tratado = obtener('envenenadas');
+test("Tratado III: una casilla envenenada entrega la esquina; el ejercicio la conserva", () => {
+  const tratado = obtener("envenenadas");
   const inicio = tratado.demo.inicio;
   const esquina = cornerDe(tratado.demo.esquina);
   assert.equal(inicio.board[indice(esquina)], null);
@@ -397,9 +370,7 @@ test('Tratado III: una casilla envenenada entrega la esquina; el ejercicio la co
   assert.ok(legalMoves(inicio).includes(tratado.demo.envenenada));
 
   const entrega = jugarLegal(inicio, tratado.demo.envenenada);
-  assert.ok(
-    legalMovesFor(entrega.position.board, otro(inicio.turn)).includes(esquina),
-  );
+  assert.ok(legalMovesFor(entrega.position.board, otro(inicio.turn)).includes(esquina));
   const [paso1, paso2] = tratado.demo.pasos;
   assert.ok(paso1 && paso2);
   assert.equal(paso1.move, tratado.demo.envenenada);
@@ -423,10 +394,7 @@ test('Tratado III: una casilla envenenada entrega la esquina; el ejercicio la co
     if (esPeligrosa(jugada, libres)) return false;
     const intento = applyMove(ejercicio, jugada);
     if (!intento.ok) return false;
-    const legalesRival = legalMovesFor(
-      intento.position.board,
-      otro(ejercicio.turn),
-    );
+    const legalesRival = legalMovesFor(intento.position.board, otro(ejercicio.turn));
     return libres.every((corner) => !legalesRival.includes(corner));
   });
   assert.deepEqual(seguras, [solucion]);
@@ -439,8 +407,7 @@ test('Tratado III: una casilla envenenada entrega la esquina; el ejercicio la co
       continue;
     }
     assert.equal(
-      esquinasQueCede(ejercicio, alternativa).length > 0 ||
-        esPeligrosa(alternativa, libres),
+      esquinasQueCede(ejercicio, alternativa).length > 0 || esPeligrosa(alternativa, libres),
       true,
       alternativa,
     );
@@ -448,20 +415,14 @@ test('Tratado III: una casilla envenenada entrega la esquina; el ejercicio la co
   }
 });
 
-test('Tratado IV: la movilidad rival se mide con legalMovesFor', () => {
-  const tratado = obtener('movilidad');
+test("Tratado IV: la movilidad rival se mide con legalMovesFor", () => {
+  const tratado = obtener("movilidad");
   const inicio = tratado.demo.inicio;
   const elegida = tratado.demo.pasos[0]?.move;
-  assert.equal(elegida, 'f6');
+  assert.equal(elegida, "f6");
   assert.ok(legalMoves(inicio).includes(tratado.demo.contraste));
-  assert.equal(
-    movilidadTras(inicio, elegida ?? ''),
-    tratado.demo.movilidadRival,
-  );
-  assert.equal(
-    movilidadTras(inicio, tratado.demo.contraste),
-    tratado.demo.movilidadContraste,
-  );
+  assert.equal(movilidadTras(inicio, elegida ?? ""), tratado.demo.movilidadRival);
+  assert.equal(movilidadTras(inicio, tratado.demo.contraste), tratado.demo.movilidadContraste);
   assert.ok(tratado.demo.movilidadRival < tratado.demo.movilidadContraste);
   const movilidades = legalMoves(inicio).map((jugada) => movilidadTras(inicio, jugada));
   assert.equal(tratado.demo.movilidadRival, Math.min(...movilidades));
@@ -471,7 +432,10 @@ test('Tratado IV: la movilidad rival se mide con legalMovesFor', () => {
   const resultado = jugarLegal(ejercicio, solucion);
   const rival = legalMovesFor(resultado.position.board, otro(ejercicio.turn));
   assert.equal(rival.length, tratado.ejercicio.movilidadRival);
-  assert.equal(rival.some((jugada) => esCorner(jugada)), false);
+  assert.equal(
+    rival.some((jugada) => esCorner(jugada)),
+    false,
+  );
   const estadisticas = legalMoves(ejercicio).map((jugada) => ({
     jugada,
     movilidad: movilidadTras(ejercicio, jugada),
@@ -493,16 +457,13 @@ test('Tratado IV: la movilidad rival se mide con legalMovesFor', () => {
       assert.equal(intento.position, ejercicio);
       continue;
     }
-    assert.ok(
-      movilidadTras(ejercicio, alternativa) > tratado.ejercicio.movilidadRival,
-      alternativa,
-    );
+    assert.ok(movilidadTras(ejercicio, alternativa) > tratado.ejercicio.movilidadRival, alternativa);
     assert.deepEqual(snapshot(ejercicio), antes, alternativa);
   }
 });
 
-test('Tratado V: la frontera propia se mide en las ocho direcciones', () => {
-  const tratado = obtener('frontera');
+test("Tratado V: la frontera propia se mide en las ocho direcciones", () => {
+  const tratado = obtener("frontera");
   const inicio = tratado.demo.inicio;
   const color = inicio.turn;
   assert.equal(frontera(inicio.board, color), tratado.demo.fronteraInicial);
@@ -511,18 +472,12 @@ test('Tratado V: la frontera propia se mide en las ocho direcciones', () => {
   assert.equal(fronteraTras(inicio, elegida), tratado.demo.fronteraJugada);
   assert.ok(tratado.demo.fronteraJugada < tratado.demo.fronteraInicial);
   assert.ok(legalMoves(inicio).includes(tratado.demo.contraste));
-  assert.equal(
-    fronteraTras(inicio, tratado.demo.contraste),
-    tratado.demo.fronteraContraste,
-  );
+  assert.equal(fronteraTras(inicio, tratado.demo.contraste), tratado.demo.fronteraContraste);
   assert.ok(tratado.demo.fronteraContraste > tratado.demo.fronteraInicial);
 
   const ejercicio = tratado.ejercicio.inicio;
   const colorEjercicio = ejercicio.turn;
-  assert.equal(
-    frontera(ejercicio.board, colorEjercicio),
-    tratado.ejercicio.fronteraInicial,
-  );
+  assert.equal(frontera(ejercicio.board, colorEjercicio), tratado.ejercicio.fronteraInicial);
   const solucion = tratado.ejercicio.solucion;
   const resultado = jugarLegal(ejercicio, solucion);
   const fronteraSolucion = frontera(resultado.position.board, colorEjercicio);
@@ -530,7 +485,10 @@ test('Tratado V: la frontera propia se mide en las ocho direcciones', () => {
   assert.ok(fronteraSolucion < tratado.ejercicio.fronteraInicial);
   const rival = legalMovesFor(resultado.position.board, otro(colorEjercicio));
   assert.equal(rival.length, tratado.ejercicio.movilidadRival);
-  assert.equal(rival.some((jugada) => esCorner(jugada)), false);
+  assert.equal(
+    rival.some((jugada) => esCorner(jugada)),
+    false,
+  );
 
   const estadisticas = legalMoves(ejercicio).map((jugada) => ({
     jugada,
@@ -545,10 +503,7 @@ test('Tratado V: la frontera propia se mide en las ocho direcciones', () => {
   assert.deepEqual(
     estadisticas
       .filter(
-        (item) =>
-          item.frontera === minFrontera &&
-          item.movilidad === minMovilidad &&
-          item.cede.length === 0,
+        (item) => item.frontera === minFrontera && item.movilidad === minMovilidad && item.cede.length === 0,
       )
       .map((item) => item.jugada),
     [solucion],
@@ -570,15 +525,12 @@ test('Tratado V: la frontera propia se mide en las ocho direcciones', () => {
   }
 });
 
-test('Tratado VI: paridad del final y última jugada de la región', () => {
-  const tratado = obtener('paridad');
+test("Tratado VI: paridad del final y última jugada de la región", () => {
+  const tratado = obtener("paridad");
   const inicio = tratado.demo.inicio;
-  assert.deepEqual(
-    casillasVacias(inicio).sort(),
-    [...tratado.demo.region].sort(),
-  );
-  assert.equal(inicio.turn, 'white');
-  assert.equal(tratado.demo.ultimaJugada, 'white');
+  assert.deepEqual(casillasVacias(inicio).sort(), [...tratado.demo.region].sort());
+  assert.equal(inicio.turn, "white");
+  assert.equal(tratado.demo.ultimaJugada, "white");
   assert.equal(tratado.demo.pasos.length, tratado.demo.region.length);
   tratado.demo.pasos.forEach((paso, i) => {
     assert.equal(paso.move, tratado.demo.jugadas[i]);
@@ -592,12 +544,9 @@ test('Tratado VI: paridad del final y última jugada de la región', () => {
   assert.equal(casillasVacias(ultimo.position).length, 0);
 
   const ejercicio = tratado.ejercicio.inicio;
-  assert.deepEqual(
-    casillasVacias(ejercicio).sort(),
-    [...tratado.ejercicio.region].sort(),
-  );
-  assert.equal(ejercicio.turn, 'black');
-  assert.equal(tratado.ejercicio.ultimaJugada, 'black');
+  assert.deepEqual(casillasVacias(ejercicio).sort(), [...tratado.ejercicio.region].sort());
+  assert.equal(ejercicio.turn, "black");
+  assert.equal(tratado.ejercicio.ultimaJugada, "black");
   assert.equal(tratado.ejercicio.region.length % 2, 1);
   assert.equal(tratado.ejercicio.ultimaJugada, ejercicio.turn);
   const solucion = tratado.ejercicio.solucion;
@@ -614,7 +563,10 @@ test('Tratado VI: paridad del final y última jugada de la región', () => {
     true,
   );
   for (const linea of lineasSolucion) {
-    assert.equal(linea.final.board.every((cell) => cell !== null), true);
+    assert.equal(
+      linea.final.board.every((cell) => cell !== null),
+      true,
+    );
   }
   const cumplen = legalMoves(ejercicio).filter((jugada) => {
     const lineas = lineasDeParidad(ejercicio, jugada);
@@ -652,8 +604,8 @@ test('Tratado VI: paridad del final y última jugada de la región', () => {
   }
 });
 
-test('Tratado VII: la jugada fuerza el pase del rival y conserva el turno', () => {
-  const tratado = obtener('tempo');
+test("Tratado VII: la jugada fuerza el pase del rival y conserva el turno", () => {
+  const tratado = obtener("tempo");
   const inicio = tratado.demo.inicio;
   const paso = tratado.demo.pasos[0];
   assert.ok(paso);
@@ -663,13 +615,8 @@ test('Tratado VII: la jugada fuerza el pase del rival y conserva el turno', () =
   assert.equal(tratado.demo.pase, otro(inicio.turn));
   assert.equal(resultado.position.turn, inicio.turn);
   assert.notEqual(resultado.position.turn, tratado.demo.pase);
-  assert.equal(
-    legalMovesFor(resultado.position.board, tratado.demo.pase).length,
-    0,
-  );
-  assert.ok(
-    legalMovesFor(resultado.position.board, inicio.turn).length > 0,
-  );
+  assert.equal(legalMovesFor(resultado.position.board, tratado.demo.pase).length, 0);
+  assert.ok(legalMovesFor(resultado.position.board, inicio.turn).length > 0);
 
   const ejercicio = tratado.ejercicio.inicio;
   const solucion = tratado.ejercicio.solucion;
@@ -677,13 +624,8 @@ test('Tratado VII: la jugada fuerza el pase del rival y conserva el turno', () =
   assert.equal(salida.passed, tratado.ejercicio.pase);
   assert.equal(tratado.ejercicio.pase, otro(ejercicio.turn));
   assert.equal(salida.position.turn, ejercicio.turn);
-  assert.equal(
-    legalMovesFor(salida.position.board, tratado.ejercicio.pase).length,
-    0,
-  );
-  assert.ok(
-    legalMovesFor(salida.position.board, ejercicio.turn).length > 0,
-  );
+  assert.equal(legalMovesFor(salida.position.board, tratado.ejercicio.pase).length, 0);
+  assert.ok(legalMovesFor(salida.position.board, ejercicio.turn).length > 0);
   const fuerzanPase = legalMoves(ejercicio).filter((jugada) => {
     const intento = applyMove(ejercicio, jugada);
     return (
@@ -710,14 +652,15 @@ function valorCriterio(metricas: Metricas, criterio: Justificacion): number {
   return metricas[criterio];
 }
 
-test('Tratado VIII: apertura legal con plan de movilidad, frontera y paridad', () => {
-  const tratado = obtener('apertura');
+test("Tratado VIII: apertura legal con plan de movilidad, frontera y paridad", () => {
+  const tratado = obtener("apertura");
   const plan = tratado.demo.plan;
   assert.equal(plan.length, tratado.demo.jugadas.length);
-  assert.deepEqual(
-    [...new Set(plan.map((paso) => paso.criterio))].sort(),
-    ['frontera', 'movilidad', 'paridad'],
-  );
+  assert.deepEqual([...new Set(plan.map((paso) => paso.criterio))].sort(), [
+    "frontera",
+    "movilidad",
+    "paridad",
+  ]);
   for (let i = 0; i < plan.length; i += 1) {
     const planPaso = plan[i];
     assert.ok(planPaso);
@@ -735,7 +678,7 @@ test('Tratado VIII: apertura legal con plan de movilidad, frontera y paridad', (
     assert.ok(elegido);
     assert.equal(elegido.valor, planPaso.valor);
     const valores = estadisticas.map((item) => item.valor);
-    if (planPaso.criterio === 'paridad') {
+    if (planPaso.criterio === "paridad") {
       assert.equal(elegido.valor, Math.max(...valores));
       assert.ok(elegido.valor >= 0);
     } else {
@@ -744,7 +687,7 @@ test('Tratado VIII: apertura legal con plan de movilidad, frontera y paridad', (
   }
 
   const ejercicio = tratado.ejercicio.inicio;
-  assert.equal(ejercicio.turn, 'white');
+  assert.equal(ejercicio.turn, "white");
   const solucion = tratado.ejercicio.solucion;
   const metricasSolucion = metricasTras(ejercicio, solucion);
   assert.equal(metricasSolucion.movilidad, tratado.ejercicio.movilidadRival);

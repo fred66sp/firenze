@@ -6,8 +6,7 @@
   position: relative;
   color: var(--fz-text);
   background:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    var(--ui-grano), radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
     radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
     linear-gradient(
       170deg,

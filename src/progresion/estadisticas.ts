@@ -1,8 +1,8 @@
-import { MODOS_JUEGO } from '../dominio/partida.ts';
-import type { ModoJuego } from '../dominio/partida.ts';
-import { NIVELES_IA } from '../ia/niveles.ts';
-import type { NivelIa } from '../ia/niveles.ts';
-import type { RegistroPartida } from './historial.ts';
+import type { ModoJuego } from "../dominio/partida.ts";
+import { MODOS_JUEGO } from "../dominio/partida.ts";
+import type { NivelIa } from "../ia/niveles.ts";
+import { NIVELES_IA } from "../ia/niveles.ts";
+import type { RegistroPartida } from "./historial.ts";
 
 export interface GrupoEstadisticas {
   readonly total: number;
@@ -52,8 +52,8 @@ function nuevoConteo(): Conteo {
 
 function acumular(conteo: Conteo, registro: RegistroPartida): void {
   conteo.total += 1;
-  if (registro.resultado === 'victoria') conteo.victorias += 1;
-  else if (registro.resultado === 'derrota') conteo.derrotas += 1;
+  if (registro.resultado === "victoria") conteo.victorias += 1;
+  else if (registro.resultado === "derrota") conteo.derrotas += 1;
   else conteo.empates += 1;
 }
 
@@ -72,7 +72,7 @@ function contarRachas(registros: readonly RegistroPartida[]): {
   let actual = 0;
   let mejor = 0;
   for (const registro of ordenarPorFecha(registros)) {
-    if (registro.resultado === 'victoria') {
+    if (registro.resultado === "victoria") {
       actual += 1;
       if (actual > mejor) mejor = actual;
     } else {
@@ -94,17 +94,11 @@ export function calcularEstadisticas(
   let partidasConDuracion = 0;
   let partidasConAyudas = 0;
 
-  const fechaHoy = new Date(
-    Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate()),
-  );
+  const fechaHoy = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate()));
   const porDia = new Map<string, Conteo>();
   for (let i = 13; i >= 0; i -= 1) {
     const dia = new Date(
-      Date.UTC(
-        fechaHoy.getUTCFullYear(),
-        fechaHoy.getUTCMonth(),
-        fechaHoy.getUTCDate() - i,
-      ),
+      Date.UTC(fechaHoy.getUTCFullYear(), fechaHoy.getUTCMonth(), fechaHoy.getUTCDate() - i),
     );
     porDia.set(claveDia(dia), nuevoConteo());
   }

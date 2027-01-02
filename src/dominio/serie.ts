@@ -1,8 +1,8 @@
-import { esNivelIa } from '../ia/niveles.ts';
-import type { NivelIa } from '../ia/niveles.ts';
-import type { Resultado } from './partida.ts';
+import type { NivelIa } from "../ia/niveles.ts";
+import { esNivelIa } from "../ia/niveles.ts";
+import type { Resultado } from "./partida.ts";
 
-export type ResultadoSerie = 'ganada' | 'perdida' | 'empate';
+export type ResultadoSerie = "ganada" | "perdida" | "empate";
 
 export interface Serie {
   readonly nivel: NivelIa;
@@ -26,30 +26,26 @@ export function crearSerie(nivel: NivelIa): Serie {
 }
 
 export function serieTerminada(serie: Serie): boolean {
-  return (
-    serie.victorias >= 2 ||
-    serie.derrotas >= 2 ||
-    serie.victorias + serie.derrotas + serie.empates >= 3
-  );
+  return serie.victorias >= 2 || serie.derrotas >= 2 || serie.victorias + serie.derrotas + serie.empates >= 3;
 }
 
 export function registrarResultado(serie: Serie, resultado: Resultado): Serie {
   if (serieTerminada(serie)) return serie;
-  if (resultado === 'victoria') {
+  if (resultado === "victoria") {
     return Object.freeze({
       ...serie,
       victorias: serie.victorias + 1,
       ronda: serie.ronda + 1,
     });
   }
-  if (resultado === 'derrota') {
+  if (resultado === "derrota") {
     return Object.freeze({
       ...serie,
       derrotas: serie.derrotas + 1,
       ronda: serie.ronda + 1,
     });
   }
-  if (resultado === 'empate') {
+  if (resultado === "empate") {
     return Object.freeze({
       ...serie,
       empates: serie.empates + 1,
@@ -61,7 +57,7 @@ export function registrarResultado(serie: Serie, resultado: Resultado): Serie {
 
 export function resultadoSerie(serie: Serie): ResultadoSerie | null {
   if (!serieTerminada(serie)) return null;
-  if (serie.victorias > serie.derrotas) return 'ganada';
-  if (serie.derrotas > serie.victorias) return 'perdida';
-  return 'empate';
+  if (serie.victorias > serie.derrotas) return "ganada";
+  if (serie.derrotas > serie.victorias) return "perdida";
+  return "empate";
 }

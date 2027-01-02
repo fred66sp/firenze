@@ -1,6 +1,6 @@
 # Verificación de Firenze
 
-Estado de verificación honesto de Firenze. Fecha de este estado: 1 de enero de 2027.
+Estado de verificación honesto de Firenze. Fecha de este estado: 2 de enero de 2027.
 Entorno: Linux WSL2, Node v26.13.1, npm 11.20.0 y Chromium headless con `playwright-cli` 0.1.23.
 
 Este documento es la fuente del estado de verificación: separa lo ejecutado de lo no verificado
@@ -15,8 +15,8 @@ y registra los comandos con sus resultados observados. La aceptación de product
   [`persistencia.md`](persistencia.md), [`progresion.md`](progresion.md),
   [`academia.md`](academia.md), [`condecoraciones.md`](condecoraciones.md) y
   [`art-inventory.md`](art-inventory.md).
-- La puerta vigente está en verde: `npm test` (236 pruebas), `npm run typecheck` y
-  `npm run build`.
+- Los resultados históricos de la puerta previa a `fz-40` (sección 2) registran
+  `npm test` (236 pruebas), `npm run typecheck` y `npm run build` en verde.
 - Una sesión real de Chromium headless con `playwright-cli` 0.1.23 sobre `dist/` verificó la
   carga con service worker, la recarga sin red, un duelo sin red con respuesta de la IA y la
   ausencia de peticiones externas o errores de consola (sección 3).
@@ -33,13 +33,19 @@ y registra los comandos con sus resultados observados. La aceptación de product
   (sección 12). El binario no se ha ejecutado desde Linux; Alfredo comunicó el 1 de enero de
   2027 que lo ejecutó y comprobó visualmente con resultado correcto. Detalle en
   [`desktop.md`](desktop.md).
-- No hay linter configurado: `package.json` no define `npm run lint`. El análisis estático
-  aplicable es `npm run typecheck` (`vue-tsc --noEmit`).
+- El estado vigente incorpora Biome 2.6.11: `npm run lint` ejecuta `biome check .` y el
+  workflow de GitHub Pages lo ejecuta tras `npm ci`. Las reglas de capas están en
+  [`architecture.md`](architecture.md). Los resultados de la sección 2 y de la sección 12
+  son históricos, anteriores al refactor `fz-40`.
+- La puerta integrada del refactor pasa lint, tipos, pruebas y compilaciones web y de
+  escritorio. El contraste independiente y el humo mínimo de navegador están descritos en
+  la sección 13; no sustituyen una aceptación global de producto.
 - La aceptación de producto de Alfredo se registró el 1 de enero de 2027 (tarea `fz-19`).
 
 ## 2. Puerta de verificación
 
-Ejecutada desde la raíz del proyecto el 1 de enero de 2027. Resultados observados:
+Resultados históricos ejecutados desde la raíz del proyecto el 1 de enero de 2027, antes
+del refactor `fz-40`:
 
 | Comando | Resultado observado |
 |---|---|
@@ -135,9 +141,9 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 
 | Tarea | Defecto observado | Corrección | Resultado observado |
 |---|---|---|---|
-| `fz-29` | Las URL relativas de arte guardadas en propiedades CSS personalizadas se resolvían contra `/assets/` y devolvían 404 en `/assets/art/` con base relativa | Se resuelven a URL absolutas con `cssUrl` y `baseDocumento` en `src/web/materiales.ts` | Sin respuestas 404 en carga online ni offline; el arte se ve sin red |
+| `fz-29` | Las URL relativas de arte guardadas en propiedades CSS personalizadas se resolvían contra `/assets/` y devolvían 404 en `/assets/art/` con base relativa | Se resuelven a URL absolutas con `cssUrl` y `baseDocumento` en `src/web/contenido/materiales.ts` | Sin respuestas 404 en carga online ni offline; el arte se ve sin red |
 | `fz-30` | El chunk del Worker de IA no se precacheaba; sin red la IA quedaba en «Pensando…» y el gestor no trataba el error del Worker | `public/sw.js` descubre también `new URL("<archivo>.js", import.meta.url)`; `src/ia/gestor.ts` trata el error del Worker con respaldo síncrono | El worker de IA está en la caché `firenze-*`; sin red la máquina responde `c5` |
-| `fz-38` | Al cambiar de tema con vídeo diurno y nocturno, el mismo `<video>` conservaba el `<source>` del tema anterior aunque cambiaba el póster | `:key="videoPortada.webm"` en `src/web/vistas/VistaInicio.vue` remonta `FondoAnimado`, detiene el vídeo anterior y carga el del tema nuevo | Claro muestra `portada-dia-v1.webm` con póster `portada-dia.webp` y oscuro `portada-noche-v2.webm` con `portada-noche.webp` |
+| `fz-38` | Al cambiar de tema con vídeo diurno y nocturno, el mismo `<video>` conservaba el `<source>` del tema anterior aunque cambiaba el póster | `:key="videoPortada.webm"` en `src/web/app/VistaInicio.vue` remonta `FondoAnimado`, detiene el vídeo anterior y carga el del tema nuevo | Claro muestra `portada-dia-v1.webm` con póster `portada-dia.webp` y oscuro `portada-noche-v2.webm` con `portada-noche.webp` |
 
 ## 8. Comandos ejecutados y resultados observados
 
@@ -194,7 +200,7 @@ por Git y es reproducible desde la fuente versionada de `tools/art-catalog/`.
 Firenze queda preparada para publicarse como sitio estático en dos destinos independientes, como Connect IV:
 
 - **Netlify** (`https://firenze-reverse.netlify.app/`): `netlify.toml` construye con `npm run build` (base `./`, Node 22) y publica `dist`, con redirección SPA y cabeceras de caché (assets y fuentes inmutables un año; `index.html`, `sw.js` y `manifest.webmanifest` se revalidan en cada carga).
-- **GitHub Pages** (`https://fred66sp.github.io/firenze/`): `.github/workflows/pages.yml` construye con Node 22, `npm ci`, `npm run typecheck`, `npm test` y `npx vite build --base=/firenze/`, añade `dist/.nojekyll`, sube `dist` como artefacto de Pages y lo publica con `actions/deploy-pages`. Se dispara con un `push` a `main`, con `pull_request` (que solo comprueba sin desplegar) y con `workflow_dispatch`.
+- **GitHub Pages** (`https://fred66sp.github.io/firenze/`): `.github/workflows/pages.yml` construye con Node 22, `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` y `npx vite build --base=/firenze/`, añade `dist/.nojekyll`, sube `dist` como artefacto de Pages y lo publica con `actions/deploy-pages`. Se dispara con un `push` a `main`, con `pull_request` (que solo comprueba sin desplegar) y con `workflow_dispatch`.
 
 Verificado localmente: ambos builds y la compilación con base `/firenze/` servida en localhost con el service worker dentro de su ámbito, el arte y las fuentes sin 404, el manifiesto válido y el duelo completo sin red tras la primera carga (sección 8).
 
@@ -294,9 +300,54 @@ Go 1.27.3 y Python 3.14.4. No se ha ejecutado el binario desde Linux.
   Chromium headless de `desktop/dist` servido en raíz no se ejecutó; no se registraron versión de
   Windows 11 ni de WebView2.
 
-## 13. Fuentes y referencias
+## 13. Refactor de límites internos (`fz-40`)
+
+El refactor reagrupa `src/web/` en `app/`, `duelo/`, `academia/`, `progreso/`, `comun/` y
+`contenido/`, separa la sesión de duelo, los desbloqueos y la preparación de partida, y añade
+el control estático con Biome. Su contrato de capas está en [`architecture.md`](architecture.md).
+
+Comprobaciones ejecutadas por el orquestador desde la raíz:
+
+| Comprobación | Resultado observado |
+|---|---|
+| `npm run lint` | Salida 0, sin errores; avisos e informaciones no bloqueantes registrados en `fz-40`. |
+| `npm run typecheck` | Salida 0, sin errores. |
+| `npm test` | Salida 0, sin fallos; incluye cancelación al deshacer, sugerencia tardía, fallo de guardado y rival sin respuesta. |
+| `npm run build` | Salida 0; build estático con base relativa. |
+| `npm run build:desktop` | Salida 0. |
+| `node desktop/verify-dist.mjs desktop/dist public` | Salida 0; entrada, CSS, Worker, fuentes y copia de recursos válidos. |
+
+El verificador independiente contrasta la sesión y los desbloqueos con la implementación
+anterior: no encuentra regresiones de lógica, orden relativo de watchers, cancelación,
+persistencia ni cierre idempotente. Las pruebas adicionales cubren los huecos críticos
+detectados. El desmontaje de `App.vue` se contrasta estáticamente, no mediante una prueba
+automatizada de montaje y desmontaje.
+
+La comparación SSR de la preparación conserva estructura, atributos y textos para las
+combinaciones ensayadas, normalizando comentarios, atributos de scope y espacios de formato
+en párrafos. Las reglas CSS compiladas conservan selectores y declaraciones, normalizando
+espacios sintácticos. El formato de Biome cambia delimitadores y saltos, no las reglas de
+Reversi; los módulos originales de motor e IA coinciden con la línea base formateada.
+
+Humo autorizado de Chromium headless sobre el servidor de desarrollo local: Configuración
+en 1280 px claro y 390 px oscuro, sin imágenes rotas ni desbordamiento horizontal; el tema
+oscuro queda guardado. El foco del tablero comienza en `a1` y `ArrowRight` lo lleva a `b1`;
+`d3` recibe respuesta `c5` y vuelve «Tu turno». El snapshot posterior a la jugada acredita
+esa respuesta; una espera adicional falla por omitir «ficha» en su selector ARIA, no por
+falta de respuesta. La consola no registra errores. Las capturas
+`.playwright-cli/fz40-config-desktop.png` y `.playwright-cli/fz40-config-mobile-dark.png`
+se inspeccionan como imágenes; los artefactos son locales e ignorados.
+
+La comprobación es un humo, no un recorrido completo: no repite offline ni instalación PWA,
+otros navegadores, lector de pantalla o auditoría de accesibilidad y contraste. El build de
+escritorio se valida estáticamente; no se regenera ni ejecuta el portable Windows en esta
+comprobación. La incorporación del paso lint se comprueba en el workflow local, sin ejecutar
+un despliegue remoto.
+
+## 14. Fuentes y referencias
 
 - Producto y requisitos: [`PRD.md`](PRD.md).
+- Arquitectura interna: [`architecture.md`](architecture.md).
 - Evidencia de aceptación: [`aceptacion.md`](aceptacion.md).
 - Reglas: [`rules.md`](rules.md) y aceptación de la PoC: [`poc-acceptance.md`](poc-acceptance.md).
 - Diseño visual: [`DESIGN.md`](DESIGN.md).

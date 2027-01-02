@@ -72,7 +72,11 @@
   border: 1px solid transparent;
   border-radius: var(--fz-radio-s);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 8%, transparent), color-mix(in srgb, var(--fz-nogal-profundo) 12%, transparent)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-marfil) 8%, transparent),
+      color-mix(in srgb, var(--fz-nogal-profundo) 12%, transparent)
+    ),
     transparent;
   color: color-mix(in srgb, var(--fz-texto-sobre-oscuro) 88%, transparent);
   font-family: var(--fz-fuente);
@@ -102,7 +106,11 @@
 .nav-boton:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--fz-oro-ornamento) 58%, transparent);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--fz-marfil) 16%, transparent), color-mix(in srgb, var(--fz-nogal-profundo) 8%, transparent)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fz-marfil) 16%, transparent),
+      color-mix(in srgb, var(--fz-nogal-profundo) 8%, transparent)
+    ),
     transparent;
   color: var(--fz-texto-sobre-oscuro);
   transform: translateY(-1px);
@@ -119,8 +127,17 @@
 .nav-boton[aria-current="page"] {
   border-color: var(--ui-oro);
   background:
-    radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--fz-marfil) 24%, transparent), transparent 58%),
-    linear-gradient(180deg, var(--ui-esmalte-claro) 0%, var(--ui-esmalte-medio) 42%, var(--ui-esmalte-oscuro) 100%);
+    radial-gradient(
+      110% 80% at 50% 0%,
+      color-mix(in srgb, var(--fz-marfil) 24%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ui-esmalte-claro) 0%,
+      var(--ui-esmalte-medio) 42%,
+      var(--ui-esmalte-oscuro) 100%
+    );
   color: #fff8e6;
   font-weight: 700;
   text-shadow: 0 1px 1px color-mix(in srgb, var(--fz-nogal-profundo) 65%, transparent);
@@ -255,4 +272,3 @@
   outline: var(--fz-foco-ancho) solid var(--fz-focus);
   outline-offset: 2px;
 }
-

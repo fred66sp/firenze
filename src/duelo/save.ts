@@ -1,7 +1,8 @@
-import { createPosition, initialPosition, legalMoves } from '../motor/reversi.ts';
-import type { Cell, Color, Position } from '../motor/reversi.ts';
+import { CLAVE_DUELO_LEGADO } from "../identidad.ts";
+import type { Cell, Color, Position } from "../motor/reversi.ts";
+import { createPosition, initialPosition, legalMoves } from "../motor/reversi.ts";
 
-export const SAVE_KEY = 'firenze:duel';
+export const SAVE_KEY = CLAVE_DUELO_LEGADO;
 export const SAVE_VERSION = 1;
 
 const CELL_COUNT = 64;
@@ -13,11 +14,11 @@ export interface DuelStorage {
 }
 
 export type RestoreResult =
-  | { readonly status: 'restored'; readonly position: Position }
-  | { readonly status: 'empty' }
-  | { readonly status: 'invalid' }
-  | { readonly status: 'incompatible' }
-  | { readonly status: 'unavailable' };
+  | { readonly status: "restored"; readonly position: Position }
+  | { readonly status: "empty" }
+  | { readonly status: "invalid" }
+  | { readonly status: "incompatible" }
+  | { readonly status: "unavailable" };
 
 interface StoredDuelV1 {
   readonly version: typeof SAVE_VERSION;
@@ -26,12 +27,12 @@ interface StoredDuelV1 {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export function browserStorage(): DuelStorage | null {
   try {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === "undefined") return null;
     const storage = window.localStorage;
     return {
       getItem(key: string): string | null {
@@ -47,68 +48,68 @@ export function browserStorage(): DuelStorage | null {
 }
 
 function parseStoredDuel(parsed: unknown): RestoreResult {
-  if (!isRecord(parsed)) return { status: 'invalid' };
+  if (!isRecord(parsed)) return { status: "invalid" };
 
-  const version = parsed['version'];
-  if (typeof version !== 'number' || !Number.isInteger(version)) {
-    return { status: 'invalid' };
+  const version = parsed["version"];
+  if (typeof version !== "number" || !Number.isInteger(version)) {
+    return { status: "invalid" };
   }
-  if (version !== SAVE_VERSION) return { status: 'incompatible' };
+  if (version !== SAVE_VERSION) return { status: "incompatible" };
 
-  const rawBoard = parsed['board'];
+  const rawBoard = parsed["board"];
   if (!Array.isArray(rawBoard) || rawBoard.length !== CELL_COUNT) {
-    return { status: 'invalid' };
+    return { status: "invalid" };
   }
   const board: Cell[] = [];
   for (let index = 0; index < rawBoard.length; index += 1) {
     const cell: unknown = rawBoard[index];
-    if (cell !== null && cell !== 'black' && cell !== 'white') {
-      return { status: 'invalid' };
+    if (cell !== null && cell !== "black" && cell !== "white") {
+      return { status: "invalid" };
     }
     board.push(cell);
   }
 
   // Las fichas de apertura pueden cambiar de color, pero sus casillas nunca se vacían.
   if (openingBoard.some((cell, index) => cell !== null && board[index] === null)) {
-    return { status: 'invalid' };
+    return { status: "invalid" };
   }
 
-  const turn = parsed['turn'];
-  if (turn !== 'black' && turn !== 'white') return { status: 'invalid' };
+  const turn = parsed["turn"];
+  if (turn !== "black" && turn !== "white") return { status: "invalid" };
 
   let position: Position;
   try {
     position = createPosition(board, turn);
   } catch {
-    return { status: 'invalid' };
+    return { status: "invalid" };
   }
 
   if (!position.over) {
-    if (position.turn !== 'black' || legalMoves(position).length === 0) {
-      return { status: 'invalid' };
+    if (position.turn !== "black" || legalMoves(position).length === 0) {
+      return { status: "invalid" };
     }
   }
 
-  return { status: 'restored', position };
+  return { status: "restored", position };
 }
 
 /** Lee el único slot de Firenze sin escribir ni borrar nada. */
 export function restoreDuel(storage: DuelStorage | null): RestoreResult {
-  if (storage === null) return { status: 'unavailable' };
+  if (storage === null) return { status: "unavailable" };
 
   let raw: string | null;
   try {
     raw = storage.getItem(SAVE_KEY);
   } catch {
-    return { status: 'unavailable' };
+    return { status: "unavailable" };
   }
-  if (raw === null) return { status: 'empty' };
+  if (raw === null) return { status: "empty" };
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
   } catch {
-    return { status: 'invalid' };
+    return { status: "invalid" };
   }
   return parseStoredDuel(parsed);
 }

@@ -106,11 +106,7 @@
   border: 1px solid color-mix(in srgb, var(--fz-oro-ornamento) 55%, var(--fz-border-strong));
   color: var(--fz-nogal-profundo);
   background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--fz-marfil) 60%, transparent),
-      transparent 62%
-    ),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--fz-marfil) 60%, transparent), transparent 62%),
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--fz-marfil) 86%, var(--fz-oro-ornamento)) 0%,
@@ -130,11 +126,7 @@
   border-color: var(--fz-oro-ornamento);
   color: var(--fz-accent);
   background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--fz-marfil) 72%, transparent),
-      transparent 62%
-    ),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--fz-marfil) 72%, transparent), transparent 62%),
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--fz-marfil) 92%, var(--fz-oro-ornamento)) 0%,
@@ -263,4 +255,3 @@
 .lesson-action {
   align-self: flex-start;
 }
-

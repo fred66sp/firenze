@@ -75,11 +75,7 @@
   border-color: color-mix(in srgb, var(--fz-grupo-oro) 60%, var(--fz-border-strong));
   background:
     var(--ui-grano),
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--fz-danger) 26%, transparent),
-      transparent 62%
-    ),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--fz-danger) 26%, transparent), transparent 62%),
     linear-gradient(
       166deg,
       var(--fz-grupo-adversario-claro) 0%,

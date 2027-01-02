@@ -1,14 +1,7 @@
-import {
-  applyMove,
-  legalMoves,
-  legalMovesFor,
-  parseSquare,
-  play,
-  score,
-} from '../motor/reversi.ts';
-import type { Board, Cell, Color, Position, Square } from '../motor/reversi.ts';
-import { nivelIa } from './niveles.ts';
-import type { ConfiguracionNivel, NivelIa } from './niveles.ts';
+import type { Board, Cell, Color, Position, Square } from "../motor/reversi.ts";
+import { applyMove, legalMoves, legalMovesFor, parseSquare, play, score } from "../motor/reversi.ts";
+import type { ConfiguracionNivel, NivelIa } from "./niveles.ts";
+import { nivelIa } from "./niveles.ts";
 
 export interface OpcionesBusqueda {
   ahora?: () => number;
@@ -16,7 +9,7 @@ export interface OpcionesBusqueda {
   cancelar?: () => boolean;
 }
 
-export type MotivoResultadoIa = 'jugada' | 'cancelada' | 'sin-jugada';
+export type MotivoResultadoIa = "jugada" | "cancelada" | "sin-jugada";
 
 export interface ResultadoIa {
   readonly jugada: Square;
@@ -64,7 +57,7 @@ const PESO_X = 28;
 const PESO_C = 10;
 const PESO_TERMINAL = 10000;
 
-const otro = (color: Color): Color => (color === 'black' ? 'white' : 'black');
+const otro = (color: Color): Color => (color === "black" ? "white" : "black");
 
 interface ContextoBusqueda {
   readonly configuracion: ConfiguracionNivel;
@@ -151,8 +144,8 @@ function evaluar(posicion: Position): number {
   const propias = posicion.turn;
   const rival = otro(propias);
   const recuento = score(posicion);
-  const fichasPropias = propias === 'black' ? recuento.black : recuento.white;
-  const fichasRival = propias === 'black' ? recuento.white : recuento.black;
+  const fichasPropias = propias === "black" ? recuento.black : recuento.white;
+  const fichasRival = propias === "black" ? recuento.white : recuento.black;
   const vacias = CASILLAS - recuento.black - recuento.white;
 
   if (posicion.over || vacias === 0) {
@@ -219,8 +212,7 @@ function ordenarJugadas(
     if (indice !== null) {
       const fila = Math.floor(indice / TAMANO);
       const columna = indice % TAMANO;
-      const esBorde =
-        fila === 0 || fila === TAMANO - 1 || columna === 0 || columna === TAMANO - 1;
+      const esBorde = fila === 0 || fila === TAMANO - 1 || columna === 0 || columna === TAMANO - 1;
       if (ESQUINAS_SET.has(indice)) prioridad += 100000;
       for (const [casillaX, esquina] of CASILLAS_X) {
         if (casillaX === indice && (posicion.board[esquina] ?? null) === null) {
@@ -264,13 +256,7 @@ function negamax(
 
   for (const candidata of candidatas) {
     if (contexto.abortado) break;
-    const valor = -negamax(
-      candidata.siguiente,
-      profundidad - 1,
-      -beta,
-      -alfa,
-      contexto,
-    );
+    const valor = -negamax(candidata.siguiente, profundidad - 1, -beta, -alfa, contexto);
     if (contexto.abortado) break;
     if (valor > mejor) mejor = valor;
     if (mejor > alfa) alfa = mejor;
@@ -291,20 +277,14 @@ function resultadoCancelado(
     puntuacion,
     profundidad,
     nodos,
-    motivo: 'cancelada',
+    motivo: "cancelada",
   };
 }
 
-function elegirConAzar(
-  jugadas: readonly Square[],
-  contexto: ContextoBusqueda,
-): Square | null {
+function elegirConAzar(jugadas: readonly Square[], contexto: ContextoBusqueda): Square | null {
   const sorteo = contexto.azar();
   if (sorteo >= contexto.configuracion.probabilidadAzar) return null;
-  const indice = Math.min(
-    jugadas.length - 1,
-    Math.max(0, Math.floor(contexto.azar() * jugadas.length)),
-  );
+  const indice = Math.min(jugadas.length - 1, Math.max(0, Math.floor(contexto.azar() * jugadas.length)));
   return jugadas[indice] ?? null;
 }
 
@@ -318,18 +298,18 @@ export function buscarJugada(
 
   const configuracion = nivelIa(nivel);
   const contexto = crearContexto(configuracion, opciones);
-  let mejorJugada: Square = jugadas[0] ?? '';
+  let mejorJugada: Square = jugadas[0] ?? "";
   let mejorPuntuacion = 0;
   let mejorProfundidad = 0;
 
-  if (mejorJugada === '') return null;
+  if (mejorJugada === "") return null;
 
   if (contexto.cancelar?.() === true) {
     return resultadoCancelado(mejorJugada, 0, 0, 0);
   }
 
   if (debeAbortar(contexto)) {
-    return { jugada: mejorJugada, puntuacion: 0, profundidad: 0, nodos: contexto.nodos, motivo: 'jugada' };
+    return { jugada: mejorJugada, puntuacion: 0, profundidad: 0, nodos: contexto.nodos, motivo: "jugada" };
   }
 
   const candidatas = ordenarJugadas(position, jugadas, contexto);
@@ -348,13 +328,7 @@ export function buscarJugada(
 
     for (const candidata of candidatas) {
       if (contexto.abortado) break;
-      const valor = -negamax(
-        candidata.siguiente,
-        profundidad - 1,
-        Number.NEGATIVE_INFINITY,
-        -alfa,
-        contexto,
-      );
+      const valor = -negamax(candidata.siguiente, profundidad - 1, Number.NEGATIVE_INFINITY, -alfa, contexto);
       if (contexto.abortado) break;
       if (mejorIteracion === null || valor > mejorIteracion.puntuacion) {
         mejorIteracion = { jugada: candidata.jugada, puntuacion: valor };
@@ -403,7 +377,7 @@ export function buscarJugada(
           puntuacion: -evaluar(resultado.position),
           profundidad: mejorProfundidad,
           nodos: contexto.nodos,
-          motivo: 'jugada',
+          motivo: "jugada",
         };
       }
     }
@@ -414,6 +388,6 @@ export function buscarJugada(
     puntuacion: mejorPuntuacion,
     profundidad: mejorProfundidad,
     nodos: contexto.nodos,
-    motivo: 'jugada',
+    motivo: "jugada",
   };
 }

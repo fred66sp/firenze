@@ -10,8 +10,7 @@
   color: var(--fz-text);
   background-color: var(--fz-surface);
   background-image:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    var(--ui-grano), radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
     radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
     linear-gradient(
       170deg,
@@ -114,8 +113,7 @@
 .vista--jugar .vista-cabecera {
   background-color: var(--fz-surface);
   background-image:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    var(--ui-grano), radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--fz-surface) 90%, transparent),
@@ -133,24 +131,30 @@
   padding: clamp(2rem, 4.5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
   background-color: var(--fz-surface);
   background-image:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    var(--ui-grano), radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--fz-surface) 86%, transparent),
       color-mix(in srgb, var(--fz-surface) 86%, transparent)
     ),
     var(--art-manuscrito);
-  background-position: center, center, center, center top;
-  background-size: auto, auto, auto, 100% auto;
+  background-position:
+    center,
+    center,
+    center,
+    center top;
+  background-size:
+    auto,
+    auto,
+    auto,
+    100% auto;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   background-blend-mode: soft-light, normal, normal, normal;
 }
 
 :root[data-apariencia="oscuro"] .vista--academia .vista-panel {
   background-image:
-    var(--ui-grano),
-    radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+    var(--ui-grano), radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--fz-bg) 84%, transparent),
@@ -162,8 +166,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-apariencia="claro"]) .vista--academia .vista-panel {
     background-image:
-      var(--ui-grano),
-      radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
+      var(--ui-grano), radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
       linear-gradient(
         180deg,
         color-mix(in srgb, var(--fz-bg) 84%, transparent),
@@ -235,4 +238,3 @@
   right: 6px;
   transform: rotate(180deg);
 }
-

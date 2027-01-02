@@ -503,18 +503,10 @@
   --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-centro) 55%, var(--fz-marfil));
 }
 .inicio-tratado-doble-amenaza {
-  --inicio-tratado-acento: color-mix(
-    in srgb,
-    var(--fz-academia-doble-amenaza) 55%,
-    var(--fz-marfil)
-  );
+  --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-doble-amenaza) 55%, var(--fz-marfil));
 }
 .inicio-tratado-amenazas-superpuestas {
-  --inicio-tratado-acento: color-mix(
-    in srgb,
-    var(--fz-academia-superpuestas) 55%,
-    var(--fz-marfil)
-  );
+  --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-superpuestas) 55%, var(--fz-marfil));
 }
 .inicio-tratado-paridad {
   --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-paridad) 55%, var(--fz-marfil));
@@ -523,11 +515,7 @@
   --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-defensa) 55%, var(--fz-marfil));
 }
 .inicio-tratado-iniciativa {
-  --inicio-tratado-acento: color-mix(
-    in srgb,
-    var(--fz-academia-iniciativa) 55%,
-    var(--fz-marfil)
-  );
+  --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-iniciativa) 55%, var(--fz-marfil));
 }
 .inicio-tratado-finales {
   --inicio-tratado-acento: color-mix(in srgb, var(--fz-academia-finales) 55%, var(--fz-marfil));
@@ -808,7 +796,6 @@
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
 }
 
-
 /* Estilos base de Progreso: la lista detallada no es la vitrina de Connect IV. */
 section.vitrina {
   display: block;
@@ -825,4 +812,3 @@ section.vitrina {
 .inicio-protagonistas .elenco-ficha .elenco-retrato {
   border-radius: 3px;
 }
-

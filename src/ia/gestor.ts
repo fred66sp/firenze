@@ -1,8 +1,8 @@
-import { buscarJugada } from './ia.ts';
-import type { ResultadoIa } from './ia.ts';
-import type { NivelIa } from './niveles.ts';
-import type { Position } from '../motor/reversi.ts';
-import type { RespuestaTrabajoIa, SolicitudTrabajoIa } from './ia.worker.ts';
+import type { Position } from "../motor/reversi.ts";
+import type { ResultadoIa } from "./ia.ts";
+import { buscarJugada } from "./ia.ts";
+import type { RespuestaTrabajoIa, SolicitudTrabajoIa } from "./ia.worker.ts";
+import type { NivelIa } from "./niveles.ts";
 
 export interface TrabajadorIa {
   postMessage(mensaje: SolicitudTrabajoIa): void;
@@ -28,10 +28,10 @@ interface Pendiente {
 }
 
 function crearTrabajadorNavegador(): TrabajadorIa | null {
-  if (typeof Worker === 'undefined') return null;
+  if (typeof Worker === "undefined") return null;
   try {
-    const nativo = new Worker(new URL('./ia.worker.ts', import.meta.url), {
-      type: 'module',
+    const nativo = new Worker(new URL("./ia.worker.ts", import.meta.url), {
+      type: "module",
     });
     return {
       postMessage: (mensaje) => nativo.postMessage(mensaje),
@@ -49,11 +49,11 @@ function crearTrabajadorNavegador(): TrabajadorIa | null {
 }
 
 function esRespuestaTrabajo(datos: unknown): datos is RespuestaTrabajoIa {
-  if (typeof datos !== 'object' || datos === null) return false;
+  if (typeof datos !== "object" || datos === null) return false;
   const candidata = datos as { id?: unknown; resultado?: unknown };
   return (
-    typeof candidata.id === 'number' &&
-    (candidata.resultado === null || typeof candidata.resultado === 'object')
+    typeof candidata.id === "number" &&
+    (candidata.resultado === null || typeof candidata.resultado === "object")
   );
 }
 

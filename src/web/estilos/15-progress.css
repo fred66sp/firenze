@@ -40,11 +40,7 @@
       color-mix(in srgb, var(--fz-oro-ornamento) 12%, transparent),
       transparent 60%
     ),
-    linear-gradient(
-      170deg,
-      var(--fz-surface),
-      color-mix(in srgb, var(--fz-surface-2) 65%, var(--fz-surface))
-    );
+    linear-gradient(170deg, var(--fz-surface), color-mix(in srgb, var(--fz-surface-2) 65%, var(--fz-surface)));
   border: 1px solid var(--ui-borde-oro);
   border-radius: var(--fz-radio-l);
   box-shadow:
@@ -98,13 +94,10 @@
   grid-column: span 6;
 }
 
-
 /* Panel principal: filigrana arriba y abajo y esquinas mayores (Connect IV). */
 .panel.logros {
   background-image:
-    var(--art-filigrana),
-    var(--art-filigrana),
-    var(--ui-grano),
+    var(--art-filigrana), var(--art-filigrana), var(--ui-grano),
     radial-gradient(ellipse at 16% 0%, var(--ui-papel-brillo), transparent 56%),
     radial-gradient(ellipse at 100% 100%, var(--ui-papel-sombra), transparent 62%),
     linear-gradient(
@@ -221,16 +214,8 @@
   text-align: center;
   color: var(--fz-text);
   background:
-    radial-gradient(
-      circle at 50% 0%,
-      color-mix(in srgb, var(--fz-gold) 10%, transparent),
-      transparent 58%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--fz-surface) 93%, var(--fz-gold)),
-      var(--fz-surface)
-    );
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--fz-gold) 10%, transparent), transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fz-surface) 93%, var(--fz-gold)), var(--fz-surface));
   border: 1px solid var(--fz-border);
   border-radius: var(--fz-radio-l);
   box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
@@ -593,4 +578,3 @@
   min-height: 2.5rem;
   font-size: 1rem;
 }
-

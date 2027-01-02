@@ -1,21 +1,21 @@
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { test } from "node:test";
 
-const leer = (ruta: string): string => readFileSync(resolve(process.cwd(), ruta), 'utf8');
-const fondo = leer('src/web/FondoAnimado.vue');
-const inicio = leer('src/web/vistas/VistaInicio.vue');
-const app = leer('src/web/App.vue');
+const leer = (ruta: string): string => readFileSync(resolve(process.cwd(), ruta), "utf8");
+const fondo = leer("src/web/comun/FondoAnimado.vue");
+const inicio = leer("src/web/app/VistaInicio.vue");
+const app = leer("src/web/app/App.vue");
 
-test('FondoAnimado monta un vídeo decorativo en bucle, silenciado y sin controles', () => {
+test("FondoAnimado monta un vídeo decorativo en bucle, silenciado y sin controles", () => {
   const apertura = fondo.match(/<video[\s\S]*?>/)?.[0];
-  assert.ok(apertura, 'No se encontró el elemento <video>');
+  assert.ok(apertura, "No se encontró el elemento <video>");
   for (const atributo of [
-    'autoplay',
-    'muted',
-    'loop',
-    'playsinline',
+    "autoplay",
+    "muted",
+    "loop",
+    "playsinline",
     'preload="none"',
     ':poster="video.poster"',
     'aria-hidden="true"',
@@ -26,10 +26,10 @@ test('FondoAnimado monta un vídeo decorativo en bucle, silenciado y sin control
   assert.doesNotMatch(apertura, /\bcontrols\b/);
   const webm = fondo.indexOf('<source :src="video.webm" type="video/webm"');
   const mp4 = fondo.indexOf('<source :src="video.mp4" type="video/mp4"');
-  assert.ok(webm >= 0 && mp4 > webm, 'El <source> WebM debe ir antes que el MP4');
+  assert.ok(webm >= 0 && mp4 > webm, "El <source> WebM debe ir antes que el MP4");
 });
 
-test('FondoAnimado prioriza el primer pintado, silencia y respeta la visibilidad', () => {
+test("FondoAnimado prioriza el primer pintado, silencia y respeta la visibilidad", () => {
   assert.match(fondo, /requestIdleCallback/);
   assert.match(fondo, /timeout:\s*600/);
   assert.match(fondo, /setTimeout/);
@@ -38,12 +38,12 @@ test('FondoAnimado prioriza el primer pintado, silencia y respeta la visibilidad
   assert.match(fondo, /visibilitychange/);
   assert.match(fondo, /document\.hidden/);
   assert.match(fondo, /\.pause\(\)/);
-  assert.match(fondo, /removeEventListener\('visibilitychange'/);
-  assert.match(fondo, /removeAttribute\('poster'\)/);
+  assert.match(fondo, /removeEventListener\(\s*["']visibilitychange["']/);
+  assert.match(fondo, /removeAttribute\(\s*["']poster["']\s*\)/);
   assert.match(fondo, /\.load\(\)/);
 });
 
-test('VistaInicio solo renderiza FondoAnimado cuando hay vídeo de portada', () => {
+test("VistaInicio solo renderiza FondoAnimado cuando hay vídeo de portada", () => {
   assert.match(inicio, /videoPortada:\s*VideoEscena \| null/);
   assert.match(
     inicio,
@@ -54,10 +54,13 @@ test('VistaInicio solo renderiza FondoAnimado cuando hay vídeo de portada', () 
   assert.ok(animado >= 0 && hero > animado);
 });
 
-test('App deriva el vídeo de portada del tema, el movimiento reducido y la preferencia', () => {
+test("App deriva el vídeo de portada del tema, el movimiento reducido y la preferencia", () => {
   assert.match(app, /useMedioVisual\(apariencia\)/);
   assert.match(app, /const animacionFondo = ref\(preferenciasIniciales\.animacionFondo\)/);
-  assert.match(app, /videoEscena\(VISTA_ESCENA\.inicio, oscuro\.value \? 'noche' : 'dia'\)/);
+  assert.match(
+    app,
+    /videoEscena\(\s*VISTA_ESCENA\.inicio,\s*oscuro\.value\s*\?\s*["']noche["']\s*:\s*["']dia["']\s*\)/,
+  );
   assert.match(app, /if \(!animacionFondo\.value \|\| movimientoReducido\.value\) return null/);
   assert.match(app, /:video-portada="videoPortada"/);
   assert.match(app, /cambio\.animacionFondo/);

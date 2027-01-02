@@ -1,0 +1,85 @@
+.grupo {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.grupo.panel {
+  padding: clamp(1rem, 1.4vw, 1.25rem) clamp(0.9rem, 1.3vw, 1.3rem) clamp(0.9rem, 1.1vw, 1.1rem);
+  border-radius: var(--fz-radio-l);
+}
+
+.grupo legend {
+  margin-left: clamp(2rem, 2.2vw, 2.4rem);
+  padding: 3px 12px;
+  color: var(--fz-text);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ui-papel-brillo) 67%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--fz-surface-2) 0%, var(--fz-surface-3) 100%);
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fz-marfil) 65%, transparent),
+    0 1px 2px color-mix(in srgb, var(--fz-nogal-profundo) 30%, transparent);
+  font-family: var(--fz-fuente-titulo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.tarjeta {
+  position: relative;
+  color: var(--fz-text);
+  background: linear-gradient(
+    170deg,
+    var(--fz-surface),
+    color-mix(in srgb, var(--fz-surface-2) 70%, var(--fz-surface))
+  );
+  border: 1px solid var(--ui-borde-oro);
+  border-radius: var(--fz-radio-s);
+  box-shadow: var(--fz-sombra-1);
+}
+
+.nota {
+  margin: 2px 0 0;
+  color: var(--fz-text-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.tarjeta.nivel:focus-visible,
+.tarjeta:has(.control:focus-visible),
+.modo-config:has(.control:focus-visible) {
+  outline: var(--fz-foco-ancho) solid var(--fz-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 390px) {
+  .grupo.panel {
+    padding: 0.9rem 0.85rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .tarjeta.nivel,
+  .tarjeta.modo-config,
+  .tarjeta.color-tarjeta,
+  .segmentado button,
+  .interruptor-pista,
+  .interruptor-pista::after {
+    transition: none;
+  }
+
+  .tarjeta.nivel:hover,
+  .tarjeta.modo-config:hover,
+  .segmentado button:hover {
+    transform: none;
+  }
+}

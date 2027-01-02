@@ -90,7 +90,7 @@ documentados en la tabla de originales y en la sección «Recursos sin consumido
   servido y de cada original PNG coinciden con lo esperado; falla si no coinciden. En los
   recursos con `tipo: "video"` no llama a `vipsheader`: usa `w`, `h` y `alpha` declarados
   y genera la miniatura desde `thumbSrc` (póster WebP validado con `vipsheader`).
-- Comprueba que los ficheros y agujas de evidencia existen en el código (`src/web/App.vue`
+- Comprueba que los ficheros y agujas de evidencia existen en el código (`src/web/app/App.vue`
   contiene los cinco nombres de cabecera, `'emblema-firenze.webp'`, `cabeceraUrl`,
   `emblemaUrl`, `header-art`, `estiloEscena('inicio')`, `estiloEscena('jugar')`,
   `estiloEscena('academia')`, `estiloEscena('progreso')`,
@@ -100,57 +100,57 @@ documentados en la tabla de originales y en la sección «Recursos sin consumido
   `FichaPersonaje`, `recursosCondecoraciones`, `DialogoDesbloqueo`, `VitrinaHonores`,
   `alternarSonido`, `sonidoActivo`, `sonidoSilenciado`, `ciclarApariencia`,
   `siguienteApariencia`, `irAInicio`, `indiceCabecera`, `accion-cabecera`,
-  `vitrina-arena` y `videoPortada`; `src/web/vistas/VistaInicio.vue` contiene
+  `vitrina-arena` y `videoPortada`; `src/web/app/VistaInicio.vue` contiene
   `<FondoAnimado`, `videoPortada`, `:recursos="recursos"`, `EsquinasPanel`,
   `PanelElenco`, `MODOS_PORTADA`, `rejilla-modos`, `modo-emblema`, `hero-duelo`,
   `hero-medallon`, `hero-indicadores`, `INDICADORES_PORTADA`, `como-jugar`,
   `inicio-academia`, `inicio-tratados`, `inicio-tratado-portada`,
   `SeparadorOrnamental`, `ACENTOS_TRATADO`, `vitrina-inicio`, `portadasTratados`,
-  `tratadosPortada` e `iconos.continuar`; `src/web/vistas/VistaConfiguracion.vue`
-  contiene `PreparacionPartida`; `src/web/vistas/VistaProgreso.vue` contiene
-  `honor-imagen`; `src/web/PreparacionPartida.vue` contiene `animacion-fondo` y
-  `Animación de la portada`; `src/web/FondoAnimado.vue` contiene `visibilitychange`,
+  `tratadosPortada` e `iconos.continuar`; `src/web/app/VistaConfiguracion.vue`
+  contiene `PreparacionPartida`; `src/web/progreso/VistaProgreso.vue` contiene
+  `honor-imagen`; `src/web/duelo/preparacion/PreferenciasPreparacion.vue` contiene `animacion-fondo` y
+  `Animación de la portada`; `src/web/comun/FondoAnimado.vue` contiene `visibilitychange`,
   `preload="none"` y `class="fondo-animado"`; `public/sw.js` contiene `const VIDEO`,
   `art/escenas/portada-dia-v1.webm` y `art/escenas/portada-noche-v2.webm`;
-  `src/web/materiales.ts` contiene las diez
+  `src/web/contenido/materiales.ts` contiene las diez
   rutas de materiales (incluida `'materiales/textura-cuero-tenido.webp'`) y
-  `MARGEN_HUECO_TABLERO`; `src/web/Board.vue` contiene `board-marco`,
+  `MARGEN_HUECO_TABLERO`; `src/web/duelo/Board.vue` contiene `board-marco`,
   `--marco-tablero`, `--ficha-clara`, `--ficha-oscura` y
-  `recursos?: RecursosMateriales`; `src/web/escenas.ts` contiene las ocho rutas de
+  `recursos?: RecursosMateriales`; `src/web/contenido/escenas.ts` contiene las ocho rutas de
   escena, `VISTA_ESCENA`, `VIDEOS_ESCENAS`, `videoEscena` y los nombres
   `'escenas/portada-dia-v1.webm'`, `'escenas/portada-dia-v1.mp4'`,
   `'escenas/portada-noche-v2.webm'` y `'escenas/portada-noche-v2.mp4'`;
-  `src/web/iconos.ts` contiene `'iconos/icono-inicio.webp'`,
+  `src/web/contenido/iconos.ts` contiene `'iconos/icono-inicio.webp'`,
   `'iconos/icono-personaje.webp'`,
-  `'iconos/icono-adversario.webp'` y `ICONO_APARIENCIA`; `src/web/Lesson.vue` contiene
+  `'iconos/icono-adversario.webp'` y `ICONO_APARIENCIA`; `src/web/duelo/Lesson.vue` contiene
   `recursosIconos`, `boton-icono`, `iconos.anterior` e `iconos.siguiente`;
-  `src/web/elenco.ts` contiene `PIEZAS_ELENCO`, `rutaElenco`, `recursosElenco` y
-  `FIGURAS_ELENCO`; `src/web/PanelElenco.vue` contiene `recursosElenco`,
+  `src/web/contenido/elenco.ts` contiene `PIEZAS_ELENCO`, `rutaElenco`, `recursosElenco` y
+  `FIGURAS_ELENCO`; `src/web/comun/PanelElenco.vue` contiene `recursosElenco`,
   `recursos.retrato`, `elenco-retrato`, `iconos.confirmar`, `iconos.personaje`,
   `iconos.adversario`, `elenco-panel--`, `--art-cuero-tenido` y
-  `--fz-grupo-personalidad-fondo`; `src/web/PanelDuelo.vue` contiene `recursosElenco`,
+  `--fz-grupo-personalidad-fondo`; `src/web/duelo/PanelDuelo.vue` contiene `recursosElenco`,
   `recursos.medallon`, `jugador-medallon-imagen`, `--art-cuero-tenido` y
-  `--fz-grupo-personalidad-fondo`; `src/web/FichaPersonaje.vue` contiene
+  `--fz-grupo-personalidad-fondo`; `src/web/comun/FichaPersonaje.vue` contiene
   `contenido.value.retrato`, `contenido.value.cuerpo`, `ficha-imagen`,
   `FiligranaCentral`, `iconos.cerrar`, `iconos.confirmar`, `ficha-cerrar`, `ficha-nav`,
-  `--art-cuero-tenido` y `--fz-grupo-personalidad-fondo`; `src/web/fichas.ts` contiene
+  `--art-cuero-tenido` y `--fz-grupo-personalidad-fondo`; `src/web/contenido/fichas.ts` contiene
   `recursos.retrato`, `recursos.cuerpo` y `contenidoFicha`; `src/web/tema.css` contiene
   `--fz-grupo-personalidad-fondo: #1b443c`, `--fz-grupo-adversario-fondo: #6a2521`,
   `--fz-grupo-oro: #e2c183` y `--fz-grupo-cuero-tamano: 300px`;
-  `src/web/ornamentos.ts` contiene `'ornamentos/separador-ornamental.webp'`,
-  `'pie/banda-pie.webp'` y `ORNAMENTOS`; `src/web/SeparadorOrnamental.vue` contiene
-  `separador-ornamental`; `src/web/EsquinasPanel.vue` contiene `panel-esquina--si`,
-  `panel-esquina--id` y `ornamentos.esquina`; `src/web/FiligranaCentral.vue` contiene
-  `filigrana-central`; `src/web/PieFirenze.vue` contiene `bandaPie` y `pie-banda`;
+  `src/web/contenido/ornamentos.ts` contiene `'ornamentos/separador-ornamental.webp'`,
+  `'pie/banda-pie.webp'` y `ORNAMENTOS`; `src/web/comun/SeparadorOrnamental.vue` contiene
+  `separador-ornamental`; `src/web/comun/EsquinasPanel.vue` contiene `panel-esquina--si`,
+  `panel-esquina--id` y `ornamentos.esquina`; `src/web/comun/FiligranaCentral.vue` contiene
+  `filigrana-central`; `src/web/app/PieFirenze.vue` contiene `bandaPie` y `pie-banda`;
   `index.html` contiene `./art/favicon-firenze.png`;
-  `src/web/VitrinaHonores.vue` contiene `recursosCondecoraciones` y `vitrina-imagen`;
-  `src/web/academiaArte.ts` contiene `PORTADAS_ACADEMIA`, `rutaPortadaAcademia`,
+  `src/web/progreso/VitrinaHonores.vue` contiene `recursosCondecoraciones` y `vitrina-imagen`;
+  `src/web/contenido/academiaArte.ts` contiene `PORTADAS_ACADEMIA`, `rutaPortadaAcademia`,
   `portadasTratados`, `CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`;
-  `src/web/Academia.vue` contiene `rutaPortadaAcademia` y `rutaCapitularAcademia`;
-  `src/web/componentes/AcademiaIndice.vue` contiene `class="libro-imagen"`;
-  `src/web/componentes/AcademiaCabeceraLeccion.vue` contiene
-  `class="academia-leccion-portada-imagen"`; `src/web/componentes/AcademiaLectura.vue`
-  contiene `class="capitular"`; `src/web/componentes/AcademiaPracticaPanel.vue`
+  `src/web/academia/Academia.vue` contiene `rutaPortadaAcademia` y `rutaCapitularAcademia`;
+  `src/web/academia/componentes/AcademiaIndice.vue` contiene `class="libro-imagen"`;
+  `src/web/academia/componentes/AcademiaCabeceraLeccion.vue` contiene
+  `class="academia-leccion-portada-imagen"`; `src/web/academia/componentes/AcademiaLectura.vue`
+  contiene `class="capitular"`; `src/web/academia/componentes/AcademiaPracticaPanel.vue`
   contiene `iconos.reiniciar`, `iconos.comprobar` y `iconos.verSolucion`; los estilos
   se comprueban en sus ficheros de `src/web/estilos/` (cabecera en
   `02-header-brand.css`, navegación en `03-nav-band.css`, `.escena-jugar` y

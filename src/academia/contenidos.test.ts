@@ -1,87 +1,77 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { CONTENIDOS } from './contenidos.ts';
-import { TRATADOS } from './tratados.ts';
-import type { Tratado } from './tratados.ts';
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { CONTENIDOS } from "./contenidos.ts";
+import type { Tratado } from "./tratados.ts";
+import { TRATADOS } from "./tratados.ts";
 
 const ESPERADOS: readonly {
-  readonly id: Tratado['id'];
+  readonly id: Tratado["id"];
   readonly inicial: string;
   readonly pasos: number;
   readonly principio: string;
 }[] = [
   {
-    id: 'encerrar',
-    inicial: 'E',
+    id: "encerrar",
+    inicial: "E",
     pasos: 1,
     principio:
-      'La regla fundamental del Reversi es encerrar fichas rivales en línea para voltearlas; sin línea cerrada no hay jugada.',
+      "La regla fundamental del Reversi es encerrar fichas rivales en línea para voltearlas; sin línea cerrada no hay jugada.",
   },
   {
-    id: 'esquinas',
-    inicial: 'L',
+    id: "esquinas",
+    inicial: "L",
     pasos: 1,
     principio:
-      'Ocupar una esquina y las cadenas del borde que de ella dependen asegura fichas estables para el final de la partida.',
+      "Ocupar una esquina y las cadenas del borde que de ella dependen asegura fichas estables para el final de la partida.",
   },
   {
-    id: 'envenenadas',
-    inicial: 'C',
+    id: "envenenadas",
+    inicial: "C",
     pasos: 2,
-    principio:
-      'Evitar las casillas X y C mientras la esquina no esté controlada o la jugada no sea segura.',
+    principio: "Evitar las casillas X y C mientras la esquina no esté controlada o la jugada no sea segura.",
   },
   {
-    id: 'movilidad',
-    inicial: 'M',
+    id: "movilidad",
+    inicial: "M",
     pasos: 1,
-    principio: 'Jugar para reducir las jugadas legales del rival y conservar las propias.',
+    principio: "Jugar para reducir las jugadas legales del rival y conservar las propias.",
   },
   {
-    id: 'frontera',
-    inicial: 'F',
+    id: "frontera",
+    inicial: "F",
     pasos: 1,
     principio:
-      'Reducir las fichas propias en contacto con casillas vacías y refugiar las fichas en posiciones interiores o estables.',
+      "Reducir las fichas propias en contacto con casillas vacías y refugiar las fichas en posiciones interiores o estables.",
   },
   {
-    id: 'paridad',
-    inicial: 'P',
+    id: "paridad",
+    inicial: "P",
     pasos: 3,
     principio:
-      'Contar las casillas vacías de cada región y controlar la última jugada para quedarse con la paridad favorable.',
+      "Contar las casillas vacías de cada región y controlar la última jugada para quedarse con la paridad favorable.",
   },
   {
-    id: 'tempo',
-    inicial: 'T',
+    id: "tempo",
+    inicial: "T",
     pasos: 1,
-    principio:
-      'Forzar el pase del rival y administrar el orden de turno para encadenar jugadas propias.',
+    principio: "Forzar el pase del rival y administrar el orden de turno para encadenar jugadas propias.",
   },
   {
-    id: 'apertura',
-    inicial: 'A',
+    id: "apertura",
+    inicial: "A",
     pasos: 4,
-    principio:
-      'Encadenar movilidad, frontera y paridad en un plan de partida coherente en cada jugada.',
+    principio: "Encadenar movilidad, frontera y paridad en un plan de partida coherente en cada jugada.",
   },
 ];
 
-function buscarTratado<Id extends Tratado['id']>(
-  id: Id,
-): Extract<Tratado, { readonly id: Id }> {
-  const tratado = TRATADOS.find(
-    (item): item is Extract<Tratado, { readonly id: Id }> => item.id === id,
-  );
+function buscarTratado<Id extends Tratado["id"]>(id: Id): Extract<Tratado, { readonly id: Id }> {
+  const tratado = TRATADOS.find((item): item is Extract<Tratado, { readonly id: Id }> => item.id === id);
   assert.ok(tratado, `tratado no encontrado: ${id}`);
   return tratado;
 }
 
-test('Los ocho tratados tienen contenido completo y su primer párrafo empieza por la inicial aprobada', () => {
-  assert.deepEqual(
-    Object.keys(CONTENIDOS).sort(),
-    ESPERADOS.map((esperado) => esperado.id).sort(),
-  );
+test("Los ocho tratados tienen contenido completo y su primer párrafo empieza por la inicial aprobada", () => {
+  assert.deepEqual(Object.keys(CONTENIDOS).sort(), ESPERADOS.map((esperado) => esperado.id).sort());
   assert.equal(TRATADOS.length, ESPERADOS.length);
 
   for (const esperado of ESPERADOS) {
@@ -134,14 +124,10 @@ test('Los ocho tratados tienen contenido completo y su primer párrafo empieza p
   }
 });
 
-test('Cada paso de demostración nombra su jugada y explica el hecho que enseña', () => {
+test("Cada paso de demostración nombra su jugada y explica el hecho que enseña", () => {
   for (const tratado of TRATADOS) {
     const contenido = CONTENIDOS[tratado.id];
-    assert.equal(
-      contenido.pasos.length,
-      tratado.demo.pasos.length,
-      `${tratado.id}: pasos y jugadas demo`,
-    );
+    assert.equal(contenido.pasos.length, tratado.demo.pasos.length, `${tratado.id}: pasos y jugadas demo`);
     tratado.demo.pasos.forEach((paso, indice) => {
       const texto = contenido.pasos[indice];
       assert.ok(texto, `${tratado.id}: paso ${indice}`);
@@ -158,47 +144,47 @@ test('Cada paso de demostración nombra su jugada y explica el hecho que enseña
   }
 
   const encerrar = CONTENIDOS.encerrar;
-  assert.match(encerrar.pasos[0] ?? '', /en d3/i);
-  assert.match(encerrar.pasos[0] ?? '', /\bd4\b/);
-  assert.match(encerrar.pasos[0] ?? '', /línea vertical/i);
-  assert.match(encerrar.pasos[0] ?? '', /voltea/i);
-  assert.doesNotMatch(encerrar.pasos[0] ?? '', /bajo d4/i);
+  assert.match(encerrar.pasos[0] ?? "", /en d3/i);
+  assert.match(encerrar.pasos[0] ?? "", /\bd4\b/);
+  assert.match(encerrar.pasos[0] ?? "", /línea vertical/i);
+  assert.match(encerrar.pasos[0] ?? "", /voltea/i);
+  assert.doesNotMatch(encerrar.pasos[0] ?? "", /bajo d4/i);
 
   const esquinas = CONTENIDOS.esquinas;
-  assert.match(esquinas.explicacion[1] ?? '', /ninguna continuación legal/i);
-  assert.match(esquinas.explicacion[1] ?? '', /respuestas inmediatas/i);
-  assert.match(esquinas.explicacion[1] ?? '', /no demuestra estabilidad general/i);
+  assert.match(esquinas.explicacion[1] ?? "", /ninguna continuación legal/i);
+  assert.match(esquinas.explicacion[1] ?? "", /respuestas inmediatas/i);
+  assert.match(esquinas.explicacion[1] ?? "", /no demuestra estabilidad general/i);
 
   const envenenadas = CONTENIDOS.envenenadas;
-  assert.match(envenenadas.pasos[0] ?? '', /\bb2\b/);
-  assert.match(envenenadas.pasos[1] ?? '', /\ba1\b/);
-  assert.match(envenenadas.pasos[1] ?? '', /voltea/i);
+  assert.match(envenenadas.pasos[0] ?? "", /\bb2\b/);
+  assert.match(envenenadas.pasos[1] ?? "", /\ba1\b/);
+  assert.match(envenenadas.pasos[1] ?? "", /voltea/i);
 
   const paridad = CONTENIDOS.paridad;
-  const ultimoPaso = paridad.pasos.at(-1) ?? '';
+  const ultimoPaso = paridad.pasos.at(-1) ?? "";
   assert.match(ultimoPaso, /última/i);
   assert.match(ultimoPaso, /termina/i);
   assert.match(paridad.enunciado, /cualquier continuación/i);
   assert.match(paridad.acierto, /no completa la partida por sí sola/i);
 
   const tempo = CONTENIDOS.tempo;
-  assert.match(tempo.pasos[0] ?? '', /pase/i);
+  assert.match(tempo.pasos[0] ?? "", /pase/i);
 
   const apertura = CONTENIDOS.apertura;
-  const plan = buscarTratado('apertura').demo.plan;
+  const plan = buscarTratado("apertura").demo.plan;
   assert.equal(apertura.pasos.length, plan.length);
-  assert.match(apertura.explicacion[0] ?? '', /equilibrio material/i);
-  assert.match(apertura.explicacion[0] ?? '', /paridad de regiones/i);
-  assert.match(apertura.explicacion[0] ?? '', /no es la paridad de regiones/i);
+  assert.match(apertura.explicacion[0] ?? "", /equilibrio material/i);
+  assert.match(apertura.explicacion[0] ?? "", /paridad de regiones/i);
+  assert.match(apertura.explicacion[0] ?? "", /no es la paridad de regiones/i);
   plan.forEach((planPaso, indice) => {
-    const texto = apertura.pasos[indice] ?? '';
-    if (planPaso.criterio === 'paridad') {
+    const texto = apertura.pasos[indice] ?? "";
+    if (planPaso.criterio === "paridad") {
       assert.match(texto, /equilibrio material/i);
       assert.match(texto, /no confundir con la paridad de casillas vacías/i);
     } else {
       assert.match(
         texto,
-        new RegExp(planPaso.criterio, 'i'),
+        new RegExp(planPaso.criterio, "i"),
         `apertura: el paso ${indice} debe explicar ${planPaso.criterio}`,
       );
     }

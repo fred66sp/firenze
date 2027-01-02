@@ -81,8 +81,7 @@ function info(file) {
 
 const kib = (bytes) => (bytes / 1024).toFixed(1).replace(".", ",");
 const intTex = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
-const ab = (p) =>
-  p.replaceAll("/", String.raw`/\allowbreak{}`).replaceAll("-", String.raw`-\allowbreak{}`);
+const ab = (p) => p.replaceAll("/", String.raw`/\allowbreak{}`).replaceAll("-", String.raw`-\allowbreak{}`);
 
 // Recursos servidos en public/art/ (todos con consumo visual).
 const ITEMS = [
@@ -92,7 +91,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/logo-firenze.png (1774 × 887 px, PNG con alfa)",
     consumo:
       "Emblema principal FIRENZE (lirio florentino y «El arte de la estrategia»), superpuesto y centrado sobre la cabecera.",
-    evid: "src/web/App.vue:118,1112-1120; src/web/styles.css:248-258",
+    evid: "src/web/app/App.vue (CABECERAS, cabeceraUrl, emblemaUrl, header-emblema); src/web/estilos/02-header-brand.css (.header-emblema, .marca-cartela)",
     w: 1280,
     h: 640,
     alpha: true,
@@ -102,7 +101,7 @@ const ITEMS = [
     rel: "favicon-firenze.png",
     origen: "docs/art/originals/lote-01/favicon-firenze.png (1254 × 1254 px, PNG con alfa)",
     consumo: "Favicon de la pestaña e icono de aplicación (escudo con lirio).",
-    evid: "index.html:10-11",
+    evid: "index.html (rel icon, rel apple-touch-icon)",
     w: 512,
     h: 512,
     alpha: true,
@@ -113,7 +112,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/cabecera-01-arno.png (2172 × 724 px, PNG sin alfa)",
     consumo:
       "Cabecera exterior: Florencia desde el río Arno al amanecer, con Ponte Vecchio y la cúpula de Santa María del Fiore al fondo.",
-    evid: "src/web/App.vue:99-105,115-117,1100-1110; src/web/styles.css:195-269",
+    evid: "src/web/app/App.vue (CABECERAS, cabeceraUrl, header-art, header-paisaje); src/web/estilos/02-header-brand.css (.header-art, .header-paisaje, .marca-cartela)",
     w: 1920,
     h: 640,
     alpha: false,
@@ -123,7 +122,7 @@ const ITEMS = [
     rel: "cabecera-02-duomo.webp",
     origen: "docs/art/originals/lote-01/cabecera-02-duomo.png (2172 × 724 px, PNG sin alfa)",
     consumo: "Cabecera exterior: cúpula de Brunelleschi y tejados de terracota a mediodía.",
-    evid: "src/web/App.vue:99-105,115-117,1100-1110; src/web/styles.css:195-269",
+    evid: "src/web/app/App.vue (CABECERAS, cabeceraUrl, header-art, header-paisaje); src/web/estilos/02-header-brand.css (.header-art, .header-paisaje, .marca-cartela)",
     w: 1920,
     h: 640,
     alpha: false,
@@ -133,7 +132,7 @@ const ITEMS = [
     rel: "cabecera-03-palazzo.webp",
     origen: "docs/art/originals/lote-01/cabecera-03-palazzo.png (2172 × 724 px, PNG sin alfa)",
     consumo: "Cabecera exterior: Palazzo della Signoria y plaza florentina al atardecer.",
-    evid: "src/web/App.vue:99-105,115-117,1100-1110; src/web/styles.css:195-269",
+    evid: "src/web/app/App.vue (CABECERAS, cabeceraUrl, header-art, header-paisaje); src/web/estilos/02-header-brand.css (.header-art, .header-paisaje, .marca-cartela)",
     w: 1920,
     h: 640,
     alpha: false,
@@ -142,9 +141,8 @@ const ITEMS = [
     thumb: "06-cabecera-04-jardin-webp.png",
     rel: "cabecera-04-jardin.webp",
     origen: "docs/art/originals/lote-01/cabecera-04-jardin.png (2172 × 724 px, PNG sin alfa)",
-    consumo:
-      "Cabecera exterior: jardines y villa toscana entre cipreses y olivos con luz dorada.",
-    evid: "src/web/App.vue:99-105,115-117,1100-1110; src/web/styles.css:195-269",
+    consumo: "Cabecera exterior: jardines y villa toscana entre cipreses y olivos con luz dorada.",
+    evid: "src/web/app/App.vue (CABECERAS, cabeceraUrl, header-art, header-paisaje); src/web/estilos/02-header-brand.css (.header-art, .header-paisaje, .marca-cartela)",
     w: 1920,
     h: 640,
     alpha: false,
@@ -155,7 +153,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-01/cabecera-05-colinas.png (2172 × 724 px, PNG sin alfa)",
     consumo:
       "Cabecera exterior: vista panorámica de Florencia desde las colinas de Fiesole con luz de mañana; sustituye al estudio humanista conforme a lo acordado.",
-    evid: "src/web/App.vue:99-105,115-117,1100-1110; src/web/styles.css:195-269",
+    evid: "src/web/app/App.vue (CABECERAS, cabeceraUrl, header-art, header-paisaje); src/web/estilos/02-header-brand.css (.header-art, .header-paisaje, .marca-cartela)",
     w: 1920,
     h: 640,
     alpha: false,
@@ -166,7 +164,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/portada-dia.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de la vista Inicio (portada) en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover. Los protagonistas de la portada se producirán como recursos independientes.",
-    evid: "src/web/escenas.ts:2,11-17; src/web/App.vue:135-141,1185-1448; src/web/styles.css:552-575,583-619",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.portada, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/app/VistaInicio.vue (videoPortada); src/web/estilos/04-content-scenes.css (.vista, .escena-inicio)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -177,7 +175,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/portada-noche.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de la vista Inicio (portada) en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover. Los protagonistas de la portada se producirán como recursos independientes.",
-    evid: "src/web/escenas.ts:2,11-17; src/web/App.vue:135-141,1185-1448; src/web/styles.css:552-575,583-619",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.portada, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/app/VistaInicio.vue (videoPortada); src/web/estilos/04-content-scenes.css (.vista, .escena-inicio)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -188,7 +186,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/duelo-dia.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de la vista Jugar en tema claro (día), se muestra entera a su proporción 1672:941 detrás de la arena y se desvanece al pie, con el tablero ilustrado tras el interactivo; se elige según prefers-color-scheme.",
-    evid: "src/web/escenas.ts:3,11-17; src/web/App.vue:135-141,1450-1746; src/web/styles.css:552-575,631-645",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.duelo, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/estilos/04-content-scenes.css (.escena-jugar)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -199,7 +197,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/duelo-noche.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de la vista Jugar en tema oscuro (noche), se muestra entera a su proporción 1672:941 detrás de la arena y se desvanece al pie, con el tablero ilustrado tras el interactivo; se elige según prefers-color-scheme.",
-    evid: "src/web/escenas.ts:3,11-17; src/web/App.vue:135-141,1450-1746; src/web/styles.css:552-575,631-645",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.duelo, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/estilos/04-content-scenes.css (.escena-jugar)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -210,7 +208,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/academia-dia.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de la vista Academia en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.",
-    evid: "src/web/escenas.ts:4,11-17; src/web/App.vue:135-141,1748-1778; src/web/styles.css:552-575",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.academia, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/estilos/04-content-scenes.css (.escena-academia)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -221,7 +219,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/academia-noche.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de la vista Academia en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.",
-    evid: "src/web/escenas.ts:4,11-17; src/web/App.vue:135-141,1748-1778; src/web/styles.css:552-575",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.academia, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/estilos/04-content-scenes.css (.escena-academia)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -232,7 +230,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/honores-dia.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de las vistas Progreso y Configuración (honores) en tema claro (día); se elige según prefers-color-scheme y se muestra con background-size: cover.",
-    evid: "src/web/escenas.ts:5,11-17; src/web/App.vue:135-141,1780-2080; src/web/styles.css:552-575",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.honores, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/estilos/04-content-scenes.css (.escena-progreso, .escena-configuracion)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -243,7 +241,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-02/honores-noche.png (1672 × 941 px, PNG sin alfa)",
     consumo:
       "Escena de fondo de las vistas Progreso y Configuración (honores) en tema oscuro (noche); se elige según prefers-color-scheme y se muestra con background-size: cover.",
-    evid: "src/web/escenas.ts:5,11-17; src/web/App.vue:135-141,1780-2080; src/web/styles.css:552-575",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.honores, videoEscena); src/web/app/App.vue (estiloEscena, estiloRecursos); src/web/estilos/04-content-scenes.css (.escena-progreso, .escena-configuracion)",
     w: 1672,
     h: 941,
     alpha: false,
@@ -254,7 +252,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/marco-tablero.png (1254 × 1254 px, PNG con alfa)",
     consumo:
       "Marco o mesa del tablero 8×8, atenuado con un velo para que domine la superficie de juego; el hueco interior transparente de 620 × 620 px (margen del 11,25 \\% y hueco del 77,5 \\%) deja ver la cuadrícula que se dibuja encima, con coordenadas en medallón.",
-    evid: "src/web/Board.vue:35,191; src/web/styles.css:1476-1582; src/web/styles.css:1488-1501,1503-1564; src/web/materiales.ts:2",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.marcoTablero, recursosMateriales); src/web/duelo/Board.vue (estiloTablero, board-marco, --marco-tablero); src/web/estilos/11-board-pieces.css (.board-area, .board-marco, .board)",
     w: 800,
     h: 800,
     alpha: true,
@@ -263,8 +261,9 @@ const ITEMS = [
     thumb: "18-ficha-clara-webp.png",
     rel: "tablero/ficha-clara.webp",
     origen: "docs/art/originals/lote-03/ficha-clara.png (1254 × 1254 px, PNG con alfa)",
-    consumo: "Ficha clara de marfil con aro interior grabado; piezas blancas del tablero y muestra de blancas en la barra de estado.",
-    evid: "src/web/Board.vue:36; src/web/styles.css:1746-1844; src/web/App.vue:1551-1558",
+    consumo:
+      "Ficha clara de marfil con aro interior grabado; piezas blancas del tablero y muestra de blancas en la barra de estado.",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.fichaClara, recursosMateriales); src/web/duelo/Board.vue (--ficha-clara); src/web/duelo/DueloMesa.vue (recursos.fichaClara); src/web/duelo/preparacion/ReglasPreparacion.vue (recursos.fichaClara); src/web/estilos/11-board-pieces.css (.piece--white, --ficha-clara)",
     w: 256,
     h: 256,
     alpha: true,
@@ -273,8 +272,9 @@ const ITEMS = [
     thumb: "19-ficha-oscura-webp.png",
     rel: "tablero/ficha-oscura.webp",
     origen: "docs/art/originals/lote-03/ficha-oscura.png (1254 × 1254 px, PNG con alfa)",
-    consumo: "Ficha oscura de nogal con lirio estilizado; piezas negras del tablero y muestra de negras en la barra de estado.",
-    evid: "src/web/Board.vue:37; src/web/styles.css:1784-1800; src/web/App.vue:1510-1517",
+    consumo:
+      "Ficha oscura de nogal con lirio estilizado; piezas negras del tablero y muestra de negras en la barra de estado.",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.fichaOscura, recursosMateriales); src/web/duelo/Board.vue (--ficha-oscura); src/web/duelo/DueloMesa.vue (recursos.fichaOscura); src/web/duelo/preparacion/ReglasPreparacion.vue (recursos.fichaOscura); src/web/estilos/11-board-pieces.css (.piece--black, --ficha-oscura)",
     w: 256,
     h: 256,
     alpha: true,
@@ -285,7 +285,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/barra-turno.png (2172 × 724 px, PNG con alfa)",
     consumo:
       "Barra burdeos ornamental del estado del duelo cuando juega el rival o la partida se pierde; recortada de los márgenes transparentes para su proporción 1200:207 y usada como border-image en la barra de tres zonas.",
-    evid: "src/web/App.vue:125,2316-2349",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.barraTurno, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-barra-turno); src/web/duelo/DueloMesa.vue (.estado-turno, --art-barra-turno)",
     w: 1200,
     h: 207,
     alpha: true,
@@ -296,7 +296,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/barra-marcador.png (2172 × 724 px, PNG con alfa)",
     consumo:
       "Barra azul ultramar ornamental del estado del duelo cuando juegas, ganas o empatas; recortada de los márgenes transparentes para su proporción 1200:209 y usada como border-image en la barra de tres zonas, con el marcador de negras y blancas dentro.",
-    evid: "src/web/App.vue:126,2316-2349",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.barraMarcador, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-barra-marcador); src/web/duelo/DueloMesa.vue (.estado-turno, --art-barra-marcador)",
     w: 1200,
     h: 209,
     alpha: true,
@@ -307,7 +307,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/textura-nogal.png (1254 × 1254 px, PNG sin alfa)",
     consumo:
       "Textura de nogal bajo un velo del 92 \\% en el panel de cabecera de la vista Jugar y en las casillas oscuras del tablero.",
-    evid: "src/web/App.vue:127; src/web/Board.vue:39; src/web/styles.css:1233-1249,1591-1673",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaNogal, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-nogal); src/web/duelo/Board.vue (--textura-nogal); src/web/duelo/DueloMesa.vue (--art-textura-nogal); src/web/estilos/08-buttons.css (.boton.secundario.madera, --art-textura-nogal); src/web/estilos/09-parchment-panels.css (.vista--jugar .panel, --art-textura-nogal); src/web/estilos/11-board-pieces.css (.cell, --textura-nogal); src/web/estilos/16-lesson.css (.lesson, --art-textura-nogal)",
     w: 1024,
     h: 1024,
     alpha: false,
@@ -318,7 +318,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/textura-marmol.png (1254 × 1254 px, PNG sin alfa)",
     consumo:
       "Textura de mármol bajo un velo del 94 \\% en el panel de la vista Progreso y en las casillas claras del tablero.",
-    evid: "src/web/App.vue:128; src/web/Board.vue:38; src/web/styles.css:1251-1266,1591-1673",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaMarmol, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-marmol); src/web/duelo/Board.vue (--textura-marmol); src/web/estilos/11-board-pieces.css (.cell, --textura-marmol)",
     w: 1024,
     h: 1024,
     alpha: false,
@@ -327,9 +327,8 @@ const ITEMS = [
     thumb: "24-textura-cuero-webp.png",
     rel: "materiales/textura-cuero.webp",
     origen: "docs/art/originals/lote-03/textura-cuero.png (1254 × 1254 px, PNG con alfa)",
-    consumo:
-      "Textura de cuero bajo un velo del 92 \\% en el panel de la vista Configuración.",
-    evid: "src/web/App.vue:129; src/web/styles.css:1268-1283",
+    consumo: "Textura de cuero bajo un velo del 92 \\% en el panel de la vista Configuración.",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaCuero, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-cuero); src/web/estilos/03-nav-band.css (.nav-barra, --art-textura-cuero)",
     w: 512,
     h: 512,
     alpha: true,
@@ -340,7 +339,7 @@ const ITEMS = [
     origen: "docs/art/originals/coleccion/leather-original.png (300 × 300 px, PNG con alfa)",
     consumo:
       "Cuero teñido de colección compartido con Connect IV; mosaico repetido a 300 px en los paneles de personalidades y adversarios y en la columna de ilustración de la ficha narrativa.",
-    evid: "src/web/materiales.ts:10,35; src/web/App.vue:130; src/web/PanelElenco.vue:338-366; src/web/PanelDuelo.vue:246-274; src/web/FichaPersonaje.vue:371-382,468-490; src/web/tema.css:52-65",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaCueroTenido, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-cuero-tenido); src/web/comun/PanelElenco.vue (.elenco-panel--personalidades, --art-cuero-tenido); src/web/duelo/PanelDuelo.vue (.panel-jugador--personalidad, --art-cuero-tenido); src/web/comun/FichaPersonaje.vue (.ficha-ilustracion, --art-cuero-tenido); src/web/tema.css (--fz-grupo-personalidad-fondo, --fz-grupo-adversario-fondo)",
     w: 300,
     h: 300,
     alpha: true,
@@ -352,7 +351,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/manuscrito-base.png (1086 × 1448 px, PNG sin alfa)",
     consumo:
       "Fondo editorial del panel de Academia, con el contenido en HTML sobre un velo del 88 \\% (82 \\% en tema oscuro).",
-    evid: "src/web/App.vue:131; src/web/styles.css:1285-1328",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.manuscritoBase, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-manuscrito); src/web/estilos/09-parchment-panels.css (.vista--academia .vista-panel, --art-manuscrito)",
     w: 1086,
     h: 1448,
     alpha: false,
@@ -363,7 +362,7 @@ const ITEMS = [
     rel: "iconos/icono-inicio.webp",
     origen: "docs/art/originals/lote-04/icono-inicio.png (256 × 256 px, PNG con alfa)",
     consumo: "Acceso a la sección Inicio.",
-    evid: "src/web/iconos.ts:4; src/web/App.vue:107-113,1129-1139",
+    evid: "src/web/contenido/iconos.ts (ICONOS.inicio, recursosIconos); src/web/app/App.vue (VISTAS, iconos[item.icono])",
     w: 256,
     h: 256,
     alpha: true,
@@ -374,7 +373,7 @@ const ITEMS = [
     rel: "iconos/icono-jugar.webp",
     origen: "docs/art/originals/lote-04/icono-jugar.png (256 × 256 px, PNG con alfa)",
     consumo: "Acceso a la sección Jugar.",
-    evid: "src/web/iconos.ts:5; src/web/App.vue:107-113,1129-1139,1234-1237",
+    evid: "src/web/contenido/iconos.ts (ICONOS.jugar, recursosIconos); src/web/app/App.vue (VISTAS, iconos[item.icono]); src/web/app/VistaInicio.vue (iconos.jugar); src/web/duelo/preparacion/PreviaPreparacion.vue (iconos.jugar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -385,7 +384,7 @@ const ITEMS = [
     rel: "iconos/icono-academia.webp",
     origen: "docs/art/originals/lote-04/icono-academia.png (256 × 256 px, PNG con alfa)",
     consumo: "Acceso a la sección Academia.",
-    evid: "src/web/iconos.ts:6; src/web/App.vue:107-113,1129-1139,1242-1245",
+    evid: "src/web/contenido/iconos.ts (ICONOS.academia, recursosIconos); src/web/app/App.vue (VISTAS, iconos[item.icono]); src/web/app/VistaInicio.vue (iconos.academia); src/web/academia/componentes/AcademiaIndice.vue (iconos.academia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (iconos.academia)",
     w: 256,
     h: 256,
     alpha: true,
@@ -396,7 +395,7 @@ const ITEMS = [
     rel: "iconos/icono-progreso.webp",
     origen: "docs/art/originals/lote-04/icono-progreso.png (256 × 256 px, PNG con alfa)",
     consumo: "Acceso a la sección Progreso.",
-    evid: "src/web/iconos.ts:7; src/web/App.vue:107-113,1129-1139",
+    evid: "src/web/contenido/iconos.ts (ICONOS.progreso, recursosIconos); src/web/app/App.vue (VISTAS, iconos[item.icono]); src/web/app/VistaInicio.vue (iconos.progreso); src/web/progreso/VistaProgreso.vue (iconos.progreso)",
     w: 256,
     h: 256,
     alpha: true,
@@ -407,7 +406,7 @@ const ITEMS = [
     rel: "iconos/icono-configuracion.webp",
     origen: "docs/art/originals/lote-04/icono-configuracion.png (256 × 256 px, PNG con alfa)",
     consumo: "Acceso a la sección Configuración.",
-    evid: "src/web/iconos.ts:8; src/web/App.vue:107-113,1129-1139",
+    evid: "src/web/contenido/iconos.ts (ICONOS.configuracion, recursosIconos); src/web/app/App.vue (VISTAS, iconos[item.icono]); src/web/app/VistaInicio.vue (iconos.configuracion); src/web/app/VistaConfiguracion.vue (iconos.configuracion)",
     w: 256,
     h: 256,
     alpha: true,
@@ -419,7 +418,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-04/icono-sonido-activo.png (256 × 256 px, PNG con alfa)",
     consumo:
       "Sonido activado en la cabecera: botón de icono del control de sonido cuando la preferencia `sonido` está activa.",
-    evid: "src/web/iconos.ts:9,62; src/web/App.vue:685-688,1141-1158",
+    evid: "src/web/contenido/iconos.ts (ICONOS.sonidoActivo, recursosIconos); src/web/app/App.vue (alternarSonido, sonido, iconos.sonidoActivo)",
     w: 256,
     h: 256,
     alpha: true,
@@ -431,7 +430,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-04/icono-sonido-silenciado.png (256 × 256 px, PNG con alfa)",
     consumo:
       "Sonido silenciado en la cabecera: botón de icono del control de sonido cuando la preferencia `sonido` está desactivada.",
-    evid: "src/web/iconos.ts:10,63; src/web/App.vue:685-688,1141-1158",
+    evid: "src/web/contenido/iconos.ts (ICONOS.sonidoSilenciado, recursosIconos); src/web/app/App.vue (alternarSonido, sonido, iconos.sonidoSilenciado)",
     w: 256,
     h: 256,
     alpha: true,
@@ -443,7 +442,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-04/icono-tema-automatico.png (256 × 256 px, PNG con alfa)",
     consumo:
       "Tema automático (sigue al sistema) en el botón de apariencia de la cabecera y en el selector de Configuración.",
-    evid: "src/web/iconos.ts:11,43-47; src/web/App.vue:575,1159-1173; src/web/PreparacionPartida.vue:323-341",
+    evid: "src/web/contenido/iconos.ts (ICONOS.temaAutomatico, recursosIconos); src/web/app/App.vue (iconoApariencia, ciclarApariencia)",
     w: 256,
     h: 256,
     alpha: true,
@@ -453,9 +452,8 @@ const ITEMS = [
     thumb: "34-icono-tema-claro-webp.png",
     rel: "iconos/icono-tema-claro.webp",
     origen: "docs/art/originals/lote-04/icono-tema-claro.png (256 × 256 px, PNG con alfa)",
-    consumo:
-      "Tema claro en el botón de apariencia de la cabecera y en el selector de Configuración.",
-    evid: "src/web/iconos.ts:12,43-47; src/web/App.vue:575,1159-1173; src/web/PreparacionPartida.vue:323-341",
+    consumo: "Tema claro en el botón de apariencia de la cabecera y en el selector de Configuración.",
+    evid: "src/web/contenido/iconos.ts (ICONOS.temaClaro, recursosIconos); src/web/app/App.vue (iconoApariencia, ciclarApariencia)",
     w: 256,
     h: 256,
     alpha: true,
@@ -465,9 +463,8 @@ const ITEMS = [
     thumb: "35-icono-tema-oscuro-webp.png",
     rel: "iconos/icono-tema-oscuro.webp",
     origen: "docs/art/originals/lote-04/icono-tema-oscuro.png (256 × 256 px, PNG con alfa)",
-    consumo:
-      "Tema oscuro en el botón de apariencia de la cabecera y en el selector de Configuración.",
-    evid: "src/web/iconos.ts:13,43-47; src/web/App.vue:575,1159-1173; src/web/PreparacionPartida.vue:323-341",
+    consumo: "Tema oscuro en el botón de apariencia de la cabecera y en el selector de Configuración.",
+    evid: "src/web/contenido/iconos.ts (ICONOS.temaOscuro, recursosIconos); src/web/app/App.vue (iconoApariencia, ciclarApariencia)",
     w: 256,
     h: 256,
     alpha: true,
@@ -478,7 +475,7 @@ const ITEMS = [
     rel: "iconos/icono-continuar.webp",
     origen: "docs/art/originals/lote-04/icono-continuar.png (256 × 256 px, PNG con alfa)",
     consumo: "Continuar una partida recuperable: icono del botón «Continuar partida» del hero de la portada.",
-    evid: "src/web/iconos.ts:14,67; src/web/App.vue:1247-1263; src/web/styles.css:2944-2992",
+    evid: "src/web/contenido/iconos.ts (ICONOS.continuar, recursosIconos); src/web/app/App.vue (puedeContinuarPartida); src/web/app/VistaInicio.vue (iconos.continuar); src/web/estilos/21-home.css (.continuar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -489,7 +486,7 @@ const ITEMS = [
     rel: "iconos/icono-cerrar.webp",
     origen: "docs/art/originals/lote-04/icono-cerrar.png (256 × 256 px, PNG con alfa)",
     consumo: "Cerrar la ficha narrativa y salir del duelo.",
-    evid: "src/web/iconos.ts:15; src/web/FichaPersonaje.vue:190-204; src/web/App.vue:120,1480",
+    evid: "src/web/contenido/iconos.ts (ICONOS.cerrar, recursosIconos); src/web/comun/FichaPersonaje.vue (iconos.cerrar, ficha-cerrar); src/web/duelo/DialogoResultado.vue (iconos.cerrar); src/web/duelo/DueloCabecera.vue (iconos.cerrar); src/web/comun/DialogoConfirmacion.vue (iconos.cerrar); src/web/app/App.vue (FichaPersonaje, DialogoResultado, DialogoConfirmacion)",
     w: 256,
     h: 256,
     alpha: true,
@@ -500,7 +497,7 @@ const ITEMS = [
     rel: "iconos/icono-anterior.webp",
     origen: "docs/art/originals/lote-04/icono-anterior.png (256 × 256 px, PNG con alfa)",
     consumo: "Paso o página anterior.",
-    evid: "src/web/iconos.ts:16; src/web/Lesson.vue:30,103; src/web/FichaPersonaje.vue:206-220",
+    evid: "src/web/contenido/iconos.ts (ICONOS.anterior, recursosIconos); src/web/duelo/Lesson.vue (iconos.anterior, boton-icono); src/web/comun/FichaPersonaje.vue (iconos.anterior, ficha-nav)",
     w: 256,
     h: 256,
     alpha: true,
@@ -511,7 +508,7 @@ const ITEMS = [
     rel: "iconos/icono-siguiente.webp",
     origen: "docs/art/originals/lote-04/icono-siguiente.png (256 × 256 px, PNG con alfa)",
     consumo: "Paso o página siguiente.",
-    evid: "src/web/iconos.ts:17; src/web/Lesson.vue:30,134; src/web/FichaPersonaje.vue:222-236",
+    evid: "src/web/contenido/iconos.ts (ICONOS.siguiente, recursosIconos); src/web/duelo/Lesson.vue (iconos.siguiente, boton-icono); src/web/comun/FichaPersonaje.vue (iconos.siguiente, ficha-nav); src/web/academia/componentes/AcademiaIndice.vue (iconos.siguiente); src/web/duelo/DialogoResultado.vue (iconos.siguiente); src/web/duelo/DueloAcciones.vue (iconos.siguiente)",
     w: 256,
     h: 256,
     alpha: true,
@@ -522,7 +519,7 @@ const ITEMS = [
     rel: "iconos/icono-confirmar.webp",
     origen: "docs/art/originals/lote-04/icono-confirmar.png (256 × 256 px, PNG con alfa)",
     consumo: "Confirmar la selección en la ficha y marcar la figura seleccionada en los paneles del elenco.",
-    evid: "src/web/iconos.ts:18; src/web/PanelElenco.vue:114-127; src/web/FichaPersonaje.vue:281-292",
+    evid: "src/web/contenido/iconos.ts (ICONOS.confirmar, recursosIconos); src/web/comun/PanelElenco.vue (iconos.confirmar); src/web/comun/FichaPersonaje.vue (iconos.confirmar); src/web/comun/DialogoConfirmacion.vue (iconos.confirmar); src/web/progreso/DialogoDesbloqueo.vue (iconos.confirmar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -533,7 +530,7 @@ const ITEMS = [
     rel: "iconos/icono-sugerencia.webp",
     origen: "docs/art/originals/lote-04/icono-sugerencia.png (256 × 256 px, PNG con alfa)",
     consumo: "Mostrar una sugerencia de jugada y el mensaje de ayuda del duelo.",
-    evid: "src/web/iconos.ts:19; src/web/App.vue:120,1589,1654",
+    evid: "src/web/contenido/iconos.ts (ICONOS.sugerencia, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.sugerencia); src/web/duelo/DueloMensajes.vue (iconos.sugerencia)",
     w: 256,
     h: 256,
     alpha: true,
@@ -544,7 +541,7 @@ const ITEMS = [
     rel: "iconos/icono-aviso.webp",
     origen: "docs/art/originals/lote-04/icono-aviso.png (256 × 256 px, PNG con alfa)",
     consumo: "Mostrar un aviso de jugada y del pase o del error.",
-    evid: "src/web/iconos.ts:20; src/web/App.vue:120,1596,1603-1614,1669",
+    evid: "src/web/contenido/iconos.ts (ICONOS.aviso, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.aviso); src/web/duelo/DueloMensajes.vue (iconos.aviso, aviso-icono)",
     w: 256,
     h: 256,
     alpha: true,
@@ -555,7 +552,7 @@ const ITEMS = [
     rel: "iconos/icono-deshacer.webp",
     origen: "docs/art/originals/lote-04/icono-deshacer.png (256 × 256 px, PNG con alfa)",
     consumo: "Deshacer la última jugada en entrenamiento.",
-    evid: "src/web/iconos.ts:21; src/web/App.vue:120,1683",
+    evid: "src/web/contenido/iconos.ts (ICONOS.deshacer, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.deshacer)",
     w: 256,
     h: 256,
     alpha: true,
@@ -566,7 +563,7 @@ const ITEMS = [
     rel: "iconos/icono-abandonar.webp",
     origen: "docs/art/originals/lote-04/icono-abandonar.png (256 × 256 px, PNG con alfa)",
     consumo: "Salir al inicio y abandonar la partida en curso.",
-    evid: "src/web/iconos.ts:22; src/web/App.vue:120,1724",
+    evid: "src/web/contenido/iconos.ts (ICONOS.abandonar, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.abandonar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -577,7 +574,7 @@ const ITEMS = [
     rel: "iconos/icono-nueva-partida.webp",
     origen: "docs/art/originals/lote-04/icono-nueva-partida.png (256 × 256 px, PNG con alfa)",
     consumo: "Iniciar una nueva partida.",
-    evid: "src/web/iconos.ts:23; src/web/App.vue:120,1690-1703",
+    evid: "src/web/contenido/iconos.ts (ICONOS.nuevaPartida, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.nuevaPartida, iconos.siguiente)",
     w: 256,
     h: 256,
     alpha: true,
@@ -588,7 +585,7 @@ const ITEMS = [
     rel: "iconos/icono-como-jugar.webp",
     origen: "docs/art/originals/lote-04/icono-como-jugar.png (256 × 256 px, PNG con alfa)",
     consumo: "Abrir la ayuda breve de cómo se juega.",
-    evid: "src/web/iconos.ts:24; src/web/App.vue:120,1631-1644,1766-1774",
+    evid: "src/web/contenido/iconos.ts (ICONOS.comoJugar, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.comoJugar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -599,7 +596,7 @@ const ITEMS = [
     rel: "iconos/icono-reiniciar.webp",
     origen: "docs/art/originals/lote-04/icono-reiniciar.png (256 × 256 px, PNG con alfa)",
     consumo: "Reiniciar la demostración o el ejercicio de la Academia.",
-    evid: "src/web/iconos.ts:25; src/web/Academia.vue:624,698 (iconos.reiniciar)",
+    evid: "src/web/contenido/iconos.ts (ICONOS.reiniciar, recursosIconos); src/web/academia/componentes/AcademiaDemoPanel.vue (iconos.reiniciar); src/web/academia/componentes/AcademiaPracticaPanel.vue (iconos.reiniciar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -610,7 +607,7 @@ const ITEMS = [
     rel: "iconos/icono-comprobar.webp",
     origen: "docs/art/originals/lote-04/icono-comprobar.png (256 × 256 px, PNG con alfa)",
     consumo: "Comprobar la solución del ejercicio.",
-    evid: "src/web/iconos.ts:26; src/web/Academia.vue:668 (iconos.comprobar)",
+    evid: "src/web/contenido/iconos.ts (ICONOS.comprobar, recursosIconos); src/web/academia/componentes/AcademiaPracticaPanel.vue (iconos.comprobar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -621,7 +618,7 @@ const ITEMS = [
     rel: "iconos/icono-ver-solucion.webp",
     origen: "docs/art/originals/lote-04/icono-ver-solucion.png (256 × 256 px, PNG con alfa)",
     consumo: "Mostrar la solución del ejercicio.",
-    evid: "src/web/iconos.ts:27; src/web/Academia.vue:687 (iconos.verSolucion)",
+    evid: "src/web/contenido/iconos.ts (ICONOS.verSolucion, recursosIconos); src/web/academia/componentes/AcademiaPracticaPanel.vue (iconos.verSolucion)",
     w: 256,
     h: 256,
     alpha: true,
@@ -632,7 +629,7 @@ const ITEMS = [
     rel: "iconos/icono-modalidad-clasica.webp",
     origen: "docs/art/originals/lote-04/icono-modalidad-clasica.png (256 × 256 px, PNG con alfa)",
     consumo: "Modalidad clásica como tarjeta de modalidades de la portada, con emblema circular.",
-    evid: "src/web/iconos.ts:28,81; src/web/modalidades.ts:16; src/web/App.vue:1269-1290; src/web/styles.css:3120-3143",
+    evid: "src/web/contenido/iconos.ts (ICONOS.modalidadClasica, recursosIconos); src/web/contenido/modalidades.ts (MODALIDADES, icono); src/web/app/VistaInicio.vue (MODALIDADES, iconos[modo.icono]); src/web/duelo/preparacion/ReglasPreparacion.vue (iconos[modo.icono], modo-icono); src/web/estilos/21-home.css (.tarjeta.modo, .modo-emblema)",
     w: 256,
     h: 256,
     alpha: true,
@@ -643,7 +640,7 @@ const ITEMS = [
     rel: "iconos/icono-modalidad-rapida.webp",
     origen: "docs/art/originals/lote-04/icono-modalidad-rapida.png (256 × 256 px, PNG con alfa)",
     consumo: "Modalidad rápida como tarjeta de modalidades de la portada, con emblema circular.",
-    evid: "src/web/iconos.ts:29,82; src/web/modalidades.ts:25; src/web/App.vue:1269-1290; src/web/styles.css:3120-3143",
+    evid: "src/web/contenido/iconos.ts (ICONOS.modalidadRapida, recursosIconos); src/web/contenido/modalidades.ts (MODALIDADES, icono); src/web/app/VistaInicio.vue (MODALIDADES, iconos[modo.icono]); src/web/duelo/preparacion/ReglasPreparacion.vue (iconos[modo.icono], modo-icono); src/web/estilos/21-home.css (.tarjeta.modo, .modo-emblema)",
     w: 256,
     h: 256,
     alpha: true,
@@ -654,7 +651,7 @@ const ITEMS = [
     rel: "iconos/icono-modalidad-mejor-de-tres.webp",
     origen: "docs/art/originals/lote-04/icono-modalidad-mejor-de-tres.png (256 × 256 px, PNG con alfa)",
     consumo: "Modalidad mejor de tres como tarjeta de modalidades de la portada, con emblema circular.",
-    evid: "src/web/iconos.ts:30,83; src/web/modalidades.ts:32; src/web/App.vue:1269-1290; src/web/styles.css:3120-3143",
+    evid: "src/web/contenido/iconos.ts (ICONOS.modalidadMejorDeTres, recursosIconos); src/web/contenido/modalidades.ts (MODALIDADES, icono); src/web/app/VistaInicio.vue (MODALIDADES, iconos[modo.icono]); src/web/duelo/preparacion/ReglasPreparacion.vue (iconos[modo.icono], modo-icono); src/web/estilos/21-home.css (.tarjeta.modo, .modo-emblema)",
     w: 256,
     h: 256,
     alpha: true,
@@ -665,7 +662,7 @@ const ITEMS = [
     rel: "iconos/icono-modalidad-entrenamiento.webp",
     origen: "docs/art/originals/lote-04/icono-modalidad-entrenamiento.png (256 × 256 px, PNG con alfa)",
     consumo: "Modalidad de entrenamiento como tarjeta de modalidades de la portada, con emblema circular.",
-    evid: "src/web/iconos.ts:31,84; src/web/modalidades.ts:39; src/web/App.vue:1269-1290; src/web/styles.css:3120-3143",
+    evid: "src/web/contenido/iconos.ts (ICONOS.modalidadEntrenamiento, recursosIconos); src/web/contenido/modalidades.ts (MODALIDADES, icono); src/web/app/VistaInicio.vue (MODALIDADES, iconos[modo.icono]); src/web/duelo/preparacion/ReglasPreparacion.vue (iconos[modo.icono], modo-icono); src/web/estilos/21-home.css (.tarjeta.modo, .modo-emblema)",
     w: 256,
     h: 256,
     alpha: true,
@@ -676,7 +673,7 @@ const ITEMS = [
     rel: "iconos/icono-estado-victoria.webp",
     origen: "docs/art/originals/lote-04/icono-estado-victoria.png (256 × 256 px, PNG con alfa)",
     consumo: "Resultado de victoria.",
-    evid: "src/web/iconos.ts:32; src/web/App.vue:120,577-592,1533-1542",
+    evid: "src/web/contenido/iconos.ts (ICONOS.estadoVictoria, recursosIconos); src/web/duelo/DueloMesa.vue (iconoResultado, iconos[iconoResultado]); src/web/duelo/DialogoResultado.vue (icono, resultado)",
     w: 256,
     h: 256,
     alpha: true,
@@ -687,7 +684,7 @@ const ITEMS = [
     rel: "iconos/icono-estado-derrota.webp",
     origen: "docs/art/originals/lote-04/icono-estado-derrota.png (256 × 256 px, PNG con alfa)",
     consumo: "Resultado de derrota.",
-    evid: "src/web/iconos.ts:33; src/web/App.vue:120,577-592,1533-1542",
+    evid: "src/web/contenido/iconos.ts (ICONOS.estadoDerrota, recursosIconos); src/web/duelo/DueloMesa.vue (iconoResultado, iconos[iconoResultado]); src/web/duelo/DialogoResultado.vue (icono, resultado)",
     w: 256,
     h: 256,
     alpha: true,
@@ -698,7 +695,7 @@ const ITEMS = [
     rel: "iconos/icono-estado-empate.webp",
     origen: "docs/art/originals/lote-04/icono-estado-empate.png (256 × 256 px, PNG con alfa)",
     consumo: "Resultado de empate.",
-    evid: "src/web/iconos.ts:34; src/web/App.vue:120,577-592,1533-1542",
+    evid: "src/web/contenido/iconos.ts (ICONOS.estadoEmpate, recursosIconos); src/web/duelo/DueloMesa.vue (iconoResultado, iconos[iconoResultado]); src/web/duelo/DialogoResultado.vue (icono, resultado)",
     w: 256,
     h: 256,
     alpha: true,
@@ -711,7 +708,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-07/icono-personaje.png (256 × 256 px, PNG con alfa)",
     consumo:
       "Personalidades del elenco: cabecera del panel y botón «Elegir personalidad» en portada y Configuración.",
-    evid: "src/web/iconos.ts:37,90; src/web/PanelElenco.vue:50-52,84-94,147-157; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244",
+    evid: "src/web/contenido/iconos.ts (ICONOS.personaje, recursosIconos); src/web/comun/PanelElenco.vue (iconoGrupo, iconos.personaje, iconos.adversario); src/web/app/VistaInicio.vue (PanelElenco)",
     w: 256,
     h: 256,
     alpha: true,
@@ -722,7 +719,7 @@ const ITEMS = [
     rel: "iconos/icono-adversario.webp",
     consumo:
       "Adversarios del elenco: cabecera del panel y botón «Elegir adversario» en portada y Configuración.",
-    evid: "src/web/iconos.ts:38,91; src/web/PanelElenco.vue:50-52,84-94,147-157; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244",
+    evid: "src/web/contenido/iconos.ts (ICONOS.adversario, recursosIconos); src/web/comun/PanelElenco.vue (iconoGrupo, iconos.personaje, iconos.adversario); src/web/app/VistaInicio.vue (PanelElenco)",
     estado: "en-uso",
   },
   // Lote 05: ornamentos y pie (4 recursos WebP con alfa).
@@ -732,7 +729,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-05/separador-ornamental.png (1200 × 120 px, PNG con alfa)",
     consumo:
       "Separador ornamental horizontal entre secciones y filetes; se muestra centrado sobre el pie común de todas las vistas.",
-    evid: "src/web/ornamentos.ts:2; src/web/SeparadorOrnamental.vue:4,9-10; src/web/PieFirenze.vue:10; src/web/App.vue:15,1369,2092",
+    evid: "src/web/contenido/ornamentos.ts (ORNAMENTOS.separador, recursosOrnamentos); src/web/comun/SeparadorOrnamental.vue (separador-ornamental, ornamentos.separador); src/web/app/PieFirenze.vue (SeparadorOrnamental); src/web/app/VistaInicio.vue (SeparadorOrnamental); src/web/academia/componentes/AcademiaLectura.vue (SeparadorOrnamental); src/web/estilos/17-footer.css (.separador-ornamental)",
     w: 1200,
     h: 120,
     alpha: true,
@@ -744,7 +741,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-05/esquina-ornamental.png (240 × 240 px, PNG con alfa)",
     consumo:
       "Esquina ornamental de los paneles principales (Jugar, Academia, Progreso y Configuración), repetida en las cuatro esquinerías y espejada según la esquina.",
-    evid: "src/web/ornamentos.ts:3; src/web/EsquinasPanel.vue:9-18; src/web/App.vue:7,1298,1756,1788,2069; src/web/styles.css:1370-1391",
+    evid: "src/web/contenido/ornamentos.ts (ORNAMENTOS.esquina, recursosOrnamentos); src/web/comun/EsquinasPanel.vue (panel-esquina--si, panel-esquina--id, ornamentos.esquina); src/web/app/VistaInicio.vue (EsquinasPanel); src/web/estilos/09-parchment-panels.css (.panel-esquina, .panel-esquina--si, .panel-esquina--id)",
     w: 240,
     h: 240,
     alpha: true,
@@ -754,9 +751,8 @@ const ITEMS = [
     thumb: "61-filigrana-central-webp.png",
     rel: "ornamentos/filigrana-central.webp",
     origen: "docs/art/originals/lote-05/filigrana-central.png (640 × 72 px, PNG con alfa)",
-    consumo:
-      "Filigrana ornamental centrada como remate superior de los paneles principales.",
-    evid: "src/web/ornamentos.ts:4; src/web/FiligranaCentral.vue:4,9-10; src/web/App.vue:9,1757,1789,2070; src/web/styles.css:1344-1352",
+    consumo: "Filigrana ornamental centrada como remate superior de los paneles principales.",
+    evid: "src/web/contenido/ornamentos.ts (ORNAMENTOS.filigrana, recursosOrnamentos); src/web/comun/FiligranaCentral.vue (filigrana-central, ornamentos.filigrana); src/web/estilos/09-parchment-panels.css (.filigrana-central, .panel-ornamentado > .filigrana-central)",
     w: 640,
     h: 72,
     alpha: true,
@@ -768,7 +764,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-05/banda-pie.png (1920 × 640 px, PNG con alfa)",
     consumo:
       "Banda ilustrada del pie común con identidad FIRENZE, lirio florentino y lema «El arte de cambiar el destino».",
-    evid: "src/web/ornamentos.ts:5; src/web/PieFirenze.vue:5,15; src/web/App.vue:13,2091-2093; src/web/styles.css:2474-2500",
+    evid: "src/web/contenido/ornamentos.ts (ORNAMENTOS.bandaPie, recursosOrnamentos); src/web/app/PieFirenze.vue (bandaPie, pie-banda); src/web/estilos/17-footer.css (.pie-banda)",
     w: 1920,
     h: 640,
     alpha: true,
@@ -780,7 +776,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-estratega.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Estratega (personalidad) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -792,7 +788,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-ingeniosa.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de La Ingeniosa (personalidad) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -804,7 +800,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-profesor.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Profesor (personalidad) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -816,7 +812,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-humanista.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de La Humanista (personalidad) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -828,7 +824,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-capitan.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Capitán (personalidad) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -840,7 +836,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-aprendiz.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Aprendiz (adversario, nivel principiante) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -852,7 +848,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-rival.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Rival (adversario, nivel fácil) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -864,7 +860,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-mecenas.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de La Mecenas (adversario, nivel normal) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -876,7 +872,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-consejero.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Consejero (adversario, nivel difícil) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -888,7 +884,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-06/retrato-magnifico.png (512 × 512 px, PNG sin alfa)",
     consumo:
       "Retrato de El Magnífico (adversario, nivel experto) en los paneles de protagonistas de portada y Configuración y como respaldo de su ficha.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelElenco.vue:128-136; src/web/App.vue:1344-1357; src/web/PreparacionPartida.vue:228-244; src/web/fichas.ts:72; src/web/FichaPersonaje.vue:51-53",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/PanelElenco.vue (elenco-retrato, recursos.retrato); src/web/duelo/preparacion/ElencoPreparacion.vue (nivel-retrato, personaje.retrato, nivel.retrato); src/web/duelo/preparacion/PreviaPreparacion.vue (previa-retrato, elenco.retrato); src/web/contenido/fichas.ts (contenidoFicha, recursos.retrato); src/web/comun/FichaPersonaje.vue (contenido.value.retrato, ficha-imagen)",
     w: 512,
     h: 512,
     alpha: false,
@@ -899,7 +895,7 @@ const ITEMS = [
     rel: "elenco/medallon-estratega.webp",
     origen: "docs/art/originals/lote-06/medallon-estratega.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Estratega (personalidad) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -910,7 +906,7 @@ const ITEMS = [
     rel: "elenco/medallon-ingeniosa.webp",
     origen: "docs/art/originals/lote-06/medallon-ingeniosa.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de La Ingeniosa (personalidad) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -921,7 +917,7 @@ const ITEMS = [
     rel: "elenco/medallon-profesor.webp",
     origen: "docs/art/originals/lote-06/medallon-profesor.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Profesor (personalidad) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -932,7 +928,7 @@ const ITEMS = [
     rel: "elenco/medallon-humanista.webp",
     origen: "docs/art/originals/lote-06/medallon-humanista.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de La Humanista (personalidad) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -943,7 +939,7 @@ const ITEMS = [
     rel: "elenco/medallon-capitan.webp",
     origen: "docs/art/originals/lote-06/medallon-capitan.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Capitán (personalidad) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -954,7 +950,7 @@ const ITEMS = [
     rel: "elenco/medallon-aprendiz.webp",
     origen: "docs/art/originals/lote-06/medallon-aprendiz.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Aprendiz (adversario, nivel principiante) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -965,7 +961,7 @@ const ITEMS = [
     rel: "elenco/medallon-rival.webp",
     origen: "docs/art/originals/lote-06/medallon-rival.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Rival (adversario, nivel fácil) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -976,7 +972,7 @@ const ITEMS = [
     rel: "elenco/medallon-mecenas.webp",
     origen: "docs/art/originals/lote-06/medallon-mecenas.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de La Mecenas (adversario, nivel normal) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -987,7 +983,7 @@ const ITEMS = [
     rel: "elenco/medallon-consejero.webp",
     origen: "docs/art/originals/lote-06/medallon-consejero.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Consejero (adversario, nivel difícil) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -998,7 +994,7 @@ const ITEMS = [
     rel: "elenco/medallon-magnifico.webp",
     origen: "docs/art/originals/lote-06/medallon-magnifico.png (512 × 512 px, PNG con alfa)",
     consumo: "Medallón de El Magnífico (adversario, nivel experto) en el panel de jugador del duelo.",
-    evid: "src/web/elenco.ts:188-204; src/web/PanelDuelo.vue:36,59-68; src/web/App.vue:530-531,1200-1222; src/web/App.vue:1490-1499,1617-1626",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/duelo/PanelDuelo.vue (jugador-medallon-imagen, recursos.medallon); src/web/app/VistaInicio.vue (hero-medallon, medallonPersonaje, medallonAdversario); src/web/app/App.vue (recursosElenco, medallonPersonajeActivo, medallonAdversarioActivo)",
     w: 512,
     h: 512,
     alpha: true,
@@ -1009,7 +1005,7 @@ const ITEMS = [
     rel: "elenco/cuerpo-estratega.webp",
     origen: "docs/art/originals/lote-06/cuerpo-estratega.png (1024 × 1536 px, PNG con alfa)",
     consumo: "Ficha de cuerpo entero de El Estratega (personalidad) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1020,7 +1016,7 @@ const ITEMS = [
     rel: "elenco/cuerpo-ingeniosa.webp",
     origen: "docs/art/originals/lote-06/cuerpo-ingeniosa.png (1024 × 1536 px, PNG con alfa)",
     consumo: "Ficha de cuerpo entero de La Ingeniosa (personalidad) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1031,7 +1027,7 @@ const ITEMS = [
     rel: "elenco/cuerpo-profesor.webp",
     origen: "docs/art/originals/lote-06/cuerpo-profesor.png (1024 × 1536 px, PNG con alfa)",
     consumo: "Ficha de cuerpo entero de El Profesor (personalidad) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1042,7 +1038,7 @@ const ITEMS = [
     rel: "elenco/cuerpo-humanista.webp",
     origen: "docs/art/originals/lote-06/cuerpo-humanista.png (1024 × 1536 px, PNG con alfa)",
     consumo: "Ficha de cuerpo entero de La Humanista (personalidad) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1053,7 +1049,7 @@ const ITEMS = [
     rel: "elenco/cuerpo-capitan.webp",
     origen: "docs/art/originals/lote-06/cuerpo-capitan.png (1024 × 1536 px, PNG con alfa)",
     consumo: "Ficha de cuerpo entero de El Capitán (personalidad) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1063,8 +1059,9 @@ const ITEMS = [
     thumb: "88-cuerpo-aprendiz-webp.png",
     rel: "elenco/cuerpo-aprendiz.webp",
     origen: "docs/art/originals/lote-06/cuerpo-aprendiz.png (1024 × 1536 px, PNG con alfa)",
-    consumo: "Ficha de cuerpo entero de El Aprendiz (adversario, nivel principiante) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    consumo:
+      "Ficha de cuerpo entero de El Aprendiz (adversario, nivel principiante) en el diálogo de ficha narrativa.",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1075,7 +1072,7 @@ const ITEMS = [
     rel: "elenco/cuerpo-rival.webp",
     origen: "docs/art/originals/lote-06/cuerpo-rival.png (1024 × 1536 px, PNG con alfa)",
     consumo: "Ficha de cuerpo entero de El Rival (adversario, nivel fácil) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1085,8 +1082,9 @@ const ITEMS = [
     thumb: "90-cuerpo-mecenas-webp.png",
     rel: "elenco/cuerpo-mecenas.webp",
     origen: "docs/art/originals/lote-06/cuerpo-mecenas.png (1024 × 1536 px, PNG con alfa)",
-    consumo: "Ficha de cuerpo entero de La Mecenas (adversario, nivel normal) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    consumo:
+      "Ficha de cuerpo entero de La Mecenas (adversario, nivel normal) en el diálogo de ficha narrativa.",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1096,8 +1094,9 @@ const ITEMS = [
     thumb: "91-cuerpo-consejero-webp.png",
     rel: "elenco/cuerpo-consejero.webp",
     origen: "docs/art/originals/lote-06/cuerpo-consejero.png (1024 × 1536 px, PNG con alfa)",
-    consumo: "Ficha de cuerpo entero de El Consejero (adversario, nivel difícil) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    consumo:
+      "Ficha de cuerpo entero de El Consejero (adversario, nivel difícil) en el diálogo de ficha narrativa.",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1107,8 +1106,9 @@ const ITEMS = [
     thumb: "92-cuerpo-magnifico-webp.png",
     rel: "elenco/cuerpo-magnifico.webp",
     origen: "docs/art/originals/lote-06/cuerpo-magnifico.png (1024 × 1536 px, PNG con alfa)",
-    consumo: "Ficha de cuerpo entero de El Magnífico (adversario, nivel experto) en el diálogo de ficha narrativa.",
-    evid: "src/web/elenco.ts:188-204; src/web/FichaPersonaje.vue:51-53,238-250; src/web/fichas.ts:73; src/web/App.vue:2095-2102",
+    consumo:
+      "Ficha de cuerpo entero de El Magnífico (adversario, nivel experto) en el diálogo de ficha narrativa.",
+    evid: "src/web/contenido/elenco.ts (rutaElenco, recursosElenco); src/web/comun/FichaPersonaje.vue (contenido.value.cuerpo, ficha-imagen); src/web/contenido/fichas.ts (contenidoFicha, recursos.cuerpo); src/web/app/App.vue (FichaPersonaje)",
     w: 1024,
     h: 1536,
     alpha: true,
@@ -1120,112 +1120,104 @@ const ITEMS = [
     rel: "academia/academia-01-encerrar-y-voltear-fichas.webp",
     consumo:
       "Portada del tratado I «Encerrar y voltear fichas»: fichas de nogal que encierran una ficha de marfil en línea sobre el tablero, mostrando el volteo; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:8,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-02-las-esquinas-y-las-fichas-estables.webp",
     consumo:
       "Portada del tratado II «Las esquinas y las fichas estables»: esquina del tablero con una ficha asentada como piedra angular y una cadena estable en el borde; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:9,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-03-casillas-envenenadas.webp",
     consumo:
       "Portada del tratado III «Casillas envenenadas: la X y la C»: casillas de la X y de la C trazadas con tinta sepia junto a una esquina; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:10,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-04-movilidad.webp",
     consumo:
       "Portada del tratado IV «Movilidad: las opciones del rival»: casillas vacías iluminadas como una rosa de los vientos alrededor de las fichas rivales; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:11,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-05-la-frontera.webp",
     consumo:
       "Portada del tratado V «La frontera: no exponer fichas»: línea de tinta que marca la frontera entre fichas propias y casillas vacías; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:12,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-06-paridad-y-final-de-partida.webp",
     consumo:
       "Portada del tratado VI «Paridad y final de partida»: tablero casi lleno con pocas casillas libres y casillas pares contadas como cuentas de ábaco; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:13,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-07-tempo-y-pases.webp",
     consumo:
       "Portada del tratado VII «Tempo y pases»: reloj de arena renacentista junto a un tablero donde un bando cede el turno; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:14,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-08-apertura-y-plan.webp",
     consumo:
       "Portada del tratado VIII «Apertura y plan de partida»: cuatro primeras jugadas trazadas con compás sobre el tablero y un plano de Florencia con el lirio; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/academiaArte.ts:15,47-58; src/web/App.vue:1387-1419; src/web/Academia.vue:362,421",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-a.webp",
-    consumo:
-      "Capitular ilustrada A del primer párrafo del tratado VIII «Apertura y plan de partida».",
-    evid: "src/web/academiaArte.ts:27,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada A del primer párrafo del tratado VIII «Apertura y plan de partida».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-c.webp",
-    consumo:
-      "Capitular ilustrada C del primer párrafo del tratado III «Casillas envenenadas: la X y la C».",
-    evid: "src/web/academiaArte.ts:22,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada C del primer párrafo del tratado III «Casillas envenenadas: la X y la C».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-e.webp",
-    consumo:
-      "Capitular ilustrada E del primer párrafo del tratado I «Encerrar y voltear fichas».",
-    evid: "src/web/academiaArte.ts:20,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada E del primer párrafo del tratado I «Encerrar y voltear fichas».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-f.webp",
-    consumo:
-      "Capitular ilustrada F del primer párrafo del tratado V «La frontera: no exponer fichas».",
-    evid: "src/web/academiaArte.ts:24,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada F del primer párrafo del tratado V «La frontera: no exponer fichas».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-l.webp",
-    consumo:
-      "Capitular ilustrada L del primer párrafo del tratado II «Las esquinas y las fichas estables».",
-    evid: "src/web/academiaArte.ts:21,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada L del primer párrafo del tratado II «Las esquinas y las fichas estables».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-m.webp",
-    consumo:
-      "Capitular ilustrada M del primer párrafo del tratado IV «Movilidad: las opciones del rival».",
-    evid: "src/web/academiaArte.ts:23,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada M del primer párrafo del tratado IV «Movilidad: las opciones del rival».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-p.webp",
-    consumo:
-      "Capitular ilustrada P del primer párrafo del tratado VI «Paridad y final de partida».",
-    evid: "src/web/academiaArte.ts:25,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada P del primer párrafo del tratado VI «Paridad y final de partida».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-t.webp",
-    consumo:
-      "Capitular ilustrada T del primer párrafo del tratado VII «Tempo y pases».",
-    evid: "src/web/academiaArte.ts:26,43-45; src/web/Academia.vue:95,487",
+    consumo: "Capitular ilustrada T del primer párrafo del tratado VII «Tempo y pases».",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   // Lote 09: Condecoraciones (8 tipos × conseguida y bloqueada, 800 × 960 px, WebP con alfa).
@@ -1233,112 +1225,112 @@ const ITEMS = [
     rel: "condecoraciones/condecoracion-primera-victoria-conseguida.webp",
     consumo:
       "Condecoración «Primer lauro» (primera\\_victoria) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-primera-victoria-bloqueada.webp",
     consumo:
       "Condecoración «Primer lauro» (primera\\_victoria) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-racha-tres-conseguida.webp",
     consumo:
       "Condecoración «Tres lauros seguidos» (racha\\_tres) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-racha-tres-bloqueada.webp",
     consumo:
       "Condecoración «Tres lauros seguidos» (racha\\_tres) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-facil-conseguida.webp",
     consumo:
       "Condecoración «Rival domado» (victoria\\_facil) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-facil-bloqueada.webp",
     consumo:
       "Condecoración «Rival domado» (victoria\\_facil) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-dificil-conseguida.webp",
     consumo:
       "Condecoración «Cabeza fría» (victoria\\_dificil) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-dificil-bloqueada.webp",
     consumo:
       "Condecoración «Cabeza fría» (victoria\\_dificil) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-experto-conseguida.webp",
     consumo:
       "Condecoración «Corona del Magnífico» (victoria\\_experto) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-experto-bloqueada.webp",
     consumo:
       "Condecoración «Corona del Magnífico» (victoria\\_experto) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-sin-ayudas-conseguida.webp",
     consumo:
       "Condecoración «A pulso» (victoria\\_sin\\_ayudas) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-victoria-sin-ayudas-bloqueada.webp",
     consumo:
       "Condecoración «A pulso» (victoria\\_sin\\_ayudas) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-diez-partidas-conseguida.webp",
     consumo:
       "Condecoración «Veterano del tablero» (diez\\_partidas) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-diez-partidas-bloqueada.webp",
     consumo:
       "Condecoración «Veterano del tablero» (diez\\_partidas) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-serie-ganada-conseguida.webp",
     consumo:
       "Condecoración «Serie ganada» (serie\\_ganada) en estado conseguido: ilustración de la vitrina de honores compartida y del diálogo de desbloqueo al cerrar una partida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056,2104-2110; src/web/DialogoDesbloqueo.vue:14,111-118; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, DialogoDesbloqueo, VitrinaHonores); src/web/progreso/DialogoDesbloqueo.vue (desbloqueo-icono, props.imagen); src/web/estilos/15-progress.css (.honor-imagen, .honor--conseguido)",
     estado: "en-uso",
   },
   {
     rel: "condecoraciones/condecoracion-serie-ganada-bloqueada.webp",
     consumo:
       "Condecoración «Serie ganada» (serie\\_ganada) en estado bloqueado: ilustración de la vitrina de honores compartida.",
-    evid: "src/web/condecoraciones.ts:7-16,19-21,27-37; src/web/VitrinaHonores.vue:20,27-29,77-87; src/web/App.vue:32,121,1416-1445,1735-1742,2002-2056; src/web/styles.css:2291-2315,3496-3654",
+    evid: "src/web/contenido/condecoraciones.ts (CONDECORACIONES, rutaCondecoracion, recursosCondecoraciones); src/web/progreso/VitrinaHonores.vue (imagen, vitrina-imagen, recursosCondecoraciones); src/web/progreso/VistaProgreso.vue (honor-imagen, condecoraciones); src/web/app/App.vue (recursosCondecoraciones, VitrinaHonores); src/web/estilos/15-progress.css (.honor-imagen, .honor--bloqueado)",
     estado: "en-uso",
   },
   // Lote 10: Recursos audiovisuales de la portada (día y noche, 1600 × 900 px, 12 s, 24 fps, sin audio).
@@ -1352,10 +1344,11 @@ const ITEMS = [
     alpha: false,
     formato: "WebM VP9",
     duracion: "12 s, 24 fps, sin audio",
-    origen: "docs/art/originals/lote-10/firenze-portada-noche-v2.webm (1600 × 900 px, WebM VP9, 12 s, 24 fps, sin audio)",
+    origen:
+      "docs/art/originals/lote-10/firenze-portada-noche-v2.webm (1600 × 900 px, WebM VP9, 12 s, 24 fps, sin audio)",
     consumo:
       "Fondo animado del hero de Inicio en tema oscuro (vídeo prioritario, primero en la lista de fuentes); en tema claro se usa el vídeo diurno y el póster nocturno es escenas/portada-noche.webp.",
-    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM, nombre de caché y precache)",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.portada, videoEscena); src/web/app/App.vue (videoPortada, animacionFondo); src/web/app/VistaInicio.vue (FondoAnimado, videoPortada); src/web/comun/FondoAnimado.vue (fondo-animado, visibilitychange, preload none, autoplay, muted, loop, playsinline); src/web/duelo/preparacion/PreferenciasPreparacion.vue (animacion-fondo, Animación de la portada); src/web/estilos/04-content-scenes.css (.escena-inicio .fondo-animado); src/web/estilos/22-narrow-screens-connect.css (.escena-inicio .fondo-animado); public/sw.js (const VIDEO, CACHE, ARTE, precarga de ambos WebM)",
     estado: "en-uso",
   },
   {
@@ -1368,10 +1361,11 @@ const ITEMS = [
     alpha: false,
     formato: "MP4 H.264",
     duracion: "12 s, 24 fps, sin audio",
-    origen: "docs/art/originals/lote-10/firenze-portada-noche-v2.mp4 (1600 × 900 px, MP4 H.264, 12 s, 24 fps, sin audio)",
+    origen:
+      "docs/art/originals/lote-10/firenze-portada-noche-v2.mp4 (1600 × 900 px, MP4 H.264, 12 s, 24 fps, sin audio)",
     consumo:
       "Fondo animado del hero de Inicio en tema oscuro (vídeo alternativo para navegadores sin WebM, segundo en la lista de fuentes); no se precarga en la PWA y se sirve desde la caché bajo demanda.",
-    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM; caché bajo demanda del MP4)",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.portada, videoEscena); src/web/app/App.vue (videoPortada, animacionFondo); src/web/app/VistaInicio.vue (FondoAnimado, videoPortada); src/web/comun/FondoAnimado.vue (fondo-animado, visibilitychange, preload none, autoplay, muted, loop, playsinline); src/web/duelo/preparacion/PreferenciasPreparacion.vue (animacion-fondo, Animación de la portada); src/web/estilos/04-content-scenes.css (.escena-inicio .fondo-animado); src/web/estilos/22-narrow-screens-connect.css (.escena-inicio .fondo-animado); public/sw.js (const VIDEO, CACHE, ARTE, MP4 bajo demanda)",
     estado: "en-uso",
   },
   {
@@ -1384,10 +1378,11 @@ const ITEMS = [
     alpha: false,
     formato: "WebM VP9",
     duracion: "12 s, 24 fps, sin audio",
-    origen: "docs/art/originals/lote-10/firenze-portada-dia-v1.webm (1600 × 900 px, WebM VP9, 12 s, 24 fps, sin audio)",
+    origen:
+      "docs/art/originals/lote-10/firenze-portada-dia-v1.webm (1600 × 900 px, WebM VP9, 12 s, 24 fps, sin audio)",
     consumo:
       "Fondo animado del hero de Inicio en tema claro (vídeo prioritario, primero en la lista de fuentes); en tema oscuro se usa el vídeo nocturno y el póster diurno es escenas/portada-dia.webp.",
-    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM, nombre de caché y precache)",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.portada, videoEscena); src/web/app/App.vue (videoPortada, animacionFondo); src/web/app/VistaInicio.vue (FondoAnimado, videoPortada); src/web/comun/FondoAnimado.vue (fondo-animado, visibilitychange, preload none, autoplay, muted, loop, playsinline); src/web/duelo/preparacion/PreferenciasPreparacion.vue (animacion-fondo, Animación de la portada); src/web/estilos/04-content-scenes.css (.escena-inicio .fondo-animado); src/web/estilos/22-narrow-screens-connect.css (.escena-inicio .fondo-animado); public/sw.js (const VIDEO, CACHE, ARTE, precarga de ambos WebM)",
     estado: "en-uso",
   },
   {
@@ -1400,10 +1395,11 @@ const ITEMS = [
     alpha: false,
     formato: "MP4 H.264",
     duracion: "12 s, 24 fps, sin audio",
-    origen: "docs/art/originals/lote-10/firenze-portada-dia-v1.mp4 (1600 × 900 px, MP4 H.264, 12 s, 24 fps, sin audio)",
+    origen:
+      "docs/art/originals/lote-10/firenze-portada-dia-v1.mp4 (1600 × 900 px, MP4 H.264, 12 s, 24 fps, sin audio)",
     consumo:
       "Fondo animado del hero de Inicio en tema claro (vídeo alternativo para navegadores sin WebM, segundo en la lista de fuentes); no se precarga en la PWA y se sirve desde la caché bajo demanda.",
-    evid: "src/web/escenas.ts:27-45,47-48 (VIDEOS\\_ESCENAS, videoEscena); src/web/App.vue:147-156,985 (videoPortada); src/web/vistas/VistaInicio.vue:4,35,115 (FondoAnimado); src/web/FondoAnimado.vue:43-100 (visibilitychange, preload none, autoplay, muted, loop, playsinline, póster y fuentes); src/web/PreparacionPartida.vue:146,385-392 (interruptor «Animación de la portada», name animacion-fondo); src/web/estilos/04-content-scenes.css:64-87 y src/web/estilos/22-narrow-screens-connect.css:30-34 (.escena-inicio .fondo-animado); public/sw.js:136,149,166 (const VIDEO con ambos WebM; caché bajo demanda del MP4)",
+    evid: "src/web/contenido/escenas.ts (ESCENAS.portada, videoEscena); src/web/app/App.vue (videoPortada, animacionFondo); src/web/app/VistaInicio.vue (FondoAnimado, videoPortada); src/web/comun/FondoAnimado.vue (fondo-animado, visibilitychange, preload none, autoplay, muted, loop, playsinline); src/web/duelo/preparacion/PreferenciasPreparacion.vue (animacion-fondo, Animación de la portada); src/web/estilos/04-content-scenes.css (.escena-inicio .fondo-animado); src/web/estilos/22-narrow-screens-connect.css (.escena-inicio .fondo-animado); public/sw.js (const VIDEO, CACHE, ARTE, MP4 bajo demanda)",
     estado: "en-uso",
   },
 ];
@@ -1471,7 +1467,8 @@ const ORIGINALS = [
     w: 1774,
     h: 887,
     alpha: true,
-    estado: "Sin consumidor; no servido en public/art/ (se conserva el original; integración futura solo con consumidor real y aprobación de Alfredo)",
+    estado:
+      "Sin consumidor; no servido en public/art/ (se conserva el original; integración futura solo con consumidor real y aprobación de Alfredo)",
   },
   {
     lote: "lote-01",
@@ -2215,7 +2212,8 @@ const ORIGINALS = [
     w: 1200,
     h: 1600,
     alpha: true,
-    estado: "Origen de public/art/academia/academia-02-las-esquinas-y-las-fichas-estables.webp (1200 × 1600 px)",
+    estado:
+      "Origen de public/art/academia/academia-02-las-esquinas-y-las-fichas-estables.webp (1200 × 1600 px)",
   },
   {
     lote: "lote-08",
@@ -2335,7 +2333,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-primera-victoria-conseguida.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-primera-victoria-conseguida.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2343,7 +2342,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-primera-victoria-bloqueada.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-primera-victoria-bloqueada.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2367,7 +2367,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-facil-conseguida.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-facil-conseguida.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2383,7 +2384,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-dificil-conseguida.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-dificil-conseguida.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2391,7 +2393,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-dificil-bloqueada.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-dificil-bloqueada.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2399,7 +2402,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-experto-conseguida.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-experto-conseguida.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2407,7 +2411,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-experto-bloqueada.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-experto-bloqueada.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2415,7 +2420,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-sin-ayudas-conseguida.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-sin-ayudas-conseguida.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2423,7 +2429,8 @@ const ORIGINALS = [
     w: 800,
     h: 960,
     alpha: true,
-    estado: "Origen de public/art/condecoraciones/condecoracion-victoria-sin-ayudas-bloqueada.webp (800 × 960 px)",
+    estado:
+      "Origen de public/art/condecoraciones/condecoracion-victoria-sin-ayudas-bloqueada.webp (800 × 960 px)",
   },
   {
     lote: "lote-09",
@@ -2465,7 +2472,8 @@ const ORIGINALS = [
     w: 1600,
     h: 900,
     alpha: false,
-    estado: "Origen de public/art/escenas/portada-noche-v2.webm (1600 × 900 px, copia byte a byte sin recodificar)",
+    estado:
+      "Origen de public/art/escenas/portada-noche-v2.webm (1600 × 900 px, copia byte a byte sin recodificar)",
   },
   {
     lote: "lote-10",
@@ -2475,7 +2483,8 @@ const ORIGINALS = [
     w: 1600,
     h: 900,
     alpha: false,
-    estado: "Origen de public/art/escenas/portada-noche-v2.mp4 (1600 × 900 px, copia byte a byte sin recodificar)",
+    estado:
+      "Origen de public/art/escenas/portada-noche-v2.mp4 (1600 × 900 px, copia byte a byte sin recodificar)",
   },
   {
     lote: "lote-10",
@@ -2485,7 +2494,8 @@ const ORIGINALS = [
     w: 1600,
     h: 900,
     alpha: false,
-    estado: "Origen de public/art/escenas/portada-dia-v1.webm (1600 × 900 px, copia byte a byte sin recodificar)",
+    estado:
+      "Origen de public/art/escenas/portada-dia-v1.webm (1600 × 900 px, copia byte a byte sin recodificar)",
   },
   {
     lote: "lote-10",
@@ -2495,7 +2505,8 @@ const ORIGINALS = [
     w: 1600,
     h: 900,
     alpha: false,
-    estado: "Origen de public/art/escenas/portada-dia-v1.mp4 (1600 × 900 px, copia byte a byte sin recodificar)",
+    estado:
+      "Origen de public/art/escenas/portada-dia-v1.mp4 (1600 × 900 px, copia byte a byte sin recodificar)",
   },
   {
     lote: "coleccion",
@@ -2529,14 +2540,14 @@ const CARTELA_THUMB = {
 // Evidencia de consumo en el código: si falta un fichero o una aguja, se aborta.
 const CHECKS = [
   {
-    file: "src/web/App.vue",
+    file: "src/web/app/App.vue",
     needles: [
       "cabecera-01-arno.webp",
       "cabecera-02-duomo.webp",
       "cabecera-03-palazzo.webp",
       "cabecera-04-jardin.webp",
       "cabecera-05-colinas.webp",
-      "'emblema-firenze.webp'",
+      "emblema-firenze.webp",
       "cabeceraUrl",
       "emblemaUrl",
       "header-art",
@@ -2545,7 +2556,6 @@ const CHECKS = [
       "estiloEscena('academia')",
       "estiloEscena('progreso')",
       "estiloEscena('configuracion')",
-      "LOGROS",
       "art-barra-turno",
       "art-barra-marcador",
       "art-textura-nogal",
@@ -2574,9 +2584,9 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/vistas/VistaInicio.vue",
+    file: "src/web/app/VistaInicio.vue",
     needles: [
-      '<FondoAnimado',
+      "<FondoAnimado",
       "videoPortada",
       ':recursos="recursos"',
       "EsquinasPanel",
@@ -2601,19 +2611,23 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/vistas/VistaConfiguracion.vue",
+    file: "src/web/app/VistaConfiguracion.vue",
     needles: ["PreparacionPartida"],
   },
   {
-    file: "src/web/vistas/VistaProgreso.vue",
+    file: "src/web/progreso/VistaProgreso.vue",
     needles: ["honor-imagen"],
   },
   {
-    file: "src/web/PreparacionPartida.vue",
+    file: "src/web/progreso/useDesbloqueos.ts",
+    needles: ["LOGROS"],
+  },
+  {
+    file: "src/web/duelo/preparacion/PreferenciasPreparacion.vue",
     needles: ["animacion-fondo", "Animación de la portada"],
   },
   {
-    file: "src/web/FondoAnimado.vue",
+    file: "src/web/comun/FondoAnimado.vue",
     needles: ["visibilitychange", 'preload="none"', 'class="fondo-animado"'],
   },
   {
@@ -2621,72 +2635,61 @@ const CHECKS = [
     needles: ["const VIDEO", "art/escenas/portada-dia-v1.webm", "art/escenas/portada-noche-v2.webm"],
   },
   {
-    file: "src/web/apariencia.ts",
+    file: "src/web/comun/apariencia.ts",
     needles: ["siguienteApariencia"],
   },
   {
-    file: "src/web/sonido.ts",
+    file: "src/web/comun/sonido.ts",
     needles: ["crearReproductorSonido", "AudioContext"],
   },
   {
-    file: "src/web/condecoraciones.ts",
-    needles: [
-      "CONDECORACIONES",
-      "rutaCondecoracion",
-      "recursosCondecoraciones",
-      "ESTADOS_CONDECORACION",
-    ],
+    file: "src/web/contenido/condecoraciones.ts",
+    needles: ["CONDECORACIONES", "rutaCondecoracion", "recursosCondecoraciones", "ESTADOS_CONDECORACION"],
   },
   {
-    file: "src/web/DialogoDesbloqueo.vue",
-    needles: [
-      "desbloqueo-icono",
-      "imagen: string",
-      ':src="props.imagen"',
-    ],
+    file: "src/web/progreso/DialogoDesbloqueo.vue",
+    needles: ["desbloqueo-icono", "imagen: string", ':src="props.imagen"'],
   },
   {
-    file: "src/web/academiaArte.ts",
-    needles: ["PORTADAS_ACADEMIA", "portadasTratados", "rutaPortadaAcademia", "CAPITULARES_ACADEMIA", "rutaCapitularAcademia"],
-  },
-  {
-    file: "src/web/Academia.vue",
+    file: "src/web/contenido/academiaArte.ts",
     needles: [
+      "PORTADAS_ACADEMIA",
+      "portadasTratados",
       "rutaPortadaAcademia",
+      "CAPITULARES_ACADEMIA",
       "rutaCapitularAcademia",
     ],
   },
   {
-    file: "src/web/componentes/AcademiaIndice.vue",
+    file: "src/web/academia/Academia.vue",
+    needles: ["rutaPortadaAcademia", "rutaCapitularAcademia"],
+  },
+  {
+    file: "src/web/academia/componentes/AcademiaIndice.vue",
     needles: ['class="libro-imagen"'],
   },
   {
-    file: "src/web/componentes/AcademiaCabeceraLeccion.vue",
+    file: "src/web/academia/componentes/AcademiaCabeceraLeccion.vue",
     needles: ['class="academia-leccion-portada-imagen"'],
   },
   {
-    file: "src/web/componentes/AcademiaLectura.vue",
+    file: "src/web/academia/componentes/AcademiaLectura.vue",
     needles: ['class="capitular"'],
   },
   {
-    file: "src/web/componentes/AcademiaPracticaPanel.vue",
+    file: "src/web/academia/componentes/AcademiaPracticaPanel.vue",
     needles: ["iconos.reiniciar", "iconos.comprobar", "iconos.verSolucion"],
   },
   {
-    file: "src/web/VitrinaHonores.vue",
+    file: "src/web/progreso/VitrinaHonores.vue",
     needles: ["recursosCondecoraciones", "vitrina-medallas", "vitrina-imagen", "vitrina-tooltip"],
   },
   {
-    file: "src/web/elenco.ts",
-    needles: [
-      "PIEZAS_ELENCO",
-      "rutaElenco",
-      "recursosElenco",
-      "FIGURAS_ELENCO",
-    ],
+    file: "src/web/contenido/elenco.ts",
+    needles: ["PIEZAS_ELENCO", "rutaElenco", "recursosElenco", "FIGURAS_ELENCO"],
   },
   {
-    file: "src/web/PanelElenco.vue",
+    file: "src/web/comun/PanelElenco.vue",
     needles: [
       "recursosElenco",
       "recursos.retrato",
@@ -2700,7 +2703,7 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/PanelDuelo.vue",
+    file: "src/web/duelo/PanelDuelo.vue",
     needles: [
       "recursosElenco",
       "recursos.medallon",
@@ -2710,7 +2713,7 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/FichaPersonaje.vue",
+    file: "src/web/comun/FichaPersonaje.vue",
     needles: [
       "contenido.value.retrato",
       "contenido.value.cuerpo",
@@ -2725,28 +2728,19 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/fichas.ts",
-    needles: [
-      "recursos.retrato",
-      "recursos.cuerpo",
-      "contenidoFicha",
-    ],
+    file: "src/web/contenido/fichas.ts",
+    needles: ["recursos.retrato", "recursos.cuerpo", "contenidoFicha"],
   },
   {
-    file: "src/web/Lesson.vue",
-    needles: [
-      "recursosIconos",
-      "boton-icono",
-      "iconos.anterior",
-      "iconos.siguiente",
-    ],
+    file: "src/web/duelo/Lesson.vue",
+    needles: ["recursosIconos", "boton-icono", "iconos.anterior", "iconos.siguiente"],
   },
   {
-    file: "src/web/iconos.ts",
+    file: "src/web/contenido/iconos.ts",
     needles: [
-      "'iconos/icono-inicio.webp'",
-      "'iconos/icono-personaje.webp'",
-      "'iconos/icono-adversario.webp'",
+      "iconos/icono-inicio.webp",
+      "iconos/icono-personaje.webp",
+      "iconos/icono-adversario.webp",
       "ICONO_APARIENCIA",
       "modalidadClasica",
       "modalidadRapida",
@@ -2755,18 +2749,18 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/materiales.ts",
+    file: "src/web/contenido/materiales.ts",
     needles: [
-      "'tablero/marco-tablero.webp'",
-      "'tablero/ficha-clara.webp'",
-      "'tablero/ficha-oscura.webp'",
-      "'tablero/barra-turno.webp'",
-      "'tablero/barra-marcador.webp'",
-      "'materiales/textura-nogal.webp'",
-      "'materiales/textura-marmol.webp'",
-      "'materiales/textura-cuero.webp'",
-      "'materiales/textura-cuero-tenido.webp'",
-      "'materiales/manuscrito-base.webp'",
+      "tablero/marco-tablero.webp",
+      "tablero/ficha-clara.webp",
+      "tablero/ficha-oscura.webp",
+      "tablero/barra-turno.webp",
+      "tablero/barra-marcador.webp",
+      "materiales/textura-nogal.webp",
+      "materiales/textura-marmol.webp",
+      "materiales/textura-cuero.webp",
+      "materiales/textura-cuero-tenido.webp",
+      "materiales/manuscrito-base.webp",
       "MARGEN_HUECO_TABLERO",
     ],
   },
@@ -2784,7 +2778,7 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/Board.vue",
+    file: "src/web/duelo/Board.vue",
     needles: [
       "board-marco",
       "--marco-tablero",
@@ -2794,24 +2788,24 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/escenas.ts",
+    file: "src/web/contenido/escenas.ts",
     needles: [
-      "'escenas/portada-dia.webp'",
-      "'escenas/portada-noche.webp'",
-      "'escenas/portada-dia.webp'",
-      "'escenas/duelo-dia.webp'",
-      "'escenas/duelo-noche.webp'",
-      "'escenas/academia-dia.webp'",
-      "'escenas/academia-noche.webp'",
-      "'escenas/honores-dia.webp'",
-      "'escenas/honores-noche.webp'",
+      "escenas/portada-dia.webp",
+      "escenas/portada-noche.webp",
+      "escenas/portada-dia.webp",
+      "escenas/duelo-dia.webp",
+      "escenas/duelo-noche.webp",
+      "escenas/academia-dia.webp",
+      "escenas/academia-noche.webp",
+      "escenas/honores-dia.webp",
+      "escenas/honores-noche.webp",
       "VISTA_ESCENA",
       "VIDEOS_ESCENAS",
       "videoEscena",
-      "'escenas/portada-dia-v1.webm'",
-      "'escenas/portada-dia-v1.mp4'",
-      "'escenas/portada-noche-v2.webm'",
-      "'escenas/portada-noche-v2.mp4'",
+      "escenas/portada-dia-v1.webm",
+      "escenas/portada-dia-v1.mp4",
+      "escenas/portada-noche-v2.webm",
+      "escenas/portada-noche-v2.mp4",
     ],
   },
   {
@@ -2865,27 +2859,23 @@ const CHECKS = [
     needles: [".escena-inicio .fondo-animado"],
   },
   {
-    file: "src/web/ornamentos.ts",
-    needles: [
-      "'ornamentos/separador-ornamental.webp'",
-      "'pie/banda-pie.webp'",
-      "ORNAMENTOS",
-    ],
+    file: "src/web/contenido/ornamentos.ts",
+    needles: ["ornamentos/separador-ornamental.webp", "pie/banda-pie.webp", "ORNAMENTOS"],
   },
   {
-    file: "src/web/SeparadorOrnamental.vue",
+    file: "src/web/comun/SeparadorOrnamental.vue",
     needles: ["separador-ornamental"],
   },
   {
-    file: "src/web/EsquinasPanel.vue",
+    file: "src/web/comun/EsquinasPanel.vue",
     needles: ["panel-esquina--si", "panel-esquina--id", "ornamentos.esquina"],
   },
   {
-    file: "src/web/FiligranaCentral.vue",
+    file: "src/web/comun/FiligranaCentral.vue",
     needles: ["filigrana-central"],
   },
   {
-    file: "src/web/PieFirenze.vue",
+    file: "src/web/app/PieFirenze.vue",
     needles: ["bandaPie", "pie-banda"],
   },
 ];
@@ -3048,8 +3038,7 @@ for (const it of ITEMS) {
     estado === "reservado"
       ? String.raw`{\setlength{\fboxsep}{2pt}\colorbox{fzwarnbg}{\textcolor{fzwarn}{\scriptsize\textbf{Reservado}}}}`
       : String.raw`\colorbox{fzokbg}{\textcolor{fzok}{\scriptsize\textbf{En uso}}}`;
-  const consumo =
-    estado === "reservado" ? `${it.consumo} Sin consumo todavía.` : it.consumo;
+  const consumo = estado === "reservado" ? `${it.consumo} Sin consumo todavía.` : it.consumo;
   const anchor = String.raw`\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/${it.thumb}}`;
   const row = String.raw`\vspace{0pt}\includegraphics[width=3.15cm]{thumbs/${it.thumb}} & \vspace{0pt}\texttt{\footnotesize ${ab(`art/${it.rel}`)}}\newline {\scriptsize\color{fzmuted} Origen: ${ab(it.origen)}\newline Consumo: ${consumo}\newline Evidencia: ${ab(it.evid)}\par} & ${datos} & ${usoCaja} \\`;
   replaceLineByAnchor(anchor, () => row);
@@ -3086,8 +3075,7 @@ const pdfSellado =
 const pdfAlDia =
   fs.existsSync(PDF) &&
   !texCambiado &&
-  (pdfSellado ||
-    (pdfCache === undefined && fs.statSync(PDF).mtimeMs >= fs.statSync(TEX).mtimeMs));
+  (pdfSellado || (pdfCache === undefined && fs.statSync(PDF).mtimeMs >= fs.statSync(TEX).mtimeMs));
 
 if (pdfAlDia) {
   if (!pdfSellado) {
@@ -3103,11 +3091,10 @@ if (pdfAlDia) {
   );
 } else {
   const ejecutarPdflatex = (pasada) => {
-    const out = execFileSync(
-      "/usr/bin/pdflatex",
-      ["-interaction=nonstopmode", "-halt-on-error", TEX],
-      { cwd: DIR, encoding: "utf8" },
-    );
+    const out = execFileSync("/usr/bin/pdflatex", ["-interaction=nonstopmode", "-halt-on-error", TEX], {
+      cwd: DIR,
+      encoding: "utf8",
+    });
     console.log(`pdflatex pasada ${pasada} OK`);
     return out;
   };

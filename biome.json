@@ -1,0 +1,103 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": [],
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!public/art",
+      "!docs/art",
+      "!docs/art-requests",
+      "!desktop/bin",
+      "!**/.tasks-ai",
+      "!**/.run",
+      "!**/.agent-memory",
+      "!**/.codegraph",
+      "!**/.netlify",
+      "!**/.explanations",
+      "!**/.playwright-cli",
+      "!**/*.md"
+    ]
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "src/motor/**",
+        "src/dominio/**",
+        "src/ia/**",
+        "src/duelo/**",
+        "src/leccion/**",
+        "src/academia/**",
+        "src/persistencia/**",
+        "src/progresion/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/web/**"],
+                    "message": "Las capas no web no pueden importar de src/web."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/motor/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/web/**"],
+                    "message": "Las capas no web no pueden importar de src/web."
+                  },
+                  {
+                    "group": ["vue", "vue/**", "@vue/**"],
+                    "message": "El motor debe permanecer puro: no puede importar Vue."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

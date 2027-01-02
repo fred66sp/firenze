@@ -1,11 +1,7 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import {
-  EVENTOS_SONIDO,
-  MAXIMA_DURACION_TONO_SEGUNDOS,
-  crearReproductorSonido,
-} from './sonido.ts';
-import type { ContextoAudio, EventoSonido } from './sonido.ts';
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { ContextoAudio, EventoSonido } from "./comun/sonido.ts";
+import { crearReproductorSonido, EVENTOS_SONIDO, MAXIMA_DURACION_TONO_SEGUNDOS } from "./comun/sonido.ts";
 
 interface TonoRegistrado {
   tipo: string;
@@ -27,7 +23,7 @@ function crearContextoFalso(): { contexto: ContextoAudio; tonos: TonoRegistrado[
     destination: {},
     createOscillator() {
       const oscilador = {
-        type: 'sine',
+        type: "sine",
         frequency: parametro(),
         connect(_destino: unknown): unknown {
           return undefined;
@@ -59,7 +55,7 @@ function crearContextoFalso(): { contexto: ContextoAudio; tonos: TonoRegistrado[
   return { contexto, tonos };
 }
 
-test('desactivado no construye el contexto ni programa tonos', () => {
+test("desactivado no construye el contexto ni programa tonos", () => {
   let creados = 0;
   const reproductor = crearReproductorSonido({
     activo: () => false,
@@ -72,7 +68,7 @@ test('desactivado no construye el contexto ni programa tonos', () => {
   assert.equal(creados, 0);
 });
 
-test('activado construye el contexto una sola vez y programa el tono', () => {
+test("activado construye el contexto una sola vez y programa el tono", () => {
   let creados = 0;
   const { contexto, tonos } = crearContextoFalso();
   const reproductor = crearReproductorSonido({
@@ -82,11 +78,11 @@ test('activado construye el contexto una sola vez y programa el tono', () => {
       return contexto;
     },
   });
-  reproductor.reproducir('jugada');
+  reproductor.reproducir("jugada");
   const trasPrimera = tonos.length;
   assert.equal(creados, 1);
   assert.ok(trasPrimera > 0);
-  reproductor.reproducir('rival');
+  reproductor.reproducir("rival");
   assert.equal(creados, 1);
   assert.ok(tonos.length > trasPrimera);
   for (const tono of tonos) {
@@ -96,16 +92,16 @@ test('activado construye el contexto una sola vez y programa el tono', () => {
   }
 });
 
-test('sin Web Audio no lanza al reproducir', () => {
-  assert.equal(typeof globalThis.AudioContext, 'undefined');
+test("sin Web Audio no lanza al reproducir", () => {
+  assert.equal(typeof globalThis.AudioContext, "undefined");
   const reproductor = crearReproductorSonido({ activo: () => true });
   assert.doesNotThrow(() => {
-    reproductor.reproducir('jugada');
-    reproductor.reproducir('desbloqueo');
+    reproductor.reproducir("jugada");
+    reproductor.reproducir("desbloqueo");
   });
 });
 
-test('cada evento tiene su propio tono', () => {
+test("cada evento tiene su propio tono", () => {
   const firmas = new Map<EventoSonido, string>();
   for (const evento of EVENTOS_SONIDO) {
     const { contexto, tonos } = crearContextoFalso();

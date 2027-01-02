@@ -1,31 +1,23 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import {
-  createPosition,
-  initialPosition,
-  legalMoves,
-  play,
   type Board,
   type Cell,
   type Color,
+  createPosition,
+  initialPosition,
+  legalMoves,
   type Position,
+  play,
   type Square,
-} from '../motor/reversi.ts';
-import { buscarJugada, type ResultadoIa } from './ia.ts';
-import { crearGestorIa, type TrabajadorIa } from './gestor.ts';
-import {
-  NIVEL_PREDETERMINADO,
-  NIVELES_IA,
-  esNivelIa,
-  nivelIa,
-  type NivelIa,
-} from './niveles.ts';
-import type { SolicitudTrabajoIa } from './ia.worker.ts';
+} from "../motor/reversi.ts";
+import { crearGestorIa, type TrabajadorIa } from "./gestor.ts";
+import { buscarJugada, type ResultadoIa } from "./ia.ts";
+import type { SolicitudTrabajoIa } from "./ia.worker.ts";
+import { esNivelIa, NIVEL_PREDETERMINADO, NIVELES_IA, type NivelIa, nivelIa } from "./niveles.ts";
 
 const SECUENCIA_BATERIA =
-  'f5 d6 c5 b6 b5 f4 a7 c6 e6 b7 c4 a6 a5 f6 c7 a8 d7 e7 f7 c8 g4 a4 g6 g5 h6 h5 d8 h3'.split(
-    ' ',
-  );
+  "f5 d6 c5 b6 b5 f4 a7 c6 e6 b7 c4 a6 a5 f6 c7 a8 d7 e7 f7 c8 g4 a4 g6 g5 h6 h5 d8 h3".split(" ");
 
 function posicionTras(jugadas: readonly string[]): Position {
   let posicion = initialPosition();
@@ -39,10 +31,10 @@ function posicionTras(jugadas: readonly string[]): Position {
 }
 
 const POSICIONES_BATERIA: readonly { nombre: string; posicion: Position }[] = [
-  { nombre: 'inicial', posicion: initialPosition() },
-  { nombre: 'apertura', posicion: posicionTras(SECUENCIA_BATERIA.slice(0, 8)) },
-  { nombre: 'medio', posicion: posicionTras(SECUENCIA_BATERIA.slice(0, 16)) },
-  { nombre: 'final', posicion: posicionTras(SECUENCIA_BATERIA) },
+  { nombre: "inicial", posicion: initialPosition() },
+  { nombre: "apertura", posicion: posicionTras(SECUENCIA_BATERIA.slice(0, 8)) },
+  { nombre: "medio", posicion: posicionTras(SECUENCIA_BATERIA.slice(0, 16)) },
+  { nombre: "final", posicion: posicionTras(SECUENCIA_BATERIA) },
 ];
 
 function foto(posicion: Position): { board: Board; turn: Color; over: boolean } {
@@ -53,18 +45,18 @@ function tableroCon(negras: readonly string[], blancas: readonly string[]): Boar
   const board = Array<Cell>(64).fill(null);
   for (const nombre of negras) {
     const indice = indiceDe(nombre);
-    board[indice] = 'black';
+    board[indice] = "black";
   }
   for (const nombre of blancas) {
     const indice = indiceDe(nombre);
-    board[indice] = 'white';
+    board[indice] = "white";
   }
   return board;
 }
 
 function indiceDe(nombre: string): number {
-  const columna = nombre.charCodeAt(0) - 'a'.charCodeAt(0);
-  const fila = nombre.charCodeAt(1) - '1'.charCodeAt(0);
+  const columna = nombre.charCodeAt(0) - "a".charCodeAt(0);
+  const fila = nombre.charCodeAt(1) - "1".charCodeAt(0);
   return fila * 8 + columna;
 }
 
@@ -115,12 +107,12 @@ class TrabajadorFalso implements TrabajadorIa {
   }
 }
 
-test('Niveles: catálogo inmutable con cinco ids y guardas', () => {
-  assert.equal(NIVEL_PREDETERMINADO, 'normal');
+test("Niveles: catálogo inmutable con cinco ids y guardas", () => {
+  assert.equal(NIVEL_PREDETERMINADO, "normal");
   assert.equal(NIVELES_IA.length, 5);
   assert.deepEqual(
     NIVELES_IA.map((nivel) => nivel.id),
-    ['principiante', 'facil', 'normal', 'dificil', 'experto'],
+    ["principiante", "facil", "normal", "dificil", "experto"],
   );
   assert.equal(Object.isFrozen(NIVELES_IA), true);
   for (const nivel of NIVELES_IA) {
@@ -130,12 +122,12 @@ test('Niveles: catálogo inmutable con cinco ids y guardas', () => {
     assert.equal(esNivelIa(nivel.id), true);
     assert.equal(nivelIa(nivel.id), nivel);
   }
-  assert.equal(esNivelIa('imposible'), false);
+  assert.equal(esNivelIa("imposible"), false);
   assert.equal(esNivelIa(3), false);
   assert.equal(esNivelIa(null), false);
 });
 
-test('Cinco niveles devuelven jugadas legales en posiciones reales sin mutar', () => {
+test("Cinco niveles devuelven jugadas legales en posiciones reales sin mutar", () => {
   const inicio = performance.now();
   for (const { nombre, posicion } of POSICIONES_BATERIA) {
     const antes = foto(posicion);
@@ -144,11 +136,8 @@ test('Cinco niveles devuelven jugadas legales en posiciones reales sin mutar', (
       assert.notEqual(resultado, null, `${nivel.id} en ${nombre}`);
       if (resultado === null) continue;
       const legales = legalMoves(posicion);
-      assert.ok(
-        legales.includes(resultado.jugada),
-        `${nivel.id} en ${nombre} propuso ${resultado.jugada}`,
-      );
-      assert.equal(resultado.motivo, 'jugada');
+      assert.ok(legales.includes(resultado.jugada), `${nivel.id} en ${nombre} propuso ${resultado.jugada}`);
+      assert.equal(resultado.motivo, "jugada");
       assert.ok(resultado.profundidad >= 1);
       assert.ok(resultado.profundidad <= nivel.profundidadMaxima);
       assert.ok(resultado.nodos > 0);
@@ -161,18 +150,18 @@ test('Cinco niveles devuelven jugadas legales en posiciones reales sin mutar', (
   assert.ok(transcurrido < 10000, `batería demasiado lenta: ${transcurrido} ms`);
 });
 
-test('Determinismo con reloj y azar inyectados', () => {
+test("Determinismo con reloj y azar inyectados", () => {
   const posicion = POSICIONES_BATERIA[2]?.posicion;
   assert.ok(posicion);
   if (!posicion) return;
-  for (const nivel of ['principiante', 'normal', 'experto'] as const) {
+  for (const nivel of ["principiante", "normal", "experto"] as const) {
     const primera = buscarJugada(posicion, nivel, opcionesFijas(azarDeterminista(12345)));
     const segunda = buscarJugada(posicion, nivel, opcionesFijas(azarDeterminista(12345)));
     assert.deepEqual(segunda, primera);
   }
 });
 
-test('Perfiles distintos: profundidad y presupuesto observables', () => {
+test("Perfiles distintos: profundidad y presupuesto observables", () => {
   const posicion = initialPosition();
   const resultados: ResultadoIa[] = [];
   for (const nivel of NIVELES_IA) {
@@ -187,29 +176,32 @@ test('Perfiles distintos: profundidad y presupuesto observables', () => {
   assert.deepEqual(profundidades, [1, 2, 3, 4, 5]);
   assert.equal(new Set(profundidades).size, 5);
   const presupuestos = NIVELES_IA.map((nivel) => nivel.presupuestoNodos);
-  assert.deepEqual(presupuestos, [...presupuestos].sort((a, b) => a - b));
+  assert.deepEqual(
+    presupuestos,
+    [...presupuestos].sort((a, b) => a - b),
+  );
   assert.equal(new Set(presupuestos).size, 5);
   const nodos = resultados.map((resultado) => resultado.nodos);
   assert.ok(nodos[4] !== undefined && nodos[0] !== undefined && nodos[4] > nodos[0]);
 });
 
-test('Cancelar devuelve jugada legal o null y motivo cancelada', () => {
+test("Cancelar devuelve jugada legal o null y motivo cancelada", () => {
   const posicion = POSICIONES_BATERIA[2]?.posicion;
   assert.ok(posicion);
   if (!posicion) return;
 
-  const inmediato = buscarJugada(posicion, 'experto', {
+  const inmediato = buscarJugada(posicion, "experto", {
     ahora: () => 0,
     cancelar: () => true,
   });
   assert.notEqual(inmediato, null);
-  assert.equal(inmediato?.motivo, 'cancelada');
+  assert.equal(inmediato?.motivo, "cancelada");
   if (inmediato !== null) {
     assert.ok(legalMoves(posicion).includes(inmediato.jugada));
   }
 
   let llamadas = 0;
-  const diferido = buscarJugada(posicion, 'experto', {
+  const diferido = buscarJugada(posicion, "experto", {
     ahora: () => 0,
     azar: () => 1,
     cancelar: () => {
@@ -218,45 +210,42 @@ test('Cancelar devuelve jugada legal o null y motivo cancelada', () => {
     },
   });
   assert.notEqual(diferido, null);
-  assert.equal(diferido?.motivo, 'cancelada');
+  assert.equal(diferido?.motivo, "cancelada");
   if (diferido !== null) {
     assert.ok(legalMoves(posicion).includes(diferido.jugada));
-    assert.ok(diferido.nodos <= nivelIa('experto').presupuestoNodos);
+    assert.ok(diferido.nodos <= nivelIa("experto").presupuestoNodos);
   }
 
   const tableroTerminado = Array<Cell>(64).fill(null);
   for (let indice = 0; indice < 64; indice += 1) {
     const fila = Math.floor(indice / 8);
     const columna = indice % 8;
-    tableroTerminado[indice] = (fila + columna) % 2 === 0 ? 'black' : 'white';
+    tableroTerminado[indice] = (fila + columna) % 2 === 0 ? "black" : "white";
   }
-  assert.equal(buscarJugada(createPosition(tableroTerminado, 'black'), 'normal'), null);
-  const soloPase = createPosition(
-    tableroCon(['g2'], ['g1', 'h2']),
-    'black',
-  );
+  assert.equal(buscarJugada(createPosition(tableroTerminado, "black"), "normal"), null);
+  const soloPase = createPosition(tableroCon(["g2"], ["g1", "h2"]), "black");
   assert.deepEqual(legalMoves(soloPase), []);
-  assert.equal(buscarJugada(soloPase, 'normal'), null);
+  assert.equal(buscarJugada(soloPase, "normal"), null);
 });
 
-test('Presupuesto de tiempo agotado devuelve jugada legal', () => {
+test("Presupuesto de tiempo agotado devuelve jugada legal", () => {
   const posicion = initialPosition();
   let reloj = 0;
-  const resultado = buscarJugada(posicion, 'experto', {
+  const resultado = buscarJugada(posicion, "experto", {
     ahora: () => {
       reloj += 1000;
       return reloj;
     },
   });
   assert.notEqual(resultado, null);
-  assert.equal(resultado?.motivo, 'jugada');
+  assert.equal(resultado?.motivo, "jugada");
   if (resultado !== null) {
     assert.ok(legalMoves(posicion).includes(resultado.jugada));
-    assert.ok(resultado.nodos <= nivelIa('experto').presupuestoNodos);
+    assert.ok(resultado.nodos <= nivelIa("experto").presupuestoNodos);
   }
 });
 
-test('Gestor con doble de Worker descarta la respuesta obsoleta', async () => {
+test("Gestor con doble de Worker descarta la respuesta obsoleta", async () => {
   const trabajador = new TrabajadorFalso();
   let creados = 0;
   const gestor = crearGestorIa({
@@ -266,31 +255,31 @@ test('Gestor con doble de Worker descarta la respuesta obsoleta', async () => {
     },
   });
   const posicion = initialPosition();
-  const primera = gestor.solicitarJugada(posicion, 'normal');
+  const primera = gestor.solicitarJugada(posicion, "normal");
   assert.equal(trabajador.mensajes.length, 1);
   const idPrimera = trabajador.mensajes[0]?.id;
-  assert.equal(typeof idPrimera, 'number');
+  assert.equal(typeof idPrimera, "number");
 
-  const segunda = gestor.solicitarJugada(posicion, 'dificil');
+  const segunda = gestor.solicitarJugada(posicion, "dificil");
   assert.equal(await primera, null);
   assert.equal(trabajador.mensajes.length, 2);
   const idSegunda = trabajador.mensajes[1]?.id;
-  assert.equal(typeof idSegunda, 'number');
+  assert.equal(typeof idSegunda, "number");
   assert.equal(creados, 1);
 
   const obsoleto: ResultadoIa = {
-    jugada: 'd3',
+    jugada: "d3",
     puntuacion: 1,
     profundidad: 1,
     nodos: 1,
-    motivo: 'jugada',
+    motivo: "jugada",
   };
   const esperado: ResultadoIa = {
-    jugada: 'c4',
+    jugada: "c4",
     puntuacion: 2,
     profundidad: 2,
     nodos: 2,
-    motivo: 'jugada',
+    motivo: "jugada",
   };
   let segundaResuelta = false;
   void segunda.then(() => {
@@ -304,10 +293,10 @@ test('Gestor con doble de Worker descarta la respuesta obsoleta', async () => {
   assert.deepEqual(await segunda, esperado);
 
   gestor.cerrar();
-  assert.equal(await gestor.solicitarJugada(posicion, 'normal'), null);
+  assert.equal(await gestor.solicitarJugada(posicion, "normal"), null);
 });
 
-test('Gestor: un error del Worker resuelve con respaldo síncrono y lo desmonta', async () => {
+test("Gestor: un error del Worker resuelve con respaldo síncrono y lo desmonta", async () => {
   const trabajadores: TrabajadorFalso[] = [];
   const gestor = crearGestorIa({
     crearTrabajador: () => {
@@ -317,7 +306,7 @@ test('Gestor: un error del Worker resuelve con respaldo síncrono y lo desmonta'
     },
   });
   const posicion = initialPosition();
-  const solicitud = gestor.solicitarJugada(posicion, 'facil');
+  const solicitud = gestor.solicitarJugada(posicion, "facil");
   const primero = trabajadores[0];
   assert.ok(primero);
   primero?.fallar();
@@ -330,19 +319,19 @@ test('Gestor: un error del Worker resuelve con respaldo síncrono y lo desmonta'
   gestor.cerrar();
 });
 
-test('Gestor sin Worker usa respaldo síncrono y cerrar resuelve pendientes', async () => {
+test("Gestor sin Worker usa respaldo síncrono y cerrar resuelve pendientes", async () => {
   const gestor = crearGestorIa({ crearTrabajador: () => null });
   const posicion = initialPosition();
-  const resultado = await gestor.solicitarJugada(posicion, 'facil');
+  const resultado = await gestor.solicitarJugada(posicion, "facil");
   assert.notEqual(resultado, null);
   if (resultado !== null) {
     assert.ok(legalMoves(posicion).includes(resultado.jugada));
   }
   gestor.cerrar();
-  assert.equal(await gestor.solicitarJugada(posicion, 'normal'), null);
+  assert.equal(await gestor.solicitarJugada(posicion, "normal"), null);
 });
 
-test('Gestor: cancelar termina el Worker y resuelve la solicitud pendiente', async () => {
+test("Gestor: cancelar termina el Worker y resuelve la solicitud pendiente", async () => {
   const trabajadores: TrabajadorFalso[] = [];
   const gestor = crearGestorIa({
     crearTrabajador: () => {
@@ -352,7 +341,7 @@ test('Gestor: cancelar termina el Worker y resuelve la solicitud pendiente', asy
     },
   });
   const posicion = initialPosition();
-  const pendiente = gestor.solicitarJugada(posicion, 'normal');
+  const pendiente = gestor.solicitarJugada(posicion, "normal");
   assert.equal(trabajadores.length, 1);
   const primero = trabajadores[0];
   assert.ok(primero);
@@ -364,7 +353,7 @@ test('Gestor: cancelar termina el Worker y resuelve la solicitud pendiente', asy
     assert.equal(primero.mensajes.length, 1);
   }
 
-  const siguiente = gestor.solicitarJugada(posicion, 'normal');
+  const siguiente = gestor.solicitarJugada(posicion, "normal");
   assert.equal(trabajadores.length, 2);
   const segundo = trabajadores[1];
   assert.ok(segundo);
@@ -373,17 +362,17 @@ test('Gestor: cancelar termina el Worker y resuelve la solicitud pendiente', asy
     assert.ok(solicitud);
     if (solicitud) {
       const esperado: ResultadoIa = {
-        jugada: 'd3',
+        jugada: "d3",
         puntuacion: 0,
         profundidad: 1,
         nodos: 4,
-        motivo: 'jugada',
+        motivo: "jugada",
       };
       segundo.responder(solicitud.id, esperado);
       assert.deepEqual(await siguiente, esperado);
     }
   }
-  const ultima = gestor.solicitarJugada(posicion, 'facil');
+  const ultima = gestor.solicitarJugada(posicion, "facil");
   gestor.cerrar();
   assert.equal(await ultima, null);
   assert.equal(segundo?.estaTerminado, true);

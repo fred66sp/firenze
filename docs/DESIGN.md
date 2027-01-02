@@ -194,8 +194,8 @@ el color dominante de su portada: `encerrar` (`doble-amenaza`, rojo), `esquinas`
 (`defensa`, verde), `envenenadas` (`superpuestas`, azul), `movilidad` (`centro`,
 verde azulado), `frontera` (`doble-amenaza`, rojo), `paridad` (`iniciativa`, morado),
 `tempo` (`defensa`, verde) y `apertura` (`analisis`, azul marino). El mapa
-`ACENTOS_TRATADO` de `src/web/App.vue` rige las tarjetas de Inicio y
-`src/web/Academia.vue` aplica la misma asignación en `.libro-*` y
+`ACENTOS_TRATADO` de `src/web/app/App.vue` rige las tarjetas de Inicio y
+`src/web/academia/Academia.vue` aplica la misma asignación en `.libro-*` y
 `.academia-tratado-*`; `src/web/academiaArte.test.ts` comprueba que ambos
 coinciden con la familia de color de la portada.
 
@@ -301,7 +301,7 @@ este apartado fija el comportamiento visual esperado.
   inicio no repite la navegación ni provoca saltos de composición.
 - **Navegación principal**: Inicio, Jugar, Academia, Progreso y Configuración
   como secciones independientes, con estado activo visible y accesible (no solo
-  color), iconografía coherente (un icono de la familia de `src/web/iconos.ts`
+  color), iconografía coherente (un icono de la familia de `src/web/contenido/iconos.ts`
   junto a la etiqueta de cada sección) y acciones globales de sonido y tema como
   dos botones de icono de 44 × 44 px con icono de 24 px (`.accion-cabecera`):
   sonido con `sonidoActivo`/`sonidoSilenciado`, `aria-pressed` y preferencia
@@ -338,19 +338,19 @@ vitrina de honores; pie.
 - El hero usa una columna de texto legible con velo localizado y, junto a ella,
   el **enfrentamiento de medallones** de la personalidad y el adversario activos
   (`medallonPersonajeActivo` y `medallonAdversarioActivo`, servidos por
-  `src/web/elenco.ts`) separados por «vs», con sus nombres. Debajo, la **tira de
+  `src/web/contenido/elenco.ts`) separados por «vs», con sus nombres. Debajo, la **tira de
   indicadores** resume la colección: 5 personalidades, 5 adversarios, 4 modos,
   8 tratados y 8 condecoraciones (`INDICADORES_PORTADA`, derivado de los datos,
   no escrito a mano).
 - **Fondo animado del hero (día y noche)**: sobre la escena estática se monta
-  una capa de vídeo ambiental (`src/web/FondoAnimado.vue`) con la misma máscara,
+  una capa de vídeo ambiental (`src/web/comun/FondoAnimado.vue`) con la misma máscara,
   encuadre y adaptación responsive que `.escena-inicio::before`, bajo el velo
   `::after`. En tema oscuro usa `public/art/escenas/portada-noche-v2.webm`
   (prioritario) y `.mp4` (alternativo) con póster y respaldo
   `escenas/portada-noche.webp`; en tema claro usa `public/art/escenas/portada-dia-v1.webm`
   (prioritario) y `.mp4` (alternativo) con póster y respaldo
   `escenas/portada-dia.webp`. Los vídeos son mudos, en bucle y sin controles; se
-  definen por escena y variante en `src/web/escenas.ts` (`VIDEOS_ESCENAS`,
+  definen por escena y variante en `src/web/contenido/escenas.ts` (`VIDEOS_ESCENAS`,
   `videoEscena`, `portada.dia` y `portada.noche`), sin recursos ficticios, y se
   precargan los dos WebM en la PWA mientras los MP4 se sirven bajo demanda.
 - **Acciones del hero**: botones «Jugar ahora» (`iconos.jugar`, abre Jugar),
@@ -382,11 +382,11 @@ vitrina de honores; pie.
   Academia.». A su derecha muestra las **ocho portadas del lote 08** (1200 ×
   1600 px, sin marcos) en rejilla de cuatro columnas, cada una con su número
   romano y título y acentos por tratado (`--fz-academia-*`); cada portada es un
-  botón que abre su tratado en la vista Academia (`src/web/vistas/VistaInicio.vue` y
-  `src/web/App.vue`).
+  botón que abre su tratado en la vista Academia (`src/web/app/VistaInicio.vue` y
+  `src/web/app/App.vue`).
   Las ocho capitulares del lote 08 se consumen en los tratados de la Academia.
 - La **vitrina de honores** «La vitrina de honores.» usa el componente
-  compartido `src/web/VitrinaHonores.vue` (copia de VitrinaLogros de Connect IV):
+  compartido `src/web/progreso/VitrinaHonores.vue` (copia de VitrinaLogros de Connect IV):
   medallones de las ocho condecoraciones, estado conseguido o bloqueado,
   contador real de la personalidad activa, subtítulo con su nombre y **tooltip
   en hover y foco** con nombre, descripción, estado y avance. Las tarjetas
@@ -426,7 +426,7 @@ vitrina de honores; pie.
   conservan en `firenze.preferencias`.
 - A ≤980 px la previa se apila bajo el formulario; a ≤760 px las tarjetas pasan
   a rejilla adaptable y a ≤560 px los ajustes a una columna
-  (`src/web/PreparacionPartida.vue`).
+  (`src/web/duelo/PreparacionPartida.vue`).
 
 ### 5.4 Duelo
 
@@ -489,7 +489,7 @@ vitrina de honores; pie.
   destructivo burdeos («Salir al inicio»); sugerencia y aviso aparecen según las
   preferencias. El resultado de serie se muestra como chip de la cabecera.
 - **Vitrina de honores**: bajo el tablero, en la columna central del duelo, se
-  muestra la misma pieza compacta de Connect IV (`VitrinaHonores.vue`, clase
+  muestra la misma pieza compacta de Connect IV (`src/web/progreso/VitrinaHonores.vue`, clase
   `vitrina-arena`): título «La vitrina de honores.» y medallones de las ocho
   condecoraciones con su estado real y **tooltip en hover y foco**, con
   resplandor en las recién conseguidas al cerrar el resultado; sin tapar el
@@ -503,27 +503,27 @@ vitrina de honores; pie.
 
 - Índice con los ocho tratados en orden fijo, con portada, número romano, título
   y resumen; cada portada abre su tratado. Incluye el acceso «Practicar en una
-  partida» que lleva a Configuración (`src/web/componentes/AcademiaIndice.vue`).
+  partida» que lleva a Configuración (`src/web/academia/componentes/AcademiaIndice.vue`).
 - Vista de tratado con cabecera editorial, portada, contexto, ficha didáctica
   con conceptos clave, explicación con la capitular ilustrada como inicial del
-  primer párrafo y principio estratégico (`src/web/componentes/AcademiaLectura.vue`).
+  primer párrafo y principio estratégico (`src/web/academia/componentes/AcademiaLectura.vue`).
 - Pestañas **Demostración** y **Práctica** con el tablero de la misma escala
-  que el duelo (`src/web/Academia.vue`). La demostración avanza paso a
+  que el duelo (`src/web/academia/Academia.vue`). La demostración avanza paso a
   paso con controles de anterior, siguiente, indicador de paso y reinicio
-  (`src/web/componentes/AcademiaDemoPanel.vue`).
+  (`src/web/academia/componentes/AcademiaDemoPanel.vue`).
 - Ejercicio interactivo con selección de casilla, pista, comprobar, ver solución
   y reinicio; los aciertos, errores y la pista se anuncian en una región viva.
   La cabecera usa el título breve «Ejercicio» y el enunciado completo se muestra
   debajo como párrafo de lectura, siguiendo la separación de Jade VI.
   La evaluación solo acepta la solución canónica fijada para cada tratado; los
   intentos ilegales o insuficientes no alteran la posición
-  (`src/web/componentes/AcademiaPracticaPanel.vue`).
+  (`src/web/academia/componentes/AcademiaPracticaPanel.vue`).
 - El taller tiene relleno lateral propio para separar el tablero del borde del
   panel, sin cambiar el componente `Board`. La conclusión usa una columna
   contraíble y altura natural, alineada arriba, en lugar de estirarse al alto
   de la lectura; sus elementos de texto permiten contraer el ancho intrínseco.
 - Navegación al tratado anterior y siguiente y vuelta al índice
-  (`src/web/componentes/AcademiaNavegacion.vue` y `src/web/componentes/AcademiaCabeceraLeccion.vue`).
+  (`src/web/academia/componentes/AcademiaNavegacion.vue` y `src/web/academia/componentes/AcademiaCabeceraLeccion.vue`).
   Los controles de demostración y práctica
   deben caber en móvil sin recortes ni desbordamiento; el estado es efímero y
   no se persiste ni escribe en las claves del duelo.
@@ -550,9 +550,9 @@ vitrina de honores; pie.
   antiguo → reciente), barras de porcentaje de victorias por dificultad y por
   modalidad con el detalle `victorias/total · porcentaje` y escala 0–50–100 %,
   Actividad de 14 días con marca de nivel y fechas cada tres días,
-  Condecoraciones e Historial reciente. Los componentes `ProgresoDonut.vue`,
-  `ProgresoLinea.vue`, `ProgresoBarras.vue` y `ProgresoActividad.vue` viven en
-  `src/web/` y consumen solo tokens `--fz-*`.
+  Condecoraciones e Historial reciente. Los componentes `src/web/progreso/ProgresoDonut.vue`,
+  `src/web/progreso/ProgresoLinea.vue`, `src/web/progreso/ProgresoBarras.vue` y `src/web/progreso/ProgresoActividad.vue` viven en
+  `src/web/progreso/` y consumen solo tokens `--fz-*`.
 - Los márgenes laterales son los del contenedor de Jade VI
   (`max(1rem, (100% - 1180px) / 2)`), y el ritmo de la vista, los indicadores,
   los paneles y la rejilla usan las mismas medidas que Jade VI: separación entre
@@ -575,7 +575,7 @@ vitrina de honores; pie.
 - Vitrina de las ocho condecoraciones con estado conseguido o bloqueado, avance
   real y nombre accesible; el contador nombra la personalidad consultada. La
   portada y la columna central del duelo usan el componente compartido
-  `VitrinaHonores.vue` con medallones y tooltips. El diálogo de desbloqueo
+  `src/web/progreso/VitrinaHonores.vue` con medallones y tooltips. El diálogo de desbloqueo
   muestra la versión conseguida. Las portadas y las capitulares del lote 08
   están en uso en la portada y en la Academia.
 - Gráficos y barras usan los colores semánticos con etiqueta y patrón, no solo
@@ -629,7 +629,7 @@ vitrina de honores; pie.
 - Las demás escenas y fondos permanecen estáticos durante la carga y los
   cambios de vista; el cambio de tema puede fundir la escena diurna y la
   nocturna con la misma composición, sin movimiento. La excepción es el vídeo
-  ambiental de la portada (`FondoAnimado.vue`, diurno o nocturno según el tema):
+  ambiental de la portada (`src/web/comun/FondoAnimado.vue`, diurno o nocturno según el tema):
   arranca tras el primer pintado sin parpadeo porque debajo permanece la imagen
   estática, se detiene al abandonar Inicio o con la pestaña oculta
   (`visibilitychange`) y no se activa con la preferencia `animacionFondo`
@@ -727,7 +727,7 @@ reducen el contraste del texto.
 **Recibido e integrado** como lote artístico 06 el 1 de enero de 2027
 (`docs/art-requests/06-elenco.md`): 30 piezas servidas en `public/art/elenco/`,
 originales en `docs/art/originals/lote-06/` y catálogo tipado en
-`src/web/elenco.ts`. El elenco está aprobado por Alfredo: cinco personalidades
+`src/web/contenido/elenco.ts`. El elenco está aprobado por Alfredo: cinco personalidades
 humanas (El Estratega, La Ingeniosa, El Profesor, La Humanista y El Capitán),
 que no alteran reglas ni dificultad y acumulan su propio historial y
 condecoraciones, y cinco adversarios, uno por nivel del rival (El Aprendiz en
@@ -747,10 +747,10 @@ citas. Ninguna figura es histórica real.
 256 × 256 px con transparencia, servidos en WebP con alfa. **Recibido** también
 el lote artístico 07 el 1 de enero de 2027: 2 iconos de 256 × 256 px con alfa
 (el busto para personalidades y las espadas cruzadas para adversarios),
-servidos en `public/art/iconos/` y declarados en `src/web/iconos.ts`. El
+servidos en `public/art/iconos/` y declarados en `src/web/contenido/iconos.ts`. El
 1 de enero de 2027 se retiraron de `public/art/iconos/` los dos iconos del
 lote 04 sin consumidor visual (estado bloqueado y candado), que se conservan
-como originales sin servir; `src/web/iconos.ts` queda con 33 claves, todas con
+como originales sin servir; `src/web/contenido/iconos.ts` queda con 33 claves, todas con
 consumo visual actual —incluidos reiniciar, comprobar y ver solución en la
 Academia— (`docs/art-requests/04-iconografia.md`,
 `docs/art-requests/07-iconos-elenco.md`, `docs/art-inventory.md` §2.6 y §4).
@@ -800,7 +800,7 @@ transparencia real de 800 × 960 px servidos como WebP con alfa sin reescalar en
 `public/art/condecoraciones/` (8 tipos × versión conseguida y bloqueada), con
 originales en `docs/art/originals/lote-09/` y el ZIP
 `firenze-arte-lote-09-condecoraciones.zip`. La vitrina de honores compartida
-(`VitrinaHonores.vue`) muestra la versión conseguida o bloqueada en la portada y
+(`src/web/progreso/VitrinaHonores.vue`) muestra la versión conseguida o bloqueada en la portada y
 en la columna central del duelo, y Progreso conserva su vitrina detallada; el diálogo
 de desbloqueo muestra las conseguidas (`docs/art-requests/09-condecoraciones.md`,
 `docs/art-inventory.md` §2.10). Alfredo registró la aceptación visual del lote

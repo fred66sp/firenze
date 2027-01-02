@@ -5,6 +5,7 @@
 ## Documentación
 
 - [README del proyecto](README.md)
+- [Arquitectura interna](docs/architecture.md)
 - [Sistema visual (DESIGN)](docs/DESIGN.md)
 - [Requisitos de producto (PRD)](docs/PRD.md)
 - [Reglas de la PoC](docs/rules.md)

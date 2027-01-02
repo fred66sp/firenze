@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "build:desktop": "vite build --mode desktop --base=/ --outDir desktop/dist",
+    "lint": "biome check .",
     "preview": "vite preview",
     "test": "node --test \"src/motor/*.test.ts\" \"src/ia/*.test.ts\" \"src/duelo/*.test.ts\" \"src/leccion/*.test.ts\" \"src/dominio/*.test.ts\" \"src/persistencia/*.test.ts\" \"src/progresion/*.test.ts\" \"src/web/*.test.ts\" \"src/academia/*.test.ts\"",
     "typecheck": "vue-tsc --noEmit",
@@ -16,6 +17,7 @@
     "vue": "3.5.48"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.2",
     "typescript": "5.9.3",
