@@ -77,7 +77,7 @@ test("cada tratado usa el acento de la familia de color de su portada en Academi
     analisis: "azul",
   };
   const app = readFileSync(resolve(process.cwd(), "src/web/app/VistaInicio.vue"), "utf8");
-  const academia = readFileSync(resolve(process.cwd(), "src/web/academia/Academia.vue"), "utf8");
+  const academia = readFileSync(resolve(process.cwd(), "src/web/academia/AcademiaContenido.vue"), "utf8");
   const indiceAcademia = readFileSync(
     resolve(process.cwd(), "src/web/academia/componentes/AcademiaIndice.vue"),
     "utf8",
@@ -103,7 +103,7 @@ test("cada tratado usa el acento de la familia de color de su portada en Academi
     const token = acento === "amenazas-superpuestas" ? "superpuestas" : acento;
     const bloqueTratado = new RegExp(`\\.academia-tratado-${tratado.id}\\s*\\{([^}]*)\\}`).exec(academia);
     const bloqueLibro = new RegExp(`\\.libro-${tratado.id}\\s*\\{([^}]*)\\}`).exec(indiceAcademia);
-    assert.ok(bloqueTratado, `${tratado.id}: bloque de acento del tratado en Academia.vue`);
+    assert.ok(bloqueTratado, `${tratado.id}: bloque de acento del tratado en AcademiaContenido.vue`);
     assert.ok(bloqueLibro, `${tratado.id}: bloque de acento del libro en AcademiaIndice.vue`);
     for (const bloque of [bloqueTratado, bloqueLibro]) {
       assert.match(

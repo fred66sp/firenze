@@ -130,9 +130,7 @@
   .boton.secundario:hover:not(:disabled),
   .boton.secundario:active:not(:disabled),
   .boton.restart:hover:not(:disabled),
-  .boton.restart:active:not(:disabled),
-  .boton.lesson-action:hover:not(:disabled),
-  .boton.lesson-action:active:not(:disabled) {
+  .boton.restart:active:not(:disabled) {
     transform: none;
   }
 }

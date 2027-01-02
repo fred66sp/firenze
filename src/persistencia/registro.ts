@@ -19,7 +19,7 @@ export type EstadoRegistro<T> =
   | { readonly estado: "incompatible"; readonly version: number }
   | { readonly estado: "no-disponible" };
 
-function esObjeto(valor: unknown): valor is Record<string, unknown> {
+export function esObjeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
 

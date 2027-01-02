@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { crearAlmacenMemoria } from "../persistencia/almacen.ts";
-import { cargarPreferencias, PREFERENCIAS_POR_DEFECTO } from "../persistencia/preferencias.ts";
+import {
+  cargarPreferencias,
+  guardarPreferencias,
+  PREFERENCIAS_POR_DEFECTO,
+} from "../persistencia/preferencias.ts";
 import { crearAlmacenNavegador } from "./comun/almacenNavegador.ts";
 import {
   aplicarApariencia,
-  cargarApariencia,
   esTemaOscuro,
-  guardarApariencia,
   OPCIONES_APARIENCIA,
   siguienteApariencia,
 } from "./comun/apariencia.ts";
@@ -23,18 +25,18 @@ test("las opciones de apariencia son Automático, Claro y Oscuro", () => {
   );
 });
 
-test("guardarApariencia conserva el resto de preferencias y cargarApariencia las lee", () => {
+test("guardarPreferencias con apariencia conserva el resto y cargarPreferencias las lee", () => {
   const almacen = crearAlmacenMemoria();
-  assert.equal(cargarApariencia(almacen), "");
-  assert.equal(guardarApariencia(almacen, "oscuro"), true);
-  assert.equal(cargarApariencia(almacen), "oscuro");
+  assert.equal(cargarPreferencias(almacen).apariencia, "");
+  assert.equal(guardarPreferencias(almacen, { ...PREFERENCIAS_POR_DEFECTO, apariencia: "oscuro" }), true);
   const prefs = cargarPreferencias(almacen);
+  assert.equal(prefs.apariencia, "oscuro");
   assert.equal(prefs.nivel, PREFERENCIAS_POR_DEFECTO.nivel);
   assert.equal(prefs.sonido, PREFERENCIAS_POR_DEFECTO.sonido);
-  assert.equal(guardarApariencia(almacen, "claro"), true);
-  assert.equal(cargarApariencia(almacen), "claro");
-  assert.equal(guardarApariencia(almacen, ""), true);
-  assert.equal(cargarApariencia(almacen), "");
+  assert.equal(guardarPreferencias(almacen, { ...PREFERENCIAS_POR_DEFECTO, apariencia: "claro" }), true);
+  assert.equal(cargarPreferencias(almacen).apariencia, "claro");
+  assert.equal(guardarPreferencias(almacen, { ...PREFERENCIAS_POR_DEFECTO, apariencia: "" }), true);
+  assert.equal(cargarPreferencias(almacen).apariencia, "");
 });
 
 test("esTemaOscuro combina la apariencia elegida con la preferencia del sistema", () => {

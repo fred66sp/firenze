@@ -89,6 +89,7 @@ export interface SesionDuelo {
   readonly accionResultado: () => Promise<void>;
   readonly iniciarTurnoMaquina: () => void;
   readonly cerrarGestor: () => void;
+  readonly bloquearGuardado: (aviso: string) => void;
 }
 
 export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
@@ -100,7 +101,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   }
 
   const instantaneaInicial = cargarInstantanea(almacen);
-  const noSobrescribir = instantaneaInicial.estado === "incompatible";
+  let noSobrescribir = instantaneaInicial.estado === "incompatible";
   const almacenNoDisponible = instantaneaInicial.estado === "no-disponible";
   const restaurada =
     instantaneaInicial.estado === "restaurada"
@@ -137,7 +138,9 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   const puedeJugar = computed(() => !pensando.value && turnoHumano(partida.value));
   const puedeDeshacerVista = computed(() => puedeDeshacer(partida.value));
   const hayPartidaEnCurso = computed(
-    () => partida.value.historial.length > 0 && !partidaTerminada(partida.value),
+    () =>
+      (!partidaTerminada(partida.value) && partida.value.historial.length > 0) ||
+      (serie.value !== null && !serieTerminada(serie.value) && serie.value.ronda > 1),
   );
   const sugerirDisponible = computed(
     () => puedeJugar.value && !sugerenciaPensando.value && opciones.preferencias.value.ayudas.sugerencias,
@@ -156,6 +159,11 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
     } else {
       saveNotice.value = "No se pudo guardar la partida en este navegador.";
     }
+  }
+
+  function bloquearGuardado(aviso: string): void {
+    noSobrescribir = true;
+    saveNotice.value = aviso;
   }
 
   function invalidarSugerencia(): void {
@@ -325,7 +333,10 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
       mensajeAyuda.value = "No se pudo calcular una sugerencia.";
       return;
     }
-    partida.value = registrarSugerencia(actual);
+    if (partidaTerminada(actual)) return;
+    const actualizada = registrarSugerencia(actual);
+    partida.value = actualizada;
+    persistirPartida(actualizada);
     sugerenciaCasilla.value = respuesta.jugada;
     mensajeAyuda.value = `Jugada sugerida: ${respuesta.jugada}.`;
     opciones.reproducir("sugerencia");
@@ -334,6 +345,7 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
   function pedirAviso(): void {
     if (!avisoDisponible.value) return;
     const actual = partida.value;
+    if (partidaTerminada(actual)) return;
     const aviso = avisoDePosicion(actual);
     invalidarSugerencia();
     sugerenciaCasilla.value = null;
@@ -341,7 +353,9 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
       mensajeAyuda.value = "No hay avisos para esta posición.";
       return;
     }
-    partida.value = registrarAviso(actual);
+    const actualizada = registrarAviso(actual);
+    partida.value = actualizada;
+    persistirPartida(actualizada);
     mensajeAyuda.value = aviso.mensaje;
     opciones.reproducir("aviso");
   }
@@ -480,5 +494,6 @@ export function useSesionDuelo(opciones: OpcionesSesionDuelo): SesionDuelo {
     accionResultado,
     iniciarTurnoMaquina,
     cerrarGestor,
+    bloquearGuardado,
   };
 }

@@ -10,14 +10,13 @@ import {
   registrarSugerencia,
 } from "../dominio/partida.ts";
 import { crearSerie, registrarResultado } from "../dominio/serie.ts";
-import { playHumanTurn } from "../duelo/duel.ts";
 import { SAVE_KEY } from "../duelo/save.ts";
-import type { Board, Cell } from "../motor/reversi.ts";
-import { createPosition, initialPosition, legalMoves, parseSquare } from "../motor/reversi.ts";
+import type { Board, Cell, Position } from "../motor/reversi.ts";
+import { applyMove, createPosition, initialPosition, legalMoves, parseSquare } from "../motor/reversi.ts";
 import type { Almacen } from "./almacen.ts";
 import { crearAlmacenMemoria } from "./almacen.ts";
 import type { InstantaneaGuardada } from "./instantanea.ts";
-import { borrarInstantanea, cargarInstantanea, crearInstantanea, guardarInstantanea } from "./instantanea.ts";
+import { cargarInstantanea, crearInstantanea, guardarInstantanea } from "./instantanea.ts";
 import { migrarLegado } from "./legado.ts";
 import type { Preferencias } from "./preferencias.ts";
 import {
@@ -96,6 +95,21 @@ function boardWith(black: readonly string[], white: readonly string[]): Board {
     if (index !== null) board[index] = "white";
   }
   return board;
+}
+
+function trasJugadaHumana(position: Position, casilla: string): Position {
+  const jugada = applyMove(position, casilla);
+  assert.equal(jugada.ok, true, `jugada rechazada: ${casilla}`);
+  if (!jugada.ok) throw new Error(`jugada rechazada: ${casilla}`);
+  let actual = jugada.position;
+  while (!actual.over && actual.turn === "white") {
+    const respuesta = legalMoves(actual)[0];
+    if (respuesta === undefined) break;
+    const siguiente = applyMove(actual, respuesta);
+    if (!siguiente.ok) break;
+    actual = siguiente.position;
+  }
+  return actual;
 }
 
 function partidaJugada(): Partida {
@@ -380,7 +394,7 @@ test("Instantánea: ida y vuelta exacta de una partida jugada sin escrituras al 
     ["obtener", "obtener"],
   );
 
-  assert.equal(borrarInstantanea(almacen), true);
+  assert.equal(almacen.quitar(CLAVES.instantanea), true);
   assert.equal(cargarInstantanea(almacen).estado, "ausente");
 });
 
@@ -418,10 +432,10 @@ test("Instantánea: posición base personalizada y partida terminal se reconstru
 
 test("Instantánea: datos corruptos o inválidos se descartan sin afectar a otras claves", () => {
   const baseValida = instantaneaBase();
-  const terminal = playHumanTurn(
+  const terminal = trasJugadaHumana(
     createPosition(boardWith(["c1", "d4", "e4", "d5", "e5"], ["b1"]), "black"),
     "a1",
-  ).position;
+  );
   assert.equal(terminal.over, true);
 
   const datosInvalidos: unknown[] = [
@@ -596,10 +610,6 @@ test("Instantánea: versión no admitida se conserva y el almacén caído no blo
   assert.deepEqual(cargarInstantanea(caido), { estado: "no-disponible" });
   const original = partidaJugada();
   assert.equal(guardarInstantanea(caido, original), false);
-  assert.equal(borrarInstantanea(caido), false);
-
-  const almacen = crearAlmacenMemoria();
-  assert.equal(borrarInstantanea(almacen), false);
 });
 
 // --- Migración del guardado de la PoC ---
@@ -609,7 +619,7 @@ function legadoValido(board: Board, turn: "black" | "white"): string {
 }
 
 test("Legado: migración válida, original intacto byte a byte y resultado restaurable", () => {
-  const posicion = playHumanTurn(initialPosition(), "c4").position;
+  const posicion = trasJugadaHumana(initialPosition(), "c4");
   const crudo = legadoValido(posicion.board, posicion.turn);
   const almacen = crearAlmacenMemoria();
   almacen.poner(SAVE_KEY, crudo);
@@ -659,7 +669,7 @@ test("Legado: migración válida, original intacto byte a byte y resultado resta
 });
 
 test("Legado: migración idempotente y no sobrescribe instantánea nueva válida ni corrupta", () => {
-  const posicion = playHumanTurn(initialPosition(), "c4").position;
+  const posicion = trasJugadaHumana(initialPosition(), "c4");
   const crudoLegado = legadoValido(posicion.board, posicion.turn);
 
   const almacen = crearAlmacenMemoria();
@@ -788,10 +798,10 @@ test("Legado: ausencia, datos inválidos, versión no admitida y almacén caído
 });
 
 test("Legado: una partida terminal válida también se migra y se restaura terminada", () => {
-  const terminal = playHumanTurn(
+  const terminal = trasJugadaHumana(
     createPosition(boardWith(["c1", "d4", "e4", "d5", "e5"], ["b1"]), "black"),
     "a1",
-  ).position;
+  );
   assert.equal(terminal.over, true);
   const almacen = crearAlmacenMemoria();
   const crudo = legadoValido(terminal.board, terminal.turn);

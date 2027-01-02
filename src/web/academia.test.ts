@@ -29,7 +29,7 @@ before(async () => {
     appType: "custom",
     logLevel: "silent",
   });
-  const modulo = (await servidor.ssrLoadModule("/src/web/academia/Academia.vue")) as {
+  const modulo = (await servidor.ssrLoadModule("/src/web/academia/AcademiaContenido.vue")) as {
     readonly default: ComponenteAcademia;
   };
   Academia = modulo.default;

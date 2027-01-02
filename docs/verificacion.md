@@ -119,19 +119,20 @@ pantalla o dispositivo físico.
 El inventario canónico es [`art-inventory.md`](art-inventory.md). Cifras vigentes a la fecha
 de este estado:
 
-- 128 recursos servidos en `public/art/` (124 imágenes y 4 vídeos), 128 en uso visual y 0
+- 127 recursos servidos en `public/art/` (123 imágenes y 4 vídeos), 127 en uso visual y 0
   reservados.
 - 131 originales conservados fuera del directorio servido en `docs/art/originals/` (127 PNG
   de los lotes 01–09 y la colección, y los 4 vídeos del lote 10: dos diurnos y dos nocturnos).
-- 3 recursos sin consumidor: la cartela `cartela-firenze.png` y los iconos retirados
-  `icono-candado.png` e `icono-estado-bloqueado.png`, conservados solo como originales.
-- El array `ARTE` de `public/sw.js` contiene las 124 imágenes servidas y `VIDEO` contiene
+- 4 recursos sin consumidor: la cartela `cartela-firenze.png` y los iconos retirados
+  `icono-como-jugar.png`, `icono-candado.png` e `icono-estado-bloqueado.png`, conservados solo
+  como originales.
+- El array `ARTE` de `public/sw.js` contiene las 123 imágenes servidas y `VIDEO` contiene
   `art/escenas/portada-dia-v1.webm` y `art/escenas/portada-noche-v2.webm`;
   `src/web/pwa.test.ts` exige que coincidan con `public/art/` y que los MP4 no se precarguen.
-- El catálogo PDF se regeneró con `node tools/art-catalog/build.mjs`: 36 páginas, 9 850 554
-  bytes, `Overfull: 0`, `.tex` idempotente con SHA-256
-  `edef7c29c1096a49d282ef5c91805adc85d1d0212b9608c2d7b185ea88e92fc2` y páginas 1, 3, 4, 5, 23,
-  24, 33, 34 y 36 inspeccionadas.
+- El catálogo PDF se regeneró con `node tools/art-catalog/build.mjs`: 40 páginas, 9 776 032
+  bytes, `Overfull: 0` (`Underfull: 35`), `.tex` idempotente con SHA-256
+  `b4e9f50928ca8cd3677601b7df79ed4a5d4c5b0fd4af8ce3eec778fcbaab6687`; reejecución:
+  «Sin cambios en el catálogo: 127 recursos, 0 miniaturas regeneradas, 128 reutilizadas; PDF al día.»
 
 `docs/art-inventory.md` registra el procedimiento, los originales por lote y los comandos de
 comprobación del arte. El catálogo PDF vive en `.explanations/art-catalog/`, que está ignorado
@@ -348,9 +349,11 @@ un despliegue remoto.
 
 El criterio de lint exige cero errores y cero avisos sin desactivar reglas, añadir
 supresiones ni excluir archivos. La ejecución de `npm run lint` y el informe JSON de
-`biome check . --reporter=json` cumplen ese criterio. Permanecen cuatro informaciones:
-una concatenación en `public/sw.js` y los nombres de componente inferidos de
-`Academia.vue`, `Board.vue` y `Lesson.vue`.
+`biome check . --reporter=json` cumplen ese criterio. Las cuatro informaciones iniciales
+(la concatenación en `public/sw.js` y los nombres de componente inferidos de
+`AcademiaContenido.vue`, `TableroDuelo.vue` y `LeccionDuelo.vue`) se resolvieron después:
+la concatenación pasó a template literal y los componentes se renombraron; además se
+retiró la lección del duelo y su botón (`fz-43`).
 
 El agente implementador ejecuta también `npm run typecheck`, `npm test`,
 `npm run build` y `npm run build:desktop`, con salida 0. La corrección elimina código
@@ -360,7 +363,46 @@ de carga de los estilos, y no detecta regresiones. El contraste de movimiento re
 es estático: cubre los estilos globales y los bloques scoped de los componentes.
 Estas ejecuciones no incluyen una comprobación nueva en navegador ni Windows real.
 
-## 14. Fuentes y referencias
+## 14. Auditoría integral y retirada de la lección del duelo (`fz-42`, `fz-43`)
+
+Comprobaciones ejecutadas el 2 de enero de 2027 desde la raíz con Node v26.13.1 y npm 11.20.0
+tras corregir los hallazgos de la auditoría integral y retirar del duelo el botón «Encerrar y
+voltear fichas» y la vista de lección:
+
+- `npm run lint` → `Checked 152 files in 111ms. No fixes applied.`; salida 0, sin errores ni
+  informaciones.
+- `npm run typecheck` → `vue-tsc --noEmit` sin salida ni errores; salida 0.
+- `npm test` → 255 pruebas, 255 pass, 0 fail; salida 0.
+- `npm run build` → salida 0; `dist/index.html` 0.96 kB, `dist/assets/ia.worker-CW2RgdQ7.js`
+  6.99 kB, `dist/assets/index-Dk5tnj1u.css` 196.92 kB, `dist/assets/index-drNYHdTl.js` 260.36 kB.
+- `npm run build:desktop` → salida 0; `desktop/dist/index.html`, CSS y JS equivalentes con
+  `index-DidFLmnL.js` 260.22 kB.
+- `node desktop/verify-dist.mjs desktop/dist public` → `Validación OK: 140 ficheros, 3 assets,
+  136 públicos; entrada=index-DidFLmnL.js, css=assets/index-Dk5tnj1u.css,fonts/fuentes.css,
+  worker=ia.worker-CW2RgdQ7.js, fuentes=3`; salida 0.
+- `bash desktop/build.sh` → `Validación OK: 140 ficheros, 3 assets, 136 públicos`; `Recursos
+  nativos validados: icono 144168 bytes ([16, 24, 32, 48, 64, 128, 256]), manifiesto DPI por
+  monitor`; `Generado /home/alfredo/PROJECTS/art-strategy/firenze/desktop/bin/Firenze.exe
+  (44700672 bytes)`; salida 0.
+- `npm run ia:benchmark` → salida 0; las 20 combinaciones de posición y nivel devuelven jugada
+  legal dentro de presupuesto (máximo observado 236,3 ms en `medio`/`experto`).
+- `node tools/art-catalog/build.mjs` → salida 0; `Overfull: 0; Underfull: 35`; `Catálogo PDF
+  regenerado (0 miniaturas regeneradas, 128 reutilizadas).` Reejecución: `Sin cambios en el
+  catálogo: 127 recursos, 0 miniaturas regeneradas, 128 reutilizadas; PDF al día.`
+
+Cambios verificados: `useSesionDuelo.ts` (serie abierta entre rondas, persistencia inmediata de
+ayudas, bloqueo de guardado entre pestañas); `trampaFoco.ts` y `sincronizacionPestanas.ts`
+(extraídos de los cuatro diálogos); `public/sw.js` (poda en `install`, rangos 206 y template
+literal); retirada de código muerto (`duel.ts`, `rival.ts`, `saveDuel`, `browserStorage`,
+`borrarInstantanea`, `cargarApariencia`, `guardarApariencia`) y de `esObjeto` duplicado;
+renombrado de componentes multipalabra (`AcademiaContenido.vue`, `TableroDuelo.vue`); retirada
+de `LeccionDuelo.vue`, del botón del duelo, de sus estilos de lección y del icono sin consumidor
+`icono-como-jugar.webp`; actualización de las pruebas y del inventario de arte.
+
+No verificado en esta sección: ejecución real en navegador/WebView2, sincronización entre dos
+pestañas reales ni reproducción de los WebM en navegador real.
+
+## 15. Fuentes y referencias
 
 - Producto y requisitos: [`PRD.md`](PRD.md).
 - Arquitectura interna: [`architecture.md`](architecture.md).

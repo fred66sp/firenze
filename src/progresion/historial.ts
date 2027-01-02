@@ -4,7 +4,7 @@ import type { ResultadoSerie } from "../dominio/serie.ts";
 import type { NivelIa } from "../ia/niveles.ts";
 import { esNivelIa } from "../ia/niveles.ts";
 import type { Almacen } from "../persistencia/almacen.ts";
-import { CLAVES, cargarRegistro, guardarRegistro } from "../persistencia/registro.ts";
+import { CLAVES, cargarRegistro, esObjeto, guardarRegistro } from "../persistencia/registro.ts";
 
 export interface RegistroPartida {
   readonly id: string;
@@ -34,10 +34,6 @@ export type ResultadoRegistroPartida =
   | { readonly estado: "no-guardada"; readonly registro: RegistroPartida };
 
 const VACIO: readonly RegistroPartida[] = Object.freeze([]);
-
-function esObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === "object" && valor !== null && !Array.isArray(valor);
-}
 
 function esEnteroNoNegativo(valor: unknown): valor is number {
   return typeof valor === "number" && Number.isInteger(valor) && valor >= 0;

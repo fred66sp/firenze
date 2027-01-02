@@ -105,7 +105,6 @@ Exportaciones:
   pudo guardar.
 - `cargarInstantanea(almacen)`: devuelve `restaurada` con la `Partida`,
   `ausente`, `invalida`, `incompatible` (con su versión) o `no-disponible`.
-- `borrarInstantanea(almacen)`: elimina solo `firenze.instantanea`.
 
 Al cargar se validan forma, configuración, ayudas, coherencia entre
 `colorElegido` y `colorHumano`, posición base y cada jugada del historial

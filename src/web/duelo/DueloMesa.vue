@@ -6,7 +6,7 @@ import type { Score, Square } from "../../motor/reversi.ts";
 import type { ClaveIcono } from "../contenido/iconos.ts";
 import { recursosIconos } from "../contenido/iconos.ts";
 import { recursosMateriales } from "../contenido/materiales.ts";
-import Board from "./Board.vue";
+import Board from "./TableroDuelo.vue";
 
 const props = defineProps<{
   partida: Partida;

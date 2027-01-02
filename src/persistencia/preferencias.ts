@@ -3,7 +3,7 @@ import { esColorElegido, esModoJuego, PERSONAJE_PREDETERMINADO } from "../domini
 import type { NivelIa } from "../ia/niveles.ts";
 import { esNivelIa, NIVEL_PREDETERMINADO } from "../ia/niveles.ts";
 import type { Almacen } from "./almacen.ts";
-import { CLAVES, cargarRegistro, guardarRegistro } from "./registro.ts";
+import { CLAVES, cargarRegistro, esObjeto, guardarRegistro } from "./registro.ts";
 
 export type Apariencia = "" | "claro" | "oscuro";
 
@@ -37,10 +37,6 @@ export const PREFERENCIAS_POR_DEFECTO: Preferencias = Object.freeze({
   personaje: PERSONAJE_PREDETERMINADO,
   animacionFondo: true,
 });
-
-function esObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === "object" && valor !== null && !Array.isArray(valor);
-}
 
 function esApariencia(valor: unknown): valor is Apariencia {
   return valor === "" || valor === "claro" || valor === "oscuro";

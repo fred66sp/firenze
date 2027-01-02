@@ -16,7 +16,7 @@ y el [estándar de los juegos](https://github.com/fred66sp/art-strategy-framewor
 | `src/ia/` | Rival artificial | `niveles.ts` fija niveles; `ia.ts` busca jugadas legales; `gestor.ts` coordina Worker con respaldo síncrono y ofrece `cancelar()` y `cerrar()`; `ia.worker.ts` es la entrada del Worker. No importa Vue. Contrato en [ia.md](ia.md). |
 | `src/dominio/` | Estado de partida y serie | `partida.ts` y `serie.ts` modelan modalidades, turnos, ayudas, deshacer y series sobre el motor. No dependen de Vue ni del DOM. Contrato en [dominio.md](dominio.md). |
 | `src/persistencia/` | Almacenamiento versionado | `almacen.ts` define el puerto `Almacen`; `registro.ts`, `preferencias.ts`, `instantanea.ts` y `legado.ts` leen y escriben registros `{version, datos}`. No usan `window`; el adaptador de navegador vive en `src/web/comun/almacenNavegador.ts`. Contrato en [persistencia.md](persistencia.md). |
-| `src/duelo/`, `src/leccion/`, `src/academia/` | Reglas específicas de duelo, lección y tratados | `duelo/duel.ts` y `duelo/save.ts` conservan el contrato histórico; `leccion/lesson.ts` y `academia/` validan secuencias y ejercicios con el motor. No dependen de Vue. |
+| `src/duelo/`, `src/leccion/`, `src/academia/` | Reglas específicas de duelo, lección y tratados | `duelo/save.ts` conserva la validación del guardado legado que usa la migración; `leccion/lesson.ts` y `academia/` validan secuencias y ejercicios con el motor. No dependen de Vue. |
 | `src/progresion/` | Historial, estadísticas y condecoraciones | Calcula estadísticas y registra historial y logros mediante dominio, niveles y `registro.ts`; no toca DOM. Contrato en [progresion.md](progresion.md). |
 | `src/identidad.ts` | Identidad persistida | Fuente única de `CLAVES` (`firenze.preferencias`, `firenze.instantanea`, `firenze.historial`, `firenze.logros`) y `CLAVE_DUELO_LEGADO` (`firenze:duel`). `registro.ts` y `duelo/save.ts` las reexportan sin cambiar valores ni esquemas. |
 | `src/web/` | Composición e interfaz | `app/`, `duelo/`, `academia/`, `progreso/`, `comun/`, `contenido/` y, en la raíz de `web`, `main.ts`, `styles.css`, `tema.css`, `estilos/` y las pruebas de interfaz. Posee Vue, DOM, `localStorage`, foco, limpieza, sonido, apariencia y los mapas de recursos de `contenido/`. |
@@ -63,6 +63,11 @@ mediante `crearGestor`.
 - `src/web/progreso/useDesbloqueos.ts` mantiene la cola de condecoraciones, el
   desbloqueo visible, el resplandor temporal y su cancelación como estado
   propio de la interfaz.
+- `src/web/comun/trampaFoco.ts` concentra la captura y restauración del foco y
+  la trampa de tabulación de los diálogos; `src/web/comun/sincronizacionPestanas.ts`
+  escucha los cambios de `localStorage` de otras pestañas para recargar
+  historial y logros y bloquear el guardado si otra pestaña modifica la
+  instantánea.
 
 ## Preparación de partida y conservación visual
 
@@ -77,8 +82,8 @@ cambia marcado, estilos ni comportamiento.
 ## Foco y anuncios
 
 El tablero expone `focusCell(index)` para devolver el foco a una casilla tras
-reiniciar, avanzar de ronda o deshacer. Al cerrar la lección, el foco vuelve al
-botón que la abrió; los diálogos atrapan el foco y lo restauran al cerrarse.
+reiniciar, avanzar de ronda o deshacer. Los diálogos atrapan el foco y lo
+restauran al cerrarse.
 Los mensajes de turno, pase y estado usan regiones `role="status"` con
 `aria-live="polite"` y los errores o avisos de guardado usan `role="alert"`.
 

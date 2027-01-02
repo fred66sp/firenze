@@ -17,7 +17,7 @@ import type { FichaReferencia } from "../contenido/fichas.ts";
 import { recursosIconos } from "../contenido/iconos.ts";
 import { recursosMateriales } from "../contenido/materiales.ts";
 import { MODALIDADES, NOMBRES_MODO } from "../contenido/modalidades.ts";
-import Board from "../duelo/Board.vue";
+import Board from "../duelo/TableroDuelo.vue";
 import type { LogroVitrina } from "../progreso/progreso.ts";
 import VitrinaHonores from "../progreso/VitrinaHonores.vue";
 

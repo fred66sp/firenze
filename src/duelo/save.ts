@@ -1,5 +1,5 @@
 import { CLAVE_DUELO_LEGADO } from "../identidad.ts";
-import type { Cell, Color, Position } from "../motor/reversi.ts";
+import type { Cell, Position } from "../motor/reversi.ts";
 import { createPosition, initialPosition, legalMoves } from "../motor/reversi.ts";
 
 export const SAVE_KEY = CLAVE_DUELO_LEGADO;
@@ -20,31 +20,8 @@ export type RestoreResult =
   | { readonly status: "incompatible" }
   | { readonly status: "unavailable" };
 
-interface StoredDuelV1 {
-  readonly version: typeof SAVE_VERSION;
-  readonly board: readonly Cell[];
-  readonly turn: Color;
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-export function browserStorage(): DuelStorage | null {
-  try {
-    if (typeof window === "undefined") return null;
-    const storage = window.localStorage;
-    return {
-      getItem(key: string): string | null {
-        return storage.getItem(key);
-      },
-      setItem(key: string, value: string): void {
-        storage.setItem(key, value);
-      },
-    };
-  } catch {
-    return null;
-  }
 }
 
 function parseStoredDuel(parsed: unknown): RestoreResult {
@@ -112,20 +89,4 @@ export function restoreDuel(storage: DuelStorage | null): RestoreResult {
     return { status: "invalid" };
   }
   return parseStoredDuel(parsed);
-}
-
-/** Escribe solo la posición estable en el slot propio de Firenze. */
-export function saveDuel(storage: DuelStorage | null, position: Position): boolean {
-  if (storage === null) return false;
-  const payload: StoredDuelV1 = {
-    version: SAVE_VERSION,
-    board: [...position.board],
-    turn: position.turn,
-  };
-  try {
-    storage.setItem(SAVE_KEY, JSON.stringify(payload));
-    return true;
-  } catch {
-    return false;
-  }
 }

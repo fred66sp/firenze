@@ -12,7 +12,7 @@ import { esNivelIa } from "../ia/niveles.ts";
 import type { Cell, Color, Position, Square } from "../motor/reversi.ts";
 import { applyMove, createPosition, initialPosition } from "../motor/reversi.ts";
 import type { Almacen } from "./almacen.ts";
-import { CLAVES, cargarRegistro, guardarRegistro, VERSION_ESQUEMA } from "./registro.ts";
+import { CLAVES, cargarRegistro, esObjeto, guardarRegistro, VERSION_ESQUEMA } from "./registro.ts";
 
 export interface PosicionBaseGuardada {
   readonly board: readonly Cell[];
@@ -41,10 +41,6 @@ export type ResultadoInstantanea =
   | { readonly estado: "no-disponible" };
 
 const CELDAS = 64;
-
-function esObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === "object" && valor !== null && !Array.isArray(valor);
-}
 
 function esColor(valor: unknown): valor is Color {
   return valor === "black" || valor === "white";
@@ -262,14 +258,5 @@ export function cargarInstantanea(almacen: Almacen): ResultadoInstantanea {
       return { estado: "incompatible", version: registro.version };
     case "no-disponible":
       return { estado: "no-disponible" };
-  }
-}
-
-/** Elimina únicamente la instantánea guardada. */
-export function borrarInstantanea(almacen: Almacen): boolean {
-  try {
-    return almacen.quitar(CLAVES.instantanea) !== false;
-  } catch {
-    return false;
   }
 }

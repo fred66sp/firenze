@@ -2,8 +2,7 @@
 
 .vista-titulo,
 .hero-titulo,
-.vitrina-titulo,
-.lesson-title {
+.vitrina-titulo {
   font-family: var(--fz-fuente-titulo);
   line-height: 1.35;
 }
@@ -14,14 +13,6 @@
 
 .vitrina-titulo {
   font-size: 1.1rem;
-}
-
-.vista-cabecera > .lesson-action {
-  align-self: center;
-}
-
-.vista-cabecera .lesson-action {
-  margin-top: 0.25rem;
 }
 
 .jugar-disposicion {

@@ -19,7 +19,7 @@ import { recursosIconos } from "../../contenido/iconos.ts";
 import { recursosMateriales } from "../../contenido/materiales.ts";
 import type { ModalidadVista } from "../../contenido/modalidades.ts";
 import { MODALIDAD_PREDETERMINADA, MODALIDADES } from "../../contenido/modalidades.ts";
-import Board from "../Board.vue";
+import Board from "../TableroDuelo.vue";
 
 const props = defineProps<{
   preferencias: Preferencias;

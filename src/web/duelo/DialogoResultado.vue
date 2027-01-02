@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from "vue";
+import { computed, ref, useId } from "vue";
 import type { Resultado } from "../../dominio/partida.ts";
 import EsquinasPanel from "../comun/EsquinasPanel.vue";
 import FiligranaCentral from "../comun/FiligranaCentral.vue";
+import { manejarTeclaDialogo, useFocoDialogo } from "../comun/trampaFoco.ts";
 import type { ClaveIcono } from "../contenido/iconos.ts";
 import { recursosIconos } from "../contenido/iconos.ts";
 
@@ -30,16 +31,13 @@ const ICONO_RESULTADO: Readonly<Record<Resultado, ClaveIcono>> = {
   empate: "estadoEmpate",
 };
 
-const SELECTOR_ENFOCABLES =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 const iconos = recursosIconos(import.meta.env.BASE_URL);
 const idBase = useId();
 const idTitulo = `${idBase}-titulo`;
 const idDescripcion = `${idBase}-descripcion`;
 
 const dialogo = ref<HTMLElement | null>(null);
-let focoPrevio: HTMLElement | null = null;
+useFocoDialogo(dialogo);
 
 const icono = computed(() => iconos[ICONO_RESULTADO[props.resultado]]);
 
@@ -51,51 +49,9 @@ function cerrar(): void {
   emit("cerrar");
 }
 
-function atraparFoco(evento: KeyboardEvent): void {
-  if (evento.key !== "Tab") return;
-  const raiz = dialogo.value;
-  if (raiz === null) return;
-  const enfocables = Array.from(raiz.querySelectorAll<HTMLElement>(SELECTOR_ENFOCABLES));
-  const primero = enfocables[0];
-  const ultimo = enfocables[enfocables.length - 1];
-  if (primero === undefined || ultimo === undefined) {
-    evento.preventDefault();
-    raiz.focus();
-    return;
-  }
-  const activo = document.activeElement;
-  const fuera = !raiz.contains(activo);
-  if (evento.shiftKey) {
-    if (activo === primero || activo === raiz || fuera) {
-      evento.preventDefault();
-      ultimo.focus();
-    }
-  } else if (activo === ultimo || activo === raiz || fuera) {
-    evento.preventDefault();
-    primero.focus();
-  }
-}
-
 function alPulsarTecla(evento: KeyboardEvent): void {
-  if (evento.key === "Escape") {
-    evento.preventDefault();
-    if (!evento.repeat) cerrar();
-    return;
-  }
-  atraparFoco(evento);
+  manejarTeclaDialogo(evento, dialogo.value, { alCerrar: cerrar });
 }
-
-onMounted(() => {
-  const activo = document.activeElement;
-  focoPrevio = activo instanceof HTMLElement ? activo : null;
-  dialogo.value?.focus();
-});
-
-onBeforeUnmount(() => {
-  const previo = focoPrevio;
-  focoPrevio = null;
-  if (previo instanceof HTMLElement && previo.isConnected) previo.focus();
-});
 </script>
 
 <template>

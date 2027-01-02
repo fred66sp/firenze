@@ -9,7 +9,7 @@ import { squareName } from "../../motor/reversi.ts";
 import type { IdTratado } from "../contenido/academiaArte.ts";
 import { rutaCapitularAcademia, rutaPortadaAcademia } from "../contenido/academiaArte.ts";
 import { recursosMateriales } from "../contenido/materiales.ts";
-import Board from "../duelo/Board.vue";
+import Board from "../duelo/TableroDuelo.vue";
 import AcademiaCabeceraLeccion from "./componentes/AcademiaCabeceraLeccion.vue";
 import AcademiaConclusion from "./componentes/AcademiaConclusion.vue";
 import AcademiaDemoPanel from "./componentes/AcademiaDemoPanel.vue";

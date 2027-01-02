@@ -3,7 +3,7 @@ import { test } from "node:test";
 import type { EffectScope, Ref } from "vue";
 import { effectScope, nextTick, ref } from "vue";
 import type { Partida } from "../dominio/partida.ts";
-import { crearPartida } from "../dominio/partida.ts";
+import { aplicarJugadaHumana, crearPartida } from "../dominio/partida.ts";
 import type { GestorIa } from "../ia/gestor.ts";
 import type { ResultadoIa } from "../ia/ia.ts";
 import type { Cell, Position } from "../motor/reversi.ts";
@@ -133,6 +133,11 @@ function partidaConId(id: string, posicionInicial: Position): Partida {
     personaje: "estratega",
     posicionInicial,
   });
+}
+
+function partidaTerminadaConId(id: string): Partida {
+  const board: Cell[] = Array<Cell>(64).fill("black");
+  return partidaConId(id, createPosition(board, "black"));
 }
 
 function indiceDe(casilla: string): number {
@@ -606,4 +611,238 @@ test("useDesbloqueos encola, cierra y respeta el resplandor permitido", () => {
     if (anterior !== undefined) Object.defineProperty(globalThis, "window", anterior);
     else delete (globalThis as { window?: unknown }).window;
   }
+});
+
+test("una serie abierta en ronda 2 sin jugadas está en curso y pide confirmación", (t) => {
+  const almacen = crearAlmacenMemoria();
+  const partida = crearPartida({
+    id: "p-r2",
+    modo: "mejor_de_tres",
+    nivel: "normal",
+    color: "negras",
+    personaje: "estratega",
+  });
+  assert.equal(
+    guardarInstantanea(almacen, partida, {
+      nivel: "normal",
+      victorias: 1,
+      derrotas: 0,
+      empates: 0,
+      ronda: 2,
+    }),
+    true,
+  );
+  const { scope, sesion } = montar(almacen);
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.hayPartidaEnCurso.value, true);
+  const idAntes = sesion.partida.value.id;
+  sesion.solicitarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+  assert.equal(sesion.partida.value.id, idAntes);
+});
+
+test("una serie abierta tras terminar una ronda está en curso y pide confirmación", (t) => {
+  const almacen = crearAlmacenMemoria();
+  assert.equal(
+    guardarInstantanea(almacen, partidaTerminadaConId("p-base"), {
+      nivel: "normal",
+      victorias: 1,
+      derrotas: 0,
+      empates: 0,
+      ronda: 2,
+    }),
+    true,
+  );
+  const { scope, sesion } = montar(almacen);
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.partida.value.id, "p-base-r2");
+  assert.equal(sesion.partida.value.historial.length, 0);
+  assert.equal(sesion.hayPartidaEnCurso.value, true);
+  const idAntes = sesion.partida.value.id;
+  sesion.solicitarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+  assert.equal(sesion.partida.value.id, idAntes);
+});
+
+test("una serie abierta entre rondas de la misma sesión está en curso y pide confirmación", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  const board: Cell[] = Array<Cell>(64).fill("black");
+  board[0] = null;
+  board[1] = "white";
+  const partida = crearPartida({
+    id: "p-serie-r1",
+    modo: "mejor_de_tres",
+    nivel: "normal",
+    color: "negras",
+    personaje: "estratega",
+    posicionInicial: createPosition(board, "black"),
+  });
+  assert.equal(
+    guardarInstantanea(almacen, partida, {
+      nivel: "normal",
+      victorias: 0,
+      derrotas: 0,
+      empates: 0,
+      ronda: 1,
+    }),
+    true,
+  );
+  const { scope, sesion } = montar(almacen, {
+    preferencias: { ...PREFERENCIAS_POR_DEFECTO, modo: "mejor_de_tres" },
+  });
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.hayPartidaEnCurso.value, false);
+  sesion.playAt(0);
+  await nextTick();
+  assert.equal(sesion.resultadoHumano.value, "victoria");
+  assert.equal(sesion.serie.value?.ronda, 2);
+  assert.equal(sesion.hayPartidaEnCurso.value, true);
+  sesion.solicitarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+});
+
+test("una serie terminada reinicia sin pedir confirmación", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  assert.equal(
+    guardarInstantanea(almacen, partidaTerminadaConId("p-r2"), {
+      nivel: "normal",
+      victorias: 2,
+      derrotas: 0,
+      empates: 0,
+      ronda: 3,
+    }),
+    true,
+  );
+  const { scope, sesion } = montar(almacen, {
+    preferencias: { ...PREFERENCIAS_POR_DEFECTO, modo: "mejor_de_tres" },
+  });
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.serie.value?.ronda, 1);
+  assert.equal(sesion.hayPartidaEnCurso.value, false);
+  sesion.solicitarNuevaPartida();
+  await nextTick();
+  assert.equal(sesion.confirmacionNueva.value, false);
+});
+
+test("una partida normal sin jugadas no está en curso", async (t) => {
+  const { scope, sesion } = montar();
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.hayPartidaEnCurso.value, false);
+  sesion.solicitarNuevaPartida();
+  await nextTick();
+  assert.equal(sesion.confirmacionNueva.value, false);
+});
+
+test("una partida normal con jugadas está en curso y pide confirmación", (t) => {
+  const almacen = crearAlmacenMemoria();
+  const inicial = crearPartida({
+    id: "p-jugada",
+    modo: "clasica",
+    nivel: "normal",
+    color: "negras",
+    personaje: "estratega",
+  });
+  const jugada = legalMoves(inicial.posicion)[0];
+  assert.ok(jugada !== undefined);
+  const resultado = aplicarJugadaHumana(inicial, jugada);
+  if (!resultado.ok) throw new Error("la jugada legal debe aplicarse");
+  assert.equal(guardarInstantanea(almacen, resultado.partida, null), true);
+  const { scope, sesion } = montar(almacen);
+  t.after(() => scope.stop());
+
+  assert.equal(sesion.hayPartidaEnCurso.value, true);
+  const idAntes = sesion.partida.value.id;
+  sesion.solicitarNuevaPartida();
+  assert.equal(sesion.confirmacionNueva.value, true);
+  assert.equal(sesion.partida.value.id, idAntes);
+});
+
+test("pedirSugerencia y pedirAviso persisten el contador de ayuda al momento", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  const { scope, sesion } = montar(almacen, {
+    crearGestor: () => ({
+      solicitarJugada: (posicion) => Promise.resolve(respuestaPara(posicion)),
+      cancelar: () => undefined,
+      cerrar: () => undefined,
+    }),
+  });
+  t.after(() => scope.stop());
+  assert.equal(cargarInstantanea(almacen).estado, "ausente");
+
+  await sesion.pedirSugerencia();
+  assert.equal(sesion.partida.value.ayudas.sugerencias, 1);
+  const trasSugerencia = cargarInstantanea(almacen);
+  assert.equal(trasSugerencia.estado, "restaurada");
+  if (trasSugerencia.estado === "restaurada") {
+    assert.equal(trasSugerencia.partida.ayudas.sugerencias, 1);
+    assert.equal(trasSugerencia.partida.ayudas.avisos, 0);
+  }
+
+  sesion.pedirAviso();
+  assert.equal(sesion.partida.value.ayudas.avisos, 1);
+  const trasAviso = cargarInstantanea(almacen);
+  assert.equal(trasAviso.estado, "restaurada");
+  if (trasAviso.estado === "restaurada") {
+    assert.equal(trasAviso.partida.ayudas.sugerencias, 1);
+    assert.equal(trasAviso.partida.ayudas.avisos, 1);
+  }
+});
+
+test("pedirSugerencia no persiste si el gestor no devuelve jugada", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  const { scope, sesion } = montar(almacen, {
+    crearGestor: () => ({
+      solicitarJugada: () => Promise.resolve(null),
+      cancelar: () => undefined,
+      cerrar: () => undefined,
+    }),
+  });
+  t.after(() => scope.stop());
+
+  await sesion.pedirSugerencia();
+  assert.equal(sesion.partida.value.ayudas.sugerencias, 0);
+  assert.equal(sesion.mensajeAyuda.value, "No se pudo calcular una sugerencia.");
+  assert.equal(almacen.obtener(CLAVES.instantanea), null);
+});
+
+test("pedirAviso y pedirSugerencia no persisten con la partida terminada", async (t) => {
+  const almacen = crearAlmacenMemoria();
+  assert.equal(guardarInstantanea(almacen, partidaCasiGanada(), null), true);
+  const { scope, sesion } = montar(almacen);
+  t.after(() => scope.stop());
+
+  sesion.playAt(0);
+  await nextTick();
+  assert.equal(sesion.resultadoHumano.value, "victoria");
+  assert.equal(almacen.quitar(CLAVES.instantanea), true);
+
+  sesion.pedirAviso();
+  await sesion.pedirSugerencia();
+  assert.equal(sesion.partida.value.ayudas.avisos, 0);
+  assert.equal(sesion.partida.value.ayudas.sugerencias, 0);
+  assert.equal(almacen.obtener(CLAVES.instantanea), null);
+});
+
+test("bloquearGuardado impide nuevas instantáneas y avisa", (t) => {
+  const almacen = crearAlmacenMemoria();
+  const { scope, sesion } = montar(almacen, {
+    crearGestor: () => ({
+      solicitarJugada: () => Promise.resolve(null),
+      cancelar: () => undefined,
+      cerrar: () => undefined,
+    }),
+  });
+  t.after(() => scope.stop());
+
+  sesion.bloquearGuardado("Otra pestaña ha modificado la partida guardada.");
+  const jugada = legalMoves(sesion.partida.value.posicion)[0];
+  assert.ok(jugada !== undefined);
+  sesion.playAt(indiceDe(jugada));
+  assert.equal(almacen.obtener(CLAVES.instantanea), null);
+  assert.equal(sesion.saveNotice.value, "Otra pestaña ha modificado la partida guardada.");
 });

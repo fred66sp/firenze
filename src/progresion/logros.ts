@@ -1,6 +1,6 @@
 import type { NivelIa } from "../ia/niveles.ts";
 import type { Almacen } from "../persistencia/almacen.ts";
-import { CLAVES, cargarRegistro, guardarRegistro } from "../persistencia/registro.ts";
+import { CLAVES, cargarRegistro, esObjeto, guardarRegistro } from "../persistencia/registro.ts";
 import type { RegistroPartida } from "./historial.ts";
 import { historialDePersonaje } from "./historial.ts";
 
@@ -256,10 +256,6 @@ export function avanceLogro(id: IdLogro, registros: readonly RegistroPartida[]):
 
 const IDS_LOGRO: ReadonlySet<IdLogro> = new Set(LOGROS.map((logro) => logro.id));
 const SIN_LOGROS: LogrosPersonaje = Object.freeze({});
-
-function esObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === "object" && valor !== null && !Array.isArray(valor);
-}
 
 function esIdLogro(valor: unknown): valor is IdLogro {
   return typeof valor === "string" && IDS_LOGRO.has(valor as IdLogro);

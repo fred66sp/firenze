@@ -51,8 +51,8 @@ test("cssUrl resuelve la ruta relativa contra la base del documento", () => {
   );
 });
 
-test("App.vue y Board.vue no dejan URL relativas en propiedades CSS personalizadas", () => {
-  for (const archivo of ["src/web/app/App.vue", "src/web/duelo/Board.vue"]) {
+test("App.vue y TableroDuelo.vue no dejan URL relativas en propiedades CSS personalizadas", () => {
+  for (const archivo of ["src/web/app/App.vue", "src/web/duelo/TableroDuelo.vue"]) {
     const fuente = readFileSync(resolve(process.cwd(), archivo), "utf8");
     assert.doesNotMatch(fuente, /url\("\$\{/, `${archivo} construye url() con una ruta relativa`);
     assert.match(fuente, /cssUrl\(/, `${archivo} no usa cssUrl`);

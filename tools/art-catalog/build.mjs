@@ -252,7 +252,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/marco-tablero.png (1254 × 1254 px, PNG con alfa)",
     consumo:
       "Marco o mesa del tablero 8×8, atenuado con un velo para que domine la superficie de juego; el hueco interior transparente de 620 × 620 px (margen del 11,25 \\% y hueco del 77,5 \\%) deja ver la cuadrícula que se dibuja encima, con coordenadas en medallón.",
-    evid: "src/web/contenido/materiales.ts (MATERIALES.marcoTablero, recursosMateriales); src/web/duelo/Board.vue (estiloTablero, board-marco, --marco-tablero); src/web/estilos/11-board-pieces.css (.board-area, .board-marco, .board)",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.marcoTablero, recursosMateriales); src/web/duelo/TableroDuelo.vue (estiloTablero, board-marco, --marco-tablero); src/web/estilos/11-board-pieces.css (.board-area, .board-marco, .board)",
     w: 800,
     h: 800,
     alpha: true,
@@ -263,7 +263,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/ficha-clara.png (1254 × 1254 px, PNG con alfa)",
     consumo:
       "Ficha clara de marfil con aro interior grabado; piezas blancas del tablero y muestra de blancas en la barra de estado.",
-    evid: "src/web/contenido/materiales.ts (MATERIALES.fichaClara, recursosMateriales); src/web/duelo/Board.vue (--ficha-clara); src/web/duelo/DueloMesa.vue (recursos.fichaClara); src/web/duelo/preparacion/ReglasPreparacion.vue (recursos.fichaClara); src/web/estilos/11-board-pieces.css (.piece--white, --ficha-clara)",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.fichaClara, recursosMateriales); src/web/duelo/TableroDuelo.vue (--ficha-clara); src/web/duelo/DueloMesa.vue (recursos.fichaClara); src/web/duelo/preparacion/ReglasPreparacion.vue (recursos.fichaClara); src/web/estilos/11-board-pieces.css (.piece--white, --ficha-clara)",
     w: 256,
     h: 256,
     alpha: true,
@@ -274,7 +274,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/ficha-oscura.png (1254 × 1254 px, PNG con alfa)",
     consumo:
       "Ficha oscura de nogal con lirio estilizado; piezas negras del tablero y muestra de negras en la barra de estado.",
-    evid: "src/web/contenido/materiales.ts (MATERIALES.fichaOscura, recursosMateriales); src/web/duelo/Board.vue (--ficha-oscura); src/web/duelo/DueloMesa.vue (recursos.fichaOscura); src/web/duelo/preparacion/ReglasPreparacion.vue (recursos.fichaOscura); src/web/estilos/11-board-pieces.css (.piece--black, --ficha-oscura)",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.fichaOscura, recursosMateriales); src/web/duelo/TableroDuelo.vue (--ficha-oscura); src/web/duelo/DueloMesa.vue (recursos.fichaOscura); src/web/duelo/preparacion/ReglasPreparacion.vue (recursos.fichaOscura); src/web/estilos/11-board-pieces.css (.piece--black, --ficha-oscura)",
     w: 256,
     h: 256,
     alpha: true,
@@ -307,7 +307,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/textura-nogal.png (1254 × 1254 px, PNG sin alfa)",
     consumo:
       "Textura de nogal bajo un velo del 92 \\% en el panel de cabecera de la vista Jugar y en las casillas oscuras del tablero.",
-    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaNogal, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-nogal); src/web/duelo/Board.vue (--textura-nogal); src/web/duelo/DueloMesa.vue (--art-textura-nogal); src/web/estilos/08-buttons.css (.boton.secundario.madera, --art-textura-nogal); src/web/estilos/09-parchment-panels.css (.vista--jugar .panel, --art-textura-nogal); src/web/estilos/11-board-pieces.css (.cell, --textura-nogal); src/web/estilos/16-lesson.css (.lesson, --art-textura-nogal)",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaNogal, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-nogal); src/web/duelo/TableroDuelo.vue (--textura-nogal); src/web/duelo/DueloMesa.vue (--art-textura-nogal); src/web/estilos/08-buttons.css (.boton.secundario.madera, --art-textura-nogal); src/web/estilos/09-parchment-panels.css (.vista--jugar .panel, --art-textura-nogal); src/web/estilos/11-board-pieces.css (.cell, --textura-nogal)",
     w: 1024,
     h: 1024,
     alpha: false,
@@ -318,7 +318,7 @@ const ITEMS = [
     origen: "docs/art/originals/lote-03/textura-marmol.png (1254 × 1254 px, PNG sin alfa)",
     consumo:
       "Textura de mármol bajo un velo del 94 \\% en el panel de la vista Progreso y en las casillas claras del tablero.",
-    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaMarmol, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-marmol); src/web/duelo/Board.vue (--textura-marmol); src/web/estilos/11-board-pieces.css (.cell, --textura-marmol)",
+    evid: "src/web/contenido/materiales.ts (MATERIALES.texturaMarmol, recursosMateriales); src/web/app/App.vue (estiloRecursos, --art-textura-marmol); src/web/duelo/TableroDuelo.vue (--textura-marmol); src/web/estilos/11-board-pieces.css (.cell, --textura-marmol)",
     w: 1024,
     h: 1024,
     alpha: false,
@@ -497,7 +497,7 @@ const ITEMS = [
     rel: "iconos/icono-anterior.webp",
     origen: "docs/art/originals/lote-04/icono-anterior.png (256 × 256 px, PNG con alfa)",
     consumo: "Paso o página anterior.",
-    evid: "src/web/contenido/iconos.ts (ICONOS.anterior, recursosIconos); src/web/duelo/Lesson.vue (iconos.anterior, boton-icono); src/web/comun/FichaPersonaje.vue (iconos.anterior, ficha-nav)",
+    evid: "src/web/contenido/iconos.ts (ICONOS.anterior, recursosIconos); src/web/comun/FichaPersonaje.vue (iconos.anterior, ficha-nav)",
     w: 256,
     h: 256,
     alpha: true,
@@ -508,7 +508,7 @@ const ITEMS = [
     rel: "iconos/icono-siguiente.webp",
     origen: "docs/art/originals/lote-04/icono-siguiente.png (256 × 256 px, PNG con alfa)",
     consumo: "Paso o página siguiente.",
-    evid: "src/web/contenido/iconos.ts (ICONOS.siguiente, recursosIconos); src/web/duelo/Lesson.vue (iconos.siguiente, boton-icono); src/web/comun/FichaPersonaje.vue (iconos.siguiente, ficha-nav); src/web/academia/componentes/AcademiaIndice.vue (iconos.siguiente); src/web/duelo/DialogoResultado.vue (iconos.siguiente); src/web/duelo/DueloAcciones.vue (iconos.siguiente)",
+    evid: "src/web/contenido/iconos.ts (ICONOS.siguiente, recursosIconos); src/web/comun/FichaPersonaje.vue (iconos.siguiente, ficha-nav); src/web/academia/componentes/AcademiaIndice.vue (iconos.siguiente); src/web/duelo/DialogoResultado.vue (iconos.siguiente); src/web/duelo/DueloAcciones.vue (iconos.siguiente)",
     w: 256,
     h: 256,
     alpha: true,
@@ -575,17 +575,6 @@ const ITEMS = [
     origen: "docs/art/originals/lote-04/icono-nueva-partida.png (256 × 256 px, PNG con alfa)",
     consumo: "Iniciar una nueva partida.",
     evid: "src/web/contenido/iconos.ts (ICONOS.nuevaPartida, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.nuevaPartida, iconos.siguiente)",
-    w: 256,
-    h: 256,
-    alpha: true,
-    estado: "en-uso",
-  },
-  {
-    thumb: "46-icono-como-jugar-webp.png",
-    rel: "iconos/icono-como-jugar.webp",
-    origen: "docs/art/originals/lote-04/icono-como-jugar.png (256 × 256 px, PNG con alfa)",
-    consumo: "Abrir la ayuda breve de cómo se juega.",
-    evid: "src/web/contenido/iconos.ts (ICONOS.comoJugar, recursosIconos); src/web/duelo/DueloAcciones.vue (iconos.comoJugar)",
     w: 256,
     h: 256,
     alpha: true,
@@ -1120,104 +1109,104 @@ const ITEMS = [
     rel: "academia/academia-01-encerrar-y-voltear-fichas.webp",
     consumo:
       "Portada del tratado I «Encerrar y voltear fichas»: fichas de nogal que encierran una ficha de marfil en línea sobre el tablero, mostrando el volteo; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-02-las-esquinas-y-las-fichas-estables.webp",
     consumo:
       "Portada del tratado II «Las esquinas y las fichas estables»: esquina del tablero con una ficha asentada como piedra angular y una cadena estable en el borde; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-03-casillas-envenenadas.webp",
     consumo:
       "Portada del tratado III «Casillas envenenadas: la X y la C»: casillas de la X y de la C trazadas con tinta sepia junto a una esquina; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-04-movilidad.webp",
     consumo:
       "Portada del tratado IV «Movilidad: las opciones del rival»: casillas vacías iluminadas como una rosa de los vientos alrededor de las fichas rivales; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-05-la-frontera.webp",
     consumo:
       "Portada del tratado V «La frontera: no exponer fichas»: línea de tinta que marca la frontera entre fichas propias y casillas vacías; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-06-paridad-y-final-de-partida.webp",
     consumo:
       "Portada del tratado VI «Paridad y final de partida»: tablero casi lleno con pocas casillas libres y casillas pares contadas como cuentas de ábaco; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-07-tempo-y-pases.webp",
     consumo:
       "Portada del tratado VII «Tempo y pases»: reloj de arena renacentista junto a un tablero donde un bando cede el turno; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/academia-08-apertura-y-plan.webp",
     consumo:
       "Portada del tratado VIII «Apertura y plan de partida»: cuatro primeras jugadas trazadas con compás sobre el tablero y un plano de Florencia con el lirio; tarjeta de Inicio y portada del índice y del tratado en Academia.",
-    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/Academia.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
+    evid: "src/web/contenido/academiaArte.ts (rutaPortadaAcademia, portadasTratados); src/web/app/VistaInicio.vue (tratadosPortada, inicio-tratado-portada); src/web/academia/componentes/AcademiaIndice.vue (libro-imagen, entrada.portada); src/web/academia/AcademiaContenido.vue (portadaLeccion, rutaPortadaAcademia); src/web/academia/componentes/AcademiaCabeceraLeccion.vue (academia-leccion-portada-imagen, portadaLeccion)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-a.webp",
     consumo: "Capitular ilustrada A del primer párrafo del tratado VIII «Apertura y plan de partida».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-c.webp",
     consumo: "Capitular ilustrada C del primer párrafo del tratado III «Casillas envenenadas: la X y la C».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-e.webp",
     consumo: "Capitular ilustrada E del primer párrafo del tratado I «Encerrar y voltear fichas».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-f.webp",
     consumo: "Capitular ilustrada F del primer párrafo del tratado V «La frontera: no exponer fichas».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-l.webp",
     consumo: "Capitular ilustrada L del primer párrafo del tratado II «Las esquinas y las fichas estables».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-m.webp",
     consumo: "Capitular ilustrada M del primer párrafo del tratado IV «Movilidad: las opciones del rival».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-p.webp",
     consumo: "Capitular ilustrada P del primer párrafo del tratado VI «Paridad y final de partida».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   {
     rel: "academia/capitular-t.webp",
     consumo: "Capitular ilustrada T del primer párrafo del tratado VII «Tempo y pases».",
-    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/Academia.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
+    evid: "src/web/contenido/academiaArte.ts (rutaCapitularAcademia); src/web/academia/AcademiaContenido.vue (capitularPrimera, rutaCapitularAcademia); src/web/academia/componentes/AcademiaLectura.vue (capitular, capitularPrimera)",
     estado: "en-uso",
   },
   // Lote 09: Condecoraciones (8 tipos × conseguida y bloqueada, 800 × 960 px, WebP con alfa).
@@ -1812,7 +1801,7 @@ const ORIGINALS = [
     w: 256,
     h: 256,
     alpha: true,
-    estado: "Origen de public/art/iconos/icono-como-jugar.webp (256 × 256 px)",
+    estado: "Sin consumidor; no servido en public/art/ (se conserva el original)",
   },
   {
     lote: "lote-04",
@@ -2661,7 +2650,7 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/academia/Academia.vue",
+    file: "src/web/academia/AcademiaContenido.vue",
     needles: ["rutaPortadaAcademia", "rutaCapitularAcademia"],
   },
   {
@@ -2732,10 +2721,6 @@ const CHECKS = [
     needles: ["recursos.retrato", "recursos.cuerpo", "contenidoFicha"],
   },
   {
-    file: "src/web/duelo/Lesson.vue",
-    needles: ["recursosIconos", "boton-icono", "iconos.anterior", "iconos.siguiente"],
-  },
-  {
     file: "src/web/contenido/iconos.ts",
     needles: [
       "iconos/icono-inicio.webp",
@@ -2778,7 +2763,7 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/web/duelo/Board.vue",
+    file: "src/web/duelo/TableroDuelo.vue",
     needles: [
       "board-marco",
       "--marco-tablero",

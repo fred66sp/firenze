@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import type { Partida } from "../../dominio/partida.ts";
 import { partidaTerminada } from "../../dominio/partida.ts";
 import type { AyudasPreferencias } from "../../persistencia/preferencias.ts";
@@ -15,7 +14,6 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (event: "abrir-leccion"): void;
   (event: "sugerir"): void;
   (event: "aviso"): void;
   (event: "deshacer"): void;
@@ -26,24 +24,12 @@ const emit = defineEmits<{
 
 const base = import.meta.env.BASE_URL;
 const iconos = recursosIconos(base);
-const jugarLessonButtonRef = ref<HTMLButtonElement | null>(null);
-
-defineExpose({ jugarLessonButtonRef });
 </script>
 
 <template>
   <section class="acciones-panel" aria-labelledby="titulo-acciones">
     <h4 id="titulo-acciones" class="acciones-titulo">Acciones</h4>
     <div class="juego-acciones">
-      <button
-        ref="jugarLessonButtonRef"
-        type="button"
-        class="boton secundario accion-ayuda"
-        @click="emit('abrir-leccion')"
-      >
-        <img class="boton-icono" :src="iconos.comoJugar" alt="" aria-hidden="true">
-        <span>Encerrar y voltear fichas</span>
-      </button>
       <button
         v-if="ayudas.sugerencias"
         class="boton secundario accion-ayuda"

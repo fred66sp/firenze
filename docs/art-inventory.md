@@ -1,6 +1,6 @@
 # Inventario de arte de FIRENZE
 
-Estado a 1 de enero de 2027. Este es el inventario canónico del arte de
+Estado a 2 de enero de 2027. Este es el inventario canónico del arte de
 FIRENZE: los recursos servidos desde `public/art/`, los originales conservados
 fuera del directorio servido en `docs/art/originals/`, su procedencia,
 transformaciones y el circuito de actualización con cada lote nuevo. El catálogo
@@ -9,13 +9,13 @@ y se regenera con `node tools/art-catalog/build.mjs`, siguiendo
 `tools/art-catalog/AGENTS.md`; el generador y la fuente LaTeX están versionados en
 `tools/art-catalog/`.
 
-Cifras vigentes: **128 recursos servidos** (124 imágenes y 4 vídeos), **128 en
+Cifras vigentes: **127 recursos servidos** (123 imágenes y 4 vídeos), **127 en
 uso visual**, **0 reservados**, **131 originales conservados** (127 PNG: 8 del
 lote 01, 8 del lote 02, 9 del lote 03, 33 del lote 04, 4 del lote 05, 30 del
 lote 06, 2 del lote 07, 16 del lote 08 y 16 del lote 09, no servidos, más 1
 original de colección `leather-original.png` de Connect IV; y 4 vídeos del lote
-10, dos diurnos y dos nocturnos) y **3 recursos sin consumidor** (`cartela-firenze.png`,
-`icono-candado.png` e `icono-estado-bloqueado.png`; estos dos últimos no se
+10, dos diurnos y dos nocturnos) y **4 recursos sin consumidor** (`cartela-firenze.png`,
+`icono-como-jugar.png`, `icono-candado.png` e `icono-estado-bloqueado.png`; estos tres últimos no se
 sirven pero conservan su original). Alfredo registró el 1 de enero de 2027 la
 aceptación visual de la portada animada (lote 10) («revisado visualmente y todo
 ok»).
@@ -53,18 +53,18 @@ Referencias permanentes de estructura, metodología y presentación: **Jade VI**
 | Tablero, fichas y barras | 5 | 5 | 0 | WebP con alfa |
 | Materiales y manuscrito | 5 | 5 | 0 | WebP con alfa, WebP sin alfa |
 | Escenas ambientales día/noche | 8 | 8 | 0 | WebP sin alfa |
-| Iconografía | 33 | 33 | 0 | WebP con alfa |
+| Iconografía | 32 | 32 | 0 | WebP con alfa |
 | Ornamentos y pie | 4 | 4 | 0 | WebP con alfa |
 | Elenco | 30 | 30 | 0 | WebP con alfa, WebP sin alfa |
 | Academia | 16 | 16 | 0 | WebP con alfa |
 | Condecoraciones | 16 | 16 | 0 | WebP con alfa |
 | Recursos audiovisuales | 4 | 4 | 0 | WebM (VP9) y MP4 (H.264) sin audio |
-| **Total** | **128** | **128** | **0** | |
+| **Total** | **127** | **127** | **0** | |
 
-Los 128 recursos servidos tienen uso visual confirmado y no queda ningún recurso
-reservado. Los 3 recursos sin consumidor (§4) no se sirven: la cartela
-ornamental y los dos iconos retirados (`icono-estado-bloqueado.png` e
-`icono-candado.png`), cuyos originales se conservan. Las ocho capitulares de
+Los 127 recursos servidos tienen uso visual confirmado y no queda ningún recurso
+reservado. Los 4 recursos sin consumidor (§4) no se sirven: la cartela
+ornamental y los tres iconos retirados (`icono-como-jugar.png`,
+`icono-estado-bloqueado.png` e `icono-candado.png`), cuyos originales se conservan. Las ocho capitulares de
 Academia están consumidas en los tratados (§2.9).
 
 ## 2. Arte servido por función
@@ -74,8 +74,8 @@ Los ficheros se sirven desde `public/art/`, `public/art/escenas/`,
 `public/art/ornamentos/`, `public/art/pie/`, `public/art/elenco/`,
 `public/art/academia/` y `public/art/condecoraciones/`; los vídeos se sirven
 desde `public/art/escenas/`. El peso es el tamaño real en disco en bytes y
-kibibytes (1 KiB = 1024 bytes); el total servido es 28 513 118 bytes
-(27 844,8 KiB) y los cuatro vídeos suman 12 488 618 bytes (12 195,9 KiB):
+kibibytes (1 KiB = 1024 bytes); el total servido es 28 489 494 bytes
+(27 821,8 KiB) y los cuatro vídeos suman 12 488 618 bytes (12 195,9 KiB):
 diurnos 5 757 000 bytes (5 622,1 KiB) y nocturnos 6 731 618 bytes
 (6 573,8 KiB).
 
@@ -124,15 +124,15 @@ las barras de turno (1200 × 207 px, burdeos) y marcador (1200 × 209 px, azul
 ultramar) se recortan de los márgenes transparentes de sus originales. El
 módulo `src/web/contenido/materiales.ts` define las diez rutas de materiales y la
 geometría del hueco (11,25 % + 77,5 % + 11,25 % = 100 %), y el componente
-`Board` se reutiliza en la portada, la preparación, Jugar y Academia (`src/web/academia/Academia.vue`) y en la lección (`src/web/duelo/Lesson.vue`). Las casillas se texturan con mármol (claras) y nogal (oscuras) (`src/web/estilos/11-board-pieces.css`), el marco se atenúa con un velo (`src/web/estilos/11-board-pieces.css`), las coordenadas van en medallones dentro del marco (`src/web/estilos/11-board-pieces.css`) y las fichas llevan aro, sombra y brillo con volteo animado (`src/web/estilos/11-board-pieces.css`); la barra de estado de tres zonas usa `barra-marcador` y `barra-turno` como `border-image` (`src/web/duelo/DueloMesa.vue`).
+`Board` se reutiliza en la portada, la preparación, Jugar y Academia (`src/web/academia/AcademiaContenido.vue`). Las casillas se texturan con mármol (claras) y nogal (oscuras) (`src/web/estilos/11-board-pieces.css`), el marco se atenúa con un velo (`src/web/estilos/11-board-pieces.css`), las coordenadas van en medallones dentro del marco (`src/web/estilos/11-board-pieces.css`) y las fichas llevan aro, sombra y brillo con volteo animado (`src/web/estilos/11-board-pieces.css`); la barra de estado de tres zonas usa `barra-marcador` y `barra-turno` como `border-image` (`src/web/duelo/DueloMesa.vue`).
 
 _5 recursos; 5 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
-| `tablero/marco-tablero.webp` | Marco o mesa del tablero 8×8, atenuado con un velo para que domine la superficie de juego; hueco interior transparente de 620 × 620 px donde se dibuja la cuadrícula, con coordenadas en medallón. | 800 × 800 px | WebP con alfa (4 bandas) | 107 474 | 105,0 | `docs/art/originals/lote-03/marco-tablero.png` | Sí | `src/web/duelo/Board.vue` (`--marco-tablero` en `estiloTablero` y `.board-marco`), `src/web/estilos/11-board-pieces.css` (`.board-marco` y `.board` con el hueco), `src/web/estilos/11-board-pieces.css` (`.board-marco::before`) y `src/web/contenido/materiales.ts` (`MATERIALES.marcoTablero`) |
-| `tablero/ficha-clara.webp` | Ficha clara de marfil con aro interior grabado; piezas blancas del tablero y muestra de blancas en la barra de estado. | 256 × 256 px | WebP con alfa (4 bandas) | 18 056 | 17,6 | `docs/art/originals/lote-03/ficha-clara.png` | Sí | `src/web/duelo/Board.vue` (`--ficha-clara`), `src/web/estilos/11-board-pieces.css` (`.piece` y `.piece--white`) y `src/web/duelo/DueloMesa.vue` (`.estado-turno-ficha`) |
-| `tablero/ficha-oscura.webp` | Ficha oscura de nogal con lirio estilizado; piezas negras del tablero y muestra de negras en la barra de estado. | 256 × 256 px | WebP con alfa (4 bandas) | 16 136 | 15,8 | `docs/art/originals/lote-03/ficha-oscura.png` | Sí | `src/web/duelo/Board.vue` (`--ficha-oscura`), `src/web/estilos/11-board-pieces.css` (`.piece--black`) y `src/web/duelo/DueloMesa.vue` (`.estado-turno-ficha`) |
+| `tablero/marco-tablero.webp` | Marco o mesa del tablero 8×8, atenuado con un velo para que domine la superficie de juego; hueco interior transparente de 620 × 620 px donde se dibuja la cuadrícula, con coordenadas en medallón. | 800 × 800 px | WebP con alfa (4 bandas) | 107 474 | 105,0 | `docs/art/originals/lote-03/marco-tablero.png` | Sí | `src/web/duelo/TableroDuelo.vue` (`--marco-tablero` en `estiloTablero` y `.board-marco`), `src/web/estilos/11-board-pieces.css` (`.board-marco` y `.board` con el hueco), `src/web/estilos/11-board-pieces.css` (`.board-marco::before`) y `src/web/contenido/materiales.ts` (`MATERIALES.marcoTablero`) |
+| `tablero/ficha-clara.webp` | Ficha clara de marfil con aro interior grabado; piezas blancas del tablero y muestra de blancas en la barra de estado. | 256 × 256 px | WebP con alfa (4 bandas) | 18 056 | 17,6 | `docs/art/originals/lote-03/ficha-clara.png` | Sí | `src/web/duelo/TableroDuelo.vue` (`--ficha-clara`), `src/web/estilos/11-board-pieces.css` (`.piece` y `.piece--white`) y `src/web/duelo/DueloMesa.vue` (`.estado-turno-ficha`) |
+| `tablero/ficha-oscura.webp` | Ficha oscura de nogal con lirio estilizado; piezas negras del tablero y muestra de negras en la barra de estado. | 256 × 256 px | WebP con alfa (4 bandas) | 16 136 | 15,8 | `docs/art/originals/lote-03/ficha-oscura.png` | Sí | `src/web/duelo/TableroDuelo.vue` (`--ficha-oscura`), `src/web/estilos/11-board-pieces.css` (`.piece--black`) y `src/web/duelo/DueloMesa.vue` (`.estado-turno-ficha`) |
 | `tablero/barra-turno.webp` | Barra burdeos ornamental del estado del duelo cuando juega el rival o la partida se pierde; usada como `border-image` en la barra de tres zonas. | 1200 × 207 px | WebP con alfa (4 bandas) | 61 792 | 60,3 | `docs/art/originals/lote-03/barra-turno.png` | Sí | `src/web/app/App.vue` (`--art-barra-turno`) y `src/web/duelo/DueloMesa.vue` (`.estado-turno` y su variante de turno rival o derrota) |
 | `tablero/barra-marcador.webp` | Barra azul ultramar ornamental del estado del duelo cuando juegas, ganas o empatas; usada como `border-image` en la barra de tres zonas, con el marcador de negras y blancas dentro. | 1200 × 209 px | WebP con alfa (4 bandas) | 56 312 | 55,0 | `docs/art/originals/lote-03/barra-marcador.png` | Sí | `src/web/app/App.vue` (`--art-barra-marcador`) y `src/web/duelo/DueloMesa.vue` (`.estado-turno`) |
 
@@ -157,8 +157,8 @@ _5 recursos; 5 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
-| `materiales/textura-nogal.webp` | Textura de nogal bajo velo del 92 % en el panel de cabecera de Jugar y en las casillas oscuras del tablero. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 169 114 | 165,2 | `docs/art/originals/lote-03/textura-nogal.png` | Sí | `src/web/app/App.vue` (`--art-textura-nogal`), `src/web/duelo/Board.vue` (`--textura-nogal`), `src/web/estilos/09-parchment-panels.css` y `src/web/estilos/11-board-pieces.css` (`.cell`) |
-| `materiales/textura-marmol.webp` | Textura de mármol bajo velo del 94 % en el panel de Progreso y en las casillas claras del tablero. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 28 876 | 28,2 | `docs/art/originals/lote-03/textura-marmol.png` | Sí | `src/web/app/App.vue` (`--art-textura-marmol`), `src/web/duelo/Board.vue` (`--textura-marmol`), `src/web/estilos/09-parchment-panels.css` y `src/web/estilos/11-board-pieces.css` (`.cell`) |
+| `materiales/textura-nogal.webp` | Textura de nogal bajo velo del 92 % en el panel de cabecera de Jugar y en las casillas oscuras del tablero. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 169 114 | 165,2 | `docs/art/originals/lote-03/textura-nogal.png` | Sí | `src/web/app/App.vue` (`--art-textura-nogal`), `src/web/duelo/TableroDuelo.vue` (`--textura-nogal`), `src/web/estilos/09-parchment-panels.css` y `src/web/estilos/11-board-pieces.css` (`.cell`) |
+| `materiales/textura-marmol.webp` | Textura de mármol bajo velo del 94 % en el panel de Progreso y en las casillas claras del tablero. | 1024 × 1024 px | WebP sin alfa (3 bandas) | 28 876 | 28,2 | `docs/art/originals/lote-03/textura-marmol.png` | Sí | `src/web/app/App.vue` (`--art-textura-marmol`), `src/web/duelo/TableroDuelo.vue` (`--textura-marmol`), `src/web/estilos/09-parchment-panels.css` y `src/web/estilos/11-board-pieces.css` (`.cell`) |
 | `materiales/textura-cuero.webp` | Textura de cuero bajo velo del 92 % en el panel de Configuración. | 512 × 512 px | WebP con alfa (4 bandas) | 71 928 | 70,2 | `docs/art/originals/lote-03/textura-cuero.png` | Sí | `src/web/app/App.vue` (`--art-textura-cuero`) y `src/web/estilos/09-parchment-panels.css` (`.vista--configuracion .vista-panel`) |
 | `materiales/textura-cuero-tenido.webp` | Cuero teñido de colección (Connect IV) repetido como mosaico en los paneles de personalidades y adversarios y en la columna de ilustración de la ficha narrativa. | 300 × 300 px | WebP con alfa (4 bandas) | 57 690 | 56,3 | `docs/art/originals/coleccion/leather-original.png` | Sí | `src/web/contenido/materiales.ts` (`MATERIALES.texturaCueroTenido` y `recursosMateriales`), `src/web/app/App.vue` (`--art-cuero-tenido` en `estiloRecursos`), `src/web/comun/PanelElenco.vue`, `src/web/duelo/PanelDuelo.vue`, `src/web/comun/FichaPersonaje.vue` y `src/web/tema.css` |
 | `materiales/manuscrito-base.webp` | Fondo editorial del panel de Academia, con el contenido en HTML. | 1086 × 1448 px | WebP sin alfa (3 bandas) | 226 844 | 221,5 | `docs/art/originals/lote-03/manuscrito-base.png` | Sí | `src/web/app/App.vue` (`--art-manuscrito`) y `src/web/estilos/09-parchment-panels.css` (`.vista--academia .vista-panel`, con variante oscura) |
@@ -201,9 +201,9 @@ por `src/web/escenas.test.ts` (3 pruebas).
 
 ### 2.6 Iconografía
 
-Treinta y tres iconos: los 31 del lote 04 y los 2 del lote 07, todos de
+Treinta y dos iconos: los 30 del lote 04 y los 2 del lote 07, todos de
 256 × 256 px y WebP con alfa (4 bandas), sin reescalar desde sus originales. Se
-sirven desde `public/art/iconos/`. El módulo `src/web/contenido/iconos.ts` declara las 33
+sirven desde `public/art/iconos/`. El módulo `src/web/contenido/iconos.ts` declara las 32
 claves (`ICONOS`), la tabla `ICONO_APARIENCIA` y las utilidades `rutaIcono` y
 `recursosIconos`. La hoja `src/web/estilos/08-buttons.css` define la base `.boton`
 (`src/web/estilos/08-buttons.css`) y el icono `.boton-icono` de 22 px
@@ -212,8 +212,8 @@ claves (`ICONOS`), la tabla `ICONO_APARIENCIA` y las utilidades `rutaIcono` y
 (`.accion-cabecera`, `44 × 44 px` con `.boton-icono` de 24 px) usan
 `src/web/estilos/03-nav-band.css`.
 
-Los 33 iconos tienen consumo visual hoy. Los dos iconos de bloqueo del lote 04
-(`icono-estado-bloqueado` e `icono-candado`) carecían de consumidor visual y se
+Los 32 iconos tienen consumo visual hoy. Los tres iconos retirados del lote 04
+(`icono-como-jugar`, `icono-estado-bloqueado` e `icono-candado`) carecían de consumidor visual y se
 retiraron de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
 `src/web/contenido/iconos.ts`; sus originales se conservan sin servir (§3 y §4). En la
 Academia se consumen `icono-reiniciar`, `icono-comprobar`
@@ -233,7 +233,7 @@ el diálogo de ficha y en los paneles del elenco; los dos iconos del lote 07
 (`icono-personaje` e `icono-adversario`) identifican los paneles de
 personalidades y adversarios de la portada.
 
-_33 recursos; 33 en uso, 0 sin uso visual._
+_32 recursos; 32 en uso, 0 sin uso visual._
 
 | Fichero | Función | Dimensiones | Formato | Peso (bytes) | Peso (KiB) | Origen | Uso visual | Evidencia de consumo visual |
 |---|---|---|---|---|---|---|---|---|
@@ -249,15 +249,14 @@ _33 recursos; 33 en uso, 0 sin uso visual._
 | `iconos/icono-tema-oscuro.webp` | Tema oscuro en el botón de apariencia de la cabecera y en el selector de Configuración. | 256 × 256 px | WebP con alfa (4 bandas) | 16 812 | 16,4 | `docs/art/originals/lote-04/icono-tema-oscuro.png` | Sí | `src/web/contenido/iconos.ts` (`ICONO_APARIENCIA.oscuro`), `src/web/app/App.vue` (`iconoApariencia`), `src/web/app/App.vue` (botón de apariencia de la cabecera que cicla con `ciclarApariencia`) y `src/web/duelo/preparacion/ReglasPreparacion.vue` (selector de Configuración) |
 | `iconos/icono-continuar.webp` | Continuar una partida recuperable. | 256 × 256 px | WebP con alfa (4 bandas) | 23 586 | 23,0 | `docs/art/originals/lote-04/icono-continuar.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.continuar` y `recursosIconos`), `src/web/app/VistaInicio.vue` (botón «Continuar partida» del hero con `iconos.continuar`) y `src/web/estilos/21-home.css` (`.continuar` y `.continuar .boton-icono`) |
 | `iconos/icono-cerrar.webp` | Cerrar diálogos y paneles y salir del duelo. | 256 × 256 px | WebP con alfa (4 bandas) | 20 896 | 20,4 | `docs/art/originals/lote-04/icono-cerrar.png` | Sí | `src/web/comun/FichaPersonaje.vue` (botón de cierre con `iconos.cerrar`), `src/web/duelo/DueloCabecera.vue` (salida de la cabecera del duelo) y `src/web/contenido/iconos.ts` (`ICONOS.cerrar`) |
-| `iconos/icono-anterior.webp` | Paso o página anterior. | 256 × 256 px | WebP con alfa (4 bandas) | 12 608 | 12,3 | `docs/art/originals/lote-04/icono-anterior.png` | Sí | `src/web/duelo/Lesson.vue` (botón «Volver» de la lección, con `volverLabel`) y `src/web/duelo/Lesson.vue` (`recursosIconos`), y `src/web/comun/FichaPersonaje.vue` (flecha lateral con `iconos.anterior`) |
-| `iconos/icono-siguiente.webp` | Paso o página siguiente. | 256 × 256 px | WebP con alfa (4 bandas) | 12 220 | 11,9 | `docs/art/originals/lote-04/icono-siguiente.png` | Sí | `src/web/duelo/Lesson.vue` (botón «Ejecutar demostración») y `src/web/duelo/Lesson.vue` (`recursosIconos`), y `src/web/comun/FichaPersonaje.vue` (flecha lateral con `iconos.siguiente`) |
+| `iconos/icono-anterior.webp` | Paso o página anterior. | 256 × 256 px | WebP con alfa (4 bandas) | 12 608 | 12,3 | `docs/art/originals/lote-04/icono-anterior.png` | Sí | `src/web/comun/FichaPersonaje.vue` (flecha lateral con `iconos.anterior`) |
+| `iconos/icono-siguiente.webp` | Paso o página siguiente. | 256 × 256 px | WebP con alfa (4 bandas) | 12 220 | 11,9 | `docs/art/originals/lote-04/icono-siguiente.png` | Sí | `src/web/comun/FichaPersonaje.vue` (flecha lateral con `iconos.siguiente`) |
 | `iconos/icono-confirmar.webp` | Confirmar una acción o un diálogo. | 256 × 256 px | WebP con alfa (4 bandas) | 13 018 | 12,7 | `docs/art/originals/lote-04/icono-confirmar.png` | Sí | `src/web/comun/PanelElenco.vue` (distintivo de figura seleccionada con `iconos.confirmar`), `src/web/comun/FichaPersonaje.vue` (botón «Elegir» con `iconos.confirmar`) y `src/web/contenido/iconos.ts` (`ICONOS.confirmar`) |
 | `iconos/icono-sugerencia.webp` | Mostrar una sugerencia de jugada y el mensaje de ayuda del duelo. | 256 × 256 px | WebP con alfa (4 bandas) | 13 846 | 13,5 | `docs/art/originals/lote-04/icono-sugerencia.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.sugerencia`), `src/web/duelo/DueloMensajes.vue` y `src/web/duelo/DueloAcciones.vue` (icono del aviso de sugerencia) y `src/web/duelo/DueloAcciones.vue` (botón «Sugerir jugada») |
 | `iconos/icono-aviso.webp` | Mostrar un aviso de jugada y del pase o del error. | 256 × 256 px | WebP con alfa (4 bandas) | 15 042 | 14,7 | `docs/art/originals/lote-04/icono-aviso.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.aviso`), `src/web/duelo/DueloMensajes.vue` y `src/web/duelo/DueloAcciones.vue` (avisos del duelo) y `src/web/app/App.vue` (`illegalNotice`, `avisoMaquina` y `saveNotice`) |
 | `iconos/icono-deshacer.webp` | Deshacer la última jugada en entrenamiento. | 256 × 256 px | WebP con alfa (4 bandas) | 15 444 | 15,1 | `docs/art/originals/lote-04/icono-deshacer.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.deshacer`) y `src/web/duelo/DueloAcciones.vue` (botón «Deshacer») |
 | `iconos/icono-abandonar.webp` | Salir al inicio y abandonar la partida en curso. | 256 × 256 px | WebP con alfa (4 bandas) | 19 974 | 19,5 | `docs/art/originals/lote-04/icono-abandonar.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.abandonar`) y `src/web/duelo/DueloAcciones.vue` (botón «Salir al inicio») |
 | `iconos/icono-nueva-partida.webp` | Iniciar una nueva partida. | 256 × 256 px | WebP con alfa (4 bandas) | 17 078 | 16,7 | `docs/art/originals/lote-04/icono-nueva-partida.png` | Sí | `src/web/duelo/DueloAcciones.vue` (botón «Jugar de nuevo» con `iconos.nuevaPartida`) |
-| `iconos/icono-como-jugar.webp` | Abrir la ayuda breve de cómo se juega desde el duelo. | 256 × 256 px | WebP con alfa (4 bandas) | 23 624 | 23,1 | `docs/art/originals/lote-04/icono-como-jugar.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.comoJugar`), `src/web/duelo/DueloAcciones.vue` (botón «Encerrar y voltear fichas» del duelo, `iconos.comoJugar`) |
 | `iconos/icono-reiniciar.webp` | Reiniciar la demostración o el ejercicio de la Academia. | 256 × 256 px | WebP con alfa (4 bandas) | 19 284 | 18,8 | `docs/art/originals/lote-04/icono-reiniciar.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.reiniciar`) y `src/web/academia/componentes/AcademiaDemoPanel.vue` y `src/web/academia/componentes/AcademiaPracticaPanel.vue` (botones «Reiniciar» de demostración y ejercicio, `iconos.reiniciar`) |
 | `iconos/icono-comprobar.webp` | Comprobar la solución del ejercicio. | 256 × 256 px | WebP con alfa (4 bandas) | 16 724 | 16,3 | `docs/art/originals/lote-04/icono-comprobar.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.comprobar`) y `src/web/academia/componentes/AcademiaPracticaPanel.vue` (botón «Comprobar» del ejercicio, `iconos.comprobar`) |
 | `iconos/icono-ver-solucion.webp` | Mostrar la solución del ejercicio. | 256 × 256 px | WebP con alfa (4 bandas) | 21 742 | 21,2 | `docs/art/originals/lote-04/icono-ver-solucion.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.verSolucion`) y `src/web/academia/componentes/AcademiaPracticaPanel.vue` (botón «Ver solución» del ejercicio, `iconos.verSolucion`) |
@@ -271,10 +270,10 @@ _33 recursos; 33 en uso, 0 sin uso visual._
 | `iconos/icono-personaje.webp` | Personalidades del elenco: cabecera de su panel y botón «Elegir personalidad». | 256 × 256 px | WebP con alfa (4 bandas) | 14 642 | 14,3 | `docs/art/originals/lote-07/icono-personaje.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.personaje` y `recursosIconos`), `src/web/comun/PanelElenco.vue` (`iconoGrupo` en cabecera y botón) y `src/web/app/VistaInicio.vue` (portada) |
 | `iconos/icono-adversario.webp` | Adversarios del elenco: cabecera de su panel y botón «Elegir adversario». | 256 × 256 px | WebP con alfa (4 bandas) | 15 470 | 15,1 | `docs/art/originals/lote-07/icono-adversario.png` | Sí | `src/web/contenido/iconos.ts` (`ICONOS.adversario` y `recursosIconos`), `src/web/comun/PanelElenco.vue` (`iconoGrupo` en cabecera y botón) y `src/web/app/VistaInicio.vue` (portada) |
 
-Suma de los 33 recursos: 605 954 bytes (591,8 KiB). `src/web/iconos.test.ts`
-(3 pruebas) verifica las 33 claves de `ICONOS`, la existencia de los 33 ficheros
+Suma de los 32 recursos: 582 330 bytes (568,7 KiB). `src/web/iconos.test.ts`
+(3 pruebas) verifica las 32 claves de `ICONOS`, la existencia de los 32 ficheros
 en `public/art/iconos/` y la coincidencia de nombres con las tablas de
-`docs/art-requests/04-iconografia.md` (33 solicitados menos los dos retirados)
+`docs/art-requests/04-iconografia.md` (33 solicitados menos los tres retirados)
 y `docs/art-requests/07-iconos-elenco.md` (2).
 
 ### 2.7 Ornamentos y pie
@@ -285,8 +284,7 @@ en `public/art/pie/`. El módulo `src/web/contenido/ornamentos.ts` declara las c
 (`ORNAMENTOS`), la ruta `rutaOrnamento` y `recursosOrnamentos`.
 
 El **pie común** (`src/web/app/PieFirenze.vue`) muestra el separador sobre la banda y
-se monta en `src/web/app/App.vue` al pie de las cinco secciones, oculto cuando la
-lección está abierta (`v-if="!lessonOpen"`, `src/web/app/App.vue`); la banda mide
+se monta en `src/web/app/App.vue` al pie de las cinco secciones; la banda mide
 el ancho completo con tope de 1000 px (`src/web/estilos/17-footer.css`). Los
 **paneles ornamentados** (`.panel-ornamentado`) son la cabecera de Jugar
 (`.vista-cabecera`) y el panel de Academia, Progreso y Configuración
@@ -398,17 +396,17 @@ Academia: `src/web/contenido/academiaArte.ts` declara `PORTADAS_ACADEMIA`,
 romano y el título de `TRATADOS`; `src/web/app/App.vue` las recorre en la rejilla de
 tratados de la portada (`src/web/app/VistaInicio.vue`) y cada botón abre el
 tratado correspondiente con `abrirAcademia` (`src/web/app/App.vue`), y
-`src/web/academia/Academia.vue` muestra cada portada en el índice y en la cabecera del
+`src/web/academia/AcademiaContenido.vue` muestra cada portada en el índice y en la cabecera del
 tratado (`src/web/academia/componentes/AcademiaIndice.vue` y `src/web/academia/componentes/AcademiaCabeceraLeccion.vue`). Las ocho **capitulares**
 tienen consumo visual como inicial del primer párrafo de su tratado:
 `src/web/contenido/academiaArte.ts` declara `CAPITULARES_ACADEMIA` y
 `rutaCapitularAcademia` (`src/web/contenido/academiaArte.ts`), y
-`src/web/academia/Academia.vue` resuelve `capitularPrimera` y la muestra en
-`img.capitular` cuando la inicial del párrafo coincide (`src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue`).
-`src/web/academia/componentes/AcademiaIndice.vue` y `src/web/academia/Academia.vue` aplican los acentos
+`src/web/academia/AcademiaContenido.vue` resuelve `capitularPrimera` y la muestra en
+`img.capitular` cuando la inicial del párrafo coincide (`src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue`).
+`src/web/academia/componentes/AcademiaIndice.vue` y `src/web/academia/AcademiaContenido.vue` aplican los acentos
 por tratado con los tokens
 `--fz-academia-*` de `src/web/tema.css` y las tarjetas sin marcos; el precache
-PWA (`public/sw.js`) incluye las dieciséis piezas entre los 124 recursos
+PWA (`public/sw.js`) incluye las dieciséis piezas entre los 123 recursos
 de imagen servidos.
 
 _16 recursos; 16 en uso, 0 sin uso visual._
@@ -423,19 +421,19 @@ _16 recursos; 16 en uso, 0 sin uso visual._
 | `art/academia/academia-06-paridad-y-final-de-partida.webp` | Portada del tratado VI «Paridad y final de partida»: tablero casi lleno con pocas casillas libres y casillas pares contadas como cuentas de ábaco. | 1200 × 1600 px | WebP con alfa (4 bandas) | 325 136 | 317,5 | `docs/art/originals/lote-08/academia-06-paridad-y-final-de-partida.png` | Sí | `src/web/contenido/academiaArte.ts` (`PORTADAS_ACADEMIA`, `rutaPortadaAcademia` y `portadasTratados`), `src/web/app/VistaInicio.vue` y `src/web/app/App.vue` (rejilla de la portada de Inicio y apertura del tratado) y `src/web/academia/componentes/AcademiaIndice.vue` y `src/web/academia/componentes/AcademiaCabeceraLeccion.vue` (índice y cabecera del tratado) |
 | `art/academia/academia-07-tempo-y-pases.webp` | Portada del tratado VII «Tempo y pases»: reloj de arena renacentista junto a un tablero donde un bando cede el turno. | 1200 × 1600 px | WebP con alfa (4 bandas) | 346 342 | 338,2 | `docs/art/originals/lote-08/academia-07-tempo-y-pases.png` | Sí | `src/web/contenido/academiaArte.ts` (`PORTADAS_ACADEMIA`, `rutaPortadaAcademia` y `portadasTratados`), `src/web/app/VistaInicio.vue` y `src/web/app/App.vue` (rejilla de la portada de Inicio y apertura del tratado) y `src/web/academia/componentes/AcademiaIndice.vue` y `src/web/academia/componentes/AcademiaCabeceraLeccion.vue` (índice y cabecera del tratado) |
 | `art/academia/academia-08-apertura-y-plan.webp` | Portada del tratado VIII «Apertura y plan de partida»: cuatro primeras jugadas trazadas con compás sobre el tablero y un plano de Florencia con el lirio. | 1200 × 1600 px | WebP con alfa (4 bandas) | 390 528 | 381,4 | `docs/art/originals/lote-08/academia-08-apertura-y-plan.png` | Sí | `src/web/contenido/academiaArte.ts` (`PORTADAS_ACADEMIA`, `rutaPortadaAcademia` y `portadasTratados`), `src/web/app/VistaInicio.vue` y `src/web/app/App.vue` (rejilla de la portada de Inicio y apertura del tratado) y `src/web/academia/componentes/AcademiaIndice.vue` y `src/web/academia/componentes/AcademiaCabeceraLeccion.vue` (índice y cabecera del tratado) |
-| `art/academia/capitular-a.webp` | Capitular ilustrada del tratado VIII «Apertura y plan de partida» con la letra mayúscula A como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 74 708 | 73,0 | `docs/art/originals/lote-08/capitular-a.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-c.webp` | Capitular ilustrada del tratado III «Casillas envenenadas: la X y la C» con la letra mayúscula C como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 51 962 | 50,7 | `docs/art/originals/lote-08/capitular-c.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-e.webp` | Capitular ilustrada del tratado I «Encerrar y voltear fichas» con la letra mayúscula E como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 66 286 | 64,7 | `docs/art/originals/lote-08/capitular-e.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-f.webp` | Capitular ilustrada del tratado V «La frontera: no exponer fichas» con la letra mayúscula F como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 56 094 | 54,8 | `docs/art/originals/lote-08/capitular-f.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-l.webp` | Capitular ilustrada del tratado II «Las esquinas y las fichas estables» con la letra mayúscula L como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 51 468 | 50,3 | `docs/art/originals/lote-08/capitular-l.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-m.webp` | Capitular ilustrada del tratado IV «Movilidad: las opciones del rival» con la letra mayúscula M como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 96 240 | 94,0 | `docs/art/originals/lote-08/capitular-m.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-p.webp` | Capitular ilustrada del tratado VI «Paridad y final de partida» con la letra mayúscula P como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 71 144 | 69,5 | `docs/art/originals/lote-08/capitular-p.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
-| `art/academia/capitular-t.webp` | Capitular ilustrada del tratado VII «Tempo y pases» con la letra mayúscula T como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 69 232 | 67,6 | `docs/art/originals/lote-08/capitular-t.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/Academia.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-a.webp` | Capitular ilustrada del tratado VIII «Apertura y plan de partida» con la letra mayúscula A como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 74 708 | 73,0 | `docs/art/originals/lote-08/capitular-a.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-c.webp` | Capitular ilustrada del tratado III «Casillas envenenadas: la X y la C» con la letra mayúscula C como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 51 962 | 50,7 | `docs/art/originals/lote-08/capitular-c.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-e.webp` | Capitular ilustrada del tratado I «Encerrar y voltear fichas» con la letra mayúscula E como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 66 286 | 64,7 | `docs/art/originals/lote-08/capitular-e.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-f.webp` | Capitular ilustrada del tratado V «La frontera: no exponer fichas» con la letra mayúscula F como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 56 094 | 54,8 | `docs/art/originals/lote-08/capitular-f.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-l.webp` | Capitular ilustrada del tratado II «Las esquinas y las fichas estables» con la letra mayúscula L como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 51 468 | 50,3 | `docs/art/originals/lote-08/capitular-l.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-m.webp` | Capitular ilustrada del tratado IV «Movilidad: las opciones del rival» con la letra mayúscula M como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 96 240 | 94,0 | `docs/art/originals/lote-08/capitular-m.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-p.webp` | Capitular ilustrada del tratado VI «Paridad y final de partida» con la letra mayúscula P como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 71 144 | 69,5 | `docs/art/originals/lote-08/capitular-p.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
+| `art/academia/capitular-t.webp` | Capitular ilustrada del tratado VII «Tempo y pases» con la letra mayúscula T como única letra de la pieza. | 512 × 512 px | WebP con alfa (4 bandas) | 69 232 | 67,6 | `docs/art/originals/lote-08/capitular-t.png` | Sí | `src/web/contenido/academiaArte.ts` (`CAPITULARES_ACADEMIA` y `rutaCapitularAcademia`), `src/web/academia/AcademiaContenido.vue` y `src/web/academia/componentes/AcademiaLectura.vue` (`capitularPrimera` e `img.capitular` como inicial del primer párrafo) y `public/sw.js` (precache) |
 
 Suma de los 16 recursos: 3 369 846 bytes (3290,9 KiB): portadas 2 832 712 bytes
 (2766,3 KiB) y capitulares 537 134 bytes (524,5 KiB). `src/web/contenido/academiaArte.ts`
 resuelve las ocho portadas y las ocho capitulares consumidas en la portada de
-Inicio y en la interfaz de la Academia (`src/web/academia/Academia.vue`).
+Inicio y en la interfaz de la Academia (`src/web/academia/AcademiaContenido.vue`).
 
 ### 2.10 Condecoraciones
 
@@ -635,7 +633,7 @@ coinciden por SHA-256 con las entradas del ZIP.
 | `docs/art/originals/lote-04/icono-aviso.png` | 256 × 256 px | PNG RGBA (4 bandas) | 62 669 | 61,2 | `91102be494289562b164944ddeb1f10cc21f3913ad2119a00eae8848b87436ec` | Origen de `public/art/iconos/icono-aviso.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-candado.png` | 256 × 256 px | PNG RGBA (4 bandas) | 73 721 | 72,0 | `8a0566634299d1146b8090ad89bf718a8787c4d1de6aae68e3bac2dc2b765e6d` | Sin consumidor; no se sirve (ver §4) |
 | `docs/art/originals/lote-04/icono-cerrar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 87 954 | 85,9 | `6772949bff46df2b2aca4d7b0f02c17e7224b1ec96dc12d41edd05441541e333` | Origen de `public/art/iconos/icono-cerrar.webp`; no se sirve |
-| `docs/art/originals/lote-04/icono-como-jugar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 96 882 | 94,6 | `c4b5ae11562ab4783a06f4c4c8dceac8796136d6fb0e8d0c0a3232e54cd49c33` | Origen de `public/art/iconos/icono-como-jugar.webp`; no se sirve |
+| `docs/art/originals/lote-04/icono-como-jugar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 96 882 | 94,6 | `c4b5ae11562ab4783a06f4c4c8dceac8796136d6fb0e8d0c0a3232e54cd49c33` | Sin consumidor; no se sirve (ver §4) |
 | `docs/art/originals/lote-04/icono-comprobar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 76 138 | 74,4 | `e14f08f95fa4c491f874fb20425f58719ce3a30972e22f97d3724d6add39a7c8` | Origen de `public/art/iconos/icono-comprobar.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-configuracion.png` | 256 × 256 px | PNG RGBA (4 bandas) | 79 331 | 77,5 | `125cd99851cf022926bc2eb51e2b69fd6f307e5ae8aadd1a46333260e6b1489a` | Origen de `public/art/iconos/icono-configuracion.webp`; no se sirve |
 | `docs/art/originals/lote-04/icono-confirmar.png` | 256 × 256 px | PNG RGBA (4 bandas) | 49 572 | 48,4 | `7ee2b1b08e0770ea0b761657e8b596c06dca8564035be0684dfb52b1c5d2b64f` | Origen de `public/art/iconos/icono-confirmar.webp`; no se sirve |
@@ -833,7 +831,7 @@ Notas de correspondencia con la solicitud 08
 - Se conservan íntegros y se sirven sin reescalar con `vips copy ... [Q=82]`.
 - Las 8 portadas y las 8 capitulares tienen consumo visual en la portada de
   Inicio y en la interfaz de la Academia; las capitulares son la inicial del
-  primer párrafo de su tratado (`src/web/academia/Academia.vue`).
+  primer párrafo de su tratado (`src/web/academia/AcademiaContenido.vue`).
 - Alfredo registró el 1 de enero de 2027 la aceptación visual del lote 08
   («ya está todo revisado y ok») y aceptó visualmente la interfaz de la Academia
   el 1 de enero de 2027 («revisado y ok»).
@@ -918,6 +916,11 @@ es el origen de la textura de cuero teñido compartida.
   vista futura necesita una cartela propia con consumidor real y Alfredo lo
   aprueba. Entonces pasará a `public/art/`, figurará en §2 con su evidencia de
   consumo y se regenerará el catálogo.
+- **`icono-como-jugar.png`** (`docs/art/originals/lote-04/icono-como-jugar.png`):
+  original conservado, no servido en `public/art/` y sin consumidor visual. Se
+  retiró de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
+  `src/web/contenido/iconos.ts` al retirarse del duelo el botón «Encerrar y
+  voltear fichas» y su vista de lección, que eran su único consumidor.
 - **`icono-estado-bloqueado.png`** (`docs/art/originals/lote-04/icono-estado-bloqueado.png`):
   original conservado, no servido en `public/art/` y sin consumidor visual. Se
   retiró de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
@@ -927,7 +930,7 @@ es el origen de la textura de cuero teñido compartida.
   retiró de `public/art/iconos/`, de `public/sw.js` (`ARTE`) y de
   `src/web/contenido/iconos.ts` por no existir vistas de bloqueo que lo consuman. El
   candado no se usa en la vitrina de honores (las tarjetas bloqueadas se
-  distinguen por estado y tooltip). Ninguno de los 128 recursos servidos carece
+  distinguen por estado y tooltip). Ninguno de los 127 recursos servidos carece
   de consumo visual comprobado en el código.
 
 ## 5. Procedencia y transformaciones reproducibles
@@ -1093,7 +1096,6 @@ SHA-256 de los recursos servidos:
 | `public/art/iconos/icono-anterior.webp` | `61479c05bdbd792df8440e3f5f59f6863d94795203b8e5a2ca8030dd665fce66` |
 | `public/art/iconos/icono-aviso.webp` | `e34312e71d8e5a0301bb14f159dfb2d57a2be0deb3afbe0872901ff9d482c615` |
 | `public/art/iconos/icono-cerrar.webp` | `89104e94c7a93324bcc1b880421695c27395a0370fff027ea3c3afc03500bb63` |
-| `public/art/iconos/icono-como-jugar.webp` | `e0a22f553f10554e2f45632990c0899c6f73970d6479f2977ae83fc8c6ac1298` |
 | `public/art/iconos/icono-comprobar.webp` | `b8e754192bfec36a7ed8d7706489a30b47760a3141c122527a36ec156e6828cf` |
 | `public/art/iconos/icono-configuracion.webp` | `884ef61a6780b3dd8d1f72a8ced9305a2fed871d3fefa4719b92a85faf4bbb82` |
 | `public/art/iconos/icono-confirmar.webp` | `9eda0680a6868760e4a4c1a3bad1064d39cb1f102f0fef9bfd34d1e07e33e695` |
@@ -1345,8 +1347,8 @@ aplicar este procedimiento.
   Se integran con `background-size: cover` sin deformar, por lo que en pantallas
   de proporción distinta se recorta parte del encuadre.
 - La verificación del consumo en este inventario es **estática** (referencias
-  en `index.html`, `src/web/app/App.vue`, `src/web/academia/Academia.vue`, `src/web/duelo/Board.vue`,
-  `src/web/contenido/academiaArte.ts`, `src/web/duelo/Lesson.vue`,
+  en `index.html`, `src/web/app/App.vue`, `src/web/academia/AcademiaContenido.vue`, `src/web/duelo/TableroDuelo.vue`,
+  `src/web/contenido/academiaArte.ts`,
   `src/web/contenido/escenas.ts`, `src/web/contenido/materiales.ts`, `src/web/contenido/iconos.ts`,
   `src/web/contenido/ornamentos.ts`, `src/web/contenido/elenco.ts`, `src/web/contenido/condecoraciones.ts`,
   `src/web/contenido/fichas.ts`, `src/web/comun/PanelElenco.vue`, `src/web/duelo/PanelDuelo.vue`,
@@ -1358,13 +1360,13 @@ aplicar este procedimiento.
 - **Aceptación visual de la portada animada (lote 10)**: registrada por Alfredo
   el 1 de enero de 2027 («revisado visualmente y todo ok»). Las pruebas
   automáticas, el typecheck y el build no sustituyen esa revisión.
-- **Precache PWA**: el service worker precachea los 124 recursos de imagen
-  servidos desde `public/art/` (incluidos los 33 iconos, los 3 ornamentos, la
+- **Precache PWA**: el service worker precachea los 123 recursos de imagen
+  servidos desde `public/art/` (incluidos los 32 iconos, los 3 ornamentos, la
   banda del pie, el cuero teñido, las 30 piezas del elenco, las 16 piezas de
   Academia y las 16 condecoraciones) y los assets del build (descubiertos del
   `index.html` construido y de las importaciones de sus chunks); el array `ARTE`
-  de `public/sw.js` tiene 124 entradas y `src/web/pwa.test.ts` exige que
-  coincida con los 124 recursos de imagen de `public/art/`, por lo que un
+  de `public/sw.js` tiene 123 entradas y `src/web/pwa.test.ts` exige que
+  coincida con los 123 recursos de imagen de `public/art/`, por lo que un
   recurso nuevo o retirado obliga a actualizarlo. Además precachea los dos WebM
   de la portada mediante `VIDEO` (`const VIDEO =
   ["art/escenas/portada-dia-v1.webm", "art/escenas/portada-noche-v2.webm"]`);
@@ -1386,8 +1388,8 @@ aplicar este procedimiento.
     navegador está registrada en `fz-16`, en el tablero local).
 - El catálogo visual `.explanations/art-catalog/firenze-asset-catalog.pdf` se
   regenera con `node tools/art-catalog/build.mjs` y debe reflejar este
-  inventario: los 128 recursos servidos, los 128 en uso, los 0 reservados, los
-  131 originales conservados y los 3 recursos sin consumidor (la cartela y los dos
+  inventario: los 127 recursos servidos, los 127 en uso, los 0 reservados, los
+  131 originales conservados y los 4 recursos sin consumidor (la cartela y los tres
   iconos retirados). Las instrucciones de actualización están en
   `tools/art-catalog/AGENTS.md` (versionado, junto con el generador y la fuente
   LaTeX) y el procedimiento en §6; `.explanations/art-catalog/` es salida local
@@ -1431,8 +1433,8 @@ aplicar este procedimiento.
   9 850 340 bytes, `Overfull: 0` (`Underfull: 73`) y `.tex` idempotente
   (`065b77e2332ebf745341571dbc4898373734198c530f8bd5d8689c44e2513aa2`); el
   catálogo tiene 129 miniaturas (124 recursos de imagen, 4 vídeos con miniatura
-  derivada de su póster y la cartela). Recuento vigente del inventario: 128 recursos
-  servidos, 128 en uso visual, 0 reservados, 131 originales y 3 recursos sin
+  derivada de su póster y la cartela). Recuento vigente del inventario: 127 recursos
+  servidos, 127 en uso visual, 0 reservados, 131 originales y 4 recursos sin
   consumidor; la interfaz de la Academia consume las ocho portadas y
   las ocho capitulares y los iconos `reiniciar`, `comprobar` y `ver-solucion`.
   La revisión en navegador de la interfaz de Academia está registrada en `fz-16`
@@ -1877,7 +1879,7 @@ Comprobaciones del refinamiento visual del duelo y del inventario (ejecutadas el
   se usa además en la salida de la cabecera.
 - Citas `path:línea` de `docs/art-inventory.md` y `tools/art-catalog/build.mjs`
   recalculadas contra el árbol actual (cambio de contenido y desplazamientos de
-  `src/web/app/App.vue`, `src/web/styles.css`, `src/web/duelo/Board.vue`,
+  `src/web/app/App.vue`, `src/web/styles.css`, `src/web/duelo/TableroDuelo.vue`,
   `src/web/duelo/PanelDuelo.vue` y `src/web/duelo/PreparacionPartida.vue`): validador
   propio → 331 citas en el inventario y 394 en `build.mjs` dentro de rango, en
   línea no vacía y sin rangos invertidos, 0 fallos. Las filas de tablero,

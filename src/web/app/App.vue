@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { ColorElegido, ModoJuego, Resultado } from "../../dominio/partida.ts";
-import { partidaTerminada, puntuacion, turnoHumano } from "../../dominio/partida.ts";
+import { puntuacion, turnoHumano } from "../../dominio/partida.ts";
 import type { Serie } from "../../dominio/serie.ts";
 import { resultadoSerie, serieTerminada } from "../../dominio/serie.ts";
 import type { NivelIa } from "../../ia/niveles.ts";
@@ -19,6 +19,7 @@ import { crearAlmacenNavegador } from "../comun/almacenNavegador.ts";
 import { aplicarApariencia, siguienteApariencia } from "../comun/apariencia.ts";
 import DialogoConfirmacion from "../comun/DialogoConfirmacion.vue";
 import FichaPersonaje from "../comun/FichaPersonaje.vue";
+import { suscribirSincronizacionPestanas } from "../comun/sincronizacionPestanas.ts";
 import type { EventoSonido } from "../comun/sonido.ts";
 import { crearReproductorSonido } from "../comun/sonido.ts";
 import { useCelebracionVictoria } from "../comun/useCelebracionVictoria.ts";
@@ -47,7 +48,6 @@ import DueloAcciones from "../duelo/DueloAcciones.vue";
 import DueloCabecera from "../duelo/DueloCabecera.vue";
 import DueloMensajes from "../duelo/DueloMensajes.vue";
 import DueloMesa from "../duelo/DueloMesa.vue";
-import Lesson from "../duelo/Lesson.vue";
 import PanelDuelo from "../duelo/PanelDuelo.vue";
 import { useReloj } from "../duelo/useReloj.ts";
 import { useSesionDuelo } from "../duelo/useSesionDuelo.ts";
@@ -170,6 +170,7 @@ const {
   resultadoHumano,
   puedeJugar,
   puedeDeshacerVista,
+  hayPartidaEnCurso: puedeContinuarPartida,
   sugerirDisponible,
   avisoDisponible,
   serieAbierta,
@@ -187,6 +188,7 @@ const {
   accionResultado,
   iniciarTurnoMaquina,
   cerrarGestor,
+  bloquearGuardado,
 } = useSesionDuelo({
   almacen,
   preferencias: preferenciasActuales,
@@ -247,10 +249,8 @@ const {
   cambiarFiltroHistorial,
   reiniciarProgreso,
 } = useDatosProgreso(historial, logros, personaje, almacen);
-const lessonOpen = ref(false);
 const academiaTratado = ref<IdTratado | null>(null);
 const dueloMesaRef = ref<InstanceType<typeof DueloMesa> | null>(null);
-const dueloAccionesRef = ref<InstanceType<typeof DueloAcciones> | null>(null);
 
 const colorHumano = computed<Color>(() => partida.value.colorHumano);
 const colorMaquina = computed<Color>(() => (colorHumano.value === "black" ? "white" : "black"));
@@ -309,11 +309,6 @@ const adversarioActivo = computed(() => adversarioParaNivel(nivel.value));
 const medallonPersonajeActivo = computed(() => elenco.medallon[personaje.value]);
 const medallonAdversarioActivo = computed(() => elenco.medallon[adversarioActivo.value]);
 const nombreAdversarioActivo = computed(() => figuraElenco(adversarioActivo.value).nombre);
-const puedeContinuarPartida = computed(
-  () =>
-    !partidaTerminada(partida.value) &&
-    (partida.value.historial.length > 0 || (serie.value !== null && serie.value.ronda > 1)),
-);
 const fichaPersonalidadPartida = computed(() =>
   fichaDePersonalidad(normalizarPersonalidad(partida.value.personaje)),
 );
@@ -444,7 +439,27 @@ watch([personajeLogros, filtroResultadoHistorial], () => {
   paginaHistorial.value = 1;
 });
 
+let detenerSincronizacionPestanas: (() => void) | null = null;
+
+onMounted(() => {
+  detenerSincronizacionPestanas = suscribirSincronizacionPestanas({
+    recargarHistorial: () => {
+      historial.value = cargarHistorial(almacen);
+    },
+    recargarLogros: () => {
+      logros.value = cargarLogros(almacen);
+    },
+    bloquearInstantanea: () => {
+      bloquearGuardado(
+        "Otra pestaña ha modificado la partida guardada; no se sobrescribirá ni se guardará esta.",
+      );
+    },
+  });
+});
+
 onBeforeUnmount(() => {
+  detenerSincronizacionPestanas?.();
+  detenerSincronizacionPestanas = null;
   cerrarGestor();
   cancelarResplandor();
   terminarCelebracion();
@@ -456,16 +471,6 @@ watch([vista, resultadoHumano], ([vistaActual, resultado]) => {
   if (vistaActual === "jugar" && resultado === null) iniciarReloj();
   else detenerReloj();
 });
-
-function openLesson(): void {
-  lessonOpen.value = true;
-}
-
-async function closeLesson(): Promise<void> {
-  lessonOpen.value = false;
-  await nextTick();
-  dueloAccionesRef.value?.jugarLessonButtonRef?.focus();
-}
 </script>
 
 <template>
@@ -476,7 +481,7 @@ async function closeLesson(): Promise<void> {
       >Saltar al contenido</a
     >
 
-    <header v-if="!lessonOpen" class="cabecera" :inert="modalAbierto ? true : undefined">
+    <header class="cabecera" :inert="modalAbierto ? true : undefined">
       <button
         type="button"
         class="marca"
@@ -563,164 +568,156 @@ async function closeLesson(): Promise<void> {
     </header>
 
     <main id="contenido" class="contenido" :inert="modalAbierto ? true : undefined">
-      <template v-if="!lessonOpen">
-        <VistaInicio
-          v-if="vista === 'inicio'"
-          :personaje="personaje"
-          :nombre-personaje="nombrePersonalidad(personaje)"
-          :medallon-personaje="medallonPersonajeActivo"
-          :adversario="adversarioActivo"
-          :nombre-adversario="nombreAdversarioActivo"
-          :medallon-adversario="medallonAdversarioActivo"
-          :puede-continuar-partida="puedeContinuarPartida"
-          :meta-duelo="metaDuelo"
-          :vitrina-activa="vitrinaActiva"
-          :honores-activos-conseguidos="honoresActivosConseguidos"
-          :video-portada="videoPortada"
-          :style="estiloEscena('inicio')"
-          @ir="irA"
-          @abrir-ficha="abrirFicha($event, true)"
-          @abrir-academia="abrirAcademia"
-        />
+      <VistaInicio
+        v-if="vista === 'inicio'"
+        :personaje="personaje"
+        :nombre-personaje="nombrePersonalidad(personaje)"
+        :medallon-personaje="medallonPersonajeActivo"
+        :adversario="adversarioActivo"
+        :nombre-adversario="nombreAdversarioActivo"
+        :medallon-adversario="medallonAdversarioActivo"
+        :puede-continuar-partida="puedeContinuarPartida"
+        :meta-duelo="metaDuelo"
+        :vitrina-activa="vitrinaActiva"
+        :honores-activos-conseguidos="honoresActivosConseguidos"
+        :video-portada="videoPortada"
+        :style="estiloEscena('inicio')"
+        @ir="irA"
+        @abrir-ficha="abrirFicha($event, true)"
+        @abrir-academia="abrirAcademia"
+      />
 
-        <section
-          v-if="vista === 'jugar'"
-          class="vista vista--jugar"
-          aria-labelledby="jugar-title"
-          :style="estiloEscena('jugar')"
-        >
-          <div class="escena escena-jugar">
-            <div class="arena" :inert="modalAbierto ? true : undefined">
-              <DueloCabecera
-                :partida="partida"
-                :serie="serie"
-                :nombre-color-humano="nombreColorHumano"
-                @abandonar="abandonarPartida"
+      <section
+        v-if="vista === 'jugar'"
+        class="vista vista--jugar"
+        aria-labelledby="jugar-title"
+        :style="estiloEscena('jugar')"
+      >
+        <div class="escena escena-jugar">
+          <div class="arena" :inert="modalAbierto ? true : undefined">
+            <DueloCabecera
+              :partida="partida"
+              :serie="serie"
+              :nombre-color-humano="nombreColorHumano"
+              @abandonar="abandonarPartida"
+            />
+
+            <div class="arena-disposicion">
+              <PanelDuelo
+                class="arena-panel-humano"
+                :ficha="fichaPersonalidadPartida"
+                etiqueta="El desafiante"
+                :descripcion="descripcionPersona"
+                :pieza="colorHumano"
+                :texto-piezas="textoPiezasHumano"
+                :datos="datosJugador"
+                @abrir="abrirFicha($event, false)"
               />
 
-              <div class="arena-disposicion">
-                <PanelDuelo
-                  class="arena-panel-humano"
-                  :ficha="fichaPersonalidadPartida"
-                  etiqueta="El desafiante"
-                  :descripcion="descripcionPersona"
-                  :pieza="colorHumano"
-                  :texto-piezas="textoPiezasHumano"
-                  :datos="datosJugador"
-                  @abrir="abrirFicha($event, false)"
-                />
+              <DueloMesa
+                ref="dueloMesaRef"
+                :partida="partida"
+                :resultado-humano="resultadoHumano"
+                :marcador="marcador"
+                :pensando="pensando"
+                :puede-jugar="puedeJugar"
+                :label-tablero="labelTablero"
+                :sugerencia-casilla="sugerenciaCasilla"
+                :status-text="statusText"
+                :celebracion-victoria="celebracionVictoria"
+                @select="playAt"
+              />
 
-                <DueloMesa
-                  ref="dueloMesaRef"
-                  :partida="partida"
-                  :resultado-humano="resultadoHumano"
-                  :marcador="marcador"
-                  :pensando="pensando"
-                  :puede-jugar="puedeJugar"
-                  :label-tablero="labelTablero"
-                  :sugerencia-casilla="sugerenciaCasilla"
-                  :status-text="statusText"
-                  :celebracion-victoria="celebracionVictoria"
-                  @select="playAt"
-                />
+              <DueloMensajes
+                :partida="partida"
+                :texto-area-ayuda="textoAreaAyuda"
+                :illegal-notice="illegalNotice"
+                :aviso-maquina="avisoMaquina"
+                :save-notice="saveNotice"
+              />
 
-                <DueloMensajes
-                  :partida="partida"
-                  :texto-area-ayuda="textoAreaAyuda"
-                  :illegal-notice="illegalNotice"
-                  :aviso-maquina="avisoMaquina"
-                  :save-notice="saveNotice"
-                />
+              <PanelDuelo
+                class="arena-panel-rival"
+                :ficha="fichaAdversarioPartida"
+                :etiqueta="etiquetaAdversario"
+                :titulo="tituloAdversario"
+                :descripcion="descripcionAdversario"
+                :pieza="colorMaquina"
+                :texto-piezas="textoPiezasMaquina"
+                @abrir="abrirFicha($event, false)"
+              >
+                <template #acciones>
+                  <DueloAcciones
+                    :partida="partida"
+                    :ayudas="preferenciasActuales.ayudas"
+                    :serie-abierta="serieAbierta"
+                    :sugerir-disponible="sugerirDisponible"
+                    :aviso-disponible="avisoDisponible"
+                    :puede-deshacer-vista="puedeDeshacerVista"
+                    @sugerir="pedirSugerencia"
+                    @aviso="pedirAviso"
+                    @deshacer="deshacerJugadaHumana"
+                    @accion-resultado="accionResultado"
+                    @nueva-partida="solicitarNuevaPartida"
+                    @abandonar="abandonarPartida"
+                  />
+                </template>
+              </PanelDuelo>
 
-                <PanelDuelo
-                  class="arena-panel-rival"
-                  :ficha="fichaAdversarioPartida"
-                  :etiqueta="etiquetaAdversario"
-                  :titulo="tituloAdversario"
-                  :descripcion="descripcionAdversario"
-                  :pieza="colorMaquina"
-                  :texto-piezas="textoPiezasMaquina"
-                  @abrir="abrirFicha($event, false)"
-                >
-                  <template #acciones>
-                    <DueloAcciones
-                      ref="dueloAccionesRef"
-                      :partida="partida"
-                      :ayudas="preferenciasActuales.ayudas"
-                      :serie-abierta="serieAbierta"
-                      :sugerir-disponible="sugerirDisponible"
-                      :aviso-disponible="avisoDisponible"
-                      :puede-deshacer-vista="puedeDeshacerVista"
-                      @abrir-leccion="openLesson"
-                      @sugerir="pedirSugerencia"
-                      @aviso="pedirAviso"
-                      @deshacer="deshacerJugadaHumana"
-                      @accion-resultado="accionResultado"
-                      @nueva-partida="solicitarNuevaPartida"
-                      @abandonar="abandonarPartida"
-                    />
-                  </template>
-                </PanelDuelo>
-
-                <VitrinaHonores
-                  class="vitrina-arena arena-vitrina"
-                  :logros="vitrinaActiva"
-                  :desbloqueados="honoresActivosConseguidos"
-                  :resaltados="logrosResaltados"
-                  titulo="La vitrina de honores."
-                  :subtitulo="`Cada victoria de ${nombrePersonalidad(personaje)} escribe una página de tu historia.`"
-                />
-              </div>
+              <VitrinaHonores
+                class="vitrina-arena arena-vitrina"
+                :logros="vitrinaActiva"
+                :desbloqueados="honoresActivosConseguidos"
+                :resaltados="logrosResaltados"
+                titulo="La vitrina de honores."
+                :subtitulo="`Cada victoria de ${nombrePersonalidad(personaje)} escribe una página de tu historia.`"
+              />
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <VistaAcademia
-          v-if="vista === 'academia'"
-          :leccion-inicial="academiaTratado"
-          :style="estiloEscena('academia')"
-          @practicar="irA('configuracion')"
-        />
+      <VistaAcademia
+        v-if="vista === 'academia'"
+        :leccion-inicial="academiaTratado"
+        :style="estiloEscena('academia')"
+        @practicar="irA('configuracion')"
+      />
 
-        <VistaProgreso
-          v-if="vista === 'progreso'"
-          :iconos="iconos"
-          :condecoraciones="condecoraciones"
-          :estadisticas-progreso="estadisticasProgreso"
-          :evolucion="evolucion"
-          :barras-nivel-progreso="barrasNivelProgreso"
-          :barras-modo-progreso="barrasModoProgreso"
-          :personaje-logros="personajeLogros"
-          :vitrina-progreso="vitrinaProgreso"
-          :honores-progreso-conseguidos="honoresProgresoConseguidos"
-          :pagina-historial-progreso="paginaHistorialProgreso"
-          :filtro-resultado-historial="filtroResultadoHistorial"
-          :nombre-personaje-logros="nombrePersonalidad(personajeLogros)"
-          :etiqueta-resultado="etiquetaResultado"
-          :style="estiloEscena('progreso')"
-          @ir="irA"
-          @seleccionar-personaje="personajeLogros = $event"
-          @cambiar-filtro="cambiarFiltroHistorial"
-          @ir-a-pagina="paginaHistorial = $event"
-        />
+      <VistaProgreso
+        v-if="vista === 'progreso'"
+        :iconos="iconos"
+        :condecoraciones="condecoraciones"
+        :estadisticas-progreso="estadisticasProgreso"
+        :evolucion="evolucion"
+        :barras-nivel-progreso="barrasNivelProgreso"
+        :barras-modo-progreso="barrasModoProgreso"
+        :personaje-logros="personajeLogros"
+        :vitrina-progreso="vitrinaProgreso"
+        :honores-progreso-conseguidos="honoresProgresoConseguidos"
+        :pagina-historial-progreso="paginaHistorialProgreso"
+        :filtro-resultado-historial="filtroResultadoHistorial"
+        :nombre-personaje-logros="nombrePersonalidad(personajeLogros)"
+        :etiqueta-resultado="etiquetaResultado"
+        :style="estiloEscena('progreso')"
+        @ir="irA"
+        @seleccionar-personaje="personajeLogros = $event"
+        @cambiar-filtro="cambiarFiltroHistorial"
+        @ir-a-pagina="paginaHistorial = $event"
+      />
 
-        <VistaConfiguracion
-          v-if="vista === 'configuracion'"
-          :iconos="iconos"
-          :preferencias="preferenciasActuales"
-          :style="estiloEscena('configuracion')"
-          @cambiar="cambiarPreferencias"
-          @empezar="empezarPartida"
-          @abrir-ficha="abrirFicha($event, true)"
-        />
-      </template>
-
-      <div v-else class="contenedor lesson-contenedor">
-        <Lesson volver-label="Volver a Jugar" @close="closeLesson" />
-      </div>
+      <VistaConfiguracion
+        v-if="vista === 'configuracion'"
+        :iconos="iconos"
+        :preferencias="preferenciasActuales"
+        :style="estiloEscena('configuracion')"
+        @cambiar="cambiarPreferencias"
+        @empezar="empezarPartida"
+        @abrir-ficha="abrirFicha($event, true)"
+      />
     </main>
 
-    <div v-if="!lessonOpen" :inert="modalAbierto ? true : undefined">
+    <div :inert="modalAbierto ? true : undefined">
       <PieFirenze />
     </div>
 
@@ -756,7 +753,7 @@ async function closeLesson(): Promise<void> {
     <DialogoConfirmacion
       v-if="confirmacionNueva"
       titulo="¿Empezar una partida nueva?"
-      descripcion="Se perderá la partida en curso."
+      descripcion="Se perderá la partida o serie en curso."
       texto-confirmar="Sí, empezar"
       texto-cancelar="Seguir jugando"
       @confirmar="confirmarNuevaPartida"

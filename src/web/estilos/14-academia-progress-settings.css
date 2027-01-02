@@ -1,9 +1,0 @@
-/* --- Academia, Progreso y Configuración --- */
-
-.lesson-text {
-  margin: 0;
-  max-width: 70ch;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--fz-text-soft);
-}

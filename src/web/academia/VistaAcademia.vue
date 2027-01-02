@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { IdTratado } from "../contenido/academiaArte.ts";
-import Academia from "./Academia.vue";
+import Academia from "./AcademiaContenido.vue";
 
 defineProps<{
   leccionInicial: IdTratado | null;

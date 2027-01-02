@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { computed, onMounted, ref, useId, watch } from "vue";
 import type { FichaReferencia } from "../contenido/fichas.ts";
 import { contenidoFicha, fichasVecinas } from "../contenido/fichas.ts";
 import { recursosIconos } from "../contenido/iconos.ts";
 import EsquinasPanel from "./EsquinasPanel.vue";
 import FiligranaCentral from "./FiligranaCentral.vue";
+import { manejarTeclaDialogo, useFocoDialogo } from "./trampaFoco.ts";
 
 const props = withDefaults(
   defineProps<{
@@ -20,9 +21,6 @@ const emit = defineEmits<{
   (event: "navegar", ficha: FichaReferencia): void;
 }>();
 
-const SELECTOR_ENFOCABLES =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 const base = import.meta.env.BASE_URL;
 const iconos = recursosIconos(base);
 const idBase = useId();
@@ -30,9 +28,9 @@ const idTitulo = `${idBase}-titulo`;
 const idPerfil = `${idBase}-perfil`;
 
 const dialogo = ref<HTMLElement | null>(null);
+useFocoDialogo(dialogo);
 const imagenFallida = ref(false);
 const navegado = ref(false);
-let focoPrevio: HTMLElement | null = null;
 
 const contenido = computed(() => contenidoFicha(props.ficha, base));
 const vecinas = computed(() => fichasVecinas(props.ficha));
@@ -56,17 +54,6 @@ const altImagen = computed(() =>
 );
 const anchoImagen = computed(() => (imagenFallida.value ? 512 : 1024));
 const altoImagen = computed(() => (imagenFallida.value ? 512 : 1536));
-
-function esCampoEditable(objetivo: EventTarget | null): boolean {
-  if (!(objetivo instanceof HTMLElement)) return false;
-  return (
-    objetivo.tagName === "INPUT" ||
-    objetivo.tagName === "SELECT" ||
-    objetivo.tagName === "TEXTAREA" ||
-    objetivo.isContentEditable ||
-    objetivo.closest('[contenteditable]:not([contenteditable="false"])') !== null
-  );
-}
 
 function precargarVecinas(): void {
   if (typeof Image === "undefined") return;
@@ -92,53 +79,14 @@ function alFallarImagen(): void {
   imagenFallida.value = true;
 }
 
-function atraparFoco(evento: KeyboardEvent): void {
-  if (evento.key !== "Tab") return;
-  const raiz = dialogo.value;
-  if (raiz === null) return;
-  const enfocables = Array.from(raiz.querySelectorAll<HTMLElement>(SELECTOR_ENFOCABLES));
-  const primero = enfocables[0];
-  const ultimo = enfocables[enfocables.length - 1];
-  if (primero === undefined || ultimo === undefined) {
-    evento.preventDefault();
-    raiz.focus();
-    return;
-  }
-  const activo = document.activeElement;
-  const fuera = !raiz.contains(activo);
-  if (evento.shiftKey) {
-    if (activo === primero || activo === raiz || fuera) {
-      evento.preventDefault();
-      ultimo.focus();
-    }
-  } else if (activo === ultimo || activo === raiz || fuera) {
-    evento.preventDefault();
-    primero.focus();
-  }
-}
-
 function alPulsarTecla(evento: KeyboardEvent): void {
-  if (evento.key === "Escape") {
-    evento.preventDefault();
-    cerrar();
-    return;
-  }
-  if (evento.key === "ArrowLeft" || evento.key === "ArrowRight") {
-    if (
-      evento.defaultPrevented ||
-      evento.altKey ||
-      evento.ctrlKey ||
-      evento.metaKey ||
-      evento.shiftKey ||
-      esCampoEditable(evento.target)
-    ) {
-      return;
-    }
-    evento.preventDefault();
-    navegar(evento.key === "ArrowLeft" ? vecinas.value.anterior : vecinas.value.siguiente);
-    return;
-  }
-  atraparFoco(evento);
+  manejarTeclaDialogo(evento, dialogo.value, {
+    alCerrar: cerrar,
+    alAnterior: () => navegar(vecinas.value.anterior),
+    alSiguiente: () => navegar(vecinas.value.siguiente),
+    flechas: true,
+    ignorarEscapeRepetido: false,
+  });
 }
 
 watch(
@@ -151,16 +99,7 @@ watch(
 );
 
 onMounted(() => {
-  const activo = document.activeElement;
-  focoPrevio = activo instanceof HTMLElement ? activo : null;
-  dialogo.value?.focus();
   precargarVecinas();
-});
-
-onBeforeUnmount(() => {
-  const previo = focoPrevio;
-  focoPrevio = null;
-  if (previo instanceof HTMLElement && previo.isConnected) previo.focus();
 });
 </script>
 

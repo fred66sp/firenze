@@ -195,7 +195,7 @@ el color dominante de su portada: `encerrar` (`doble-amenaza`, rojo), `esquinas`
 verde azulado), `frontera` (`doble-amenaza`, rojo), `paridad` (`iniciativa`, morado),
 `tempo` (`defensa`, verde) y `apertura` (`analisis`, azul marino). El mapa
 `ACENTOS_TRATADO` de `src/web/app/App.vue` rige las tarjetas de Inicio y
-`src/web/academia/Academia.vue` aplica la misma asignación en `.libro-*` y
+`src/web/academia/AcademiaContenido.vue` aplica la misma asignación en `.libro-*` y
 `.academia-tratado-*`; `src/web/academiaArte.test.ts` comprueba que ambos
 coinciden con la familia de color de la portada.
 
@@ -482,9 +482,8 @@ vitrina de honores; pie.
   color de su grupo (verde inglés o burdeos) y el mosaico de cuero teñido, y
   pulsar el medallón abre su ficha narrativa.
 - **Acciones**: dentro del panel del rival, tras el separador, con el título
-  «Acciones». Los botones de ayuda van en pergamino (lección «Encerrar y voltear
-  fichas», «Sugerir jugada», «Aviso» y «Deshacer» en entrenamiento) y los de
-  gestión van separados por `.acciones-divisor` en esmalte primario («Siguiente
+  «Acciones». Los botones de ayuda van en pergamino («Sugerir jugada», «Aviso» y
+  «Deshacer» en entrenamiento) y los de gestión van separados por `.acciones-divisor` en esmalte primario («Siguiente
   ronda» o «Jugar de nuevo» al terminar), madera oscura («Nueva partida») o
   destructivo burdeos («Salir al inicio»); sugerencia y aviso aparecen según las
   preferencias. El resultado de serie se muestra como chip de la cabecera.
@@ -508,7 +507,7 @@ vitrina de honores; pie.
   con conceptos clave, explicación con la capitular ilustrada como inicial del
   primer párrafo y principio estratégico (`src/web/academia/componentes/AcademiaLectura.vue`).
 - Pestañas **Demostración** y **Práctica** con el tablero de la misma escala
-  que el duelo (`src/web/academia/Academia.vue`). La demostración avanza paso a
+  que el duelo (`src/web/academia/AcademiaContenido.vue`). La demostración avanza paso a
   paso con controles de anterior, siguiente, indicador de paso y reinicio
   (`src/web/academia/componentes/AcademiaDemoPanel.vue`).
 - Ejercicio interactivo con selección de casilla, pista, comprobar, ver solución
@@ -529,9 +528,8 @@ vitrina de honores; pie.
   no se persiste ni escribe en las claves del duelo.
 - Portada de respaldo tipográfica con el número romano si faltara una imagen.
 - Las ocho portadas y las ocho capitulares del lote 08 se consumen en esta
-  vista; la portada de Inicio abre el tratado elegido. La lección breve
-  «Encerrar y voltear fichas» permanece disponible desde el duelo. La
-  verificación anterior en navegador de la Academia está registrada en `fz-16`
+  vista; la portada de Inicio abre el tratado elegido. La verificación anterior
+  en navegador de la Academia está registrada en `fz-16`
   (tablero local). La corrección posterior de jerarquía, conclusión, separación
   del tablero y alineación de acentos con las portadas se comprobó por
   estructura, tipos, 221 pruebas y compilación sin abrir navegador; Alfredo
@@ -610,7 +608,7 @@ vitrina de honores; pie.
 
 ### 5.8 Pie
 
-- Pie común en las cinco secciones, oculto durante la lección: separador
+- Pie común en las cinco secciones: separador
   ornamental centrado sobre la banda ilustrada con identidad FIRENZE, lema «El
   arte de cambiar el destino» y ornamento, integrada con el fondo del tema y
   legible en ambos.
@@ -747,10 +745,10 @@ citas. Ninguna figura es histórica real.
 256 × 256 px con transparencia, servidos en WebP con alfa. **Recibido** también
 el lote artístico 07 el 1 de enero de 2027: 2 iconos de 256 × 256 px con alfa
 (el busto para personalidades y las espadas cruzadas para adversarios),
-servidos en `public/art/iconos/` y declarados en `src/web/contenido/iconos.ts`. El
-1 de enero de 2027 se retiraron de `public/art/iconos/` los dos iconos del
-lote 04 sin consumidor visual (estado bloqueado y candado), que se conservan
-como originales sin servir; `src/web/contenido/iconos.ts` queda con 33 claves, todas con
+servidos en `public/art/iconos/` y declarados en `src/web/contenido/iconos.ts`. Se
+retiraron de `public/art/iconos/` los tres iconos del lote 04 sin consumidor
+visual (cómo jugar, estado bloqueado y candado), que se conservan como originales
+sin servir; `src/web/contenido/iconos.ts` queda con 32 claves, todas con
 consumo visual actual —incluidos reiniciar, comprobar y ver solución en la
 Academia— (`docs/art-requests/04-iconografia.md`,
 `docs/art-requests/07-iconos-elenco.md`, `docs/art-inventory.md` §2.6 y §4).

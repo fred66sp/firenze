@@ -1,6 +1,4 @@
-import type { Almacen } from "../../persistencia/almacen.ts";
 import type { Apariencia } from "../../persistencia/preferencias.ts";
-import { cargarPreferencias, guardarPreferencias } from "../../persistencia/preferencias.ts";
 
 export interface OpcionApariencia {
   readonly valor: Apariencia;
@@ -16,15 +14,6 @@ export const OPCIONES_APARIENCIA: readonly OpcionApariencia[] = Object.freeze([
 export interface RaizApariencia {
   setAttribute(nombre: string, valor: string): void;
   removeAttribute(nombre: string): void;
-}
-
-export function cargarApariencia(almacen: Almacen): Apariencia {
-  return cargarPreferencias(almacen).apariencia;
-}
-
-export function guardarApariencia(almacen: Almacen, apariencia: Apariencia): boolean {
-  const actuales = cargarPreferencias(almacen);
-  return guardarPreferencias(almacen, { ...actuales, apariencia });
 }
 
 export function siguienteApariencia(actual: Apariencia): Apariencia {

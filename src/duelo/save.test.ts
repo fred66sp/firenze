@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  applyMove,
   type Board,
   type Cell,
   createPosition,
@@ -10,8 +11,7 @@ import {
   parseSquare,
   score,
 } from "../motor/reversi.ts";
-import { playHumanTurn } from "./duel.ts";
-import { browserStorage, type DuelStorage, restoreDuel, SAVE_KEY, saveDuel } from "./save.ts";
+import { type DuelStorage, restoreDuel, SAVE_KEY } from "./save.ts";
 
 class MemoryStorage implements DuelStorage {
   readonly data = new Map<string, string>();
@@ -42,11 +42,39 @@ function boardWith(black: readonly string[], white: readonly string[]): Board {
   return board;
 }
 
+function payload(position: Position): string {
+  return JSON.stringify({ version: 1, board: [...position.board], turn: position.turn });
+}
+
+function aplicarJugada(position: Position, casilla: string): Position {
+  const resultado = applyMove(position, casilla);
+  assert.equal(resultado.ok, true, `jugada rechazada: ${casilla}`);
+  if (!resultado.ok) throw new Error(`jugada rechazada: ${casilla}`);
+  return resultado.position;
+}
+
+function responderHastaNegras(position: Position): Position {
+  let actual = position;
+  while (!actual.over && actual.turn === "white") {
+    const respuesta = legalMoves(actual)[0];
+    if (respuesta === undefined) break;
+    const siguiente = applyMove(actual, respuesta);
+    if (!siguiente.ok) break;
+    actual = siguiente.position;
+  }
+  return actual;
+}
+
+function turnoNegrasTrasApertura(): Position {
+  return responderHastaNegras(aplicarJugada(initialPosition(), "c4"));
+}
+
 test("Round-trip y continuación tras recarga con formato versionado", () => {
   const storage = new MemoryStorage();
-  const after = playHumanTurn(initialPosition(), "c4").position;
-  assert.equal(saveDuel(storage, after), true);
-  assert.deepEqual(storage.writes, [SAVE_KEY]);
+  const after = turnoNegrasTrasApertura();
+  assert.equal(after.turn, "black");
+  assert.equal(after.over, false);
+  storage.data.set(SAVE_KEY, payload(after));
 
   const raw = storage.data.get(SAVE_KEY);
   assert.notEqual(raw, undefined);
@@ -65,22 +93,23 @@ test("Round-trip y continuación tras recarga con formato versionado", () => {
   const move = legalMoves(restored.position)[0];
   assert.notEqual(move, undefined);
   if (move === undefined) return;
-  const continued = playHumanTurn(restored.position, move);
-  assert.notEqual(continued.position, restored.position);
-  assert.equal(continued.position.turn, "black");
-  assert.equal(continued.position.over, false);
-  assert.equal(saveDuel(storage, continued.position), true);
+  const continued = responderHastaNegras(aplicarJugada(restored.position, move));
+  assert.notEqual(continued, restored.position);
+  assert.equal(continued.turn, "black");
+  assert.equal(continued.over, false);
+  storage.data.set(SAVE_KEY, payload(continued));
 
   const reopened = restoreDuel(storage);
   assert.equal(reopened.status, "restored");
   if (reopened.status !== "restored") return;
-  assert.deepEqual(reopened.position.board, continued.position.board);
+  assert.deepEqual(reopened.position.board, continued.board);
+  assert.deepEqual(storage.writes, []);
 });
 
 test("Leer dos veces no escribe y conserva el guardado", () => {
   const storage = new MemoryStorage();
-  const after = playHumanTurn(initialPosition(), "c4").position;
-  assert.equal(saveDuel(storage, after), true);
+  const after = turnoNegrasTrasApertura();
+  storage.data.set(SAVE_KEY, payload(after));
   const before = storage.data.get(SAVE_KEY);
   storage.writes.length = 0;
 
@@ -95,12 +124,12 @@ test("Leer dos veces no escribe y conserva el guardado", () => {
 
 test("Partida terminada: se restaura con resultado derivado y sin escrituras al reabrir", () => {
   const storage = new MemoryStorage();
-  const terminal = playHumanTurn(
+  const terminal = aplicarJugada(
     createPosition(boardWith(["c1", "d4", "e4", "d5", "e5"], ["b1"]), "black"),
     "a1",
-  ).position;
+  );
   assert.equal(terminal.over, true);
-  assert.equal(saveDuel(storage, terminal), true);
+  storage.data.set(SAVE_KEY, payload(terminal));
   storage.writes.length = 0;
 
   const first = restoreDuel(storage);
@@ -155,7 +184,7 @@ test("Datos corruptos o incoherentes se rechazan sin escribir ni bloquear", () =
 
   const terminal = createPosition(Array<Cell>(64).fill("black"), "white");
   const storage = new MemoryStorage();
-  assert.equal(saveDuel(storage, terminal), true);
+  storage.data.set(SAVE_KEY, payload(terminal));
   const restored = restoreDuel(storage);
   assert.equal(restored.status, "restored");
   if (restored.status !== "restored") return;
@@ -176,7 +205,7 @@ test("Versión no admitida se detecta y no se sobrescribe al leer", () => {
   }
 });
 
-test("Errores de lectura y escritura se toleran sin lanzar", () => {
+test("Errores de lectura se toleran sin lanzar", () => {
   const throwing: DuelStorage = {
     getItem() {
       throw new Error("SecurityError");
@@ -186,7 +215,6 @@ test("Errores de lectura y escritura se toleran sin lanzar", () => {
     },
   };
   assert.equal(restoreDuel(throwing).status, "unavailable");
-  assert.equal(saveDuel(throwing, initialPosition()), false);
 
   const writeThrows: DuelStorage = {
     getItem() {
@@ -197,40 +225,20 @@ test("Errores de lectura y escritura se toleran sin lanzar", () => {
     },
   };
   assert.equal(restoreDuel(writeThrows).status, "empty");
-  assert.equal(saveDuel(writeThrows, initialPosition()), false);
 
   assert.equal(restoreDuel(null).status, "unavailable");
-  assert.equal(saveDuel(null, initialPosition()), false);
 });
 
-test("El getter window.localStorage que lanza no impide obtener almacenamiento", () => {
-  const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
-  try {
-    Object.defineProperty(globalThis, "window", {
-      configurable: true,
-      value: {
-        get localStorage(): Storage {
-          throw new Error("SecurityError");
-        },
-      },
-    });
-    assert.equal(browserStorage(), null);
-  } finally {
-    if (previous === undefined) Reflect.deleteProperty(globalThis, "window");
-    else Object.defineProperty(globalThis, "window", previous);
-  }
-});
-
-test("Guardar y restaurar solo toca la clave de Firenze y preserva otros juegos", () => {
+test("Restaurar solo toca la clave de Firenze y preserva otros juegos", () => {
   const storage = new MemoryStorage();
   storage.data.set("other:game", '{"version":9,"board":"intacto"}');
-  const after = playHumanTurn(initialPosition(), "c4").position;
-  assert.equal(saveDuel(storage, after), true);
+  const after = turnoNegrasTrasApertura();
+  storage.data.set(SAVE_KEY, payload(after));
 
   const restored = restoreDuel(storage);
   assert.equal(restored.status, "restored");
   assert.equal(storage.data.get("other:game"), '{"version":9,"board":"intacto"}');
-  assert.deepEqual(storage.writes, [SAVE_KEY]);
+  assert.deepEqual(storage.writes, []);
 
   storage.data.set(SAVE_KEY, "{corrupto");
   storage.writes.length = 0;
@@ -241,15 +249,22 @@ test("Guardar y restaurar solo toca la clave de Firenze y preserva otros juegos"
 
 test("Restauración de posición final no contiene over ni resultado guardados", () => {
   const storage = new MemoryStorage();
-  const finalPosition: Position = playHumanTurn(
-    createPosition(boardWith(["c1"], ["b1"]), "black"),
+  const finalPosition = aplicarJugada(
+    createPosition(boardWith(["c1", "d4", "e4", "d5", "e5"], ["b1"]), "black"),
     "a1",
-  ).position;
-  assert.equal(saveDuel(storage, finalPosition), true);
+  );
+  assert.equal(finalPosition.over, true);
+  storage.data.set(SAVE_KEY, payload(finalPosition));
   const raw = storage.data.get(SAVE_KEY);
   assert.notEqual(raw, undefined);
   if (raw === undefined) return;
   const parsed: unknown = JSON.parse(raw);
   assert.ok(typeof parsed === "object" && parsed !== null && !Array.isArray(parsed));
   assert.deepEqual(Object.keys(parsed).sort(), ["board", "turn", "version"]);
+
+  const restored = restoreDuel(storage);
+  assert.equal(restored.status, "restored");
+  if (restored.status !== "restored") return;
+  assert.equal(restored.position.over, true);
+  assert.deepEqual(restored.position.board, finalPosition.board);
 });

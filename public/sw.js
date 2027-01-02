@@ -91,7 +91,6 @@ const ARTE = [
   "art/iconos/icono-anterior.webp",
   "art/iconos/icono-aviso.webp",
   "art/iconos/icono-cerrar.webp",
-  "art/iconos/icono-como-jugar.webp",
   "art/iconos/icono-comprobar.webp",
   "art/iconos/icono-configuracion.webp",
   "art/iconos/icono-confirmar.webp",
@@ -146,7 +145,7 @@ function huella(texto) {
   return (hash >>> 0).toString(36);
 }
 
-const CACHE = "firenze-" + huella([...ARTE, ...VIDEO].join("|"));
+const CACHE = `firenze-${huella([...ARTE, ...VIDEO].join("|"))}`;
 const PREFIJO_CACHE = "firenze-";
 // Base pública desde la URL del propio SW ("/" en la raíz, "/firenze/" en subruta).
 const BASE = new URL("./", self.location.href).pathname;
@@ -240,6 +239,44 @@ async function actualizarIndice(cache, respuesta) {
   }
 }
 
+// Rango de un solo tramo: bytes=inicio-fin, bytes=inicio- y bytes=-sufijo.
+function parsearRango(cabecera, total) {
+  const coincidencia = /^bytes=(\d*)-(\d*)$/.exec(cabecera.trim());
+  if (!coincidencia) return null;
+  const [, textoInicio, textoFin] = coincidencia;
+  if (textoInicio === "" && textoFin === "") return null;
+  let inicio;
+  let fin;
+  if (textoInicio === "") {
+    const sufijo = Number(textoFin);
+    if (sufijo <= 0) return null;
+    inicio = Math.max(0, total - sufijo);
+    fin = total - 1;
+  } else {
+    inicio = Number(textoInicio);
+    fin = textoFin === "" ? total - 1 : Math.min(Number(textoFin), total - 1);
+  }
+  if (inicio >= total || fin < inicio) return null;
+  return { inicio, fin };
+}
+
+async function responderRango(request, respuesta) {
+  const cabecera = request.headers?.get?.("range");
+  if (!cabecera || respuesta.status !== 200) return respuesta;
+  const cuerpo = new Uint8Array(await respuesta.clone().arrayBuffer());
+  const rango = parsearRango(cabecera, cuerpo.byteLength);
+  if (!rango) return respuesta;
+  const { inicio, fin } = rango;
+  const cabeceras = {};
+  respuesta.headers.forEach((valor, nombre) => {
+    if (nombre !== "content-encoding" && nombre !== "content-length") cabeceras[nombre] = valor;
+  });
+  const porcion = cuerpo.slice(inicio, fin + 1);
+  cabeceras["content-range"] = `bytes ${inicio}-${fin}/${cuerpo.byteLength}`;
+  cabeceras["content-length"] = String(porcion.byteLength);
+  return new Response(porcion, { status: 206, statusText: "Partial Content", headers: cabeceras });
+}
+
 self.addEventListener("install", (evento) => {
   evento.waitUntil(
     (async () => {
@@ -256,6 +293,7 @@ self.addEventListener("install", (evento) => {
       }
       const assets = await descubrirAssets(html);
       await Promise.all([...assets].map((url) => cache.add(url).catch(() => undefined)));
+      if (assets.size > 0) await podarAssets(cache, assets);
       await self.skipWaiting();
     })(),
   );
@@ -293,7 +331,7 @@ self.addEventListener("fetch", (evento) => {
         }
       }
       const guardada = await cache.match(request, { ignoreVary: true });
-      if (guardada) return guardada;
+      if (guardada) return responderRango(request, guardada);
       try {
         const respuesta = await fetch(request);
         if (respuesta.status === 200) {

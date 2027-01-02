@@ -196,11 +196,11 @@ test("el manifiesto es JSON válido con icono any y los campos requeridos", () =
   assert.ok(existsSync(resolve(raiz, "public", "art", "favicon-firenze.png")));
 });
 
-test("ARTE coincide exactamente con los 124 recursos gráficos de public/art/", () => {
+test("ARTE coincide exactamente con los 123 recursos gráficos de public/art/", () => {
   const archivos = listarArte(resolve(raiz, "public", "art"));
-  assert.equal(archivos.length, 128);
+  assert.equal(archivos.length, 127);
   const arte = archivos.filter((ruta) => !/\.(webm|mp4)$/.test(ruta));
-  assert.equal(arte.length, 124);
+  assert.equal(arte.length, 123);
   const declarados = arteDeSw(serviceWorker);
   assert.equal(new Set(declarados).size, declarados.length);
   assert.deepEqual([...declarados].sort(), arte);
@@ -276,6 +276,79 @@ test("install precachea shell, arte y assets del índice, incluidos chunks impor
   assert.ok(entorno.datos.has("/art/escenas/portada-noche-v2.webm"));
   assert.equal(entorno.datos.has("/art/escenas/portada-dia-v1.mp4"), false);
   assert.equal(entorno.datos.has("/art/escenas/portada-noche-v2.mp4"), false);
+});
+
+test("install con HTML nuevo poda los assets obsoletos y conserva arte y fuentes", async () => {
+  const html =
+    '<script type="module" src="./assets/nuevo.js"></script>' +
+    '<link rel="stylesheet" href="./assets/nuevo.css">';
+  const datos = new Map<string, Response>([
+    ["/assets/viejo.js", new Response("viejo", { status: 200 })],
+    ["/art/emblema-firenze.webp", new Response("arte", { status: 200 })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    archivos: {
+      "/": html,
+      "/index.html": html,
+      "/assets/nuevo.js": "console.log(1);",
+      "/assets/nuevo.css": "body{}",
+    },
+  });
+  await esperarEvento(entorno, "install", {}, "waitUntil");
+  assert.equal(entorno.datos.has("/assets/viejo.js"), false);
+  assert.equal(entorno.datos.has("/assets/nuevo.js"), true);
+  assert.equal(entorno.datos.has("/assets/nuevo.css"), true);
+  assert.equal(entorno.datos.has("/art/emblema-firenze.webp"), true);
+  assert.equal(entorno.datos.has("/fonts/fuentes.css"), true);
+});
+
+test("un Range sobre un recurso cacheado responde 206 con el tramo pedido", async () => {
+  const datos = new Map<string, Response>([
+    [
+      "/art/escenas/portada-dia-v1.webm",
+      new Response("0123456789", {
+        status: 200,
+        headers: { "Content-Type": "video/webm", "Content-Encoding": "gzip", "Content-Length": "10" },
+      }),
+    ],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, { datos, sinRed: true });
+  const pedir = async (rango: string) =>
+    (await esperarEvento(
+      entorno,
+      "fetch",
+      {
+        request: {
+          method: "GET",
+          mode: "cors",
+          url: "https://firenze.test/art/escenas/portada-dia-v1.webm",
+          headers: { get: (nombre: string) => (nombre.toLowerCase() === "range" ? rango : null) },
+        },
+      },
+      "respondWith",
+    )) as Response;
+
+  const parcial = await pedir("bytes=2-5");
+  assert.equal(parcial.status, 206);
+  assert.equal(await parcial.text(), "2345");
+  assert.equal(parcial.headers.get("content-range"), "bytes 2-5/10");
+  assert.equal(parcial.headers.get("content-length"), "4");
+  assert.equal(parcial.headers.get("content-encoding"), null);
+
+  const sufijo = await pedir("bytes=-3");
+  assert.equal(sufijo.status, 206);
+  assert.equal(await sufijo.text(), "789");
+  assert.equal(sufijo.headers.get("content-range"), "bytes 7-9/10");
+
+  const abierto = await pedir("bytes=7-");
+  assert.equal(abierto.status, 206);
+  assert.equal(await abierto.text(), "789");
+  assert.equal(abierto.headers.get("content-range"), "bytes 7-9/10");
+
+  const insatisfacible = await pedir("bytes=20-30");
+  assert.equal(insatisfacible.status, 200);
+  assert.equal(await insatisfacible.text(), "0123456789");
 });
 
 test("una respuesta parcial 206 se devuelve a la red sin cachearse", async () => {
