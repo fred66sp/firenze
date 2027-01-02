@@ -242,7 +242,9 @@ async function actualizarIndice(cache, respuesta) {
   const htmlAnterior = anterior ? await anterior.text() : "";
   await cache.put(RUTA_INDICE, respuesta.clone());
   if (html !== htmlAnterior) {
-    await podarAssets(cache, await descubrirAssets(html));
+    const assets = await descubrirAssets(html);
+    await Promise.all([...assets].map((url) => cache.add(url).catch(() => undefined)));
+    await podarAssets(cache, assets);
   }
 }
 

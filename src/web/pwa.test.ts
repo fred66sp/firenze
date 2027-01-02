@@ -454,6 +454,118 @@ test("la navegación con red devuelve el índice nuevo y poda los assets del bui
   assert.equal(await guardado.text(), nuevoHtml);
 });
 
+test("la navegación con HTML nuevo cachea el JS, los chunks importados y el worker de IA, y poda los obsoletos", async () => {
+  const nuevoHtml =
+    '<script type="module" src="./assets/nuevo.js"></script>' +
+    '<link rel="stylesheet" href="./assets/nuevo.css">';
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response('<script src="./assets/viejo.js"></script>', { status: 200 })],
+    ["/assets/viejo.js", new Response("viejo", { status: 200 })],
+    ["/assets/viejo.css", new Response("viejocss", { status: 200 })],
+    ["/art/emblema-firenze.webp", new Response("img", { status: 200 })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    archivos: {
+      "/assets/nuevo.js":
+        'import "./chunk-2.js"; new Worker(new URL("ia.worker-2.js", import.meta.url), { type: "module" });',
+      "/assets/nuevo.css": "body{}",
+      "/assets/chunk-2.js": "export const x = 2;",
+      "/assets/ia.worker-2.js": "self.onmessage = () => {};",
+    },
+    respuestas: {
+      "/": new Response(nuevoHtml, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
+    },
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  )) as Response;
+  assert.equal(await respuesta.text(), nuevoHtml);
+  await esperarTrabajo(entorno);
+  assert.equal(entorno.datos.has("/assets/nuevo.js"), true);
+  assert.equal(entorno.datos.has("/assets/nuevo.css"), true);
+  assert.equal(entorno.datos.has("/assets/chunk-2.js"), true);
+  assert.equal(entorno.datos.has("/assets/ia.worker-2.js"), true);
+  assert.equal(entorno.datos.has("/assets/viejo.js"), false);
+  assert.equal(entorno.datos.has("/assets/viejo.css"), false);
+  assert.ok(entorno.datos.has("/art/emblema-firenze.webp"));
+});
+
+test("un fallo al cachear un asset nuevo no impide guardar los demás ni podar los obsoletos", async () => {
+  const nuevoHtml = '<script type="module" src="./assets/nuevo.js"></script>';
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response('<script src="./assets/viejo.js"></script>', { status: 200 })],
+    ["/assets/viejo.js", new Response("viejo", { status: 200 })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    archivos: {
+      "/assets/nuevo.js":
+        'import "./chunk-roto.js"; import "./chunk-ok.js"; new Worker(new URL("ia.worker-ok.js", import.meta.url), { type: "module" });',
+      "/assets/chunk-roto.js": "roto",
+      "/assets/chunk-ok.js": "ok",
+      "/assets/ia.worker-ok.js": "worker",
+    },
+    respuestas: {
+      "/": new Response(nuevoHtml, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
+    },
+    fallar: ["/assets/chunk-roto.js"],
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  )) as Response;
+  assert.equal(await respuesta.text(), nuevoHtml);
+  await esperarTrabajo(entorno);
+  assert.equal(entorno.datos.has("/assets/nuevo.js"), true);
+  assert.equal(entorno.datos.has("/assets/chunk-ok.js"), true);
+  assert.equal(entorno.datos.has("/assets/ia.worker-ok.js"), true);
+  assert.equal(entorno.datos.has("/assets/chunk-roto.js"), false);
+  assert.equal(entorno.datos.has("/assets/viejo.js"), false);
+});
+
+test("si el HTML no cambia, la navegación no recachea assets ni repoda los obsoletos", async () => {
+  const html = '<script type="module" src="./assets/index-1.js"></script>';
+  const datos = new Map<string, Response>([
+    ["/index.html", new Response(html, { status: 200, headers: { "Content-Type": "text/html" } })],
+    ["/assets/index-1.js", new Response("marcador", { status: 200 })],
+    ["/assets/obsoleto.js", new Response("obsoleto", { status: 200 })],
+  ]);
+  const entorno = ejecutarServiceWorker(serviceWorker, {
+    datos,
+    archivos: { "/assets/index-1.js": "console.log(1);" },
+    respuestas: {
+      "/": new Response(html, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }),
+    },
+  });
+  const respuesta = (await esperarEvento(
+    entorno,
+    "fetch",
+    { request: { method: "GET", mode: "navigate", url: "https://firenze.test/" } },
+    "respondWith",
+  )) as Response;
+  assert.equal(await respuesta.text(), html);
+  await esperarTrabajo(entorno);
+  assert.equal(entorno.datos.has("/assets/obsoleto.js"), true);
+  const guardado = entorno.datos.get("/assets/index-1.js");
+  assert.ok(guardado);
+  assert.equal(await guardado.text(), "marcador");
+});
+
 test("si falla el guardado del índice, la navegación devuelve el HTML nuevo de red y no el antiguo", async () => {
   const viejo = "<p>índice antiguo</p>";
   const nuevo = "<p>índice nuevo</p>";
