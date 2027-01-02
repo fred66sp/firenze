@@ -19,7 +19,7 @@ import { crearAlmacenNavegador } from "../comun/almacenNavegador.ts";
 import { aplicarApariencia, siguienteApariencia } from "../comun/apariencia.ts";
 import DialogoConfirmacion from "../comun/DialogoConfirmacion.vue";
 import FichaPersonaje from "../comun/FichaPersonaje.vue";
-import { suscribirSincronizacionPestanas } from "../comun/sincronizacionPestanas.ts";
+import { mismasPreferencias, suscribirSincronizacionPestanas } from "../comun/sincronizacionPestanas.ts";
 import type { EventoSonido } from "../comun/sonido.ts";
 import { crearReproductorSonido } from "../comun/sonido.ts";
 import { useCelebracionVictoria } from "../comun/useCelebracionVictoria.ts";
@@ -201,7 +201,9 @@ const {
       actualizadas.apariencia,
       typeof document !== "undefined" ? document.documentElement : null,
     );
-    guardarPreferencias(almacen, actualizadas);
+    if (!mismasPreferencias(actualizadas, cargarPreferencias(almacen))) {
+      guardarPreferencias(almacen, actualizadas);
+    }
   },
   alConseguirDesbloqueos: desbloqueos.encolar,
   limpiarEfectosVictoria: () => {
@@ -408,6 +410,11 @@ function cambiarPreferencias(cambio: Partial<Preferencias>): void {
   if (cambio.animacionFondo !== undefined) animacionFondo.value = cambio.animacionFondo;
 }
 
+function aplicarPreferencias(preferencias: Preferencias): void {
+  cambiarPreferencias(preferencias);
+  aplicarApariencia(apariencia.value, typeof document !== "undefined" ? document.documentElement : null);
+}
+
 watch(resultadoHumano, (resultado) => {
   if (resultado === null) {
     terminarCelebracion();
@@ -454,6 +461,9 @@ onMounted(() => {
       bloquearGuardado(
         "Otra pestaña ha modificado la partida guardada; no se sobrescribirá ni se guardará esta.",
       );
+    },
+    recargarPreferencias: () => {
+      aplicarPreferencias(cargarPreferencias(almacen));
     },
   });
 });

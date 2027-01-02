@@ -12,7 +12,11 @@ import type { Almacen } from "../persistencia/almacen.ts";
 import { crearAlmacenMemoria } from "../persistencia/almacen.ts";
 import { cargarInstantanea, guardarInstantanea } from "../persistencia/instantanea.ts";
 import type { Preferencias } from "../persistencia/preferencias.ts";
-import { PREFERENCIAS_POR_DEFECTO } from "../persistencia/preferencias.ts";
+import {
+  cargarPreferencias,
+  guardarPreferencias,
+  PREFERENCIAS_POR_DEFECTO,
+} from "../persistencia/preferencias.ts";
 import { CLAVES, VERSION_ESQUEMA } from "../persistencia/registro.ts";
 import type { RegistroPartida } from "../progresion/historial.ts";
 import type { IdLogro, LogrosPersonaje } from "../progresion/logros.ts";
@@ -984,6 +988,7 @@ test("la pestaña A recibe el evento storage de B, avisa y no sobrescribe lo gua
           "Otra pestaña ha modificado la partida guardada; no se sobrescribirá ni se guardará esta.",
         );
       },
+      recargarPreferencias: () => undefined,
     });
 
     const jugadaB = legalMoves(b.sesion.partida.value.posicion)[0];
@@ -1014,6 +1019,92 @@ test("la pestaña A recibe el evento storage de B, avisa y no sobrescribe lo gua
     detener?.();
     a.scope.stop();
     b.scope.stop();
+    if (anterior !== undefined) Object.defineProperty(globalThis, "window", anterior);
+    else delete (globalThis as { window?: unknown }).window;
+  }
+});
+
+test("el evento storage de preferencias actualiza la interfaz y respeta una partida empezada", async () => {
+  const anterior = Object.getOwnPropertyDescriptor(globalThis, "window");
+  type Oyente = (evento: { readonly key: string | null }) => void;
+  const oyentes: Oyente[] = [];
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    writable: true,
+    value: {
+      addEventListener: (_tipo: string, oyente: Oyente) => {
+        oyentes.push(oyente);
+      },
+      removeEventListener: (_tipo: string, oyente: Oyente) => {
+        const indice = oyentes.indexOf(oyente);
+        if (indice >= 0) oyentes.splice(indice, 1);
+      },
+    },
+  });
+  const almacen = crearAlmacenMemoria();
+  const { scope, sesion, preferencias, preferenciasActualizadas } = montar(almacen, {
+    crearGestor: () => ({
+      solicitarJugada: () => Promise.resolve(null),
+      cancelar: () => undefined,
+      cerrar: () => undefined,
+    }),
+  });
+  let detener: (() => void) | null = null;
+  try {
+    detener = suscribirSincronizacionPestanas({
+      recargarHistorial: () => undefined,
+      recargarLogros: () => undefined,
+      bloquearInstantanea: () => undefined,
+      recargarPreferencias: () => {
+        preferencias.value = cargarPreferencias(almacen);
+      },
+    });
+    const oyente = oyentes[0];
+    assert.ok(oyente !== undefined);
+
+    const remotas = {
+      ...PREFERENCIAS_POR_DEFECTO,
+      sonido: false,
+      animacionFondo: false,
+      personaje: "humanista",
+      nivel: "dificil" as const,
+    };
+    assert.equal(guardarPreferencias(almacen, remotas), true);
+    const idInicial = sesion.partida.value.id;
+    oyente({ key: CLAVES.preferencias });
+    await nextTick();
+
+    assert.deepEqual(preferencias.value, remotas);
+    assert.equal(preferenciasActualizadas.length, 1);
+    assert.notEqual(sesion.partida.value.id, idInicial);
+    assert.equal(sesion.partida.value.nivel, "dificil");
+    assert.equal(sesion.partida.value.personaje, "humanista");
+
+    const jugada = legalMoves(sesion.partida.value.posicion)[0];
+    assert.ok(jugada !== undefined);
+    sesion.playAt(indiceDe(jugada));
+    await nextTick();
+    const idConJugada = sesion.partida.value.id;
+    assert.equal(sesion.partida.value.historial.length, 1);
+
+    const remotasMientrasJuega = {
+      ...remotas,
+      nivel: "normal" as const,
+      color: "blancas" as const,
+      ayudas: { sugerencias: false, avisos: false },
+    };
+    assert.equal(guardarPreferencias(almacen, remotasMientrasJuega), true);
+    oyente({ key: CLAVES.preferencias });
+    await nextTick();
+
+    assert.deepEqual(preferencias.value, remotasMientrasJuega);
+    assert.equal(preferenciasActualizadas.length, 2);
+    assert.equal(sesion.partida.value.id, idConJugada);
+    assert.equal(sesion.partida.value.historial.length, 1);
+    assert.equal(sesion.partida.value.nivel, "dificil");
+  } finally {
+    detener?.();
+    scope.stop();
     if (anterior !== undefined) Object.defineProperty(globalThis, "window", anterior);
     else delete (globalThis as { window?: unknown }).window;
   }
