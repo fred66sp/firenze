@@ -48,21 +48,21 @@ function esApariencia(valor: unknown): valor is Apariencia {
 
 function esPreferencias(valor: unknown): valor is PreferenciasGuardadas {
   if (!esObjeto(valor)) return false;
-  if (!esApariencia(valor["apariencia"])) return false;
-  if (typeof valor["sonido"] !== "boolean") return false;
-  if (!esNivelIa(valor["nivel"])) return false;
-  if (!esModoJuego(valor["modo"])) return false;
-  if (!esColorElegido(valor["color"])) return false;
-  if ("animacionFondo" in valor && typeof valor["animacionFondo"] !== "boolean") {
+  if (!esApariencia(valor.apariencia)) return false;
+  if (typeof valor.sonido !== "boolean") return false;
+  if (!esNivelIa(valor.nivel)) return false;
+  if (!esModoJuego(valor.modo)) return false;
+  if (!esColorElegido(valor.color)) return false;
+  if ("animacionFondo" in valor && typeof valor.animacionFondo !== "boolean") {
     return false;
   }
 
-  const ayudas = valor["ayudas"];
+  const ayudas = valor.ayudas;
   if (!esObjeto(ayudas)) return false;
-  if (typeof ayudas["sugerencias"] !== "boolean") return false;
-  if (typeof ayudas["avisos"] !== "boolean") return false;
+  if (typeof ayudas.sugerencias !== "boolean") return false;
+  if (typeof ayudas.avisos !== "boolean") return false;
 
-  const personaje = valor["personaje"];
+  const personaje = valor.personaje;
   return typeof personaje === "string" && personaje.trim().length > 0;
 }
 

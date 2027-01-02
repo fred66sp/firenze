@@ -235,4 +235,9 @@ function abrirFichaAdversario(adversario: SlugElenco): void {
     grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta.nivel {
+    transition: none;
+  }
+}
 </style>

@@ -344,6 +344,22 @@ escritorio se valida estáticamente; no se regenera ni ejecuta el portable Windo
 comprobación. La incorporación del paso lint se comprueba en el workflow local, sin ejecutar
 un despliegue remoto.
 
+### Corrección de avisos (`fz-41`)
+
+El criterio de lint exige cero errores y cero avisos sin desactivar reglas, añadir
+supresiones ni excluir archivos. La ejecución de `npm run lint` y el informe JSON de
+`biome check . --reporter=json` cumplen ese criterio. Permanecen cuatro informaciones:
+una concatenación en `public/sw.js` y los nombres de componente inferidos de
+`Academia.vue`, `Board.vue` y `Lesson.vue`.
+
+El agente implementador ejecuta también `npm run typecheck`, `npm test`,
+`npm run build` y `npm run build:desktop`, con salida 0. La corrección elimina código
+sin uso y ajusta la cascada CSS, incluidos los selectores de movimiento reducido.
+El verificador independiente contrasta los consumidores, la especificidad y el orden
+de carga de los estilos, y no detecta regresiones. El contraste de movimiento reducido
+es estático: cubre los estilos globales y los bloques scoped de los componentes.
+Estas ejecuciones no incluyen una comprobación nueva en navegador ni Windows real.
+
 ## 14. Fuentes y referencias
 
 - Producto y requisitos: [`PRD.md`](PRD.md).

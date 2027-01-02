@@ -83,6 +83,7 @@
 @media (prefers-reduced-motion: reduce) {
   .escena-inicio .fondo-animado {
     display: none;
+    transition: none;
   }
 }
 

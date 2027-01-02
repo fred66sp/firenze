@@ -3050,7 +3050,7 @@ for (const o of ORIGINALS) {
   const meta = o.tipo === "video" ? { w: o.w, h: o.h } : checkMeta(fpath, o, rel);
   const bytes = fs.statSync(fpath).size;
   const fmt = o.tipo === "video" ? o.formato : meta.alpha ? "PNG con alfa" : "PNG sin alfa";
-  const prefix = String.raw`\texttt{\footnotesize ` + ab(rel) + "}";
+  const prefix = String.raw`\texttt{\footnotesize ${ab(rel)}}`;
   const row = String.raw`${prefix} & $ ${meta.w} \times ${meta.h} $ px & ${fmt} & ${intTex(bytes)} B\newline ${kib(bytes)} KiB & ${ab(o.estado)} \\`;
   replaceLineByPrefix(prefix, row);
 }
@@ -3107,9 +3107,9 @@ if (pdfAlDia) {
   const overfull = linesOut.filter((l) => l.includes("Overfull"));
   const underfullCount = linesOut.filter((l) => l.includes("Underfull")).length;
   console.log(`Overfull: ${overfull.length}; Underfull: ${underfullCount}`);
-  for (const l of overfull) console.log("  OVERFULL: " + l);
+  for (const l of overfull) console.log(`  OVERFULL: ${l}`);
   for (const ext of [".aux", ".log", ".out", ".toc"]) {
-    fs.rmSync(path.join(DIR, "firenze-asset-catalog" + ext), { force: true });
+    fs.rmSync(path.join(DIR, `firenze-asset-catalog${ext}`), { force: true });
   }
   cache.pdf = {
     texSha: huellaTex,

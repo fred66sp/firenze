@@ -163,16 +163,13 @@ const {
   pensando,
   illegalNotice,
   avisoMaquina,
-  mensajeAyuda,
   sugerenciaCasilla,
-  sugerenciaPensando,
   confirmacionNueva,
   resultadoPendiente,
   saveNotice,
   resultadoHumano,
   puedeJugar,
   puedeDeshacerVista,
-  hayPartidaEnCurso,
   sugerirDisponible,
   avisoDisponible,
   serieAbierta,
@@ -323,22 +320,6 @@ const fichaPersonalidadPartida = computed(() =>
 const fichaAdversarioPartida = computed(() => fichaDeNivel(partida.value.nivel));
 
 const iconoApariencia = computed<string>(() => iconos[ICONO_APARIENCIA[apariencia.value]]);
-
-function textoResultado(resultado: Resultado): string {
-  const marcadorFinal = `Marcador final: negras ${marcador.value.black}, blancas ${marcador.value.white}.`;
-  switch (resultado) {
-    case "victoria":
-      return `Victoria. ${marcadorFinal}`;
-    case "derrota":
-      return `Derrota. ${marcadorFinal}`;
-    case "empate":
-      return `Empate. ${marcadorFinal}`;
-    default: {
-      const exhaustive: never = resultado;
-      return exhaustive;
-    }
-  }
-}
 
 const statusText = computed<string>(() => {
   const resultado = resultadoHumano.value;

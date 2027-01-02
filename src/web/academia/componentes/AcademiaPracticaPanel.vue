@@ -168,7 +168,8 @@ const iconos = recursosIconos(base);
   .academia-mensaje {
     transition: none;
   }
-  .academia-mensaje-cuerpo {
+  .academia-mensaje-acierto .academia-mensaje-cuerpo,
+  .academia-mensaje-error .academia-mensaje-cuerpo {
     animation: none;
   }
 }

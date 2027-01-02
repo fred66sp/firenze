@@ -138,7 +138,7 @@ const etiquetaTableroEjercicio = computed(() => {
 const etiquetaMensaje = computed(() => ETIQUETAS_MENSAJE[tipoMensaje.value]);
 
 function enfocarTitulo(): void {
-  void nextTick(() => {
+  void nextTick().then(() => {
     if (typeof window !== "undefined") window.scrollTo(0, 0);
     cabeceraLeccionRef.value?.tituloLeccion?.focus();
   });
@@ -177,7 +177,7 @@ function alPulsarFase(evento: KeyboardEvent): void {
 
 function practicarLoAprendido(): void {
   fase.value = "practica";
-  void nextTick(() => {
+  void nextTick().then(() => {
     tabPractica.value?.focus();
   });
 }

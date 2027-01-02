@@ -157,6 +157,28 @@
   cursor: pointer;
 }
 
+.cell:focus-visible {
+  z-index: 2;
+  outline: var(--fz-foco-ancho) solid var(--fz-oro-ornamento);
+  outline-offset: 2px;
+}
+
+/* Contorno oscuro exterior: el oro no llega a 3:1 sobre casilla clara. */
+.cell:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--fz-nogal-profundo);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.cell:disabled,
+.cell[aria-disabled="true"] {
+  opacity: 1;
+  cursor: default;
+}
+
 .cell:nth-child(4n + 1) {
   --textura-pos: 10% 16%;
 }
@@ -205,28 +227,6 @@
     260% 260%;
   background-position: center, var(--textura-pos, 68% 34%);
   background-blend-mode: normal, multiply;
-}
-
-.cell:focus-visible {
-  z-index: 2;
-  outline: var(--fz-foco-ancho) solid var(--fz-oro-ornamento);
-  outline-offset: 2px;
-}
-
-/* Contorno oscuro exterior: el oro no llega a 3:1 sobre casilla clara. */
-.cell:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1px solid var(--fz-nogal-profundo);
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-.cell:disabled,
-.cell[aria-disabled="true"] {
-  opacity: 1;
-  cursor: default;
 }
 
 .cell--legal {

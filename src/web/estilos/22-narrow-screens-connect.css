@@ -94,6 +94,9 @@
 
 /* Con movimiento reducido no hay desplazamientos decorativos. */
 @media (prefers-reduced-motion: reduce) {
+  .vitrina-halo {
+    display: none;
+  }
   .vista:not(.vista--jugar),
   .app .panel,
   .tarjeta,
@@ -105,13 +108,11 @@
   .inicio-honores .vitrina-logro.desbloqueada .vitrina-halo {
     animation: none;
   }
-  .vitrina-halo {
-    display: none;
-  }
   .nav-boton,
   .boton,
   .tarjeta.modo,
   .inicio-tratado-portada img,
+  .inicio-tratado-portada-provisional,
   .modo-emblema .boton-icono,
   .continuar,
   .vitrina-tooltip {

@@ -67,11 +67,11 @@ function esEnteroNoNegativo(valor: unknown): valor is number {
 
 function esSerie(valor: unknown): valor is Serie {
   if (!esObjeto(valor)) return false;
-  if (!esNivelIa(valor["nivel"])) return false;
-  if (!esEnteroNoNegativo(valor["victorias"])) return false;
-  if (!esEnteroNoNegativo(valor["derrotas"])) return false;
-  if (!esEnteroNoNegativo(valor["empates"])) return false;
-  const ronda = valor["ronda"];
+  if (!esNivelIa(valor.nivel)) return false;
+  if (!esEnteroNoNegativo(valor.victorias)) return false;
+  if (!esEnteroNoNegativo(valor.derrotas)) return false;
+  if (!esEnteroNoNegativo(valor.empates)) return false;
+  const ronda = valor.ronda;
   return typeof ronda === "number" && Number.isInteger(ronda) && ronda >= 1;
 }
 
@@ -91,8 +91,8 @@ function normalizarSerie(serie: Serie | undefined): Serie | null {
 
 function esPosicionBase(valor: unknown): valor is PosicionBaseGuardada {
   if (!esObjeto(valor)) return false;
-  const board = valor["board"];
-  const turn = valor["turn"];
+  const board = valor.board;
+  const turn = valor.turn;
   if (!Array.isArray(board) || board.length !== CELDAS || !esColor(turn)) return false;
   for (const cell of board) {
     if (cell !== null && cell !== "black" && cell !== "white") return false;
@@ -158,30 +158,30 @@ function reconstruir(datos: InstantaneaGuardada): Partida | null {
 
 function esInstantanea(valor: unknown): valor is InstantaneaGuardada {
   if (!esObjeto(valor)) return false;
-  const id = valor["id"];
+  const id = valor.id;
   if (typeof id !== "string" || id.trim().length === 0) return false;
-  if (!esModoJuego(valor["modo"])) return false;
-  if (!esNivelIa(valor["nivel"])) return false;
-  if (!esColorElegido(valor["colorElegido"])) return false;
-  const colorHumano = valor["colorHumano"];
+  if (!esModoJuego(valor.modo)) return false;
+  if (!esNivelIa(valor.nivel)) return false;
+  if (!esColorElegido(valor.colorElegido)) return false;
+  const colorHumano = valor.colorHumano;
   if (!esColor(colorHumano)) return false;
-  if (valor["colorElegido"] === "negras" && colorHumano !== "black") return false;
-  if (valor["colorElegido"] === "blancas" && colorHumano !== "white") return false;
-  const personaje = valor["personaje"];
+  if (valor.colorElegido === "negras" && colorHumano !== "black") return false;
+  if (valor.colorElegido === "blancas" && colorHumano !== "white") return false;
+  const personaje = valor.personaje;
   if (typeof personaje !== "string" || personaje.trim().length === 0) return false;
-  if (!esAyudas(valor["ayudas"])) return false;
+  if (!esAyudas(valor.ayudas)) return false;
 
-  const historial = valor["historial"];
+  const historial = valor.historial;
   if (!Array.isArray(historial)) return false;
   for (const casilla of historial) {
     if (typeof casilla !== "string") return false;
   }
 
-  if (valor["posicionBase"] !== undefined && !esPosicionBase(valor["posicionBase"])) {
+  if (valor.posicionBase !== undefined && !esPosicionBase(valor.posicionBase)) {
     return false;
   }
-  if (valor["origen"] !== undefined && valor["origen"] !== "poc") return false;
-  if (valor["serie"] !== undefined && !esSerie(valor["serie"])) return false;
+  if (valor.origen !== undefined && valor.origen !== "poc") return false;
+  if (valor.serie !== undefined && !esSerie(valor.serie)) return false;
 
   return reconstruir(valor as unknown as InstantaneaGuardada) !== null;
 }

@@ -62,31 +62,31 @@ function esResultadoSerie(valor: unknown): valor is ResultadoSerie {
 function esAyudas(valor: unknown): valor is AyudasPartida {
   if (!esObjeto(valor)) return false;
   return (
-    esEnteroNoNegativo(valor["sugerencias"]) &&
-    esEnteroNoNegativo(valor["avisos"]) &&
-    esEnteroNoNegativo(valor["deshaceres"])
+    esEnteroNoNegativo(valor.sugerencias) &&
+    esEnteroNoNegativo(valor.avisos) &&
+    esEnteroNoNegativo(valor.deshaceres)
   );
 }
 
 export function esRegistroPartida(valor: unknown): valor is RegistroPartida {
   if (!esObjeto(valor)) return false;
-  const id = valor["id"];
+  const id = valor.id;
   if (typeof id !== "string" || id.trim().length === 0) return false;
-  if (!esFechaUtc(valor["fecha"])) return false;
-  if (!esModoJuego(valor["modo"])) return false;
-  if (!esNivelIa(valor["nivel"])) return false;
-  if (!esResultado(valor["resultado"])) return false;
-  const personaje = valor["personaje"];
+  if (!esFechaUtc(valor.fecha)) return false;
+  if (!esModoJuego(valor.modo)) return false;
+  if (!esNivelIa(valor.nivel)) return false;
+  if (!esResultado(valor.resultado)) return false;
+  const personaje = valor.personaje;
   if (typeof personaje !== "string" || personaje.trim().length === 0) return false;
-  if (!esEnteroNoNegativo(valor["movimientos"])) return false;
-  if (!esAyudas(valor["ayudas"])) return false;
-  const duracionMs = valor["duracionMs"];
+  if (!esEnteroNoNegativo(valor.movimientos)) return false;
+  if (!esAyudas(valor.ayudas)) return false;
+  const duracionMs = valor.duracionMs;
   if (typeof duracionMs !== "number" || !Number.isFinite(duracionMs) || duracionMs < 0) {
     return false;
   }
-  if (!esEnteroNoNegativo(valor["fichasNegras"])) return false;
-  if (!esEnteroNoNegativo(valor["fichasBlancas"])) return false;
-  if (valor["resultadoSerie"] !== undefined && !esResultadoSerie(valor["resultadoSerie"])) {
+  if (!esEnteroNoNegativo(valor.fichasNegras)) return false;
+  if (!esEnteroNoNegativo(valor.fichasBlancas)) return false;
+  if (valor.resultadoSerie !== undefined && !esResultadoSerie(valor.resultadoSerie)) {
     return false;
   }
   return true;

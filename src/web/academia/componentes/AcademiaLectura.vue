@@ -139,9 +139,6 @@ defineProps<{
   font-weight: 700;
   line-height: 0.82;
 }
-.academia-prosa p:last-child {
-  margin-bottom: 0;
-}
 .academia-principio {
   margin: 0;
   padding: 4px 0 4px 16px;
@@ -168,6 +165,9 @@ defineProps<{
   font-size: clamp(16.5px, 1.7vw, 18.5px);
   font-style: italic;
   line-height: 1.55;
+}
+.academia-prosa p:last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 1200px) {

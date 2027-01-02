@@ -247,4 +247,10 @@ function alCambiarAnimacionFondo(evento: Event): void {
   font-weight: 400;
   line-height: 1.45;
 }
+@media (prefers-reduced-motion: reduce) {
+  .interruptor-pista,
+  .interruptor-pista::after {
+    transition: none;
+  }
+}
 </style>

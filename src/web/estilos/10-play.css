@@ -16,10 +16,6 @@
   font-size: 1.1rem;
 }
 
-.vista-cabecera .meta {
-  text-align: center;
-}
-
 .vista-cabecera > .lesson-action {
   align-self: center;
 }
@@ -55,6 +51,10 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--fz-text-soft);
+}
+
+.vista-cabecera .meta {
+  text-align: center;
 }
 
 .jugar-lateral .help {

@@ -9,12 +9,11 @@ import {
   legalMoves,
   type Position,
   play,
-  type Square,
 } from "../motor/reversi.ts";
 import { crearGestorIa, type TrabajadorIa } from "./gestor.ts";
 import { buscarJugada, type ResultadoIa } from "./ia.ts";
 import type { SolicitudTrabajoIa } from "./ia.worker.ts";
-import { esNivelIa, NIVEL_PREDETERMINADO, NIVELES_IA, type NivelIa, nivelIa } from "./niveles.ts";
+import { esNivelIa, NIVEL_PREDETERMINADO, NIVELES_IA, nivelIa } from "./niveles.ts";
 
 const SECUENCIA_BATERIA =
   "f5 d6 c5 b6 b5 f4 a7 c6 e6 b7 c4 a6 a5 f6 c7 a8 d7 e7 f7 c8 g4 a4 g6 g5 h6 h5 d8 h3".split(" ");

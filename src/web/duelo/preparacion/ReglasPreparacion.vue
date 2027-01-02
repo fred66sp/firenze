@@ -419,4 +419,11 @@ function emitir(cambio: Partial<Preferencias>): void {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta.modo-config,
+  .tarjeta.color-tarjeta,
+  .segmentado button {
+    transition: none;
+  }
+}
 </style>

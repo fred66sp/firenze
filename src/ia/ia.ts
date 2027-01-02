@@ -192,11 +192,7 @@ function evaluar(posicion: Position): number {
   return valor;
 }
 
-function ordenarJugadas(
-  posicion: Position,
-  jugadas: readonly Square[],
-  contexto: ContextoBusqueda,
-): JugadaCandidata[] {
+function ordenarJugadas(posicion: Position, jugadas: readonly Square[]): JugadaCandidata[] {
   const color = posicion.turn;
   const rival = otro(color);
   const establesAntes = contarEstables(posicion.board, color);
@@ -251,7 +247,7 @@ function negamax(
   if (jugadas.length === 0) return evaluar(posicion);
 
   if (debeAbortar(contexto)) return 0;
-  const candidatas = ordenarJugadas(posicion, jugadas, contexto);
+  const candidatas = ordenarJugadas(posicion, jugadas);
   let mejor = Number.NEGATIVE_INFINITY;
 
   for (const candidata of candidatas) {
@@ -312,7 +308,7 @@ export function buscarJugada(
     return { jugada: mejorJugada, puntuacion: 0, profundidad: 0, nodos: contexto.nodos, motivo: "jugada" };
   }
 
-  const candidatas = ordenarJugadas(position, jugadas, contexto);
+  const candidatas = ordenarJugadas(position, jugadas);
   if (candidatas.length === 0) return null;
 
   if (contexto.cancelado) {

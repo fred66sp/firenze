@@ -103,11 +103,6 @@
   text-align: center;
 }
 
-.panel-ornamentado > .filigrana-central {
-  margin-top: -0.35rem;
-  margin-bottom: -0.15rem;
-}
-
 /* Materiales por vista, con grano y luz sobre el pergamino. */
 .vista--jugar .panel,
 .vista--jugar .vista-cabecera {
@@ -198,6 +193,11 @@
   margin: 0 auto;
   opacity: 0.9;
   pointer-events: none;
+}
+
+.panel-ornamentado > .filigrana-central {
+  margin-top: -0.35rem;
+  margin-bottom: -0.15rem;
 }
 
 .panel-esquina {

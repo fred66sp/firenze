@@ -99,10 +99,6 @@
   gap: 10px;
   margin-top: 0;
 }
-.hero-acciones .boton .boton-icono {
-  width: 26px;
-  height: 26px;
-}
 .continuar {
   display: flex;
   align-items: center;
@@ -304,6 +300,12 @@
   height: 28px;
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4));
 }
+
+.hero-acciones .boton .boton-icono {
+  width: 26px;
+  height: 26px;
+}
+
 .modo-nombre {
   font-size: 18px;
   font-weight: 700;

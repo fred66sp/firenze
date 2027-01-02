@@ -398,7 +398,8 @@ test("activate elimina las cachés firenze- antiguas y conserva las ajenas", asy
     "respondWith",
   );
   const actual = sonda.llamadas.abiertas[0];
-  assert.ok(actual && actual.startsWith("firenze-"));
+  assert.ok(actual);
+  assert.ok(actual.startsWith("firenze-"));
 
   const entorno = ejecutarServiceWorker(serviceWorker, {
     clavesCache: ["firenze-vieja", "firenze-otra", actual, "ajena-cache"],

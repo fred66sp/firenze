@@ -83,7 +83,7 @@ export function cargarRegistro<T>(
     return { estado: "corrupta" };
   }
 
-  const version = analizado["version"];
+  const version = analizado.version;
   if (typeof version !== "number" || !Number.isInteger(version)) {
     descartar(almacen, clave);
     return { estado: "corrupta" };
@@ -92,7 +92,7 @@ export function cargarRegistro<T>(
     return { estado: "incompatible", version };
   }
 
-  const datos = analizado["datos"];
+  const datos = analizado.datos;
   try {
     if (!esValido(datos)) {
       descartar(almacen, clave);

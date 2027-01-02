@@ -353,10 +353,10 @@ test("Instantánea: ida y vuelta exacta de una partida jugada sin escrituras al 
   if (bruto !== null) {
     const analizado = JSON.parse(bruto) as Record<string, unknown>;
     assert.deepEqual(Object.keys(analizado).sort(), ["datos", "version"]);
-    assert.equal(analizado["version"], VERSION_ESQUEMA);
-    const datos = analizado["datos"] as Record<string, unknown>;
+    assert.equal(analizado.version, VERSION_ESQUEMA);
+    const datos = analizado.datos as Record<string, unknown>;
     assert.deepEqual(
-      datos["historial"],
+      datos.historial,
       original.historial.map((jugada) => jugada.casilla),
     );
     assert.equal("posicion" in datos, false);
@@ -406,7 +406,7 @@ test("Instantánea: posición base personalizada y partida terminal se reconstru
   assert.notEqual(bruto, null);
   if (bruto !== null) {
     const datos = (JSON.parse(bruto) as { datos: Record<string, unknown> }).datos;
-    assert.deepEqual(datos["posicionBase"], { board: [...base.board], turn: base.turn });
+    assert.deepEqual(datos.posicionBase, { board: [...base.board], turn: base.turn });
   }
 
   const cargada = cargarInstantanea(almacen);
@@ -484,7 +484,7 @@ test("Instantánea: la serie se guarda, se restaura y su ausencia devuelve null"
   assert.notEqual(bruto, null);
   if (bruto !== null) {
     const datos = (JSON.parse(bruto) as { datos: Record<string, unknown> }).datos;
-    assert.deepEqual(datos["serie"], {
+    assert.deepEqual(datos.serie, {
       nivel: "normal",
       victorias: 1,
       derrotas: 1,

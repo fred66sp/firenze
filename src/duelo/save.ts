@@ -50,13 +50,13 @@ export function browserStorage(): DuelStorage | null {
 function parseStoredDuel(parsed: unknown): RestoreResult {
   if (!isRecord(parsed)) return { status: "invalid" };
 
-  const version = parsed["version"];
+  const version = parsed.version;
   if (typeof version !== "number" || !Number.isInteger(version)) {
     return { status: "invalid" };
   }
   if (version !== SAVE_VERSION) return { status: "incompatible" };
 
-  const rawBoard = parsed["board"];
+  const rawBoard = parsed.board;
   if (!Array.isArray(rawBoard) || rawBoard.length !== CELL_COUNT) {
     return { status: "invalid" };
   }
@@ -74,7 +74,7 @@ function parseStoredDuel(parsed: unknown): RestoreResult {
     return { status: "invalid" };
   }
 
-  const turn = parsed["turn"];
+  const turn = parsed.turn;
   if (turn !== "black" && turn !== "white") return { status: "invalid" };
 
   let position: Position;
