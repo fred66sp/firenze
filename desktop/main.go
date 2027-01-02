@@ -56,6 +56,22 @@ func run() int {
 	options := application.Options{
 		Name:        appName,
 		Description: windowTitle,
+		SingleInstance: &application.SingleInstanceOptions{
+			UniqueID: appInstanceID,
+			OnSecondInstanceLaunch: func(application.SecondInstanceData) {
+				enfocarVentanaExistente(func() (ventanaEnfocable, bool) {
+					app := application.Get()
+					if app == nil {
+						return nil, false
+					}
+					ventana, ok := app.Window.GetByName(mainWindowName)
+					if !ok || ventana == nil {
+						return nil, false
+					}
+					return ventana, true
+				})
+			},
+		},
 		Assets: application.AssetOptions{
 			Handler:        application.BundledAssetFileServer(assets),
 			DisableLogging: true,
@@ -89,7 +105,7 @@ func run() int {
 			width, height = initialWindowSize(primary.WorkArea.Width, primary.WorkArea.Height)
 		}
 		app.Window.NewWithOptions(application.WebviewWindowOptions{
-			Name:                       "main",
+			Name:                       mainWindowName,
 			Title:                      windowTitle,
 			URL:                        "/",
 			Width:                      width,

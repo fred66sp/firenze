@@ -38,6 +38,14 @@ sin un servidor TCP independiente, Vite ni `file://`.
 Worker y el sonido son idénticos a los de la web. El contenedor no aporta lógica
 de juego.
 
+Firenze es de instancia única: si se lanza `Firenze.exe` con otra instancia
+abierta, la segunda notifica a la primera y sale con código 0; la ventana
+existente se restaura y enfoca. El bloqueo lo gestiona Wails v3.2.0 mediante
+`SingleInstance`. Las pruebas de escritorio se ejecutan desde `desktop/` con
+`go test profile.go profile_test.go sizing.go sizing_test.go single_instance.go single_instance_test.go`;
+`go test ./...` requiere `pkg-config` y las dependencias de sistema de Wails
+para Linux.
+
 ## Datos y portabilidad
 
 El perfil WebView2 está en `%LOCALAPPDATA%\Firenze`. El juego usa las
@@ -91,6 +99,7 @@ perfil de una cuenta que pueda contener progreso real.
 | Academia y progreso | Completa un ejercicio y consulta historial, estadísticas y condecoraciones tras cerrar una partida. |
 | Sonido, temas y Configuración | Escucha un efecto con sonido activo y comprueba el silencio con el ajuste desactivado. Revisa los temas claro, oscuro y automático y la preferencia «Animación de la portada». |
 | Reinicio | Deja una partida en curso. Cierra, vuelve a abrir y reanuda. Confirma que preferencias, partida, historial y logros siguen disponibles al mover el ejecutable a otra carpeta. |
+| Instancia única | Con Firenze abierto, ejecutar de nuevo `Firenze.exe`: no aparece una segunda ventana y la existente se restaura y enfoca. |
 
 Para registrar métricas comparables, anota la versión de Windows y WebView2,
 resolución y escala. Mide el tiempo desde el lanzamiento hasta que se puede usar
